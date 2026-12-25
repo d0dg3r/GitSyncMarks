@@ -49,6 +49,7 @@ function createBookmarks(moveSemantics) {
 
   const toTree = (node) => {
     const out = { id: node.id, parentId: node.parentId, title: node.title };
+    for (const key of ['type', 'folderType', 'syncing']) if (node[key] !== undefined) out[key] = node[key];
     if (node.url) out.url = node.url;
     else out.children = node.children.map(toTree);
     return out;
@@ -58,12 +59,14 @@ function createBookmarks(moveSemantics) {
     async getTree() {
       return [toTree(nodes.get('0'))];
     },
-    async create({ parentId, index, title, url }) {
+    async create({ parentId, index, title, url, type }) {
       calls.create += 1;
       const parent = nodes.get(parentId);
       if (!parent) throw new Error(`No parent folder ${parentId}`);
       if (url && rejectedUrlPrefixes.some((prefix) => url.startsWith(prefix))) throw new Error(`Invalid URL ${url}`);
-      const node = { id: String(nextId++), parentId, title: title || '', ...(url ? { url } : { children: [] }) };
+      // Firefox separators: a leaf with type "separator" and the URL "data:".
+      const leaf = type === 'separator' ? { type, url: 'data:' } : url ? { url } : { children: [] };
+      const node = { id: String(nextId++), parentId, title: title || '', ...leaf };
       nodes.set(node.id, node);
       const at = index === undefined ? parent.children.length : Math.min(index, parent.children.length);
       parent.children.splice(at, 0, node);
@@ -109,6 +112,12 @@ function createBookmarks(moveSemantics) {
         for (const child of current.children || []) drop(child);
       };
       drop(node);
+    },
+    /** Test helper: add another root folder (e.g. Chrome's account bookmark bar). */
+    addRootFolder({ id, title, ...extra }) {
+      const node = { id, parentId: '0', title, ...extra, children: [] };
+      nodes.set(id, node);
+      nodes.get('0').children.push(node);
     },
     /** Test helper: rename a bookmark by URL, as the user would in the browser. */
     renameByUrl(url, title) {

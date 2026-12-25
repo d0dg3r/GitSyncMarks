@@ -159,7 +159,9 @@ Converts between browser bookmark trees and the per-file format. All generators 
 | `fileMapToRssFeed(files, basePath)` | File map → RSS 2.0 XML feed |
 | `fileMapToDashyYaml(files, basePath)` | File map → Dashy dashboard YAML config |
 | `generateFilename(title, url)` | Deterministic filename: `{slug}_{hash}.json` |
-| `detectRootFolderRole(node)` | Detect toolbar/other from browser IDs |
+| `detectRootFolderRole(node)` | Root folder role by `folderType`, then browser ID, then title |
+| `selectRootFolders(rootChildren)` | The one folder per role used for reading and applying (`syncing` one, else first; never `managed`) |
+| `isSeparatorNode(node)` | Firefox separator; never serialized |
 | `gitTreeToShaMap(entries, basePath)` | Git tree → SHA map for remote change detection |
 | `serializeToJson()` / `deserializeFromJson()` | Legacy format (for import/export) |
 
@@ -286,6 +288,8 @@ Formats `onProgress` payloads from `sync-core` (`phase`, `current`, `total`) and
 ### `lib/mirror-push.js` — Push Mirror Destinations
 
 After each successful primary commit, optional mirror remotes receive a push-only copy of bookmark files (not involved in merge/fetch). Loop guard skips when `lastPushedCommitSha === primaryCommitSha`.
+
+Each push is a diff (git blob SHAs) against the mirror's own tree. Additions and changes are written; deletions only for `.json` files under `<basePath>/toolbar` and `<basePath>/other` that the primary no longer has. Other files, generated files, settings and Bitwarden backups are never deleted. A source without any bookmark file never empties a mirror (recorded as `lastError`). With `pushGenerated` the generated files are built here from the profile's generator settings (modes other than `off`); with `pushSettings` the encrypted settings file is added when Git settings sync is on. `testMirrorConnection()` checks the token and the repository.
 
 ### `lib/wizard-sync-choice.js` — Wizard First-Sync Choice
 
