@@ -12,7 +12,7 @@ import {
   selectRootFolders,
 } from '../lib/bookmark-serializer.js';
 import { replaceLocalBookmarks } from '../lib/bookmark-replace.js';
-import { getRootFolderIdForRole } from '../lib/bookmark-helpers.js';
+import { getRootFolderIdForRole, getRootRoleForBookmarkId } from '../lib/bookmark-helpers.js';
 
 /** Local bar (id 1) and other (id 2) plus an account bar (id 50), all with a folderType. */
 async function dualStorageBrowser() {
@@ -75,5 +75,14 @@ describe('root folder roles', () => {
   it('resolves the root folder id for a role the same way', async () => {
     await dualStorageBrowser();
     assert.equal(await getRootFolderIdForRole('toolbar'), '50');
+  });
+});
+
+describe('getRootRoleForBookmarkId', () => {
+  it('reports the unselected folder of a role as not synced', async () => {
+    const { chrome, getTree } = await dualStorageBrowser();
+    chrome.bookmarks.get = async (id) => (await getTree())[0].children.filter((n) => n.id === id);
+    assert.equal(await getRootRoleForBookmarkId('50'), 'toolbar');
+    assert.equal(await getRootRoleForBookmarkId('1'), 'unknown');
   });
 });
