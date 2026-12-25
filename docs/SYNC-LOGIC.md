@@ -219,8 +219,8 @@ A module-level `isSyncing` boolean prevents concurrent operations. `background.j
 Uses **role-based mapping** for cross-browser compatibility:
 
 1. Get local bookmark tree via `chrome.bookmarks.getTree()`
-2. Detect each root folder's role via `detectRootFolderRole()` (uses browser-specific IDs with title fallback)
-3. For each local root folder, get its role and the corresponding remote data:
+2. Pick one root folder per role with `selectRootFolders()`, the same helper serialization uses. The role comes from `folderType` (Chrome 134+), then the browser-specific ID, then the title. With several folders of one role (Chrome account and local storage) the one with `syncing === true` wins, else the first; the others are neither read nor changed. `managed` folders are ignored
+3. For each selected root folder, get its role and the corresponding remote data:
    a. Only roles in `SYNC_ROLES` (toolbar, other) are processed; menu and mobile are ignored.
    b. **GitHub Repos preservation**: When `githubReposEnabled` is on and the target role matches `githubReposParent`, and Git data does not contain a folder titled `GitHubRepos (username)` (or any `GitHubRepos (` prefix when username is unknown), the local GitHubRepos folder is preserved and merged into the data before replacement
    c. Set `applyInProgress` (`profileId`, `commitSha`, `startedAt`) in `chrome.storage.local` before changing anything
@@ -230,6 +230,7 @@ Uses **role-based mapping** for cross-browser compatibility:
       - Put matched nodes in order with `bookmarks.move`, **upward only**: Chrome and Firefox read the index of a downward move inside the same folder differently, an upward move means the same in both
       - Recurse into matched folders
       - A node the browser rejects (e.g. a `place:` URL in Chrome) is recorded in `failed[]` and skipped; the rest is still applied
+      - Firefox separators are not synced (never serialized) and never removed: each stays behind the node it followed, or at the start of the folder. Removing a whole folder removes its separators with it
    e. A role the remote does not provide is left untouched (not emptied)
    f. The caller clears the marker after `saveSyncStateFromMaps`. If the worker dies mid-apply, the next `sync()` / SW init runs `recoverPartialApplyIfNeeded()` → `pull({ fromSync: true })`
 4. Result: the local tree equals the remote. Unchanged bookmarks keep their IDs and `dateAdded`, so quick folders and other extensions keep working and the browser's own sync sees few changes. `replaceLocalBookmarks` returns `{ created, removed, updated, moved, failed[] }`; the debug log records the counts. Moving a bookmark into another folder is still a remove plus a create.
@@ -353,4 +354,4 @@ Local bookmarks are still replaced via `replaceLocalBookmarks()` (full remove/cr
 
 ## Push Mirror Destinations
 
-Each profile may define `mirrors[]` — secondary Git remotes that receive a **push-only** copy after every successful primary commit (`push()`, sync path 7/9). Mirrors do not participate in fetch or three-way merge. `pushToMirrors()` filters files per mirror (`pushGenerated`, `pushSettings`), skips when `lastPushedCommitSha === primaryCommitSha` (server-side mirror loop guard), and records per-mirror errors in `syncState.mirrors` without rolling back the primary commit.
+Each profile may define `mirrors[]` — secondary Git remotes that receive a **push-only** copy after every successful primary commit (`push()`, sync path 7/9). Mirrors do not participate in fetch or three-way merge. `pushToMirrors()` adds generated and settings files per mirror option (`pushGenerated`, `pushSettings`), diffs against the mirror's own tree so deletions and renames arrive (limited to bookmark files under the base path), refuses to empty a mirror from a source without bookmarks, skips when `lastPushedCommitSha === primaryCommitSha` (server-side mirror loop guard), and records per-mirror errors in `syncState.mirrors` without rolling back the primary commit.
