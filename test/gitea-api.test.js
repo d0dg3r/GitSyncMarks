@@ -1,4 +1,4 @@
-import { describe, it } from 'node:test';
+import { describe, it, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   pickTreeShaFromCommitPayload,
@@ -225,4 +225,98 @@ describe('Gitea-family provider ids', () => {
       }
     });
   }
+});
+
+describe('GiteaAPI recursive tree paging', () => {
+  const originalFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  const newApi = () => new GiteaAPI({
+    token: 't', owner: 'o', repo: 'r', branch: 'main', serverUrl: 'https://g.test',
+  });
+  const reply = (body, status = 200) => new Response(JSON.stringify(body), { status });
+  const entries = (count) => Array.from({ length: count }, (_, i) => ({ path: `f${i}`, type: 'blob', sha: `s${i}` }));
+
+  /** Server that pages like Gitea: at most `cap` entries per page, truncated while more follow. */
+  function pagedServer(total, cap, { ignorePage = false, capped = false } = {}) {
+    const requests = [];
+    globalThis.fetch = async (url) => {
+      const params = new URL(url).searchParams;
+      requests.push(String(url));
+      const page = ignorePage ? 1 : Number(params.get('page') || 1);
+      const perPage = Math.min(Number(params.get('per_page') || cap), cap);
+      const all = entries(total);
+      const slice = all.slice((page - 1) * perPage, page * perPage);
+      return reply({ sha: 'tree', tree: slice, total_count: total, page, truncated: capped || page * perPage < total });
+    };
+    return requests;
+  }
+
+  it('follows pages until the tree is complete', async () => {
+    const requests = pagedServer(2300, 1000);
+    const result = await newApi().getRecursiveTreeForCommit('abc');
+    assert.equal(result.tree.length, 2300);
+    assert.equal(result.truncated, false);
+    assert.equal(requests.length, 3);
+  });
+
+  it('pages getTree as well', async () => {
+    pagedServer(120, 50);
+    const result = await newApi().getTree('tree');
+    assert.equal(result.tree.length, 120);
+    assert.equal(result.truncated, false);
+  });
+
+  it('reports truncated when the server ignores the page parameter', async () => {
+    const requests = pagedServer(1200, 1000, { ignorePage: true });
+    const result = await newApi().getRecursiveTreeForCommit('abc');
+    assert.equal(result.truncated, true);
+    assert.equal(requests.length, 2);
+  });
+
+  it('reports truncated when the server caps the listing itself', async () => {
+    pagedServer(1500, 1000, { capped: true });
+    const result = await newApi().getRecursiveTreeForCommit('abc');
+    assert.equal(result.truncated, true);
+  });
+
+  /** Branch head is "head"; reading "old" fails; branch reads work. */
+  function brokenOldCommit() {
+    globalThis.fetch = async (url) => {
+      const u = new URL(url);
+      if (u.pathname.endsWith('/git/ref/heads/main')) return reply({ object: { sha: 'head' } });
+      const ref = u.searchParams.get('ref') || decodeURIComponent(u.pathname.split('/git/trees/')[1] || '');
+      if (ref === 'old' || ref === 'head') return reply({ message: 'boom' }, 500);
+      if (u.pathname.includes('/contents')) {
+        return reply([{ path: 'bookmarks/head.json', type: 'file', sha: 'h', content: btoa('{}') }]);
+      }
+      return reply({ sha: 'headtree', tree: entries(1), truncated: false });
+    };
+  }
+
+  it('throws instead of returning the branch head for an old commit', async () => {
+    brokenOldCommit();
+    await assert.rejects(newApi().getRecursiveTreeForCommit('old'), { statusCode: 500 });
+    await assert.rejects(newApi().fetchFileMapViaContents('bookmarks', 'old'), { statusCode: 500 });
+  });
+
+  it('falls back to the branch when the requested commit is the head', async () => {
+    brokenOldCommit();
+    const tree = await newApi().getRecursiveTreeForCommit('head');
+    assert.equal(tree.treeSha, 'headtree');
+    const maps = await newApi().fetchFileMapViaContents('bookmarks', 'head');
+    assert.deepEqual(Object.keys(maps.fileMap), ['bookmarks/head.json']);
+  });
+
+  it('does not answer an unknown old commit with the branch contents', async () => {
+    globalThis.fetch = async (url) => {
+      const u = new URL(url);
+      if (u.pathname.endsWith('/git/ref/heads/main')) return reply({ object: { sha: 'head' } });
+      if (u.searchParams.get('ref') === 'old') return reply({ message: 'not found' }, 404);
+      return reply([{ path: 'bookmarks/head.json', type: 'file', sha: 'h', content: btoa('{}') }]);
+    };
+    await assert.rejects(newApi().fetchFileMapViaContents('bookmarks', 'old'), { statusCode: 404 });
+  });
 });
