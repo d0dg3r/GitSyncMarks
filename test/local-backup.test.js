@@ -3,8 +3,13 @@ import assert from 'node:assert/strict';
 
 // In-memory stand-in for chrome.storage.local.
 let store = {};
+let profiles = { default: {} };
 globalThis.chrome = {
   storage: {
+    sync: {
+      get: async (defaults) => ({ ...defaults, profiles }),
+      set: async () => {},
+    },
     local: {
       get: async (defaults) => ({ ...defaults, ...store }),
       set: async (obj) => { Object.assign(store, obj); },
@@ -16,7 +21,7 @@ const { saveLocalBackup, getLatestLocalBackupInfo, getLocalBackup, MAX_LOCAL_BAC
   await import('../lib/local-backup.js');
 
 describe('local backups', () => {
-  beforeEach(() => { store = {}; });
+  beforeEach(() => { store = {}; profiles = { default: {} }; });
 
   it('returns null when no backup was taken', async () => {
     assert.equal(await getLatestLocalBackupInfo(), null);
@@ -39,6 +44,27 @@ describe('local backups', () => {
     const info = await getLatestLocalBackupInfo();
     assert.equal(info.reason, 'before-pull');
     assert.equal(info.fileCount, 1);
+  });
+
+  it('offers a snapshot only to the profile it was taken from', async () => {
+    profiles = { work: {}, home: {} };
+    await saveLocalBackup({ 'bm/w': '1' }, 'r', { profileId: 'work' });
+    assert.equal(await getLatestLocalBackupInfo('home'), null);
+    assert.equal(await getLocalBackup(0, 'home'), null);
+    assert.equal((await getLocalBackup(0, 'work')).profileId, 'work');
+  });
+
+  it('offers a snapshot without an owner only while there is one profile', async () => {
+    store.localBackups = [{ createdAt: 'x', reason: 'old', files: { a: '1' } }];
+    assert.equal((await getLocalBackup(0)).reason, 'old');
+    profiles = { default: {}, home: {} };
+    assert.equal(await getLocalBackup(0), null);
+  });
+
+  it('skips a snapshot identical to the newest one', async () => {
+    await saveLocalBackup({ 'bm/x': '1' }, 'first');
+    await saveLocalBackup({ 'bm/x': '1' }, 'second');
+    assert.equal(store.localBackups.length, 1);
   });
 
   it('keeps only the most recent snapshots', async () => {

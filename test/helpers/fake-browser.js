@@ -94,6 +94,10 @@ function createBookmarks(moveSemantics) {
       node.parentId = parentId;
       return toTree(node);
     },
+    async getSubTree(id) {
+      if (!nodes.has(id)) throw new Error(`No node ${id}`);
+      return [toTree(nodes.get(id))];
+    },
     async removeTree(id) {
       calls.removeTree += 1;
       const node = nodes.get(id);
@@ -145,6 +149,8 @@ export function createFakeBrowser({ moveSemantics = 'chrome' } = {}) {
       update: bookmarks.update,
       move: bookmarks.move,
       removeTree: bookmarks.removeTree,
+      remove: bookmarks.removeTree,
+      getSubTree: bookmarks.getSubTree,
     },
     runtime: {
       getManifest: () => ({ version: '0.0.0-test' }),

@@ -2665,5 +2665,20 @@
   },
   "help_localBackupDesc": {
     "message": "Before a pull or merge replaces your bookmarks, the previous state is kept on this browser (the last three). <strong>Restore local backup</strong> in the popup brings back the newest one. The current state is saved first, so the restore can be undone too. Backups stay on this device only."
+  },
+  "popup_noBackup": {
+    "message": "There is no local backup for this profile."
+  },
+  "profileSwitch_targetUnavailable": {
+    "message": "Profile not switched: its bookmarks could not be loaded ($1). Try again when the repository is reachable."
+  },
+  "profileSwitch_targetNotLoaded": {
+    "message": "Switched, but the bookmarks of this profile could not be loaded ($1). Check its connection settings, then sync."
+  },
+  "profileSwitch_changesParked": {
+    "message": "Switched. Changes in \"$1\" are not uploaded yet ($2). They are kept on this device and sync when you switch back."
+  },
+  "transfer_nothingToDo": {
+    "message": "Choose \"Push to target repository\" or \"Apply to browser\"."
   }
 }

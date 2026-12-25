@@ -582,12 +582,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
     switchProfile(targetId)
       .then(async (result) => {
-        if (result?.alreadyInProgress) {
-          sendResponse({ success: false, message: result.message });
+        if (!result.success) {
+          sendResponse(result);
           return;
         }
         await refreshProfileMenuItems();
-        sendResponse({ success: true, message: getMessage('sync_loadedFromRemote') });
+        sendResponse({ ...result, message: result.warning || getMessage('sync_loadedFromRemote') });
       })
       .catch((err) => {
         console.error('[GitSyncMarks] switchProfile failed:', err);
@@ -804,10 +804,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 // ---- Refresh context menu when profiles change ----
 
 chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.activeProfileId) {
+    setupContextMenus();
+  }
   if (
     area === 'sync' &&
     (changes.profiles ||
-      changes.activeProfileId ||
       changes.contextMenuItems ||
       changes.contextMenuSubmenus ||
       changes.linkwardenEnabled)
