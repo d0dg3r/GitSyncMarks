@@ -1,226 +1,186 @@
+/**
+ * Bookmark search window: type, choose with the arrow keys, open with Enter.
+ */
+
 import { initI18n, applyI18n, getMessage } from './lib/i18n.js';
 import { clearElement } from './lib/dom-utils.js';
 import { initTheme } from './lib/theme.js';
 import { initUiDensity } from './lib/ui-density.js';
 
-const searchInput = document.getElementById('search-input');
-const searchClearBtn = document.getElementById('search-clear-btn');
-const searchCloseBtn = document.getElementById('search-close-btn');
-const searchStatus = document.getElementById('search-status');
-const searchResults = document.getElementById('search-results');
-const searchSyncBtn = document.getElementById('search-sync-btn');
+const MAX_RESULTS = 60;
+const SEARCH_DELAY_MS = 120;
 
-let searchTimer = null;
-let currentItems = [];
-let selectedIndex = -1;
+const input = document.getElementById('search-input');
+const clearBtn = document.getElementById('search-clear-btn');
+const closeBtn = document.getElementById('search-close-btn');
+const syncBtn = document.getElementById('search-sync-btn');
+const statusEl = document.getElementById('search-status');
+const list = document.getElementById('search-results');
 
-function setActiveOption(index) {
-  const options = searchResults.querySelectorAll('.search-result-item');
-  if (options.length === 0) {
-    selectedIndex = -1;
-    searchInput.removeAttribute('aria-activedescendant');
-    return;
-  }
-  selectedIndex = Math.max(0, Math.min(index, options.length - 1));
-  options.forEach((el, i) => {
-    const active = i === selectedIndex;
-    el.classList.toggle('selected', active);
-    el.setAttribute('aria-selected', active ? 'true' : 'false');
-    if (active) {
-      searchInput.setAttribute('aria-activedescendant', el.id);
-      el.scrollIntoView({ block: 'nearest' });
-    }
-  });
-}
-
-function openItem(item) {
-  if (!item || !item.url) return;
-  chrome.tabs.create({ url: item.url });
-}
-
-function updateClearButtonVisibility(value) {
-  const hasValue = String(value || '').trim().length > 0;
-  searchClearBtn.classList.toggle('hidden', !hasValue);
-}
+let timer = null;
+let items = [];
+let selected = -1;
+/** Counts searches, so a slow answer never replaces the result of a newer one. */
+let searchNo = 0;
 
 function setStatus(message = '', type = '') {
-  searchStatus.textContent = message;
-  searchStatus.className = type ? `search-status ${type}` : 'search-status';
+  statusEl.textContent = message;
+  statusEl.className = `search-status ${type}`.trim();
 }
 
-function highlightText(text, query) {
-  if (!query) return document.createTextNode(text);
-  const lowerText = text.toLowerCase();
-  const lowerQuery = query.toLowerCase();
-  const index = lowerText.indexOf(lowerQuery);
-  if (index === -1) return document.createTextNode(text);
-
-  const before = text.substring(0, index);
-  const match = text.substring(index, index + query.length);
-  const after = text.substring(index + query.length);
-
-  // Create safe nodes to prevent XSS
-  const fragment = document.createDocumentFragment();
-  if (before) fragment.appendChild(document.createTextNode(before));
-  const mark = document.createElement('mark');
-  mark.textContent = match;
-  fragment.appendChild(mark);
-  if (after) {
-    // recursively highlight remaining text
-    fragment.appendChild(highlightText(after, query));
+function select(index) {
+  selected = index;
+  [...list.children].forEach((el, i) => {
+    el.classList.toggle('selected', i === index);
+    el.setAttribute('aria-selected', String(i === index));
+  });
+  const active = list.children[index];
+  if (active) {
+    input.setAttribute('aria-activedescendant', active.id);
+    active.scrollIntoView({ block: 'nearest' });
+  } else {
+    input.removeAttribute('aria-activedescendant');
   }
+}
+
+async function openItem(item) {
+  try {
+    await chrome.tabs.create({ url: item.url });
+  } catch (err) {
+    // Browsers refuse some addresses, for example javascript: bookmarks.
+    setStatus(getMessage('search_openFailed', [err.message]), 'error');
+  }
+}
+
+/** Text with every occurrence of the search term wrapped in <mark>. */
+function highlighted(text, term) {
+  const fragment = document.createDocumentFragment();
+  const lower = text.toLowerCase();
+  const needle = term.toLowerCase();
+  let from = 0;
+  // Lower-casing can change the length of some letters; then the positions would be wrong.
+  if (lower.length === text.length) {
+    for (let at = lower.indexOf(needle); at !== -1; at = lower.indexOf(needle, from)) {
+      const mark = document.createElement('mark');
+      mark.textContent = text.slice(at, at + needle.length);
+      fragment.append(text.slice(from, at), mark);
+      from = at + needle.length;
+    }
+  }
+  fragment.append(text.slice(from));
   return fragment;
 }
 
-function renderResults(items, query) {
-  clearElement(searchResults);
-  currentItems = items;
-  selectedIndex = -1;
-  searchInput.removeAttribute('aria-activedescendant');
-  searchInput.setAttribute('aria-expanded', items.length > 0 ? 'true' : 'false');
-  items.forEach((item, idx) => {
-    const li = document.createElement('li');
-    li.className = 'search-result-item';
-    li.id = `search-result-${idx}`;
-    li.setAttribute('role', 'option');
-    li.setAttribute('aria-selected', 'false');
-
-    const info = document.createElement('div');
-    info.className = 'search-result-info';
-
-    const title = document.createElement('div');
+function render(results, term) {
+  items = results;
+  clearElement(list);
+  results.forEach((item, index) => {
+    const row = document.createElement('li');
+    row.className = 'search-result-item';
+    row.id = `search-result-${index}`;
+    row.setAttribute('role', 'option');
+    const title = document.createElement('span');
     title.className = 'search-result-title';
-    const cleanTitle = item.title || item.url;
-
-    if (query) {
-      title.appendChild(highlightText(cleanTitle, query));
-    } else {
-      title.textContent = cleanTitle;
-    }
-    info.appendChild(title);
-
-    const url = document.createElement('div');
+    title.append(highlighted(item.title || item.url, term));
+    const url = document.createElement('span');
     url.className = 'search-result-url';
-    const cleanUrl = item.url || '';
-    if (query) {
-      url.appendChild(highlightText(cleanUrl, query));
-    } else {
-      url.textContent = cleanUrl;
-    }
-    info.appendChild(url);
-
-    const openBtn = document.createElement('button');
-    openBtn.type = 'button';
-    openBtn.className = 'search-open-btn';
-    openBtn.textContent = getMessage('search_openBtn');
-    openBtn.addEventListener('click', () => openItem(item));
-
-    li.addEventListener('click', (e) => {
-      if (e.target === openBtn) return;
-      setActiveOption(idx);
+    url.append(highlighted(item.url, term));
+    row.title = item.url;
+    row.append(title, url);
+    row.addEventListener('click', () => {
+      select(index);
+      openItem(item);
     });
-    li.addEventListener('dblclick', () => openItem(item));
-
-    li.appendChild(info);
-    li.appendChild(openBtn);
-    searchResults.appendChild(li);
+    list.append(row);
   });
+  input.setAttribute('aria-expanded', String(results.length > 0));
+  select(results.length > 0 ? 0 : -1);
 }
 
-function runSearch(query) {
-  const term = String(query || '').trim();
+async function runSearch() {
+  clearTimeout(timer);
+  timer = null;
+  const mine = ++searchNo;
+  const term = input.value.trim();
+  clearBtn.classList.toggle('hidden', !input.value);
   if (!term) {
+    render([], '');
     setStatus('');
-    renderResults([]);
     return;
   }
-
-  setStatus(getMessage('search_statusSearching'));
-  chrome.bookmarks.search(term, (results) => {
-    const matches = (results || []).filter((node) => !!node.url).slice(0, 60);
-    if (matches.length === 0) {
-      setStatus(getMessage('search_statusNoResults'));
-      renderResults([]);
-      return;
-    }
-    setStatus(getMessage('search_statusResultCount', [String(matches.length)]), 'success');
-    renderResults(matches, term);
-  });
+  const found = await chrome.bookmarks.search(term);
+  if (mine !== searchNo) return;
+  const matches = found.filter((node) => node.url);
+  render(matches.slice(0, MAX_RESULTS), term);
+  if (matches.length === 0) setStatus(getMessage('search_statusNoResults'));
+  else if (matches.length > MAX_RESULTS) {
+    setStatus(getMessage('search_statusLimited', [String(MAX_RESULTS), String(matches.length)]));
+  } else setStatus(getMessage('search_statusResultCount', [String(matches.length)]));
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  await initTheme();
-  await initUiDensity();
-  await initI18n();
-  applyI18n();
-  document.title = getMessage('search_windowTitle');
-  searchCloseBtn.setAttribute('aria-label', getMessage('search_closeBtn'));
-  searchCloseBtn.setAttribute('title', getMessage('search_closeBtn'));
-  searchClearBtn.setAttribute('aria-label', getMessage('search_clearBtn'));
-  searchClearBtn.setAttribute('title', getMessage('search_clearBtn'));
-
-  const params = new URLSearchParams(window.location.search);
-  const initialQuery = params.get('q') || '';
-  searchInput.value = initialQuery;
-  updateClearButtonVisibility(initialQuery);
-  searchInput.focus();
-  if (initialQuery) runSearch(initialQuery);
+input.addEventListener('input', () => {
+  clearBtn.classList.toggle('hidden', !input.value);
+  clearTimeout(timer);
+  timer = setTimeout(runSearch, SEARCH_DELAY_MS);
 });
 
-searchInput.addEventListener('input', (e) => {
-  updateClearButtonVisibility(e.target.value);
-  if (searchTimer) clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => runSearch(e.target.value), 150);
+input.addEventListener('keydown', async (event) => {
+  if (event.isComposing) return;
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    // Enter can be faster than the search: open what was typed, not the previous result.
+    if (timer) await runSearch();
+    if (items[selected]) await openItem(items[selected]);
+  } else if (event.key === 'ArrowDown' && items.length > 0) {
+    event.preventDefault();
+    select((selected + 1) % items.length);
+  } else if (event.key === 'ArrowUp' && items.length > 0) {
+    event.preventDefault();
+    select((selected - 1 + items.length) % items.length);
+  }
 });
 
-searchClearBtn.addEventListener('click', () => {
-  searchInput.value = '';
-  updateClearButtonVisibility('');
-  setStatus('');
-  renderResults([]);
-  searchInput.focus();
+clearBtn.addEventListener('click', () => {
+  input.value = '';
+  runSearch();
+  input.focus();
 });
 
-searchCloseBtn.addEventListener('click', () => {
-  window.close();
-});
-
-searchSyncBtn.addEventListener('click', () => {
-  setStatus(getMessage('search_syncing'), 'success');
-  searchSyncBtn.disabled = true;
-  chrome.runtime.sendMessage({ action: 'sync' }, (response) => {
-    searchSyncBtn.disabled = false;
-    if (response && response.success) {
-      setStatus(getMessage('search_syncComplete'), 'success');
-      // re-run current search if any
-      if (searchInput.value) {
-        runSearch(searchInput.value);
-      }
-    } else {
-      setStatus(getMessage('search_syncFailed', [response?.message || getMessage('search_unknownError')]), 'error');
-    }
-  });
-});
+closeBtn.addEventListener('click', () => window.close());
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && !event.isComposing) {
     event.preventDefault();
     window.close();
-    return;
-  }
-
-  if (currentItems.length === 0) return;
-
-  if (event.key === 'ArrowDown') {
-    event.preventDefault();
-    setActiveOption(selectedIndex < 0 ? 0 : selectedIndex + 1);
-  } else if (event.key === 'ArrowUp') {
-    event.preventDefault();
-    setActiveOption(selectedIndex <= 0 ? currentItems.length - 1 : selectedIndex - 1);
-  } else if (event.key === 'Enter') {
-    if (selectedIndex >= 0 && selectedIndex < currentItems.length) {
-      event.preventDefault();
-      openItem(currentItems[selectedIndex]);
-    }
   }
 });
+
+syncBtn.addEventListener('click', async () => {
+  syncBtn.disabled = true;
+  setStatus(getMessage('search_syncing'));
+  let result;
+  try {
+    result = await chrome.runtime.sendMessage({ action: 'sync' });
+  } catch (err) {
+    result = { success: false, message: err.message };
+  }
+  syncBtn.disabled = false;
+  if (result?.success) {
+    if (input.value.trim()) await runSearch();
+    setStatus(getMessage('search_syncComplete'));
+  } else {
+    setStatus(getMessage('search_syncFailed', [result?.message || getMessage('search_unknownError')]), 'error');
+  }
+});
+
+async function init() {
+  await Promise.all([initTheme(), initUiDensity(), initI18n()]);
+  applyI18n();
+  document.title = getMessage('search_windowTitle');
+  const query = new URLSearchParams(window.location.search).get('q');
+  if (query && !input.value) input.value = query;
+  input.focus();
+  if (input.value) await runSearch();
+}
+
+init();

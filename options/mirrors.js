@@ -1,298 +1,265 @@
 /**
- * Options – push mirror destinations UI
+ * Options – push mirror destinations.
+ * Every change is saved at once. A mirror that is still incomplete stays in the form only.
  */
 
 import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
-import { normalizeGitProvider } from '../lib/connection-settings.js';
-import { getProviderCaps, SUPPORTED_PROVIDER_IDS } from '../lib/git-provider-common.js';
+import { normalizeGitProvider, requestProviderHostPermission } from '../lib/connection-settings.js';
+import { getProviderCaps, normalizeServerUrl, SUPPORTED_PROVIDER_IDS } from '../lib/git-provider-common.js';
 import { mirrorShowsServerUrl, providerLabelKey } from '../lib/provider-ui.js';
 import { encryptToken } from '../lib/crypto.js';
 import {
   getActiveProfileId,
-  getProfileSettings,
+  getProfiles,
+  getProfileToken,
   saveProfile,
   setEncryptedProfileToken,
 } from '../lib/profile-manager.js';
+import { askConfirm, showToast } from '../lib/dialogs.js';
 
 const mirrorsList = document.getElementById('mirrors-list');
 const mirrorsAddBtn = document.getElementById('mirrors-add-btn');
 
-/** @type {object[]} */
-let mirrorRows = [];
+let profileId = null;
+/** Mirrors as stored, by id. */
+let stored = new Map();
+/** @type {{ element: HTMLElement, read: () => object, hasStoredToken: boolean }[]} */
+let rows = [];
 
 function emptyMirror() {
-  return {
-    id: crypto.randomUUID().slice(0, 8),
-    label: '',
-    gitProvider: 'github',
-    serverUrl: '',
-    owner: '',
-    repo: '',
-    branch: 'main',
-    pushGenerated: false,
-    pushSettings: false,
-    paused: false,
-    token: '',
-    hasStoredToken: false,
-  };
+  return { id: crypto.randomUUID().slice(0, 8), gitProvider: 'github', branch: 'main' };
 }
 
-/**
- * @param {string} tag
- * @param {string} [className]
- * @param {string} [text]
- * @returns {HTMLElement}
- */
-function el(tag, className, text) {
+function el(tag, className = '', text = '') {
   const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text != null) node.textContent = text;
+  node.className = className;
+  node.textContent = text;
   return node;
 }
 
-/**
- * @param {string} labelText
- * @param {HTMLElement} control
- * @returns {HTMLDivElement}
- */
-function formGroup(labelText, control) {
-  const group = el('div', 'form-group');
-  group.appendChild(el('label', '', labelText));
-  group.appendChild(control);
-  return group;
-}
-
-/**
- * @param {object} m
- * @param {number} index
- * @returns {HTMLSelectElement}
- */
-function buildMirrorProviderSelect(m, index) {
-  const select = el('select', 'mirror-provider');
-  select.dataset.index = String(index);
-  for (const id of SUPPORTED_PROVIDER_IDS) {
-    const option = document.createElement('option');
-    option.value = id;
-    option.textContent = getMessage(providerLabelKey(id));
-    if ((m.gitProvider || 'github') === id) option.selected = true;
-    select.appendChild(option);
-  }
-  return select;
-}
-
-/**
- * @param {object} m
- * @param {number} index
- * @returns {HTMLDivElement}
- */
-function buildMirrorRow(m, index) {
-  const row = el('div', 'mirror-row card mirror-row-card');
-  row.dataset.index = String(index);
-
-  const header = el('div', 'mirror-row-header');
-  header.appendChild(el('strong', '', `${getMessage('options_mirrorsTitle')} #${index + 1}`));
-  const removeBtn = el('button', 'btn btn-secondary btn-sm mirror-remove-btn', getMessage('options_mirrorsRemove'));
-  removeBtn.type = 'button';
-  removeBtn.dataset.index = String(index);
-  header.appendChild(removeBtn);
-  row.appendChild(header);
-
-  const labelInput = el('input', 'mirror-label');
-  labelInput.type = 'text';
-  labelInput.dataset.index = String(index);
-  labelInput.value = m.label || '';
-  row.appendChild(formGroup(getMessage('options_mirrorsLabel'), labelInput));
-
-  row.appendChild(formGroup(getMessage('options_gitProvider'), buildMirrorProviderSelect(m, index)));
-
-  const showServer = mirrorShowsServerUrl(m.gitProvider || 'github');
-  const serverGroup = el('div', `form-group mirror-server-group${showServer ? '' : ' hidden'}`);
-  serverGroup.appendChild(el('label', '', getMessage('options_serverUrl')));
-  const serverInput = el('input', 'mirror-server');
-  serverInput.type = 'url';
-  serverInput.dataset.index = String(index);
-  serverInput.value = m.serverUrl || '';
-  serverInput.placeholder = 'https://gitea.example.com';
-  serverGroup.appendChild(serverInput);
-  row.appendChild(serverGroup);
-
-  const tokenInput = el('input', 'mirror-token');
-  tokenInput.type = 'password';
-  tokenInput.dataset.index = String(index);
-  tokenInput.placeholder = m.hasStoredToken ? '••••••••' : '';
-  tokenInput.autocomplete = 'off';
-  row.appendChild(formGroup(getMessage('options_patLabel'), tokenInput));
-
-  const ownerInput = el('input', 'mirror-owner');
-  ownerInput.type = 'text';
-  ownerInput.dataset.index = String(index);
-  ownerInput.value = m.owner || '';
-  row.appendChild(formGroup(getMessage('options_repoOwner'), ownerInput));
-
-  const repoInput = el('input', 'mirror-repo');
-  repoInput.type = 'text';
-  repoInput.dataset.index = String(index);
-  repoInput.value = m.repo || '';
-  row.appendChild(formGroup(getMessage('options_repoName'), repoInput));
-
-  const branchInput = el('input', 'mirror-branch');
-  branchInput.type = 'text';
-  branchInput.dataset.index = String(index);
-  branchInput.value = m.branch || 'main';
-  row.appendChild(formGroup(getMessage('options_branch'), branchInput));
-
-  for (const [cls, key, checked] of [
-    ['mirror-paused', 'options_mirrorsPaused', m.paused],
-    ['mirror-push-generated', 'options_mirrorsPushGenerated', m.pushGenerated],
-    ['mirror-push-settings', 'options_mirrorsPushSettings', m.pushSettings],
-  ]) {
-    const label = el('label', 'mirror-option-toggle');
-    const checkbox = el('input', cls);
-    checkbox.type = 'checkbox';
-    checkbox.dataset.index = String(index);
-    if (checked) checkbox.checked = true;
-    label.appendChild(checkbox);
-    label.appendChild(document.createTextNode(' ' + getMessage(key)));
-    row.appendChild(label);
-  }
-
-  const testBtn = el('button', 'btn btn-secondary btn-sm mirror-test-btn', getMessage('options_mirrorsTest'));
-  testBtn.type = 'button';
-  testBtn.dataset.index = String(index);
-  row.appendChild(testBtn);
-
-  const testResult = el('span', 'mirror-test-result');
-  testResult.dataset.index = String(index);
-  row.appendChild(testResult);
-
+function field(id, labelKey, control) {
+  const row = el('div', 'row');
+  const label = document.createElement('label');
+  label.htmlFor = id;
+  label.append(el('b', '', getMessage(labelKey)));
+  control.id = id;
+  row.append(label, control);
   return row;
 }
 
-function readRowsFromDom() {
-  mirrorRows = mirrorRows.map((row, index) => {
-    const elRow = mirrorsList?.querySelector(`.mirror-row[data-index="${index}"]`);
-    if (!elRow) return row;
-    const tokenInput = elRow.querySelector('.mirror-token');
-    const newToken = tokenInput?.value?.trim() || '';
+function textInput(className, value = '', type = 'text') {
+  const input = /** @type {HTMLInputElement} */ (el('input', className));
+  input.type = type;
+  input.value = value;
+  return input;
+}
+
+function toggle(className, checked) {
+  const input = /** @type {HTMLInputElement} */ (el('input', `switch ${className}`));
+  input.type = 'checkbox';
+  input.setAttribute('role', 'switch');
+  input.checked = !!checked;
+  return input;
+}
+
+function serverOf(mirror) {
+  const url = mirror.serverUrl || getProviderCaps(mirror.gitProvider).defaultServerUrl || '';
+  return `${mirror.gitProvider}|${normalizeServerUrl(url) || ''}`;
+}
+
+/** A stored token only counts for the server it was entered for. */
+function isComplete(mirror, token, hasStoredToken) {
+  const before = stored.get(mirror.id);
+  const tokenReady = !!token || (hasStoredToken && !!before && serverOf(before) === serverOf(mirror));
+  const serverReady = !getProviderCaps(mirror.gitProvider).requireServerUrl || !!mirror.serverUrl;
+  return !!(mirror.owner && mirror.repo && tokenReady && serverReady);
+}
+
+function buildRow(mirror, hasStoredToken) {
+  const id = `mirror-${mirror.id}`;
+  const element = el('details', 'mirror');
+  element.dataset.id = mirror.id;
+  const summary = el('summary');
+
+  const label = textInput('mirror-label', mirror.label);
+  const provider = /** @type {HTMLSelectElement} */ (el('select', 'mirror-provider'));
+  for (const providerId of SUPPORTED_PROVIDER_IDS) {
+    const option = document.createElement('option');
+    option.value = providerId;
+    option.textContent = getMessage(providerLabelKey(providerId));
+    provider.append(option);
+  }
+  provider.value = normalizeGitProvider(mirror.gitProvider);
+  const server = textInput('mirror-server', mirror.serverUrl, 'url');
+  server.placeholder = 'https://git.example.com';
+  const token = textInput('mirror-token', '', 'password');
+  token.autocomplete = 'off';
+  token.placeholder = hasStoredToken ? '••••••••' : '';
+  const owner = textInput('mirror-owner', mirror.owner);
+  const repo = textInput('mirror-repo', mirror.repo);
+  const branch = textInput('mirror-branch', mirror.branch || 'main');
+  const pushGenerated = toggle('mirror-push-generated', mirror.pushGenerated);
+  const pushSettings = toggle('mirror-push-settings', mirror.pushSettings);
+  const paused = toggle('mirror-paused', mirror.paused);
+  const serverRow = field(`${id}-server`, 'options_serverUrl', server);
+
+  const testBtn = /** @type {HTMLButtonElement} */ (el('button', 'btn btn-secondary mirror-test-btn', getMessage('options_mirrorsTest')));
+  const removeBtn = /** @type {HTMLButtonElement} */ (el('button', 'btn btn-secondary btn-danger mirror-remove-btn', getMessage('options_mirrorsRemove')));
+  testBtn.type = 'button';
+  removeBtn.type = 'button';
+  const result = el('p', 'validation-result mirror-test-result');
+  result.setAttribute('role', 'status');
+  const actions = el('div', 'actions');
+  actions.append(testBtn, removeBtn);
+
+  element.append(
+    summary,
+    field(`${id}-label`, 'options_mirrorsLabel', label),
+    field(`${id}-provider`, 'options_gitProvider', provider),
+    serverRow,
+    field(`${id}-token`, 'options_patLabel', token),
+    field(`${id}-owner`, 'options_repoOwner', owner),
+    field(`${id}-repo`, 'options_repoName', repo),
+    field(`${id}-branch`, 'options_branch', branch),
+    field(`${id}-generated`, 'options_mirrorsPushGenerated', pushGenerated),
+    field(`${id}-settings`, 'options_mirrorsPushSettings', pushSettings),
+    field(`${id}-paused`, 'options_mirrorsPaused', paused),
+    actions,
+    result
+  );
+
+  const read = () => {
+    const gitProvider = normalizeGitProvider(provider.value);
     return {
-      ...row,
-      label: elRow.querySelector('.mirror-label')?.value?.trim() || '',
-      gitProvider: normalizeGitProvider(elRow.querySelector('.mirror-provider')?.value),
-      serverUrl: elRow.querySelector('.mirror-server')?.value?.trim() || '',
-      owner: elRow.querySelector('.mirror-owner')?.value?.trim() || '',
-      repo: elRow.querySelector('.mirror-repo')?.value?.trim() || '',
-      branch: elRow.querySelector('.mirror-branch')?.value?.trim() || 'main',
-      paused: elRow.querySelector('.mirror-paused')?.checked || false,
-      pushGenerated: elRow.querySelector('.mirror-push-generated')?.checked || false,
-      pushSettings: elRow.querySelector('.mirror-push-settings')?.checked || false,
-      token: newToken,
-      hasStoredToken: row.hasStoredToken || !!newToken,
+      id: mirror.id,
+      label: label.value.trim(),
+      gitProvider,
+      serverUrl: mirrorShowsServerUrl(gitProvider)
+        ? server.value.trim()
+        : getProviderCaps(gitProvider).defaultServerUrl || '',
+      owner: owner.value.trim(),
+      repo: repo.value.trim(),
+      branch: branch.value.trim() || 'main',
+      pushGenerated: pushGenerated.checked,
+      pushSettings: pushSettings.checked,
+      paused: paused.checked,
     };
-  });
-}
-
-function renderMirrors() {
-  if (!mirrorsList) return;
-  clearElement(mirrorsList);
-  for (let i = 0; i < mirrorRows.length; i++) {
-    mirrorsList.appendChild(buildMirrorRow(mirrorRows[i], i));
-  }
-  mirrorsList.querySelectorAll('.mirror-remove-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      readRowsFromDom();
-      mirrorRows.splice(Number(btn.dataset.index), 1);
-      renderMirrors();
-    });
-  });
-  mirrorsList.querySelectorAll('.mirror-provider').forEach((sel) => {
-    sel.addEventListener('change', () => {
-      const row = mirrorsList.querySelector(`.mirror-row[data-index="${sel.dataset.index}"]`);
-      const serverGroup = row?.querySelector('.mirror-server-group');
-      const provider = normalizeGitProvider(sel.value);
-      if (serverGroup) {
-        serverGroup.classList.toggle('hidden', !mirrorShowsServerUrl(provider));
-      }
-      const caps = getProviderCaps(provider);
-      const serverInput = row?.querySelector('.mirror-server');
-      if (serverInput && caps.defaultServerUrl && !serverInput.value) {
-        serverInput.value = caps.defaultServerUrl;
-      }
-    });
-  });
-  mirrorsList.querySelectorAll('.mirror-test-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      readRowsFromDom();
-      const index = Number(btn.dataset.index);
-      const m = mirrorRows[index];
-      const resultEl = mirrorsList.querySelector(`.mirror-test-result[data-index="${index}"]`);
-      resultEl.textContent = '…';
-      try {
-        const mirror = collectMirrorConfig(m);
-        const res = await chrome.runtime.sendMessage({
-          action: 'testMirror',
-          profileId: await getActiveProfileId(),
-          mirror,
-          token: m.token || undefined,
-        });
-        resultEl.textContent = res?.ok ? 'OK' : (res?.message || 'Failed');
-        resultEl.className = 'mirror-test-result ' + (res?.ok ? 'success' : 'error');
-      } catch (err) {
-        resultEl.textContent = err.message;
-      }
-    });
-  });
-}
-
-function collectMirrorConfig(m) {
-  const caps = getProviderCaps(m.gitProvider);
-  return {
-    id: m.id,
-    label: m.label,
-    gitProvider: m.gitProvider,
-    serverUrl: m.serverUrl || caps.defaultServerUrl || '',
-    owner: m.owner,
-    repo: m.repo,
-    branch: m.branch || 'main',
-    pushGenerated: m.pushGenerated,
-    pushSettings: m.pushSettings,
-    paused: m.paused,
   };
-}
+  const describe = () => {
+    const now = read();
+    summary.textContent = now.label
+      || (now.owner && now.repo ? `${getMessage(providerLabelKey(now.gitProvider))} · ${now.owner}/${now.repo}` : getMessage('options_mirrorsAdd').replace(/^\+\s*/, ''));
+    serverRow.hidden = !mirrorShowsServerUrl(now.gitProvider);
+  };
+  const row = { element, read, hasStoredToken };
 
-export async function loadMirrorsFromProfile() {
-  const settings = await getProfileSettings(null);
-  mirrorRows = (settings?.mirrors || []).map((m) => ({
-    ...emptyMirror(),
-    ...m,
-    token: '',
-    hasStoredToken: true,
-  }));
-  renderMirrors();
-}
+  provider.addEventListener('change', () => {
+    server.value = getProviderCaps(provider.value).defaultServerUrl || '';
+  });
 
-export async function saveMirrorsForActiveProfile() {
-  readRowsFromDom();
-  const activeId = await getActiveProfileId();
-  const mirrors = mirrorRows.map(collectMirrorConfig);
-  await saveProfile(activeId, { mirrors });
-  for (const m of mirrorRows) {
-    if (m.token) {
-      await setEncryptedProfileToken(activeId, await encryptToken(m.token), m.id);
+  element.addEventListener('change', async () => {
+    describe();
+    const now = read();
+    const newToken = token.value.trim();
+    if (!isComplete(now, newToken, row.hasStoredToken)) {
+      result.textContent = getMessage('options_mirrorIncomplete');
+      result.className = 'validation-result info mirror-test-result';
+      return;
     }
-  }
+    result.textContent = '';
+    try {
+      const { granted } = await requestProviderHostPermission(now.gitProvider, now.serverUrl);
+      if (newToken) {
+        await setEncryptedProfileToken(profileId, await encryptToken(newToken), mirror.id);
+        row.hasStoredToken = true;
+        token.value = '';
+        token.placeholder = '••••••••';
+      }
+      stored.set(mirror.id, now);
+      await persist();
+      if (granted) showToast(getMessage('options_settingsSaved'));
+      else showToast(getMessage('options_hostPermissionDenied'), 'error');
+    } catch (err) {
+      showToast(getMessage('options_error', [err.message]), 'error');
+    }
+  });
+
+  testBtn.addEventListener('click', async () => {
+    const now = read();
+    testBtn.disabled = true;
+    result.className = 'validation-result mirror-test-result';
+    result.textContent = getMessage('options_checking');
+    try {
+      const { granted } = await requestProviderHostPermission(now.gitProvider, now.serverUrl);
+      const response = granted
+        ? await chrome.runtime.sendMessage({
+          action: 'testMirror',
+          profileId,
+          mirror: now,
+          token: token.value.trim() || undefined,
+        })
+        : { ok: false, message: getMessage('options_hostPermissionDenied') };
+      result.textContent = response?.ok ? '✓ OK' : response?.message || getMessage('options_mirrorsTestFailed');
+      result.classList.add(response?.ok ? 'success' : 'error');
+    } catch (err) {
+      result.textContent = getMessage('options_error', [err.message]);
+      result.classList.add('error');
+    } finally {
+      testBtn.disabled = false;
+    }
+  });
+
+  removeBtn.addEventListener('click', async () => {
+    if (stored.has(mirror.id)) {
+      const confirmed = await askConfirm(getMessage('options_mirrorRemoveConfirm', [summary.textContent]), {
+        confirmLabel: getMessage('options_mirrorsRemove'),
+        danger: true,
+      });
+      if (!confirmed) return;
+      stored.delete(mirror.id);
+      await persist();
+      await setEncryptedProfileToken(profileId, '', mirror.id);
+      showToast(getMessage('options_settingsSaved'));
+    }
+    rows = rows.filter((other) => other !== row);
+    element.remove();
+    mirrorsAddBtn.focus();
+  });
+
+  describe();
+  return row;
 }
 
-export function getMirrorRowsForSave() {
-  readRowsFromDom();
-  return mirrorRows;
+/** Store all complete mirrors in the order shown. */
+async function persist() {
+  if (profileId !== await getActiveProfileId()) throw new Error(getMessage('options_formProfileChanged'));
+  const mirrors = rows.map((row) => stored.get(row.element.dataset.id)).filter(Boolean);
+  await saveProfile(profileId, { mirrors });
+}
+
+function addRow(mirror, hasStoredToken) {
+  const row = buildRow(mirror, hasStoredToken);
+  rows.push(row);
+  mirrorsList.append(row.element);
+  return row;
+}
+
+/** Show the stored mirrors of the active profile. */
+export async function loadMirrors() {
+  profileId = await getActiveProfileId();
+  const mirrors = (await getProfiles())[profileId]?.mirrors || [];
+  const tokens = await Promise.all(mirrors.map((m) => getProfileToken(profileId, m.id).catch(() => '')));
+  stored = new Map(mirrors.map((m) => [m.id, m]));
+  rows = [];
+  clearElement(mirrorsList);
+  mirrors.forEach((mirror, i) => addRow(mirror, !!tokens[i]));
 }
 
 export function initMirrors() {
-  if (!mirrorsList) return;
-  mirrorsAddBtn?.addEventListener('click', () => {
-    readRowsFromDom();
-    mirrorRows.push(emptyMirror());
-    renderMirrors();
+  mirrorsAddBtn.addEventListener('click', () => {
+    const { element } = addRow(emptyMirror(), false);
+    /** @type {HTMLDetailsElement} */ (element).open = true;
+    /** @type {HTMLElement} */ (element.querySelector('.mirror-provider')).focus();
   });
 }

@@ -2084,7 +2084,7 @@
     "message": "Import Settings"
   },
   "options_importBookmarksWarning": {
-    "message": "Replaces all bookmarks in the active profile. Cannot be undone."
+    "message": "Replaces all bookmarks in this browser. The current state is kept as a local backup."
   },
   "options_importSettingsWarning": {
     "message": "Replaces all settings (all profiles). Page reloads afterwards."
@@ -2132,7 +2132,7 @@
     "message": "Encrypted export successful!"
   },
   "options_exportMissingTokens": {
-    "message": "Cannot export settings: these configured profiles have no token saved: $1. Open Git → Connection, save each profile token, then export again."
+    "message": "Cannot export settings: these configured profiles have no token saved: $1. Open \"Connection\", enter the token of each profile, then export again."
   },
   "options_tabAutomation": {
     "message": "Automation"
@@ -2301,9 +2301,6 @@
   },
   "search_title": {
     "message": "Bookmark Search"
-  },
-  "search_subtitle": {
-    "message": "Search local bookmarks and open matches in a new tab."
   },
   "search_windowTitle": {
     "message": "GitSyncMarks - Bookmark Search"
@@ -2524,9 +2521,6 @@
   "linkwardenSave_statusDuplicate": {
     "message": "Already saved in Linkwarden"
   },
-  "linkwardenSave_statusError": {
-    "message": "Error"
-  },
   "linkwardenSave_quickSaveBtn": {
     "message": "Quick Save"
   },
@@ -2680,5 +2674,317 @@
   },
   "transfer_nothingToDo": {
     "message": "Choose \"Push to target repository\" or \"Apply to browser\"."
+  },
+  "popup_setupTitle": {
+    "message": "Not set up yet"
+  },
+  "popup_bookmarkCount": {
+    "message": "$1 bookmarks"
+  },
+  "popup_syncFailedTitle": {
+    "message": "Sync failed"
+  },
+  "popup_restoreBtn": {
+    "message": "Restore"
+  },
+  "popup_pushOnly": {
+    "message": "Upload only"
+  },
+  "popup_pullOnly": {
+    "message": "Download only"
+  },
+  "popup_search": {
+    "message": "Search"
+  },
+  "popup_history": {
+    "message": "History"
+  },
+  "options_close": {
+    "message": "Close"
+  },
+  "options_moreHelp": {
+    "message": "Help"
+  },
+  "options_startSetup": {
+    "message": "Start setup"
+  },
+  "options_flowBrowser": {
+    "message": "This browser"
+  },
+  "options_flowProfile": {
+    "message": "Profile $1"
+  },
+  "options_flowNoMirror": {
+    "message": "No mirror"
+  },
+  "options_flowMirrors": {
+    "message": "Mirrors: $1"
+  },
+  "options_flowMirrorHint": {
+    "message": "Optional copies on other servers"
+  },
+  "options_flowEvery": {
+    "message": "$1 min"
+  },
+  "options_flowManual": {
+    "message": "Manual"
+  },
+  "options_flowCopy": {
+    "message": "Copy"
+  },
+  "options_areaConn": {
+    "message": "Connection"
+  },
+  "options_areaConnDesc": {
+    "message": "Where your bookmarks are stored"
+  },
+  "options_areaAuto": {
+    "message": "Automatic sync"
+  },
+  "options_areaAutoDesc": {
+    "message": "When to sync and when to notify you"
+  },
+  "options_areaSafe": {
+    "message": "Safety and history"
+  },
+  "options_areaSafeDesc": {
+    "message": "Undo, restore, deletion guard, clean-up"
+  },
+  "options_areaProf": {
+    "message": "Profiles"
+  },
+  "options_areaProfDesc": {
+    "message": "Separate collections, for example work and private"
+  },
+  "options_areaFiles": {
+    "message": "Files in the repo"
+  },
+  "options_areaFilesDesc": {
+    "message": "README, HTML, RSS and Dashy"
+  },
+  "options_areaInt": {
+    "message": "Integrations"
+  },
+  "options_areaIntDesc": {
+    "message": "Linkwarden, Bitwarden, GitHub repos"
+  },
+  "options_areaMenu": {
+    "message": "Menu and shortcuts"
+  },
+  "options_areaMenuDesc": {
+    "message": "Right-click menu, folders, keyboard"
+  },
+  "options_areaDev": {
+    "message": "Devices and backup"
+  },
+  "options_areaDevDesc": {
+    "message": "Take your settings with you, export, import"
+  },
+  "options_areaApp": {
+    "message": "Appearance and app"
+  },
+  "options_areaAppDesc": {
+    "message": "Language, colors, size, reset"
+  },
+  "options_areaHelp": {
+    "message": "Help and about"
+  },
+  "options_tileEveryMinutes": {
+    "message": "Every $1 minutes"
+  },
+  "options_tileAutoOff": {
+    "message": "Off"
+  },
+  "options_tileGuardOn": {
+    "message": "Deletion guard from $1 %"
+  },
+  "options_tileGuardOff": {
+    "message": "Deletion guard off"
+  },
+  "options_tileFilesAuto": {
+    "message": "$1 of 4 automatic"
+  },
+  "options_tileNone": {
+    "message": "None active"
+  },
+  "options_tileMenuCount": {
+    "message": "$1 of $2 entries visible"
+  },
+  "options_tileSettingsInRepo": {
+    "message": "Settings are backed up in the repo"
+  },
+  "options_tileSettingsLocal": {
+    "message": "Settings only on this device"
+  },
+  "options_sectionRepository": {
+    "message": "Repository"
+  },
+  "options_sectionSchedule": {
+    "message": "Schedule"
+  },
+  "options_sectionNotifications": {
+    "message": "Notifications"
+  },
+  "options_sectionGuard": {
+    "message": "Deletion guard"
+  },
+  "options_sectionProfiles": {
+    "message": "Your profiles"
+  },
+  "options_sectionBehavior": {
+    "message": "Behavior"
+  },
+  "options_sectionAppearance": {
+    "message": "Appearance"
+  },
+  "options_sectionRestore": {
+    "message": "Restore"
+  },
+  "options_sectionSetup": {
+    "message": "Setup"
+  },
+  "options_profileActive": {
+    "message": "Active"
+  },
+  "options_profileSwitchRow": {
+    "message": "Switch"
+  },
+  "options_profileNotSetUp": {
+    "message": "Not set up yet"
+  },
+  "options_enterTokenForServer": {
+    "message": "Enter an access token for this server. Until then, the previous connection stays in use."
+  },
+  "options_restoreLocalBackupHint": {
+    "message": "State of this browser before the last sync, download or profile switch."
+  },
+  "options_historyUndoConfirm": {
+    "message": "Undo the last sync? The bookmarks in this browser return to the state before it. The current state is kept as a local backup."
+  },
+  "options_historyRestoreConfirm": {
+    "message": "Restore the bookmarks from $1? The bookmarks in this browser are replaced. The current state is kept as a local backup."
+  },
+  "options_historyLoadFailed": {
+    "message": "The history could not be loaded."
+  },
+  "options_mirrorRemoveConfirm": {
+    "message": "Remove the mirror \"$1\"? The files on that server stay there."
+  },
+  "options_mirrorIncomplete": {
+    "message": "Enter owner, repository and token to use this mirror."
+  },
+  "options_mirrorsTestFailed": {
+    "message": "The connection test failed."
+  },
+  "options_moveUp": {
+    "message": "Move \"$1\" up"
+  },
+  "options_moveDown": {
+    "message": "Move \"$1\" down"
+  },
+  "options_contextMenuResetConfirm": {
+    "message": "Reset the order and visibility of all menu entries?"
+  },
+  "options_contextMenuConfigHint": {
+    "message": "Turn entries on or off and change their order with the arrows."
+  },
+  "options_importBookmarksConfirm": {
+    "message": "Replace the $1 bookmarks in this browser with the $2 bookmarks from the file? The current state is kept as a local backup."
+  },
+  "options_importSettingsConfirm": {
+    "message": "Replace all settings and profiles on this device with the ones from the file?"
+  },
+  "options_importEmptyFile": {
+    "message": "The file contains no bookmarks."
+  },
+  "options_importInvalidSettings": {
+    "message": "This is not a settings file."
+  },
+  "options_importLooksLikeBookmarks": {
+    "message": "This file contains bookmarks. Choose \"Bookmarks\" as the import type."
+  },
+  "options_settingsRegistryOverwriteConfirm": {
+    "message": "Overwrite the settings \"$1\" in the repository with the settings of this device?"
+  },
+  "options_settingsRegistryApplyConfirm": {
+    "message": "Replace all settings and profiles on this device with \"$1\"?"
+  },
+  "options_factoryResetFailed": {
+    "message": "Reset failed: $1"
+  },
+  "options_transferFailed": {
+    "message": "Transfer failed."
+  },
+  "options_transferConflicts": {
+    "message": "$1 conflicts"
+  },
+  "options_removeTag": {
+    "message": "Remove tag $1"
+  },
+  "options_showToken": {
+    "message": "Show or hide"
+  },
+  "options_onboardingPullFailed": {
+    "message": "Download failed."
+  },
+  "options_gitlabTokenWizardHelpHtml": {
+    "message": "In GitLab, open <strong>Edit profile → Access tokens → Add new token</strong>. Select the <code>api</code> scope and copy the token. It is shown only once."
+  },
+  "search_syncBtn": {
+    "message": "Sync now"
+  },
+  "linkwardenSave_notConfigured": {
+    "message": "Linkwarden is not set up yet. Enter the address and API key in the settings first."
+  },
+  "linkwardenSave_openSettings": {
+    "message": "Open settings"
+  },
+  "whatsnew_v320_item1": {
+    "message": "New look: one start page with status, flow and tiles, and a new popup with profile switch."
+  },
+  "whatsnew_v320_item2": {
+    "message": "Safer sync: an interrupted or failed sync no longer deletes bookmarks, and every overwrite asks first."
+  },
+  "whatsnew_v320_item3": {
+    "message": "Undo in one place: history, local backups and the deletion guard are under \"Safety and history\"."
+  },
+  "options_connectFirst": {
+    "message": "Set up the connection of this profile first."
+  },
+  "popup_allSynced": {
+    "message": "Everything is in sync"
+  },
+  "popup_readyTitle": {
+    "message": "Ready for the first sync"
+  },
+  "options_profileAddHint": {
+    "message": "A new profile has its own repository and its own bookmarks. You connect it after creating it."
+  },
+  "search_keysHint": {
+    "message": "↑ ↓ to choose, Enter to open, Esc to close"
+  },
+  "search_openFailed": {
+    "message": "Could not open: $1"
+  },
+  "search_statusLimited": {
+    "message": "First $1 of $2 results"
+  },
+  "linkwardenSave_createFailed": {
+    "message": "Could not create the collection: $1"
+  },
+  "linkwardenSave_loadFailed": {
+    "message": "Collections and tags could not be loaded: $1"
+  },
+  "linkwardenSave_quickSaveHint": {
+    "message": "Saves without description and screenshot"
+  },
+  "linkwardenSave_savedNoScreenshot": {
+    "message": "Saved, but without a screenshot."
+  },
+  "linkwardenSave_saveFailed": {
+    "message": "Could not save: $1"
+  },
+  "linkwardenSave_deleteFailed": {
+    "message": "Could not delete: $1"
   }
 }

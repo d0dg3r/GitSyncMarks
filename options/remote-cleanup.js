@@ -3,6 +3,7 @@
  */
 
 import { getMessage } from '../lib/i18n.js';
+import { askConfirm } from '../lib/dialogs.js';
 
 const previewBtn = document.getElementById('clean-orphans-preview-btn');
 const runBtn = document.getElementById('clean-orphans-run-btn');
@@ -24,6 +25,11 @@ function formatPreview(preview) {
   return text;
 }
 
+function showError(err) {
+  resultEl.textContent = getMessage('options_error', [err.message]);
+  resultEl.className = 'validation-result error';
+}
+
 async function runPreview() {
   if (previewBtn) previewBtn.disabled = true;
   if (runBtn) runBtn.disabled = true;
@@ -40,7 +46,7 @@ async function runPreview() {
     }
     if (runBtn) runBtn.disabled = !preview.success || preview.orphanFileCount === 0;
   } catch (err) {
-    if (resultEl) resultEl.textContent = err.message;
+    showError(err);
     lastPreview = null;
     if (runBtn) runBtn.disabled = true;
   } finally {
@@ -55,10 +61,10 @@ async function runCleanup() {
     if (!lastPreview?.success || lastPreview.orphanFileCount === 0) return;
   }
 
-  const confirmed = window.confirm(getMessage('cleanOrphans_confirm', [
+  const confirmed = await askConfirm(getMessage('cleanOrphans_confirm', [
     String(lastPreview.orphanFileCount),
     String(lastPreview.orphanFolderCount),
-  ]));
+  ]), { confirmLabel: getMessage('options_cleanOrphansRun'), danger: true });
   if (!confirmed) return;
 
   if (runBtn) runBtn.disabled = true;
@@ -67,12 +73,12 @@ async function runCleanup() {
   try {
     const result = await chrome.runtime.sendMessage({ action: 'cleanRemoteOrphans' });
     if (resultEl) {
-      resultEl.textContent = result.message || (result.success ? getMessage('cleanOrphans_success', ['0', '0']) : 'Failed');
+      resultEl.textContent = result.message || getMessage(result.success ? 'cleanOrphans_none' : 'cleanOrphans_previewFailed');
       resultEl.className = result.success ? 'validation-result success' : 'validation-result error';
     }
     lastPreview = null;
   } catch (err) {
-    if (resultEl) resultEl.textContent = err.message;
+    showError(err);
   } finally {
     if (previewBtn) previewBtn.disabled = false;
     if (runBtn) runBtn.disabled = true;

@@ -2,114 +2,79 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitSyncMarks - Save to Linkwarden</title>
-    <link rel="stylesheet" href="ui-density.css">
-    <link rel="stylesheet" href="shared.css">
-    <link rel="stylesheet" href="linkwarden-save.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitSyncMarks</title>
+  <link rel="stylesheet" href="ui-density.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="linkwarden-save.css">
 </head>
 
 <body>
-    <main class="lw-shell">
-        <header class="lw-header">
-            <div class="lw-title-wrap">
-                <img src="icons/icon48-plain.png" alt="" class="lw-logo">
-                <div>
-                    <h1 data-i18n="linkwardenSave_title">Save to Linkwarden</h1>
-                </div>
-            </div>
-            <button type="button" id="lw-close-btn" class="lw-close-btn" aria-label="Close">×</button>
-        </header>
+  <header class="hero lw-header">
+    <img src="icons/icon48-plain.png" alt="" width="24" height="24">
+    <h1 data-i18n="linkwardenSave_title">Save to Linkwarden</h1>
+  </header>
 
-        <!-- Duplicate badge -->
-        <div id="lw-duplicate-badge" class="lw-duplicate-badge hidden">
-            <span class="lw-badge-icon">↻</span>
-            <span data-i18n="linkwardenSave_statusDuplicate">Already saved in Linkwarden</span>
-            <button type="button" id="lw-delete-btn" class="lw-delete-btn-compact" data-i18n="linkwardenSave_deleteBtn"
-                title="Delete this link from Linkwarden">Delete</button>
+  <section id="lw-setup" class="lw-setup hidden">
+    <p data-i18n="linkwardenSave_notConfigured">Linkwarden is not set up yet. Enter the address and API key in the settings first.</p>
+    <button type="button" id="lw-settings-btn" class="btn btn-primary" data-i18n="linkwardenSave_openSettings">Open settings</button>
+  </section>
+
+  <form id="lw-form" class="lw-form" autocomplete="off">
+    <div class="lw-fields">
+      <div id="lw-duplicate-badge" class="lw-duplicate hidden" role="status">
+        <span data-i18n="linkwardenSave_statusDuplicate">Already saved in Linkwarden</span>
+        <button type="button" id="lw-delete-btn" class="btn btn-sm btn-secondary btn-danger" data-i18n="linkwardenSave_deleteBtn">Delete</button>
+      </div>
+
+      <div class="lw-field">
+        <label for="lw-title" data-i18n="linkwardenSave_titleLabel">Title</label>
+        <input type="text" id="lw-title">
+        <p id="lw-url" class="lw-url"></p>
+      </div>
+
+      <div class="lw-field">
+        <label for="lw-description" data-i18n="linkwardenSave_descriptionLabel">Description</label>
+        <textarea id="lw-description" rows="2" data-i18n-placeholder="linkwardenSave_descriptionPlaceholder" placeholder="Optional description..."></textarea>
+      </div>
+
+      <div class="lw-field">
+        <label for="lw-collection" data-i18n="linkwardenSave_collectionLabel">Collection</label>
+        <div class="lw-line">
+          <select id="lw-collection"></select>
+          <button type="button" id="lw-collection-new-btn" class="btn-icon" data-i18n-title="linkwardenSave_collectionNew" data-i18n-aria-label="linkwardenSave_collectionNew" aria-label="Create new collection">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
         </div>
+      </div>
 
-        <form id="lw-form" class="lw-form" autocomplete="off">
-            <!-- URL -->
-            <div class="lw-field">
-                <label for="lw-url" data-i18n="linkwardenSave_urlLabel">URL</label>
-                <input type="url" id="lw-url" readonly class="lw-url-input">
-            </div>
+      <div class="lw-field">
+        <label for="lw-tag-input" data-i18n="linkwardenSave_tagsLabel">Tags</label>
+        <div class="tags-field">
+          <div class="tags-wrap">
+            <div id="lw-tag-chips" class="tag-chips"></div>
+            <input type="text" id="lw-tag-input" data-i18n-placeholder="linkwardenSave_tagsPlaceholder" placeholder="Add tags...">
+          </div>
+          <div id="lw-tag-cloud" class="tag-cloud"></div>
+        </div>
+      </div>
 
-            <!-- Title -->
-            <div class="lw-field">
-                <label for="lw-title" data-i18n="linkwardenSave_titleLabel">Title</label>
-                <input type="text" id="lw-title" required>
-            </div>
+      <div class="lw-line lw-switch">
+        <label for="lw-screenshot" data-i18n="linkwardenSave_screenshotLabel">Include screenshot</label>
+        <input type="checkbox" class="switch" role="switch" id="lw-screenshot">
+      </div>
+    </div>
 
-            <!-- Description -->
-            <div class="lw-field">
-                <label for="lw-description" data-i18n="linkwardenSave_descriptionLabel">Description</label>
-                <textarea id="lw-description" rows="2" data-i18n-placeholder="linkwardenSave_descriptionPlaceholder"
-                    placeholder="Optional description..."></textarea>
-            </div>
+    <footer class="lw-actions">
+      <p id="lw-status" class="lw-status" role="status"></p>
+      <button type="button" id="lw-cancel-btn" class="btn btn-quiet" data-i18n="linkwardenSave_cancelBtn">Cancel</button>
+      <button type="button" id="lw-quick-save-btn" class="btn btn-secondary" data-i18n="linkwardenSave_quickSaveBtn" data-i18n-title="linkwardenSave_quickSaveHint">Quick Save</button>
+      <button type="submit" id="lw-save-btn" class="btn btn-primary" data-i18n="linkwardenSave_saveBtn">Save</button>
+    </footer>
+  </form>
 
-            <div class="panel-compact lw-meta-panel">
-            <!-- Collection -->
-            <div class="lw-field">
-              <label for="lw-collection" data-i18n="linkwardenSave_collectionLabel">Collection</label>
-                <div class="lw-collection-row">
-                    <select id="lw-collection">
-                        <option value="" data-i18n="linkwardenSave_collectionNone">Unorganized</option>
-                    </select>
-                    <button type="button" id="lw-collection-new-btn" class="lw-btn-icon"
-                        title="Create new collection">+</button>
-                </div>
-                <div id="lw-collection-new-row" class="lw-collection-new-row hidden">
-                    <input type="text" id="lw-collection-new-input"
-                        data-i18n-placeholder="linkwardenSave_collectionNewPlaceholder"
-                        placeholder="New collection name...">
-                    <button type="button" id="lw-collection-new-confirm" class="lw-btn-small lw-btn-primary">OK</button>
-                    <button type="button" id="lw-collection-new-cancel" class="lw-btn-small">✕</button>
-                </div>
-            </div>
-
-            <!-- Tags -->
-            <div class="lw-field">
-                <label data-i18n="linkwardenSave_tagsLabel">Tags</label>
-                <div class="lw-tags-wrap">
-                    <div id="lw-tag-chips" class="lw-tag-chips"></div>
-                    <div class="lw-tag-input-wrap">
-                        <input type="text" id="lw-tag-input" data-i18n-placeholder="linkwardenSave_tagsPlaceholder"
-                            placeholder="Add tags..." autocomplete="off">
-                    </div>
-                </div>
-                <div id="lw-tag-cloud" class="lw-tag-cloud"></div>
-            </div>
-            </div>
-
-            <!-- Screenshot -->
-            <div class="lw-field lw-field-inline">
-                <label class="lw-toggle-label">
-                    <input type="checkbox" id="lw-screenshot">
-                    <span class="lw-toggle-slider"></span>
-                    <span data-i18n="linkwardenSave_screenshotLabel">Include screenshot</span>
-                </label>
-            </div>
-
-            <!-- Actions -->
-            <div class="lw-actions">
-                <div id="lw-status" class="lw-status"></div>
-                <div class="lw-btn-group">
-                    <button type="button" id="lw-cancel-btn" class="lw-btn"
-                        data-i18n="linkwardenSave_cancelBtn">Cancel</button>
-                    <button type="button" id="lw-quick-save-btn" class="lw-btn lw-btn-secondary"
-                        data-i18n="linkwardenSave_quickSaveBtn" title="Save immediately with defaults">Quick
-                        Save</button>
-                    <button type="submit" id="lw-save-btn" class="lw-btn lw-btn-primary"
-                        data-i18n="linkwardenSave_saveBtn">Save</button>
-                </div>
-            </div>
-        </form>
-    </main>
-
-    <script type="module" src="linkwarden-save.js"></script>
+  <script type="module" src="linkwarden-save.js"></script>
 </body>
 
 </html>

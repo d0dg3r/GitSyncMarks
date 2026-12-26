@@ -5,6 +5,7 @@
 
 import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
+import { askConfirm } from '../lib/dialogs.js';
 import { extractClientIdFromCommitMessage } from '../lib/sync-commit-message.js';
 
 const historyLoadBtn = document.getElementById('history-load-btn');
@@ -13,8 +14,6 @@ const historyStatus = document.getElementById('history-status');
 const historyList = document.getElementById('history-list');
 
 let currentCommitSha = null;
-
-const HISTORY_RESTORE_ARM_MS = 10000;
 
 /** Inline SVG (static); injected into icon buttons only. */
 const SVG_PREVIEW_HTML =
@@ -48,21 +47,21 @@ function renderHistoryListHeader() {
 
   const hDate = document.createElement('span');
   hDate.className = 'history-col-head history-col-date';
-  hDate.textContent = getMessage('options_historyColDate') || 'Date';
+  hDate.textContent = getMessage('options_historyColDate');
 
   const hCommit = document.createElement('span');
   hCommit.className = 'history-col-head history-col-commit';
-  hCommit.textContent = getMessage('options_historyColCommit') || 'Commit';
+  hCommit.textContent = getMessage('options_historyColCommit');
 
   const hClient = document.createElement('span');
   hClient.className = 'history-col-head history-col-client';
-  hClient.textContent = getMessage('options_historyColClient') || 'Client';
+  hClient.textContent = getMessage('options_historyColClient');
 
   const hActions = document.createElement('span');
   hActions.className = 'history-col-head history-col-actions';
   const hActionsSr = document.createElement('span');
   hActionsSr.className = 'sr-only';
-  hActionsSr.textContent = getMessage('options_historyColActions') || 'Actions';
+  hActionsSr.textContent = getMessage('options_historyColActions');
   hActions.appendChild(hActionsSr);
 
   header.append(hDate, hCommit, hClient, hActions);
@@ -70,7 +69,7 @@ function renderHistoryListHeader() {
 }
 
 function setPreviewIconButton(button) {
-  const label = getMessage('options_historyPreviewBtn') || 'Preview';
+  const label = getMessage('options_historyPreviewBtn');
   button.replaceChildren();
   const inner = document.createElement('span');
   inner.className = 'history-btn-icon-inner';
@@ -83,7 +82,7 @@ function setPreviewIconButton(button) {
   button.setAttribute('title', label);
 }
 
-function setRestoreIconButtonIdle(button, labelRestore) {
+function setRestoreIconButton(button, labelRestore) {
   button.replaceChildren();
   const inner = document.createElement('span');
   inner.className = 'history-btn-icon-inner';
@@ -96,21 +95,11 @@ function setRestoreIconButtonIdle(button, labelRestore) {
   button.setAttribute('title', labelRestore);
 }
 
-function setRestoreIconButtonArmed(button, shortLabel, fullAriaLabel) {
-  button.replaceChildren();
-  const span = document.createElement('span');
-  span.className = 'history-restore-armed-label';
-  span.textContent = shortLabel;
-  button.appendChild(span);
-  button.setAttribute('aria-label', fullAriaLabel);
-  button.setAttribute('title', fullAriaLabel);
-}
-
 function renderHistoryList(commits) {
   clearElement(historyList);
   if (commits.length === 0) {
     historyList.style.display = 'none';
-    historyStatus.textContent = getMessage('options_historyEmpty') || 'No commits found.';
+    historyStatus.textContent = getMessage('options_historyEmpty');
     return;
   }
   historyList.style.display = '';
@@ -147,7 +136,7 @@ function renderHistoryList(commits) {
 
     const isCurrent = currentCommitSha && c.sha === currentCommitSha;
     if (isCurrent) {
-      const curLabel = getMessage('options_historyCurrent') || 'current';
+      const curLabel = getMessage('options_historyCurrent');
       const badge = document.createElement('span');
       badge.className = 'history-current';
       badge.setAttribute('title', curLabel);
@@ -165,17 +154,15 @@ function renderHistoryList(commits) {
 
       const restoreRowBtn = document.createElement('button');
       restoreRowBtn.type = 'button';
-      restoreRowBtn.className = 'btn btn-primary btn-sm history-icon-btn';
-      bindTwoStepRestore(restoreRowBtn, async () => runRestoreFromCommit(c.sha, wrap), { icon: true });
+      restoreRowBtn.className = 'btn btn-secondary btn-sm history-icon-btn';
+      setRestoreIconButton(restoreRowBtn, getMessage('options_historyRestoreBtn'));
+      restoreRowBtn.addEventListener('click', () => confirmRestore(c, wrap));
 
       const previewBtn = document.createElement('button');
       previewBtn.type = 'button';
       previewBtn.className = 'btn btn-secondary btn-sm history-icon-btn';
       setPreviewIconButton(previewBtn);
-      previewBtn.addEventListener('click', () => {
-        restoreRowBtn._historyRestoreReset?.();
-        loadDiffPreview(c.sha, wrap);
-      });
+      previewBtn.addEventListener('click', () => loadDiffPreview(c, wrap));
 
       actions.append(previewBtn, restoreRowBtn);
       row.appendChild(actions);
@@ -186,59 +173,14 @@ function renderHistoryList(commits) {
   }
 }
 
-/**
- * Two-step confirm on the same Restore button: first click arms, second click runs executeRestore.
- * @param {{ icon?: boolean }} [opts] — icon row uses magnifying-glass / restore SVG; diff panel uses plain text.
- */
-function bindTwoStepRestore(button, executeRestore, opts = {}) {
-  const icon = Boolean(opts.icon);
-  let armed = false;
-  let resetTimer = null;
-  const labelRestore = getMessage('options_historyRestoreBtn') || 'Restore';
-  const labelConfirm = getMessage('options_historyRestoreConfirmBtn') || 'Click again to confirm';
-  const labelConfirmShort = getMessage('options_historyRestoreConfirmShort') || 'Confirm';
-
-  function reset() {
-    armed = false;
-    if (resetTimer) {
-      clearTimeout(resetTimer);
-      resetTimer = null;
-    }
-    if (icon) {
-      setRestoreIconButtonIdle(button, labelRestore);
-    } else {
-      button.textContent = labelRestore;
-    }
-    button.classList.remove('history-restore-armed');
-  }
-
-  button._historyRestoreReset = reset;
-
-  if (icon) {
-    setRestoreIconButtonIdle(button, labelRestore);
-  }
-
-  button.addEventListener('click', async () => {
-    if (button.disabled) return;
-    if (!armed) {
-      armed = true;
-      if (icon) {
-        setRestoreIconButtonArmed(button, labelConfirmShort, labelConfirm);
-      } else {
-        button.textContent = labelConfirm;
-      }
-      button.classList.add('history-restore-armed');
-      resetTimer = setTimeout(reset, HISTORY_RESTORE_ARM_MS);
-      return;
-    }
-    reset();
-    button.disabled = true;
-    try {
-      await executeRestore();
-    } finally {
-      button.disabled = false;
-    }
+/** Restoring replaces the bookmarks in this browser, so it always asks first. */
+async function confirmRestore(commit, wrap) {
+  const when = commit.date ? new Date(commit.date).toLocaleString() : commit.sha.slice(0, 7);
+  const confirmed = await askConfirm(getMessage('options_historyRestoreConfirm', [when]), {
+    confirmLabel: getMessage('options_historyRestoreBtn'),
+    danger: true,
   });
+  if (confirmed) await runRestoreFromCommit(commit.sha, wrap);
 }
 
 /**
@@ -253,7 +195,7 @@ async function runRestoreFromCommit(sha, wrap) {
     diffSlot.setAttribute('aria-hidden', 'true');
   }
 
-  historyStatus.textContent = getMessage('options_historyRestoring') || 'Restoring…';
+  historyStatus.textContent = getMessage('options_historyRestoring');
   try {
     const resp = await chrome.runtime.sendMessage({ action: 'restoreFromCommit', commitSha: sha });
     historyStatus.textContent = resp.message || '';
@@ -291,37 +233,37 @@ function hideInlineDiff(wrap) {
   slot.setAttribute('aria-hidden', 'true');
 }
 
-async function loadDiffPreview(sha, wrap) {
+async function loadDiffPreview(commit, wrap) {
   closeOtherDiffPanels(wrap);
 
   const diffSlot = wrap.querySelector('.history-item-diff');
   if (!diffSlot) return;
 
-  historyStatus.textContent = getMessage('options_historyDiffLoading') || 'Loading preview…';
+  historyStatus.textContent = getMessage('options_historyDiffLoading');
   diffSlot.style.display = '';
   diffSlot.setAttribute('aria-hidden', 'false');
   const loading = document.createElement('p');
   loading.className = 'history-diff-loading';
-  loading.textContent = getMessage('options_historyDiffLoading') || 'Loading preview…';
+  loading.textContent = getMessage('options_historyDiffLoading');
   clearElement(diffSlot);
   diffSlot.appendChild(loading);
 
   try {
-    const resp = await chrome.runtime.sendMessage({ action: 'previewCommitDiff', commitSha: sha });
+    const resp = await chrome.runtime.sendMessage({ action: 'previewCommitDiff', commitSha: commit.sha });
     historyStatus.textContent = '';
     if (!resp.success) {
-      historyStatus.textContent = resp.message || 'Preview failed';
+      historyStatus.textContent = resp.message || getMessage('options_historyLoadFailed');
       hideInlineDiff(wrap);
       return;
     }
-    renderDiffInto(diffSlot, wrap, resp, sha);
+    renderDiffInto(diffSlot, wrap, resp, commit);
   } catch (err) {
     historyStatus.textContent = err.message;
     hideInlineDiff(wrap);
   }
 }
 
-function renderDiffInto(diffSlot, wrap, diff, sha) {
+function renderDiffInto(diffSlot, wrap, diff, commit) {
   const { summary, added, removed, changed } = diff;
   const total = summary.added + summary.removed + summary.changed;
 
@@ -332,7 +274,7 @@ function renderDiffInto(diffSlot, wrap, diff, sha) {
   if (total === 0) {
     const noChanges = document.createElement('p');
     noChanges.className = 'history-diff-no-changes';
-    noChanges.textContent = getMessage('options_historyDiffNoChanges') || 'No differences — this commit matches your current bookmarks.';
+    noChanges.textContent = getMessage('options_historyDiffNoChanges');
     inner.appendChild(noChanges);
 
     const actions = document.createElement('div');
@@ -340,12 +282,12 @@ function renderDiffInto(diffSlot, wrap, diff, sha) {
     const restoreBtn = document.createElement('button');
     restoreBtn.type = 'button';
     restoreBtn.className = 'btn btn-primary btn-sm';
-    restoreBtn.textContent = getMessage('options_historyRestoreBtn') || 'Restore';
-    bindTwoStepRestore(restoreBtn, async () => runRestoreFromCommit(sha, wrap));
+    restoreBtn.textContent = getMessage('options_historyRestoreBtn');
+    restoreBtn.addEventListener('click', () => confirmRestore(commit, wrap));
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'btn btn-secondary btn-sm';
-    closeBtn.textContent = getMessage('options_historyDiffClose') || 'Close';
+    closeBtn.textContent = getMessage('options_historyDiffClose');
     closeBtn.addEventListener('click', () => hideInlineDiff(wrap));
     actions.append(restoreBtn, closeBtn);
     inner.appendChild(actions);
@@ -357,13 +299,13 @@ function renderDiffInto(diffSlot, wrap, diff, sha) {
   const summaryRow = document.createElement('div');
   summaryRow.className = 'history-diff-summary';
   if (summary.added > 0) {
-    summaryRow.appendChild(makeBadge('added', `+${summary.added} ${getMessage('options_historyDiffAdded') || 'Added'}`));
+    summaryRow.appendChild(makeBadge('added', `+${summary.added} ${getMessage('options_historyDiffAdded')}`));
   }
   if (summary.removed > 0) {
-    summaryRow.appendChild(makeBadge('removed', `−${summary.removed} ${getMessage('options_historyDiffRemoved') || 'Removed'}`));
+    summaryRow.appendChild(makeBadge('removed', `−${summary.removed} ${getMessage('options_historyDiffRemoved')}`));
   }
   if (summary.changed > 0) {
-    summaryRow.appendChild(makeBadge('changed', `~${summary.changed} ${getMessage('options_historyDiffChanged') || 'Changed'}`));
+    summaryRow.appendChild(makeBadge('changed', `~${summary.changed} ${getMessage('options_historyDiffChanged')}`));
   }
   inner.appendChild(summaryRow);
 
@@ -375,13 +317,13 @@ function renderDiffInto(diffSlot, wrap, diff, sha) {
     if (hasAdded) {
       const col = document.createElement('div');
       col.className = 'history-diff-col';
-      col.appendChild(makeDiffGroup(getMessage('options_historyDiffAdded') || 'Added', added, 'added'));
+      col.appendChild(makeDiffGroup(getMessage('options_historyDiffAdded'), added, 'added'));
       columns.appendChild(col);
     }
     if (hasRemoved) {
       const col = document.createElement('div');
       col.className = 'history-diff-col';
-      col.appendChild(makeDiffGroup(getMessage('options_historyDiffRemoved') || 'Removed', removed, 'removed'));
+      col.appendChild(makeDiffGroup(getMessage('options_historyDiffRemoved'), removed, 'removed'));
       columns.appendChild(col);
     }
     inner.appendChild(columns);
@@ -390,7 +332,7 @@ function renderDiffInto(diffSlot, wrap, diff, sha) {
   if (changed.length > 0) {
     const changedWrap = document.createElement('div');
     changedWrap.className = 'history-diff-changed-block';
-    changedWrap.appendChild(makeChangedGroup(getMessage('options_historyDiffChanged') || 'Changed', changed));
+    changedWrap.appendChild(makeChangedGroup(getMessage('options_historyDiffChanged'), changed));
     inner.appendChild(changedWrap);
   }
 
@@ -399,14 +341,13 @@ function renderDiffInto(diffSlot, wrap, diff, sha) {
   const restoreBtn = document.createElement('button');
   restoreBtn.type = 'button';
   restoreBtn.className = 'btn btn-primary btn-sm';
-  restoreBtn.textContent = getMessage('options_historyRestoreBtn') || 'Restore';
-  bindTwoStepRestore(restoreBtn, async () => runRestoreFromCommit(sha, wrap));
+  restoreBtn.textContent = getMessage('options_historyRestoreBtn');
+  restoreBtn.addEventListener('click', () => confirmRestore(commit, wrap));
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'btn btn-secondary btn-sm';
-  closeBtn.textContent = getMessage('options_historyDiffClose') || 'Close';
+  closeBtn.textContent = getMessage('options_historyDiffClose');
   closeBtn.addEventListener('click', () => {
-    restoreBtn._historyRestoreReset?.();
     hideInlineDiff(wrap);
   });
   actions.append(restoreBtn, closeBtn);
@@ -490,85 +431,60 @@ function makeChangedGroup(label, entries) {
   return details;
 }
 
-function updateUndoButton(commits) {
-  if (!historyUndoBtn) return;
-  if (commits.length >= 2) {
-    historyUndoBtn.disabled = false;
-    historyUndoBtn.dataset.sha = commits[1].sha;
-  } else {
-    historyUndoBtn.disabled = true;
-    delete historyUndoBtn.dataset.sha;
+let loading = false;
+
+/** Load the last commits of the active profile. */
+export async function loadHistory() {
+  if (loading) return;
+  loading = true;
+  historyLoadBtn.disabled = true;
+  historyStatus.textContent = getMessage('options_historyDiffLoading');
+  try {
+    const [history, status] = await Promise.all([
+      chrome.runtime.sendMessage({ action: 'listSyncHistory', perPage: 20 }),
+      chrome.runtime.sendMessage({ action: 'getStatus' }),
+    ]);
+    if (!history?.success) {
+      clearHistory();
+      historyStatus.textContent = history?.message || getMessage('options_historyLoadFailed');
+      return;
+    }
+    const commits = history.commits || [];
+    historyStatus.textContent = '';
+    currentCommitSha = status?.lastCommitSha || null;
+    renderHistoryList(commits);
+    historyUndoBtn.disabled = commits.length < 2;
+    historyUndoBtn.dataset.sha = commits[1]?.sha || '';
+  } catch (err) {
+    historyStatus.textContent = getMessage('options_error', [err.message]);
+  } finally {
+    loading = false;
+    historyLoadBtn.disabled = false;
   }
 }
 
+/** Forget the list, for example when another profile becomes active. */
+export function clearHistory() {
+  clearElement(historyList);
+  historyList.style.display = 'none';
+  historyStatus.textContent = '';
+  historyUndoBtn.disabled = true;
+}
+
+async function undoLastSync() {
+  const confirmed = await askConfirm(getMessage('options_historyUndoConfirm'), {
+    confirmLabel: getMessage('options_historyUndoBtn'),
+    danger: true,
+  });
+  if (!confirmed) return;
+  historyUndoBtn.disabled = true;
+  const previous = await chrome.runtime.sendMessage({ action: 'getPreviousCommitSha' }).catch(() => null);
+  const sha = previous?.sha || historyUndoBtn.dataset.sha;
+  if (sha) await runRestoreFromCommit(sha, null);
+  historyUndoBtn.disabled = false;
+}
+
 export function initHistory() {
-  historyLoadBtn?.addEventListener('click', async () => {
-    historyStatus.textContent = '';
-    historyLoadBtn.disabled = true;
-    closeAllInlineDiffPanels();
-    try {
-      const [historyResp, statusResp] = await Promise.all([
-        chrome.runtime.sendMessage({ action: 'listSyncHistory', perPage: 20 }),
-        chrome.runtime.sendMessage({ action: 'getStatus' }),
-      ]);
-      if (!historyResp.success) {
-        historyStatus.textContent = historyResp.message || 'Failed to load history';
-        return;
-      }
-      currentCommitSha = statusResp?.lastCommitSha || null;
-      renderHistoryList(historyResp.commits || []);
-      updateUndoButton(historyResp.commits || []);
-    } catch (err) {
-      historyStatus.textContent = err.message;
-    } finally {
-      historyLoadBtn.disabled = false;
-    }
-  });
-
-  // Undo rewrites the bookmarks like a restore does, so it uses the same two-step confirm.
-  const undoLabel = historyUndoBtn?.textContent;
-  let undoArmed = false;
-  let undoResetTimer = null;
-  function disarmUndo() {
-    undoArmed = false;
-    if (undoResetTimer) clearTimeout(undoResetTimer);
-    undoResetTimer = null;
-    if (historyUndoBtn) historyUndoBtn.textContent = undoLabel;
-  }
-
-  historyUndoBtn?.addEventListener('click', async () => {
-    if (!undoArmed) {
-      undoArmed = true;
-      historyUndoBtn.textContent = getMessage('options_historyRestoreConfirmBtn') || 'Click again to confirm';
-      undoResetTimer = setTimeout(disarmUndo, 5000);
-      return;
-    }
-    disarmUndo();
-    let sha = historyUndoBtn.dataset.sha;
-    if (!sha) {
-      const resp = await chrome.runtime.sendMessage({ action: 'getPreviousCommitSha' });
-      sha = resp?.sha;
-    }
-    if (!sha) return;
-    historyUndoBtn.disabled = true;
-    historyStatus.textContent = getMessage('options_historyRestoring') || 'Restoring…';
-    try {
-      const resp = await chrome.runtime.sendMessage({ action: 'restoreFromCommit', commitSha: sha });
-      historyStatus.textContent = resp?.message || '';
-    } catch (err) {
-      historyStatus.textContent = err.message;
-    } finally {
-      historyUndoBtn.disabled = false;
-    }
-  });
-
-  (async () => {
-    try {
-      const resp = await chrome.runtime.sendMessage({ action: 'getPreviousCommitSha' });
-      if (resp?.sha && historyUndoBtn) {
-        historyUndoBtn.disabled = false;
-        historyUndoBtn.dataset.sha = resp.sha;
-      }
-    } catch { /* ignore */ }
-  })();
+  historyLoadBtn.addEventListener('click', loadHistory);
+  historyUndoBtn.addEventListener('click', undoLastSync);
 }

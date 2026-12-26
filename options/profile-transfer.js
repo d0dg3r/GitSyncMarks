@@ -5,9 +5,8 @@
 import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
 import { getProfiles, getActiveProfileId } from '../lib/profile-manager.js';
+import { askConfirm, showToast } from '../lib/dialogs.js';
 
-const transferDialog = document.getElementById('profile-transfer-dialog');
-const transferOpenBtn = document.getElementById('profile-transfer-open-btn');
 const transferSourceSelect = document.getElementById('profile-transfer-source');
 const transferTargetSelect = document.getElementById('profile-transfer-target');
 const transferModeSelect = document.getElementById('profile-transfer-mode');
@@ -16,14 +15,11 @@ const transferPushInput = document.getElementById('profile-transfer-push');
 const transferApplyInput = document.getElementById('profile-transfer-apply');
 const transferPreviewBtn = document.getElementById('profile-transfer-preview-btn');
 const transferRunBtn = document.getElementById('profile-transfer-run-btn');
-const transferCancelBtn = document.getElementById('profile-transfer-cancel-btn');
 const transferResultEl = document.getElementById('profile-transfer-result');
 const transferWarningEl = document.getElementById('profile-transfer-warning');
 const transferMergeHintEl = document.getElementById('profile-transfer-merge-hint');
 const transferStatusEl = document.getElementById('profile-transfer-status');
 const transferProgressEl = document.getElementById('profile-transfer-progress');
-
-let _showProfileMessage = null;
 
 function progressText(key, substitutions, fallback) {
   const msg = getMessage(key, substitutions);
@@ -44,8 +40,7 @@ function isMergeMode() {
 }
 
 function updateMergeHintVisibility() {
-  if (!transferMergeHintEl) return;
-  transferMergeHintEl.style.display = isMergeMode() ? 'block' : 'none';
+  transferMergeHintEl.hidden = !isMergeMode();
 }
 
 function formatTransferProgress({ phase, current = 0, total = 0 }) {
@@ -86,7 +81,7 @@ function updateTransferProgress(payload) {
 function setTransferBusy(busy, initialPhase = 'loading', initialProgress = {}) {
   if (transferPreviewBtn) transferPreviewBtn.disabled = busy;
   if (transferRunBtn) transferRunBtn.disabled = busy;
-  if (transferStatusEl) transferStatusEl.style.display = busy ? 'flex' : 'none';
+  if (transferStatusEl) transferStatusEl.hidden = !busy;
   if (busy) {
     updateTransferProgress({ phase: initialPhase, current: 0, total: 0, ...initialProgress });
   } else if (transferProgressEl) {
@@ -146,8 +141,10 @@ function runTransferPortAction(action, params) {
 async function populateTransferSelects() {
   const profiles = await getProfiles();
   const activeId = await getActiveProfileId();
+  // A single profile has nothing to transfer to.
+  document.getElementById('profile-transfer').hidden = Object.keys(profiles).length < 2;
+  const chosen = [transferSourceSelect.value, transferTargetSelect.value];
   const fill = (select) => {
-    if (!select) return;
     clearElement(select);
     for (const [id, p] of Object.entries(profiles)) {
       const opt = document.createElement('option');
@@ -158,11 +155,9 @@ async function populateTransferSelects() {
   };
   fill(transferSourceSelect);
   fill(transferTargetSelect);
-  if (transferSourceSelect) transferSourceSelect.value = activeId;
-  if (transferTargetSelect) {
-    const ids = Object.keys(profiles);
-    transferTargetSelect.value = ids.find((id) => id !== activeId) || ids[0] || '';
-  }
+  const ids = Object.keys(profiles);
+  transferSourceSelect.value = profiles[chosen[0]] ? chosen[0] : activeId;
+  transferTargetSelect.value = profiles[chosen[1]] ? chosen[1] : ids.find((id) => id !== activeId) || ids[0] || '';
 }
 
 function getTransferParams() {
@@ -176,130 +171,99 @@ function getTransferParams() {
   };
 }
 
-function showTransferWarning(preview) {
-  if (!transferWarningEl || !preview || preview.error) {
-    if (transferWarningEl) transferWarningEl.style.display = 'none';
-    return;
-  }
-
+/** What the transfer would do to the target, or an empty string when nothing is at risk. */
+function describeRisk(preview) {
   if (preview.mode === 'merge' && preview.targetHasExistingData) {
-    transferWarningEl.textContent = getMessage('options_transferMergeWarning', [
-      String(preview.targetExistingCount),
-    ]);
-    transferWarningEl.style.display = 'block';
-    return;
+    return getMessage('options_transferMergeWarning', [String(preview.targetExistingCount)]);
   }
-
   if (preview.duplicateFolderPairs?.length) {
-    const sample = preview.duplicateFolderPairs.slice(0, 5).join(', ');
-    const suffix = preview.duplicateFolderPairs.length > 5
-      ? ` (+${preview.duplicateFolderPairs.length - 5})`
-      : '';
-    transferWarningEl.textContent = getMessage('options_transferDuplicateFoldersWarning', [
-      sample + suffix,
-    ]);
-    transferWarningEl.style.display = 'block';
-    return;
+    const more = preview.duplicateFolderPairs.length - 5;
+    const sample = preview.duplicateFolderPairs.slice(0, 5).join(', ') + (more > 0 ? ` (+${more})` : '');
+    return getMessage('options_transferDuplicateFoldersWarning', [sample]);
   }
-
   if (preview.mode === 'replace' && preview.remoteOnlyCount > 0) {
-    transferWarningEl.textContent = getMessage('options_transferReplaceWarning', [
-      String(preview.remoteOnlyCount),
-    ]);
-    transferWarningEl.style.display = 'block';
-    return;
+    return getMessage('options_transferReplaceWarning', [String(preview.remoteOnlyCount)]);
   }
-
-  if (preview.mode === 'replace' && preview.targetHasExistingData) {
-    transferWarningEl.textContent = getMessage('options_transferTargetWarning');
-    transferWarningEl.style.display = 'block';
-    return;
-  }
-
-  transferWarningEl.style.display = 'none';
+  return preview.mode === 'replace' && preview.targetHasExistingData ? getMessage('options_transferTargetWarning') : '';
 }
 
-async function runPreview() {
-  transferResultEl.textContent = '';
-  transferWarningEl.style.display = 'none';
+function showResult(message, type = '') {
+  transferResultEl.textContent = message;
+  transferResultEl.className = `validation-result ${type}`;
+}
+
+function showWarning(message) {
+  transferWarningEl.textContent = message;
+  transferWarningEl.hidden = !message;
+}
+
+/** @returns {Promise<object|null>} the preview, null after an error (already shown) */
+async function loadPreview() {
+  showResult('');
+  showWarning('');
   setTransferBusy(true, 'loading');
   try {
     const preview = await runTransferPortAction('previewTransfer', getTransferParams());
-    if (preview?.error) {
-      transferResultEl.textContent = preview.error;
-      return;
+    if (!preview || preview.error) {
+      showResult(preview?.error || getMessage('options_transferFailed'), 'error');
+      return null;
     }
-    transferResultEl.textContent = getMessage('options_transferPreviewResult', [
-      sourceLabel(preview.source),
-      String(preview.sourceFileCount),
-      String(preview.targetExistingCount),
-      String(preview.resultFileCount),
-    ]);
-    showTransferWarning(preview);
-    if (preview.conflicts?.length) {
-      transferResultEl.textContent += ` (${preview.conflicts.length} conflicts)`;
-    }
+    return preview;
   } catch (err) {
-    transferResultEl.textContent = err.message;
+    showResult(err.message, 'error');
+    return null;
   } finally {
     setTransferBusy(false);
   }
 }
 
+async function runPreview() {
+  const preview = await loadPreview();
+  if (!preview) return;
+  showResult(getMessage('options_transferPreviewResult', [
+    sourceLabel(preview.source),
+    String(preview.sourceFileCount),
+    String(preview.targetExistingCount),
+    String(preview.resultFileCount),
+  ]));
+  if (preview.conflicts?.length) {
+    transferResultEl.textContent += ` (${getMessage('options_transferConflicts', [preview.conflicts.length])})`;
+  }
+  showWarning(describeRisk(preview));
+}
+
 async function runTransfer() {
-  if (isMergeMode()) {
-    setTransferBusy(true, 'loading');
-    let preview;
-    try {
-      preview = await runTransferPortAction('previewTransfer', getTransferParams());
-    } finally {
-      setTransferBusy(false);
-    }
-    if (preview?.targetHasExistingData) {
-      const ok = window.confirm(getMessage('options_transferMergeConfirm', [
-        String(preview.targetExistingCount),
-      ]));
-      if (!ok) return;
-    }
+  const preview = await loadPreview();
+  if (!preview) return;
+  const risk = describeRisk(preview);
+  if (risk) {
+    const message = isMergeMode() && preview.targetHasExistingData
+      ? getMessage('options_transferMergeConfirm', [String(preview.targetExistingCount)])
+      : risk;
+    const confirmed = await askConfirm(message, { confirmLabel: getMessage('options_transferRun'), danger: true });
+    if (!confirmed) return;
   }
 
   setTransferBusy(true, 'preparing');
   try {
     const result = await runTransferPortAction('transferBookmarks', getTransferParams());
-    if (result?.success) {
-      transferResultEl.textContent = result.message;
-      transferDialog.style.display = 'none';
-      _showProfileMessage?.(result.message, false);
-    } else {
-      transferResultEl.textContent = result?.message || 'Transfer failed';
-    }
+    showResult(result?.message || getMessage('options_transferFailed'), result?.success ? 'success' : 'error');
+    if (result?.success) showToast(result.message);
   } catch (err) {
-    transferResultEl.textContent = err.message;
+    showResult(err.message, 'error');
   } finally {
     setTransferBusy(false);
   }
 }
 
-export function initProfileTransfer({ showProfileMessage }) {
-  _showProfileMessage = showProfileMessage;
-  if (!transferOpenBtn || !transferDialog) return;
+/** Fill the profile lists; called whenever the profiles area opens or profiles change. */
+export async function refreshTransferForm() {
+  await populateTransferSelects();
+  updateMergeHintVisibility();
+}
 
-  transferModeSelect?.addEventListener('change', updateMergeHintVisibility);
-
-  transferOpenBtn.addEventListener('click', async () => {
-    await populateTransferSelects();
-    transferResultEl.textContent = '';
-    transferWarningEl.style.display = 'none';
-    setTransferBusy(false);
-    updateMergeHintVisibility();
-    transferDialog.style.display = 'flex';
-  });
-
-  transferCancelBtn?.addEventListener('click', () => {
-    setTransferBusy(false);
-    transferDialog.style.display = 'none';
-  });
-
-  transferPreviewBtn?.addEventListener('click', runPreview);
-  transferRunBtn?.addEventListener('click', runTransfer);
+export function initProfileTransfer() {
+  transferModeSelect.addEventListener('change', updateMergeHintVisibility);
+  transferPreviewBtn.addEventListener('click', runPreview);
+  transferRunBtn.addEventListener('click', runTransfer);
 }

@@ -5,7 +5,7 @@
 
 import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
-import { createConnectionApi, ensureProviderHostPermission, requestProviderHostPermission, normalizeGitProvider, DEFAULT_REPO_NAME } from '../lib/connection-settings.js';
+import { createConnectionApi, requestProviderHostPermission, normalizeGitProvider, DEFAULT_REPO_NAME } from '../lib/connection-settings.js';
 import { getProviderCaps } from '../lib/git-provider-common.js';
 import {
   applyProviderFormUi,
@@ -28,28 +28,23 @@ import {
   wizardSyncConfirmKey,
   wizardSyncModeLabelKey,
 } from '../lib/wizard-sync-choice.js';
+import { askConfirm, showToast } from '../lib/dialogs.js';
+import {
+  getConnectionFields,
+  getFilePath,
+  requestConnectionPermission,
+  saveConnection,
+  setConnectionFields,
+  setFilePath,
+  showValidation,
+} from './connection.js';
+import { closeDrawer } from './drawer.js';
 
-let _saveSettings = null;
-
-const validationSpinner = document.getElementById('validation-spinner');
-const validationResult = document.getElementById('validation-result');
-const tokenInput = document.getElementById('token');
-const gitProviderSelect = document.getElementById('git-provider');
-const serverUrlInput = document.getElementById('server-url');
-const ownerInput = document.getElementById('owner');
-const repoInput = document.getElementById('repo');
-const branchInput = document.getElementById('branch');
-const filepathInput = document.getElementById('filepath');
-const onboardingConfirm = document.getElementById('onboarding-confirm');
-const onboardingConfirmText = document.getElementById('onboarding-confirm-text');
-const onboardingConfirmYesBtn = document.getElementById('onboarding-confirm-yes-btn');
-const onboardingConfirmNoBtn = document.getElementById('onboarding-confirm-no-btn');
 const onboardingWizardScreen = document.getElementById('onboarding-wizard-screen');
 const settingsShell = document.getElementById('settings-shell');
 const onboardingWizardProgress = document.getElementById('onboarding-wizard-progress');
 const onboardingWizardStepTitle = document.getElementById('onboarding-wizard-step-title');
 const onboardingWizardStepText = document.getElementById('onboarding-wizard-step-text');
-const onboardingWizardResult = document.getElementById('onboarding-wizard-result');
 const wizardStatusEl = document.getElementById('wizard-status');
 const onboardingWizardSpinner = document.getElementById('onboarding-wizard-spinner');
 const onboardingWizardHint = document.getElementById('onboarding-wizard-hint');
@@ -67,6 +62,7 @@ const onboardingWizardGheDisclosure = document.getElementById('onboarding-wizard
 const onboardingWizardGheEnabled = document.getElementById('onboarding-wizard-ghe-enabled');
 const onboardingWizardTokenHelp = document.getElementById('onboarding-wizard-token-help');
 const onboardingWizardTokenHelpGithub = document.getElementById('onboarding-wizard-token-help-github');
+const onboardingWizardTokenHelpGitlab = document.getElementById('onboarding-wizard-token-help-gitlab');
 const onboardingWizardTokenHelpGitea = document.getElementById('onboarding-wizard-token-help-gitea');
 const onboardingWizardHasTokenGroup = document.getElementById('onboarding-wizard-has-token-group');
 const onboardingWizardHasTokenSelect = document.getElementById('onboarding-wizard-has-token');
@@ -128,23 +124,22 @@ async function persistWizardState(completed, dismissed) {
 
 export async function startOnboardingWizard({ manual = false } = {}) {
   resetWizardState();
-  onboardingWizardTokenInput.value = tokenInput.value || '';
-  renderProviderOptions(onboardingWizardGitProviderSelect, gitProviderSelect?.value || 'github');
-  if (onboardingWizardServerUrlInput) {
-    onboardingWizardServerUrlInput.value = serverUrlInput?.value || '';
-  }
+  const current = getConnectionFields();
+  onboardingWizardTokenInput.value = current.token;
+  renderProviderOptions(onboardingWizardGitProviderSelect, current.gitProvider);
+  onboardingWizardServerUrlInput.value = current.serverUrl;
+  onboardingWizardGheEnabled.checked = current.gitProvider === 'github' && !!current.serverUrl;
   updateWizardProviderUi();
-  onboardingWizardOwnerInput.value = ownerInput.value || '';
-  onboardingWizardRepoInput.value = repoInput.value || DEFAULT_REPO_NAME;
-  onboardingWizardBranchInput.value = branchInput.value || 'main';
-  onboardingWizardPathInput.value = filepathInput.value || 'bookmarks';
+  onboardingWizardOwnerInput.value = current.owner;
+  onboardingWizardRepoInput.value = current.repo || DEFAULT_REPO_NAME;
+  onboardingWizardBranchInput.value = current.branch;
+  onboardingWizardPathInput.value = getFilePath() || 'bookmarks';
   onboardingWizardHasTokenSelect.value = 'yes';
   onboardingWizardRepoFlowSelect.value = 'manual';
   wizardState.active = true;
+  closeDrawer();
   onboardingWizardScreen.style.display = '';
   settingsShell.style.display = 'none';
-  onboardingWizardResult.textContent = '';
-  onboardingWizardResult.className = 'validation-result';
   if (manual) {
     await persistWizardState(false, false);
   }
@@ -163,7 +158,7 @@ async function dismissOnboardingWizard() {
   onboardingWizardScreen.style.display = 'none';
   settingsShell.style.display = '';
   await persistWizardState(false, true);
-  showValidation(getMessage('options_onboardingWizardDismissed'), 'success');
+  showToast(getMessage('options_onboardingWizardDismissed'));
 }
 
 function setWizardResult(message, type = 'success') {
@@ -225,6 +220,7 @@ function updateWizardProviderUi() {
   if (onboardingWizardTokenHelpGithub) {
     onboardingWizardTokenHelpGithub.classList.toggle('hidden', isGiteaFamilyProvider(provider) || provider === 'gitlab');
   }
+  onboardingWizardTokenHelpGitlab.classList.toggle('hidden', provider !== 'gitlab');
   if (onboardingWizardTokenHelpGitea) {
     onboardingWizardTokenHelpGitea.classList.toggle('hidden', !isGiteaFamilyProvider(provider));
   }
@@ -236,17 +232,12 @@ function updateWizardProviderUi() {
   }
 }
 
-async function ensureWizardHostPermission(fields) {
-  const caps = getProviderCaps(fields.gitProvider);
-  const serverUrl = fields.serverUrl || caps.defaultServerUrl || '';
+/** Has to be the first await of a click handler: the browser may ask the user. */
+async function requestWizardHostPermission(fields) {
+  const serverUrl = fields.serverUrl || getProviderCaps(fields.gitProvider).defaultServerUrl || '';
   if (!providerNeedsHostPermission(fields.gitProvider, serverUrl)) return true;
-  if (!serverUrl) return false;
-  const { granted } = await ensureProviderHostPermission(fields.gitProvider, serverUrl);
-  if (!granted) {
-    const msg = getMessage('options_hostPermissionDenied');
-    showValidation(msg, 'error');
-    setWizardResult(msg, 'error');
-  }
+  const granted = !!serverUrl && (await requestProviderHostPermission(fields.gitProvider, serverUrl)).granted;
+  if (!granted) setWizardResult(getMessage('options_hostPermissionDenied'), 'error');
   return granted;
 }
 
@@ -256,20 +247,21 @@ function wizardServerUrlRequired(fields) {
   return caps.requireServerUrl && !serverUrl;
 }
 
-function getWizardConnectionFields(overrides = {}) {
+function getWizardConnectionFields() {
+  const gitProvider = normalizeGitProvider(onboardingWizardGitProviderSelect.value);
+  const usesServer = gitProvider !== 'github' || onboardingWizardGheEnabled.checked;
   return {
-    token: overrides.token ?? onboardingWizardTokenInput.value.trim(),
-    owner: overrides.owner ?? onboardingWizardOwnerInput.value.trim(),
-    repo: overrides.repo ?? onboardingWizardRepoInput.value.trim(),
-    branch: overrides.branch ?? (onboardingWizardBranchInput.value.trim() || 'main'),
-    gitProvider: normalizeGitProvider(overrides.gitProvider ?? onboardingWizardGitProviderSelect?.value ?? wizardState.gitProvider),
-    serverUrl: overrides.serverUrl ?? onboardingWizardServerUrlInput?.value?.trim() ?? wizardState.serverUrl ?? '',
+    token: onboardingWizardTokenInput.value.trim(),
+    owner: onboardingWizardOwnerInput.value.trim(),
+    repo: onboardingWizardRepoInput.value.trim(),
+    branch: onboardingWizardBranchInput.value.trim() || 'main',
+    gitProvider,
+    serverUrl: usesServer ? onboardingWizardServerUrlInput.value.trim() : '',
   };
 }
 
 function syncWizardProviderState() {
-  wizardState.gitProvider = normalizeGitProvider(onboardingWizardGitProviderSelect?.value);
-  wizardState.serverUrl = onboardingWizardServerUrlInput?.value?.trim() || '';
+  ({ gitProvider: wizardState.gitProvider, serverUrl: wizardState.serverUrl } = getWizardConnectionFields());
 }
 
 function wizardRepoFlow() {
@@ -456,10 +448,7 @@ async function confirmWizardSyncAction(mode) {
     ? getMessage('options_onboardingWizardSyncConfirmSkipBtn')
     : getMessage('options_onboardingWizardSyncConfirmRunBtn');
   hideWizardBusyStatus();
-  return showOnboardingConfirmInVisibleContainer(body, yesLabel, {
-    container: onboardingWizardScreen,
-    before: wizardStatusEl,
-  });
+  return askConfirm(body, { confirmLabel: yesLabel, danger: mode === 'push' || mode === 'pull' });
 }
 
 async function assertSafeWizardPush(api, basePath) {
@@ -473,8 +462,7 @@ async function assertSafeWizardPush(api, basePath) {
 }
 
 async function executeWizardSyncAction(mode) {
-  syncWizardFieldsToConnectionForm();
-  await _saveSettings();
+  if (!(await saveWizardConnection())) return false;
   const fields = getWizardConnectionFields();
   const basePathValidation = validateSyncBasePath(onboardingWizardPathInput.value);
   if (!basePathValidation.valid) {
@@ -483,7 +471,7 @@ async function executeWizardSyncAction(mode) {
   }
   const basePath = basePathValidation.normalizedPath;
   const api = createConnectionApi(fields);
-  const connection = getConnectionFormFieldsFromPage();
+  const connection = getConnectionFields();
   const onProgress = (payload) => {
     onboardingWizardHint.textContent = formatSyncProgress(payload);
   };
@@ -498,7 +486,7 @@ async function executeWizardSyncAction(mode) {
     if (mode === 'pull') {
       const pullResult = await runSyncPortAction('pull', {}, onProgress);
       if (!pullResult?.success) {
-        setWizardResult(pullResult?.message || 'Pull failed', 'error');
+        setWizardResult(pullResult?.message || getMessage('options_onboardingPullFailed'), 'error');
         return false;
       }
       setWizardResult(getMessage('options_onboardingPullSuccess'), 'success');
@@ -507,7 +495,7 @@ async function executeWizardSyncAction(mode) {
     if (mode === 'sync') {
       const syncResult = await runSyncPortAction('bootstrapFirstSync', { connection }, onProgress);
       if (!syncResult?.success) {
-        setWizardResult(syncResult?.message || 'Sync failed', 'error');
+        setWizardResult(syncResult?.message || getMessage('options_onboardingWizardPushFailed'), 'error');
         return false;
       }
       setWizardResult(syncResult.message || getMessage('options_onboardingInitPathSuccess', [basePath]), 'success');
@@ -552,65 +540,6 @@ async function runWizardSyncWithChoice() {
   return ok;
 }
 
-export function showOnboardingConfirm(message, yesButtonLabel) {
-  return new Promise((resolve) => {
-    onboardingConfirmText.textContent = message;
-    onboardingConfirmYesBtn.textContent = yesButtonLabel;
-    onboardingConfirm.style.display = 'flex';
-    validationSpinner.style.display = 'none';
-
-    const handleYes = () => {
-      onboardingConfirmYesBtn.removeEventListener('click', handleYes);
-      onboardingConfirmNoBtn.removeEventListener('click', handleNo);
-      resolve(true);
-    };
-    const handleNo = () => {
-      onboardingConfirmYesBtn.removeEventListener('click', handleYes);
-      onboardingConfirmNoBtn.removeEventListener('click', handleNo);
-      resolve(false);
-    };
-    onboardingConfirmYesBtn.addEventListener('click', handleYes);
-    onboardingConfirmNoBtn.addEventListener('click', handleNo);
-  });
-}
-
-/**
- * Show the shared #onboarding-confirm dialog inside a visible container.
- * The dialog lives in #subtab-github-connection, which is display:none when the
- * user is on another tab/sub-tab (or when the wizard screen is active). Without
- * relocating it, Yes/No are invisible and the awaited promise never resolves.
- *
- * @param {string} message
- * @param {string} yesButtonLabel
- * @param {{ container?: HTMLElement, before?: HTMLElement }} [opts]
- * @returns {Promise<boolean>}
- */
-export async function showOnboardingConfirmInVisibleContainer(message, yesButtonLabel, { container, before } = {}) {
-  const target = container
-    || document.querySelector('.tab-content.active .sub-tab-content.active')
-    || document.querySelector('.tab-content.active')
-    || document.body;
-  const originalParent = onboardingConfirm.parentNode;
-  const originalNext = onboardingConfirm.nextSibling;
-  if (before && before.parentNode === target) {
-    target.insertBefore(onboardingConfirm, before);
-  } else {
-    target.appendChild(onboardingConfirm);
-  }
-  try {
-    return await showOnboardingConfirm(message, yesButtonLabel);
-  } finally {
-    hideOnboardingConfirm();
-    if (originalParent) {
-      originalParent.insertBefore(onboardingConfirm, originalNext);
-    }
-  }
-}
-
-export function hideOnboardingConfirm() {
-  onboardingConfirm.style.display = 'none';
-}
-
 export function hideConnectionPathInitAction() {
   connectionPathInitGroup.style.display = 'none';
   connectionPathInitGroup.dataset.path = '';
@@ -624,8 +553,7 @@ function showConnectionPathInitAction(basePath) {
 }
 
 async function initializePathAndRunFirstPush(onProgress) {
-  await _saveSettings();
-  const connection = getConnectionFormFieldsFromPage();
+  const connection = getConnectionFields();
   const result = await runSyncPortAction(
     'bootstrapFirstSync',
     { connection },
@@ -636,7 +564,8 @@ async function initializePathAndRunFirstPush(onProgress) {
 }
 
 async function validateAndInspectRepo({ offerInteractiveActions = true } = {}) {
-  const fields = getConnectionFormFieldsFromPage();
+  const fields = getConnectionFields();
+  const permission = requestConnectionPermission(fields);
 
   if (!fields.token) {
     showValidation(getMessage('options_pleaseEnterToken'), 'error');
@@ -646,18 +575,19 @@ async function validateAndInspectRepo({ offerInteractiveActions = true } = {}) {
     showValidation(getMessage('options_serverUrlRequired'), 'error');
     return { ok: false };
   }
-  if (!(await ensureWizardHostPermission(fields))) {
+  if (!(await permission)) {
+    showValidation(getMessage('options_hostPermissionDenied'), 'error');
     return { ok: false };
   }
-  const basePathValidation = validateSyncBasePath(filepathInput.value);
+  const basePathValidation = validateSyncBasePath(getFilePath());
   if (!basePathValidation.valid) {
     hideConnectionPathInitAction();
     showValidation(getMessage(basePathValidation.errorKey || 'options_filePathInvalidEmpty'), 'error');
     return { ok: false };
   }
   const basePath = basePathValidation.normalizedPath;
-  filepathInput.value = basePath;
-  await _saveSettings();
+  setFilePath(basePath);
+  if (!(await saveConnection({ quiet: true }))) return { ok: false };
 
   showValidation(getMessage('options_checking'), 'loading');
 
@@ -705,28 +635,25 @@ async function validateAndInspectRepo({ offerInteractiveActions = true } = {}) {
     }
     hideConnectionPathInitAction();
     if (offerInteractiveActions && pathCheck.status === 'hasBookmarks') {
-      const confirmed = await showOnboardingConfirm(
-        getMessage('options_onboardingPullNow'),
-        getMessage('options_onboardingPullBtn')
-      );
-      hideOnboardingConfirm();
+      showValidation(getMessage('options_connectionOk', [tokenResult.username, `${fields.owner}/${fields.repo}`]), 'success');
+      const confirmed = await askConfirm(getMessage('options_onboardingPullNow'), {
+        confirmLabel: getMessage('options_onboardingPullBtn'),
+        danger: true,
+      });
       if (confirmed) {
         try {
-          await _saveSettings();
           showValidation(getMessage('popup_syncing'), 'loading');
           const pullResult = await runSyncPortAction('pull', {}, (payload) => {
             showValidation(formatSyncProgress(payload), 'loading');
           });
           if (!pullResult?.success) {
-            showValidation(pullResult?.message || 'Pull failed', 'error');
+            showValidation(pullResult?.message || getMessage('options_onboardingPullFailed'), 'error');
             return;
           }
           showValidation(getMessage('options_onboardingPullSuccess'), 'success');
         } catch (pullErr) {
           showValidation(getMessage('options_error', [pullErr.message]), 'error');
         }
-      } else {
-        showValidation(getMessage('options_connectionOk', [tokenResult.username, `${fields.owner}/${fields.repo}`]), 'success');
       }
       return;
     }
@@ -744,34 +671,16 @@ async function validateAndInspectRepo({ offerInteractiveActions = true } = {}) {
   }
 }
 
-function getConnectionFormFieldsFromPage() {
-  return {
-    token: tokenInput?.value?.trim() ?? '',
-    owner: ownerInput?.value?.trim() ?? '',
-    repo: repoInput?.value?.trim() ?? '',
-    branch: branchInput?.value?.trim() || 'main',
-    gitProvider: normalizeGitProvider(gitProviderSelect?.value),
-    serverUrl: serverUrlInput?.value?.trim() ?? '',
-  };
-}
-
-function syncWizardFieldsToConnectionForm() {
-  tokenInput.value = onboardingWizardTokenInput.value.trim();
-  if (gitProviderSelect && onboardingWizardGitProviderSelect) {
-    gitProviderSelect.value = onboardingWizardGitProviderSelect.value;
-  }
-  if (serverUrlInput && onboardingWizardServerUrlInput) {
-    serverUrlInput.value = onboardingWizardServerUrlInput.value.trim();
-  }
-  ownerInput.value = onboardingWizardOwnerInput.value.trim();
-  repoInput.value = onboardingWizardRepoInput.value.trim();
-  branchInput.value = onboardingWizardBranchInput.value.trim() || 'main';
-  filepathInput.value = onboardingWizardPathInput.value.trim() || 'bookmarks';
+/** Copy the wizard's values into the connection form and store them. */
+async function saveWizardConnection() {
   syncWizardProviderState();
+  setConnectionFields({ ...getWizardConnectionFields(), filePath: onboardingWizardPathInput.value.trim() });
+  const saved = await saveConnection({ tokenChecked: true, quiet: true });
+  if (!saved) setWizardResult(getMessage('options_formProfileChanged'), 'error');
+  return saved;
 }
 
 async function runWizardTokenValidation() {
-  onboardingWizardResult.textContent = '';
   syncWizardProviderState();
   const fields = getWizardConnectionFields();
   if (!fields.token) {
@@ -780,9 +689,6 @@ async function runWizardTokenValidation() {
   }
   if (wizardServerUrlRequired(fields)) {
     setWizardResult(getMessage('options_serverUrlRequired'), 'error');
-    return false;
-  }
-  if (!(await ensureWizardHostPermission(fields))) {
     return false;
   }
   const api = createConnectionApi({ ...fields, owner: 'x', repo: 'x' });
@@ -818,8 +724,7 @@ async function runWizardEnvironmentCheck() {
     return false;
   }
   onboardingWizardPathInput.value = basePathValidation.normalizedPath;
-  syncWizardFieldsToConnectionForm();
-  await _saveSettings();
+  if (!(await saveWizardConnection())) return false;
 
   const fields = getWizardConnectionFields();
   const basePath = basePathValidation.normalizedPath;
@@ -827,10 +732,6 @@ async function runWizardEnvironmentCheck() {
     setWizardResult(getMessage('options_onboardingWizardRepoRequired'), 'error');
     return false;
   }
-  if (!(await ensureWizardHostPermission(fields))) {
-    return false;
-  }
-
   if (onboardingWizardRepoFlowSelect.value === 'autoCreate') {
     const normalizedOwner = fields.owner.toLowerCase();
     const normalizedUser = String(wizardState.username || '').toLowerCase();
@@ -990,28 +891,25 @@ async function confirmConnectionPathInit(api, basePath) {
   const { defaultMode } = buildWizardSyncOptions(pathCheck.status, localCount, remoteCount);
   const mode = localCount > 0 ? 'push' : defaultMode;
   const confirmKey = wizardSyncConfirmKey(mode, localCount, remoteCount);
-  const confirmed = await showOnboardingConfirm(
+  const confirmed = await askConfirm(
     getMessage(confirmKey, [String(localCount), String(remoteCount)]),
-    getMessage('options_onboardingWizardSyncConfirmRunBtn')
+    { confirmLabel: getMessage('options_onboardingWizardSyncConfirmRunBtn') }
   );
-  hideOnboardingConfirm();
   if (!confirmed) {
     return { proceed: false, reason: null };
   }
   return { proceed: true, mode, pathCheck };
 }
 
-export function showValidation(message, type) {
-  validationResult.textContent = message;
-  validationResult.className = `validation-result ${type}`;
-  validationSpinner.style.display = type === 'loading' ? 'inline-block' : 'none';
-}
-
-export function initWizard({ saveSettings }) {
-  _saveSettings = saveSettings;
-
+export function initWizard() {
   renderProviderOptions(onboardingWizardGitProviderSelect, 'github');
-  onboardingWizardGitProviderSelect?.addEventListener('change', updateWizardProviderUi);
+  onboardingWizardGitProviderSelect.addEventListener('change', () => {
+    // Server and token belong to the provider they were entered for.
+    onboardingWizardServerUrlInput.value = getProviderCaps(onboardingWizardGitProviderSelect.value).defaultServerUrl || '';
+    onboardingWizardGheEnabled.checked = false;
+    onboardingWizardTokenInput.value = '';
+    updateWizardProviderUi();
+  });
   onboardingWizardGheEnabled?.addEventListener('change', updateWizardProviderUi);
 
   validateBtn.addEventListener('click', async () => {
@@ -1019,9 +917,9 @@ export function initWizard({ saveSettings }) {
   });
 
   connectionPathInitBtn.addEventListener('click', async () => {
-    const fields = getConnectionFormFieldsFromPage();
+    const fields = getConnectionFields();
     const basePathValidation = validateSyncBasePath(
-      connectionPathInitGroup.dataset.path || filepathInput.value
+      connectionPathInitGroup.dataset.path || getFilePath()
     );
     if (!basePathValidation.valid) {
       showValidation(getMessage(basePathValidation.errorKey || 'options_filePathInvalidEmpty'), 'error');
@@ -1032,7 +930,8 @@ export function initWizard({ saveSettings }) {
       showValidation(getMessage('options_browseFolderNotConfigured'), 'error');
       return;
     }
-    if (!(await ensureWizardHostPermission(fields))) {
+    if (!(await requestConnectionPermission(fields))) {
+      showValidation(getMessage('options_hostPermissionDenied'), 'error');
       return;
     }
 
@@ -1151,19 +1050,14 @@ export function initWizard({ saveSettings }) {
   onboardingWizardNextBtn.addEventListener('click', async () => {
     if (!wizardState.active) return;
     const stepKey = WIZARD_STEPS[wizardState.stepIndex];
-    if (stepKey === 'provider') {
-      const providerFields = getWizardConnectionFields();
-      const caps = getProviderCaps(providerFields.gitProvider);
-      const serverUrl = providerFields.serverUrl || caps.defaultServerUrl || '';
-      if (providerNeedsHostPermission(providerFields.gitProvider, serverUrl)) {
-        const { granted } = await requestProviderHostPermission(providerFields.gitProvider, serverUrl);
-        if (!granted) {
-          const msg = getMessage('options_hostPermissionDenied');
-          showValidation(msg, 'error');
-          setWizardResult(msg, 'error');
-          return;
-        }
+    // Requested on every step that talks to the server, before anything else is awaited.
+    if (['provider', 'tokenInput', 'environment'].includes(stepKey)) {
+      const fields = getWizardConnectionFields();
+      if (wizardServerUrlRequired(fields)) {
+        setWizardResult(getMessage('options_serverUrlRequired'), 'error');
+        return;
       }
+      if (!(await requestWizardHostPermission(fields))) return;
     }
     const shouldShowBusy = stepKey === 'tokenInput' || stepKey === 'environment';
     if (shouldShowBusy) {
@@ -1189,14 +1083,6 @@ export function initWizard({ saveSettings }) {
       if (stepKey === 'provider') {
         syncWizardProviderState();
         updateWizardProviderUi();
-        const providerFields = getWizardConnectionFields();
-        if (wizardServerUrlRequired(providerFields)) {
-          setWizardResult(getMessage('options_serverUrlRequired'), 'error');
-          return;
-        }
-        if (!(await ensureWizardHostPermission(providerFields))) {
-          return;
-        }
       }
       if (stepKey === 'repoDecision') {
         wizardState.repoFlow = onboardingWizardRepoFlowSelect.value;
@@ -1228,7 +1114,7 @@ export function initWizard({ saveSettings }) {
       }
       if (stepKey === 'finish') {
         await completeOnboardingWizard();
-        showValidation(getMessage('options_onboardingWizardCompleted'), 'success');
+        showToast(getMessage('options_onboardingWizardCompleted'));
         return;
       }
       wizardState.stepIndex = Math.min(wizardState.stepIndex + 1, WIZARD_STEPS.length - 1);

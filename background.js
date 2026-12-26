@@ -35,6 +35,7 @@ import {
   listSyncHistory,
   restoreFromCommit,
   restoreLocalBackup,
+  importBookmarks,
   previewSync,
   resolveConflictFile,
   getPreviousCommitSha,
@@ -48,6 +49,7 @@ import {
   deleteBitwardenBackup,
   STORAGE_KEYS,
 } from './lib/sync-engine.js';
+import { importSettingsJson } from './lib/sync-settings.js';
 import { startKeepAlive, stopKeepAlive } from './lib/keep-alive.js';
 import { log as debugLog, getLogAsString, getDebugLogExportContent } from './lib/debug-log.js';
 import { createApi } from './lib/sync-settings.js';
@@ -342,7 +344,10 @@ async function triggerAutoSync() {
   if (settings[STORAGE_KEYS.AUTO_SYNC] && isConfigured(settings)) {
     await debugLog('background: auto-sync triggered (bookmark event)');
     const delayMs = settings[STORAGE_KEYS.DEBOUNCE_DELAY] ?? 5000;
-    debouncedSync(delayMs, showNotificationIfEnabled);
+    debouncedSync(delayMs, async (result) => {
+      await updateSyncStatusBadge(result);
+      await showNotificationIfEnabled(result);
+    });
   }
 }
 
@@ -543,6 +548,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse(result);
       })
       .catch((err) => sendResponse({ success: false, message: err?.message || String(err) }));
+    return true;
+  }
+  if (message.action === 'importSettings') {
+    importSettingsJson(message.json)
+      .then(setupAlarm)
+      .then(() => sendResponse({ success: true }))
+      .catch((err) => sendResponse({ success: false, message: err.message }));
+    return true;
+  }
+  if (message.action === 'importBookmarks') {
+    startKeepAlive();
+    importBookmarks(message.roles || {})
+      .then(sendResponse)
+      .finally(() => stopKeepAlive());
     return true;
   }
   if (message.action === 'previewTransfer') {
@@ -776,10 +795,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true; // keep channel open for async response
   }
   if (message.action === 'captureScreenshot') {
-    const { windowId } = message;
+    const { tabId, windowId } = message;
     const targetWindowId = windowId ? parseInt(windowId, 10) : null;
     (async () => {
       try {
+        // The capture shows the visible tab: bring the saved page back if another tab is in front.
+        if (tabId) await chrome.tabs.update(parseInt(tabId, 10), { active: true });
         // Focus the source window so captureVisibleTab captures the right content
         if (targetWindowId) {
           await chrome.windows.update(targetWindowId, { focused: true });

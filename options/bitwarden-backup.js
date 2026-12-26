@@ -3,7 +3,8 @@
  */
 
 import { getMessage } from '../lib/i18n.js';
-import { downloadFile, showPasswordDialog } from './settings.js';
+import { askConfirm, askText, showToast } from '../lib/dialogs.js';
+import { downloadFile, initCopyButton } from './files.js';
 import { STORAGE_KEYS, bitwardenBackupPasswordKey } from '../lib/storage-keys.js';
 import { getActiveProfileId } from '../lib/profile-manager.js';
 import { encryptToken, decryptToken } from '../lib/crypto.js';
@@ -21,13 +22,10 @@ const reEncryptInput = document.getElementById('bitwarden-backup-reencrypt');
 const reEncryptGroup = document.getElementById('bitwarden-backup-reencrypt-group');
 const passwordInput = document.getElementById('bitwarden-backup-password');
 const savePasswordBtn = document.getElementById('bitwarden-backup-save-pw-btn');
-const deleteConfirmEl = document.getElementById('bitwarden-backup-delete-confirm');
-const deleteConfirmText = document.getElementById('bitwarden-backup-delete-confirm-text');
-const deleteConfirmBtn = document.getElementById('bitwarden-backup-delete-confirm-btn');
-const deleteCancelBtn = document.getElementById('bitwarden-backup-delete-cancel-btn');
+
+const PASSWORD_MASK = '********';
 
 let selectedFile = null;
-let pendingDeletePath = null;
 
 async function getStoredBackupPassword(profileId) {
   const key = bitwardenBackupPasswordKey(profileId);
@@ -45,14 +43,27 @@ async function migrateLegacyBackupPassword(profileId) {
   }
 }
 
-/** Password typed in the field (ignores masked placeholder after save). */
+/** Password typed in the field; the mask stands for the stored one. */
 function getPasswordFromField() {
-  if (!passwordInput) return '';
-  if (passwordInput.dataset.hasPassword === 'true') return '';
-  const value = passwordInput.value?.trim() || '';
-  if (!value || value === '********') return '';
-  return value;
+  const value = passwordInput.value.trim();
+  return value === PASSWORD_MASK ? '' : value;
 }
+
+async function storePassword(password) {
+  const response = await chrome.runtime.sendMessage({
+    action: 'setBitwardenBackupPassword',
+    password,
+    profileId: await getActiveProfileId(),
+  });
+  if (!response?.ok) throw new Error(response?.message || '');
+  passwordInput.value = PASSWORD_MASK;
+}
+
+const askPassword = (promptKey, confirmKey) => askText(getMessage(promptKey), {
+  label: getMessage('options_bitwardenBackupPasswordLabel'),
+  confirmLabel: getMessage(confirmKey),
+  password: true,
+});
 
 async function resolveBackupPassword(promptKey, confirmKey) {
   const fieldPw = getPasswordFromField();
@@ -60,25 +71,23 @@ async function resolveBackupPassword(promptKey, confirmKey) {
   const profileId = await getActiveProfileId();
   const stored = await getStoredBackupPassword(profileId);
   if (stored) return stored;
-  return showPasswordDialog(promptKey, confirmKey);
+  return askPassword(promptKey, confirmKey);
 }
 
 function showResult(message, type = 'info') {
-  if (!resultEl) return;
   resultEl.textContent = message;
   resultEl.className = `validation-result ${type}`;
 }
 
 function updatePushButtonState() {
-  if (pushBtn) pushBtn.disabled = !selectedFile;
+  pushBtn.disabled = !selectedFile;
 }
 
 function renderBackupList(backups = []) {
-  if (!listEl) return;
   listEl.replaceChildren();
   if (!backups.length) {
     const empty = document.createElement('p');
-    empty.className = 'card-desc';
+    empty.className = 'hint';
     empty.textContent = getMessage('options_bitwardenBackupListEmpty');
     listEl.appendChild(empty);
     listEl.style.display = 'block';
@@ -137,7 +146,7 @@ function renderBackupList(backups = []) {
 }
 
 async function getBackupPath() {
-  const raw = pathInput?.value?.trim() || DEFAULT_BITWARDEN_BACKUP_PATH;
+  const raw = pathInput.value.trim() || DEFAULT_BITWARDEN_BACKUP_PATH;
   return raw.replace(/^\/+|\/+$/g, '') || DEFAULT_BITWARDEN_BACKUP_PATH;
 }
 
@@ -159,27 +168,12 @@ async function refreshBackupList() {
   }
 }
 
-function showDeleteConfirm(path) {
-  pendingDeletePath = path;
-  if (deleteConfirmText) {
-    deleteConfirmText.textContent = getMessage('options_bitwardenBackupDeleteConfirm', [path]);
-  }
-  if (deleteConfirmEl) deleteConfirmEl.style.display = 'flex';
-}
-
-function hideDeleteConfirm() {
-  pendingDeletePath = null;
-  if (deleteConfirmEl) deleteConfirmEl.style.display = 'none';
-}
-
 async function deleteBackup(path) {
-  showDeleteConfirm(path);
-}
-
-async function executeDeleteBackup() {
-  const path = pendingDeletePath;
-  if (!path) return;
-  hideDeleteConfirm();
+  const confirmed = await askConfirm(getMessage('options_bitwardenBackupDeleteConfirm', [path]), {
+    confirmLabel: getMessage('options_bitwardenBackupDeleteBtn'),
+    danger: true,
+  });
+  if (!confirmed) return;
 
   showResult(getMessage('options_bitwardenBackupDeleting'), 'info');
   try {
@@ -220,7 +214,7 @@ async function downloadBackup(path) {
       if (!resp?.success) {
         const wrongPassword = resp?.message?.includes('Wrong password');
         if (wrongPassword && needsPassword && attempt === 0) {
-          password = await showPasswordDialog(
+          password = await askPassword(
             'options_bitwardenBackupDownloadPasswordPrompt',
             'options_bitwardenBackupDownloadBtn'
           );
@@ -249,7 +243,7 @@ async function pushBackup() {
   if (!selectedFile) return;
 
   let password = '';
-  if (reEncryptInput?.checked) {
+  if (reEncryptInput.checked) {
     password = await resolveBackupPassword(
       'options_bitwardenBackupEncryptPasswordPrompt',
       'options_bitwardenBackupPushBtn'
@@ -264,7 +258,7 @@ async function pushBackup() {
     const resp = await chrome.runtime.sendMessage({
       action: 'pushBitwardenBackup',
       content,
-      reEncrypt: !!reEncryptInput?.checked,
+      reEncrypt: !!reEncryptInput.checked,
       password,
       backupPath: await getBackupPath(),
     });
@@ -281,25 +275,14 @@ async function pushBackup() {
       showResult(msg, 'error');
       return;
     }
-    if (reEncryptInput?.checked && password) {
-      const profileId = await getActiveProfileId();
-      const storedPw = await getStoredBackupPassword(profileId);
-      if (storedPw !== password) {
-        await chrome.runtime.sendMessage({
-          action: 'setBitwardenBackupPassword',
-          password,
-          profileId,
-        });
-        if (passwordInput) {
-          passwordInput.value = '********';
-          passwordInput.dataset.hasPassword = 'true';
-        }
-      }
+    if (reEncryptInput.checked && password) {
+      const storedPw = await getStoredBackupPassword(await getActiveProfileId());
+      if (storedPw !== password) await storePassword(password);
     }
     showResult(getMessage('options_bitwardenBackupPushSuccess', [resp.path || '']), 'success');
     selectedFile = null;
-    if (fileInput) fileInput.value = '';
-    if (fileNameEl) fileNameEl.textContent = '';
+    fileInput.value = '';
+    fileNameEl.textContent = '';
     updatePushButtonState();
     await refreshBackupList();
   } catch (err) {
@@ -311,85 +294,52 @@ async function pushBackup() {
 
 async function saveBackupPath() {
   const path = await getBackupPath();
+  pathInput.value = path;
   await chrome.storage.sync.set({ [STORAGE_KEYS.BITWARDEN_BACKUP_PATH]: path });
+  showToast(getMessage('options_settingsSaved'));
 }
 
-/**
- * @param {{ loadSettings?: () => Promise<void> }} [ctx]
- */
-export function initBitwardenBackup(ctx = {}) {
-  if (!fileInput || !pushBtn) return;
+async function savePassword() {
+  const password = getPasswordFromField();
+  if (!password) {
+    showResult(getMessage('options_bitwardenBackupPasswordRequired'), 'error');
+    return;
+  }
+  try {
+    await storePassword(password);
+    showResult(getMessage('options_bitwardenBackupPasswordSaved'), 'success');
+  } catch (err) {
+    showResult(getMessage('options_error', [err.message]), 'error');
+  }
+}
 
-  reEncryptInput?.addEventListener('change', () => {
-    if (reEncryptGroup) {
-      reEncryptGroup.style.display = reEncryptInput.checked ? 'block' : 'none';
-    }
-  });
+function updateReEncryptVisibility() {
+  reEncryptGroup.style.display = reEncryptInput.checked ? '' : 'none';
+}
 
-  fileTrigger?.addEventListener('click', () => fileInput.click());
+/** Show path and stored password of the active profile. */
+export async function loadBitwardenBackup() {
+  const profileId = await getActiveProfileId();
+  await migrateLegacyBackupPassword(profileId);
+  const stored = await chrome.storage.sync.get({ [STORAGE_KEYS.BITWARDEN_BACKUP_PATH]: DEFAULT_BITWARDEN_BACKUP_PATH });
+  pathInput.value = stored[STORAGE_KEYS.BITWARDEN_BACKUP_PATH] || DEFAULT_BITWARDEN_BACKUP_PATH;
+  passwordInput.value = await getStoredBackupPassword(profileId) ? PASSWORD_MASK : '';
+  listEl.replaceChildren();
+  showResult('');
+  updateReEncryptVisibility();
+}
+
+export function initBitwardenBackup() {
+  reEncryptInput.addEventListener('change', updateReEncryptVisibility);
+  fileTrigger.addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', () => {
-    selectedFile = fileInput.files?.[0] || null;
-    if (fileNameEl) fileNameEl.textContent = selectedFile?.name || '';
+    selectedFile = fileInput.files[0] || null;
+    fileNameEl.textContent = selectedFile?.name || '';
     updatePushButtonState();
   });
-
-  pushBtn.addEventListener('click', () => pushBackup());
-  refreshBtn?.addEventListener('click', () => refreshBackupList());
-  pathInput?.addEventListener('change', () => saveBackupPath());
-  deleteConfirmBtn?.addEventListener('click', () => executeDeleteBackup());
-  deleteCancelBtn?.addEventListener('click', () => hideDeleteConfirm());
-
-  savePasswordBtn?.addEventListener('click', async () => {
-    const pw = passwordInput?.value?.trim();
-    if (!pw || passwordInput?.dataset.hasPassword === 'true') {
-      showResult(getMessage('options_bitwardenBackupPasswordRequired'), 'error');
-      return;
-    }
-    const profileId = await getActiveProfileId();
-    await chrome.runtime.sendMessage({
-      action: 'setBitwardenBackupPassword',
-      password: pw,
-      profileId,
-    });
-    passwordInput.value = '********';
-    passwordInput.dataset.hasPassword = 'true';
-    showResult(getMessage('options_bitwardenBackupPasswordSaved'), 'success');
-  });
-
-  const copyCliBtn = document.getElementById('bitwarden-backup-copy-cli-btn');
-  const cliBlock = document.getElementById('bitwarden-backup-cli-block');
-  copyCliBtn?.addEventListener('click', async () => {
-    if (!cliBlock || !copyCliBtn) return;
-    const text = cliBlock.textContent?.trim() ?? '';
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      const orig = copyCliBtn.textContent;
-      copyCliBtn.textContent = '✓';
-      setTimeout(() => {
-        copyCliBtn.textContent = orig;
-      }, 1200);
-    } catch (err) {
-      console.warn('[GitSyncMarks] Clipboard copy failed:', err);
-    }
-  });
-
-  (async () => {
-    const profileId = await getActiveProfileId();
-    await migrateLegacyBackupPassword(profileId);
-    const globals = await chrome.storage.sync.get({
-      [STORAGE_KEYS.BITWARDEN_BACKUP_PATH]: DEFAULT_BITWARDEN_BACKUP_PATH,
-    });
-    if (pathInput) {
-      pathInput.value = globals[STORAGE_KEYS.BITWARDEN_BACKUP_PATH] || DEFAULT_BITWARDEN_BACKUP_PATH;
-    }
-    const storedPw = await getStoredBackupPassword(profileId);
-    if (storedPw && passwordInput) {
-      passwordInput.value = '********';
-      passwordInput.dataset.hasPassword = 'true';
-    }
-    if (reEncryptGroup && reEncryptInput) {
-      reEncryptGroup.style.display = reEncryptInput.checked ? 'block' : 'none';
-    }
-  })();
+  pushBtn.addEventListener('click', pushBackup);
+  refreshBtn.addEventListener('click', refreshBackupList);
+  pathInput.addEventListener('change', saveBackupPath);
+  savePasswordBtn.addEventListener('click', savePassword);
+  initCopyButton('bitwarden-backup-copy-cli-btn', 'bitwarden-backup-cli-block');
 }
