@@ -11,6 +11,7 @@
     "build:chrome": "bash scripts/build.sh chrome",
     "build:firefox": "bash scripts/build.sh firefox",
     "generate-icons": "node scripts/generate-icons.js",
+    "generate-banners": "node scripts/generate-banners.js",
     "generate-screenshots": "node scripts/generate-screenshots.js",
     "screenshots": "npm run build:chrome && npm run generate-screenshots",
     "lint": "npx eslint .",

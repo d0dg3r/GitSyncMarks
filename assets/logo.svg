@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Squircle background diagonal dark gradient -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171e2b"/>
+      <stop offset="52%" stop-color="#0e131b"/>
+      <stop offset="100%" stop-color="#0a0e14"/>
+    </linearGradient>
+
+    <!-- Subtle ambient glows clipped inside the squircle -->
+    <radialGradient id="glow-blue" cx="32%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="70%" cy="74%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hairline specular border gradient -->
+    <linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Clip path for ambient glows -->
+    <clipPath id="squircle-clip">
+      <rect x="12" y="12" width="488" height="488" rx="110" ry="110"/>
+    </clipPath>
+
+    <!-- Vibrant bookmark ribbon gradient -->
+    <linearGradient id="ribbon-grad" gradientUnits="userSpaceOnUse" x1="148" y1="102" x2="364" y2="405">
+      <stop offset="0%" stop-color="#2f6bff"/>
+      <stop offset="45%" stop-color="#1696e8"/>
+      <stop offset="100%" stop-color="#10d084"/>
+    </linearGradient>
+
+    <!-- Negative-space 3-node Git branch graph cutout -->
+    <mask id="git-cutout">
+      <rect width="512" height="512" fill="white"/>
+      <!-- Vertical trunk -->
+      <path d="M 222 166 V 286" stroke="black" stroke-width="15" stroke-linecap="round"/>
+      <!-- Curved side branch -->
+      <path d="M 222 262 C 222 222, 298 232, 298 184" stroke="black" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <!-- Three outer node cutouts -->
+      <circle cx="222" cy="166" r="26" fill="black"/>
+      <circle cx="222" cy="286" r="26" fill="black"/>
+      <circle cx="298" cy="184" r="26" fill="black"/>
+      <!-- Inner white circles keep hollow ring centers showing the ribbon gradient -->
+      <circle cx="222" cy="166" r="11" fill="white"/>
+      <circle cx="222" cy="286" r="11" fill="white"/>
+      <circle cx="298" cy="184" r="11" fill="white"/>
+    </mask>
+  </defs>
+
+  <!-- Squircle tile -->
+  <rect x="12" y="12" width="488" height="488" rx="110" ry="110" fill="url(#bg-grad)"/>
+
+  <!-- Ambient glows inside squircle -->
+  <g clip-path="url(#squircle-clip)">
+    <rect x="12" y="12" width="488" height="488" fill="url(#glow-blue)"/>
+    <rect x="12" y="12" width="488" height="488" fill="url(#glow-emerald)"/>
+  </g>
+
+  <!-- Bookmark ribbon with negative-space Git branch graph -->
+  <path
+    d="M 172 102 H 340 Q 364 102 364 126 V 394 Q 364 410 349 401 L 265 350 Q 256 344 247 350 L 163 401 Q 148 410 148 394 V 126 Q 148 102 172 102 Z"
+    fill="url(#ribbon-grad)"
+    mask="url(#git-cutout)"
+  />
+
+  <!-- Hairline border -->
+  <rect x="12" y="12" width="488" height="488" rx="110" ry="110" fill="none" stroke="url(#border-grad)" stroke-width="3"/>
+</svg>
