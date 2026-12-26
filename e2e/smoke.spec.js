@@ -3,6 +3,7 @@
  * No GitHub config required.
  */
 
+const http = require('http');
 const { test } = require('./fixtures/extension.js');
 const { skipWizardIfVisible, openArea } = require('./helpers/options-page.js');
 
@@ -42,15 +43,18 @@ test.describe('Smoke', () => {
     await test.expect(page.locator('h1')).toContainText(/Bookmark Search/i);
     await test.expect(page.locator('#search-clear-btn')).toBeHidden();
     const marker = `marker${Date.now()}`;
-    await page.evaluate(async (m) => {
+    // A real local server: a tab opened by the extension can load before context.route() applies to it.
+    const server = http.createServer((req, res) => res.end('ok'));
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const site = `http://127.0.0.1:${server.address().port}`;
+    await page.evaluate(async ([m, base]) => {
       for (const n of ['one', 'two']) {
-        await chrome.bookmarks.create({ parentId: '1', title: `${m} ${n}`, url: `https://example.com/${m}-${n}` });
+        await chrome.bookmarks.create({ parentId: '1', title: `${m} ${n}`, url: `${base}/${m}-${n}` });
       }
-    }, marker);
-    await context.route('https://example.com/**', (route) => route.fulfill({ status: 200, body: 'ok' }));
+    }, [marker, site]);
     const opened = async (action) => {
       const [tab] = await Promise.all([context.waitForEvent('page'), action()]);
-      await tab.waitForURL(/example\.com/);
+      await tab.waitForURL(`${site}/**`);
       const url = tab.url();
       await tab.close();
       return url;
@@ -58,7 +62,7 @@ test.describe('Smoke', () => {
 
     // Enter right after typing opens the match without waiting for the list.
     await page.locator('#search-input').fill(`${marker} two`);
-    test.expect(await opened(() => page.keyboard.press('Enter'))).toBe(`https://example.com/${marker}-two`);
+    test.expect(await opened(() => page.keyboard.press('Enter'))).toBe(`${site}/${marker}-two`);
 
     await page.locator('#search-input').fill(marker);
     await test.expect(page.locator('.search-result-item')).toHaveCount(2);
@@ -79,6 +83,8 @@ test.describe('Smoke', () => {
     await page.keyboard.press('Escape');
     await page.locator('#search-close-btn').click();
     test.expect(await page.evaluate(() => window.__closed)).toBe(2);
+    server.closeAllConnections();
+    server.close();
   });
 
   test('Settings sync requires client name before actions', async ({ page, extensionId }) => {
