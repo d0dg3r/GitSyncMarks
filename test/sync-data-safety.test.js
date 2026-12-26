@@ -318,3 +318,36 @@ describe('history restore', () => {
     assert.deepEqual(remoteTitles(work), ['One']);
   });
 });
+
+describe('another root folder takes part in sync', () => {
+  const accountBar = { id: '50', title: 'Bookmarks bar', folderType: 'bookmarks-bar', syncing: true };
+
+  it('asks instead of deleting when an empty account bar replaces the local one', async () => {
+    await add('Base');
+    await syncOk();
+    browser.bookmarks.addRootFolder(accountBar);
+    await add('New', '50');
+    const result = await core.sync();
+    assert.equal(result.conflict, true);
+    assert.deepEqual(remoteTitles(work), ['Base']);
+  });
+
+  it('asks after an update from a version that synced both bars as one', async () => {
+    await add('Base');
+    await syncOk();
+    delete browser.local.syncRootIds;
+    browser.bookmarks.addRootFolder(accountBar);
+    await add('New', '50');
+    assert.equal((await core.sync()).conflict, true);
+    assert.deepEqual(remoteTitles(work), ['Base']);
+  });
+
+  it('keeps the base after an update when there is only one bar', async () => {
+    await add('Base');
+    await syncOk();
+    delete browser.local.syncRootIds;
+    await add('Local');
+    await syncOk();
+    assert.deepEqual(remoteTitles(work), ['Base', 'Local']);
+  });
+});

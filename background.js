@@ -56,7 +56,7 @@ import { previewTransfer, transferBookmarks } from './lib/profile-transfer.js';
 import { testMirrorConnection } from './lib/mirror-push.js';
 import { migrateTokenIfNeeded, encryptToken } from './lib/crypto.js';
 import { migrateToProfiles, getActiveProfileId, getActiveProfile, getProfiles, getSyncState, addPendingLocalDeletes } from './lib/profile-manager.js';
-import { collectBookmarkFilenames, generateFilename, SYNC_ROLES } from './lib/bookmark-serializer.js';
+import { collectBookmarkFilenames, generateFilename, isSeparatorNode, SYNC_ROLES } from './lib/bookmark-serializer.js';
 import { getRootRoleForBookmarkId } from './lib/bookmark-helpers.js';
 import { getLatestLocalBackupInfo } from './lib/local-backup.js';
 import { buildDiagnosticsText } from './lib/diagnostics.js';
@@ -314,6 +314,7 @@ chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
     if (SYNC_ROLES.includes(oldRole) && !SYNC_ROLES.includes(newRole)) {
       try {
         const [node] = await chrome.bookmarks.getSubTree(id);
+        if (isSeparatorNode(node)) return;
         const names = node?.url
           ? [generateFilename(node.title || '', node.url)]
           : collectBookmarkFilenames(node);
