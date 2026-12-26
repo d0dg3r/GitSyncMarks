@@ -113,8 +113,17 @@ async function clearBookmarks() {
   });
 }
 
+/** On a slow computer the tiles are visible before the page reacts to them, so click until the area opens. */
+async function openArea(area) {
+  await until(`the area ${area}`, async () => {
+    if (await visible(`#area-${area}`)) return true;
+    await on('POST', `/element/${await find(`.tile[data-area="${area}"]`)}/click`, {});
+    return visible(`#area-${area}`);
+  });
+}
+
 async function connect(repo) {
-  await click('.tile[data-area="conn"]');
+  await openArea('conn');
   await fill('#token', 'ghp_test');
   await fill('#owner', 'alice');
   await fill('#repo', repo);
@@ -239,7 +248,7 @@ test('a conflict is shown in the popup and solved per bookmark', async () => {
 
 test('switching profiles keeps the bookmarks apart', async () => {
   await open('options.html');
-  await click('.tile[data-area="prof"]');
+  await openArea('prof');
   await click('#profile-add-btn');
   await fill('#app-dialog-input', 'Work');
   await click('#app-dialog-confirm');
