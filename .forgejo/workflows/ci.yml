@@ -73,10 +73,10 @@ jobs:
       - name: Build Chrome extension
         run: npm run build:chrome
 
-      - name: Run smoke and options E2E tests
+      - name: Run E2E tests that need no Git account
         env:
           DISPLAY: ':99'
-        run: npx playwright test e2e/smoke.spec.js e2e/options-ui.spec.js
+        run: npx playwright test e2e/smoke.spec.js e2e/options-ui.spec.js e2e/linkwarden.spec.js e2e/flows.spec.js
 
       - name: Upload report on failure
         if: failure()

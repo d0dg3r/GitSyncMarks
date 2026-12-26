@@ -2324,7 +2324,7 @@
     "message": "No bookmarks found"
   },
   "search_statusResultCount": {
-    "message": "$1 result(s)",
+    "message": "Results: $1",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -2679,7 +2679,7 @@
     "message": "Not set up yet"
   },
   "popup_bookmarkCount": {
-    "message": "$1 bookmarks"
+    "message": "Bookmarks: $1"
   },
   "popup_syncFailedTitle": {
     "message": "Sync failed"

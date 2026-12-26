@@ -57,7 +57,7 @@ import { bitwardenBackupPasswordKey } from './lib/storage-keys.js';
 import { previewTransfer, transferBookmarks } from './lib/profile-transfer.js';
 import { testMirrorConnection } from './lib/mirror-push.js';
 import { migrateTokenIfNeeded, encryptToken } from './lib/crypto.js';
-import { migrateToProfiles, getActiveProfileId, getActiveProfile, getProfiles, getSyncState, addPendingLocalDeletes } from './lib/profile-manager.js';
+import { migrateToProfiles, getActiveProfileId, getActiveProfile, getProfiles, sortedProfileEntries, getSyncState, addPendingLocalDeletes } from './lib/profile-manager.js';
 import { collectBookmarkFilenames, generateFilename, isSeparatorNode, SYNC_ROLES } from './lib/bookmark-serializer.js';
 import { getRootRoleForBookmarkId } from './lib/bookmark-helpers.js';
 import { getLatestLocalBackupInfo } from './lib/local-backup.js';
@@ -501,7 +501,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === 'getStatus') {
     Promise.all([getSyncStatus(), getActiveProfile(), getProfiles(), getActiveProfileId(), getSettings(), getLatestLocalBackupInfo()])
       .then(([status, profile, profiles, activeProfileId, settings, localBackup]) => {
-        const profileList = Object.entries(profiles || {}).map(([id, p]) => ({ id, name: p.name || id }));
+        const profileList = sortedProfileEntries(profiles).map(([id, p]) => ({ id, name: p.name || id }));
         sendResponse({
           ...status,
           profileName: profile?.name || null,

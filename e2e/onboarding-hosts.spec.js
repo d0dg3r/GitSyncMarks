@@ -11,6 +11,7 @@
  */
 
 const { test } = require('./fixtures/extension.js');
+const { openArea } = require('./helpers/options-page.js');
 const { ephemeralRepoName } = require('./helpers/e2e-repo-names.js');
 const {
   getConfiguredHosts,
@@ -136,7 +137,7 @@ async function advanceWizardUntilFinish(page, { timeoutMs = 90000 } = {}) {
         throw new Error(`Wizard failed before finish: ${text || '(no status text)'}`);
       }
     }
-    const confirmYes = page.locator('#onboarding-confirm-yes-btn');
+    const confirmYes = page.locator('#app-dialog-confirm');
     if (await confirmYes.isVisible().catch(() => false)) {
       await confirmYes.click();
       continue;
@@ -158,7 +159,7 @@ async function advanceWizardUntilFinish(page, { timeoutMs = 90000 } = {}) {
 async function advanceWizardToRepoDecision(page, host) {
   const wizard = page.locator('#onboarding-wizard-screen');
   if (!(await wizard.isVisible())) {
-    await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+    await openArea(page, 'app');
     await page.locator('#onboarding-wizard-start-btn').click();
   }
   await test.expect(wizard).toBeVisible();
@@ -365,7 +366,7 @@ test.describe('Onboarding dual-host matrix', () => {
       await page.locator('#onboarding-wizard-skip-btn').click();
       await test.expect(wizard).toBeHidden({ timeout: 3000 });
     }
-    await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+    await openArea(page, 'conn');
     await page.locator('#token').fill(github.token);
     await page.locator('#owner').fill(github.owner);
     await page.locator('#repo').fill('');

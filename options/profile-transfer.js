@@ -4,7 +4,7 @@
 
 import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
-import { getProfiles, getActiveProfileId } from '../lib/profile-manager.js';
+import { getProfiles, sortedProfileEntries, getActiveProfileId } from '../lib/profile-manager.js';
 import { askConfirm, showToast } from '../lib/dialogs.js';
 
 const transferSourceSelect = document.getElementById('profile-transfer-source');
@@ -146,7 +146,7 @@ async function populateTransferSelects() {
   const chosen = [transferSourceSelect.value, transferTargetSelect.value];
   const fill = (select) => {
     clearElement(select);
-    for (const [id, p] of Object.entries(profiles)) {
+    for (const [id, p] of sortedProfileEntries(profiles)) {
       const opt = document.createElement('option');
       opt.value = id;
       opt.textContent = p.name || id;
@@ -155,7 +155,7 @@ async function populateTransferSelects() {
   };
   fill(transferSourceSelect);
   fill(transferTargetSelect);
-  const ids = Object.keys(profiles);
+  const ids = sortedProfileEntries(profiles).map(([id]) => id);
   transferSourceSelect.value = profiles[chosen[0]] ? chosen[0] : activeId;
   transferTargetSelect.value = profiles[chosen[1]] ? chosen[1] : ids.find((id) => id !== activeId) || ids[0] || '';
 }

@@ -7,6 +7,7 @@ import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
 import {
   getProfiles,
+  sortedProfileEntries,
   getActiveProfileId,
   saveProfile,
   addProfile,
@@ -95,7 +96,7 @@ function buildRow(id, profile, isActive) {
 
 export async function renderProfileList() {
   const [profiles, activeId] = await Promise.all([getProfiles(), getActiveProfileId()]);
-  const entries = Object.entries(profiles);
+  const entries = sortedProfileEntries(profiles);
   clearElement(list);
   list.append(...entries.map(([id, profile]) => buildRow(id, profile, id === activeId)));
   addBtn.disabled = entries.length >= MAX_PROFILES;

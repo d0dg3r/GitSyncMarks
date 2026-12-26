@@ -68,3 +68,31 @@ describe('applyConflictChoices for a rename conflict', () => {
     assert.equal(toApplyLocal['bm/alpha.json'], null);
   });
 });
+
+describe('rename against an edit in place', () => {
+  const base = { 'bm/same.json': bm('https://s.test/', 'Same') };
+  const renamed = { 'bm/alpha.json': bm('https://s.test/', 'Alpha') };
+  const edited = { 'bm/same.json': bm('https://s.test/', 'Edited') };
+  const renameDiff = { added: renamed, removed: ['bm/same.json'], modified: {} };
+  const editDiff = { added: {}, removed: [], modified: edited };
+
+  it('is one conflict, whichever side renamed', () => {
+    const [localRenamed] = extractRenameConflicts({
+      localDiff: renameDiff, remoteDiff: editDiff, baseFiles: base, localFiles: renamed, remoteFiles: edited, isBookmarkFile: isBookmark,
+    }).conflicts;
+    assert.deepEqual([localRenamed.localPath, localRenamed.remotePath], ['bm/alpha.json', 'bm/same.json']);
+    const [remoteRenamed] = extractRenameConflicts({
+      localDiff: editDiff, remoteDiff: renameDiff, baseFiles: base, localFiles: edited, remoteFiles: renamed, isBookmarkFile: isBookmark,
+    }).conflicts;
+    assert.deepEqual([remoteRenamed.localPath, remoteRenamed.remotePath], ['bm/same.json', 'bm/alpha.json']);
+  });
+
+  it('leaves exactly one version after choosing the repository', () => {
+    const { conflicts } = extractRenameConflicts({
+      localDiff: renameDiff, remoteDiff: editDiff, baseFiles: base, localFiles: renamed, remoteFiles: edited, isBookmarkFile: isBookmark,
+    });
+    const toApplyLocal = {};
+    assert.deepEqual(applyConflictChoices(conflicts, { 'bm/same.json': 'remote' }, {}, toApplyLocal), []);
+    assert.deepEqual(toApplyLocal, { 'bm/same.json': edited['bm/same.json'], 'bm/alpha.json': null });
+  });
+});
