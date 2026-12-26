@@ -53,21 +53,34 @@ async function waitForExtensionServiceWorker(context, timeoutMs = 60000) {
   }
 }
 
+/** Copy of the extension that may already access the given servers. */
+function copyWithServers(dir, servers) {
+  fs.cpSync(EXTENSION_PATH, dir, { recursive: true });
+  const file = path.join(dir, 'manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+  manifest.host_permissions.push(...servers.map((server) => `${new URL(server).origin}/*`));
+  fs.writeFileSync(file, JSON.stringify(manifest));
+  return dir;
+}
+
 /**
  * Custom test with extension-loaded context and extensionId.
  * Use in tests: test('...', async ({ page, extensionId }) => { ... })
  */
 const test = base.extend({
+  allowedServers: [[], { option: true }],
   context: [
-    async ({}, use) => {
+    async ({ allowedServers }, use) => {
       const userDataDir = path.join(
         require('os').tmpdir(),
         `gitsyncmarks-e2e-${Date.now()}`
       );
-      const args = [
-        `--disable-extensions-except=${EXTENSION_PATH}`,
-        `--load-extension=${EXTENSION_PATH}`,
-      ];
+      const extension = allowedServers.length > 0
+        ? copyWithServers(`${userDataDir}-extension`, allowedServers)
+        : EXTENSION_PATH;
+      const args = [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`];
+      // Self-hosted test servers often use a private CA the test browser does not know.
+      if (allowedServers.length > 0) args.push('--ignore-certificate-errors');
       if (process.env.CI) {
         // Xvfb + extension: avoid /dev/shm OOM and GPU flakiness that close the browser mid-click.
         args.push(

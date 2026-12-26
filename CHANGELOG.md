@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Mirrors**: optional generated files and settings arrive, "Test" really checks token and repository, and an empty source never empties a mirror.
 - **Linkwarden**: two addresses that differ only in the query are different links; screenshots are taken of the saved tab; the Linkwarden folder stays local when pushing it to Git is off.
 - **Linkwarden key**: changing another Linkwarden setting on a second device no longer erases it.
+- **A reached rate limit or a lost connection** is no longer reported as "Invalid token".
+- **Settings profiles** load only the settings files instead of every bookmark, which took long and used up the request limit in large repositories.
 - The number of links that open without asking is shown as saved.
 - Saving other settings no longer fails when the connection is incomplete.
 
