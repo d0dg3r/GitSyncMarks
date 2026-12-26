@@ -3,7 +3,7 @@
  * Handles commit history listing, diff preview, and bookmark restore.
  */
 
-import { getMessage } from '../lib/i18n.js';
+import { formatDateTime, getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
 import { askConfirm } from '../lib/dialogs.js';
 import { extractClientIdFromCommitMessage } from '../lib/sync-commit-message.js';
@@ -114,7 +114,7 @@ function renderHistoryList(commits) {
 
     const date = document.createElement('span');
     date.className = 'history-date';
-    date.textContent = c.date ? new Date(c.date).toLocaleString() : '—';
+    date.textContent = c.date ? formatDateTime(c.date) : '—';
 
     const sha = document.createElement('code');
     sha.className = 'history-sha';
@@ -175,7 +175,7 @@ function renderHistoryList(commits) {
 
 /** Restoring replaces the bookmarks in this browser, so it always asks first. */
 async function confirmRestore(commit, wrap) {
-  const when = commit.date ? new Date(commit.date).toLocaleString() : commit.sha.slice(0, 7);
+  const when = commit.date ? formatDateTime(commit.date) : commit.sha.slice(0, 7);
   const confirmed = await askConfirm(getMessage('options_historyRestoreConfirm', [when]), {
     confirmLabel: getMessage('options_historyRestoreBtn'),
     danger: true,

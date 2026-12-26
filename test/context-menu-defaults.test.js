@@ -4,6 +4,7 @@ import {
   DEFAULT_CONTEXT_MENU_ITEMS,
   ensureContextMenuItemDefaults,
   isContextMenuItemEnabled,
+  moveWithinCategory,
 } from '../lib/context-menu-defaults.js';
 
 test('ensureContextMenuItemDefaults appends missing ids in default order', () => {
@@ -31,4 +32,14 @@ test('isContextMenuItemEnabled', () => {
   assert.equal(isContextMenuItemEnabled(items, 'OPEN_ALL_FOLDER'), false);
   assert.equal(isContextMenuItemEnabled(items, 'SYNC_NOW'), true);
   assert.equal(isContextMenuItemEnabled(items, 'UNKNOWN_ID'), true);
+});
+
+test('moveWithinCategory swaps with the next entry of the same group only', () => {
+  const ids = (items) => items.map((i) => i.id);
+  const items = ['ADD_TOOLBAR', 'SYNC_NOW', 'ADD_OTHER', 'SEARCH'].map((id) => ({ id, enabled: true }));
+  assert.deepEqual(ids(moveWithinCategory(items, 'ADD_TOOLBAR', 1)), ['ADD_OTHER', 'SYNC_NOW', 'ADD_TOOLBAR', 'SEARCH']);
+  assert.deepEqual(moveWithinCategory(items, 'ADD_TOOLBAR', -1), items);
+  assert.deepEqual(moveWithinCategory(items, 'ADD_OTHER', 1), items);
+  assert.deepEqual(moveWithinCategory(items, 'UNKNOWN', 1), items);
+  assert.deepEqual(ids(items), ['ADD_TOOLBAR', 'SYNC_NOW', 'ADD_OTHER', 'SEARCH'], 'input unchanged');
 });

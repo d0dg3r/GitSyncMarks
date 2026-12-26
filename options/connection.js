@@ -32,6 +32,8 @@ const folderBrowser = $('folder-browser');
 /** What is stored for the profile the form shows. */
 let stored = { profileId: null, gitProvider: 'github', serverUrl: '', token: '', filePath: 'bookmarks' };
 let onSaved = () => {};
+/** Ends when the save before has ended; saves run one after the other. */
+let lastSave = Promise.resolve();
 
 export function getConnectionFields() {
   const gitProvider = normalizeGitProvider(providerSelect.value);
@@ -120,6 +122,15 @@ export async function requestConnectionPermission(fields = getConnectionFields()
   return (await requestProviderHostPermission(fields.gitProvider, serverUrl)).granted;
 }
 
+/** A token must never be sent to a server it was not created for. */
+function refuseForeignToken(fields) {
+  const serverChanged = serverOf(fields.gitProvider, fields.serverUrl) !== serverOf(stored.gitProvider, stored.serverUrl);
+  if (!serverChanged || !stored.token || (fields.token && fields.token !== stored.token)) return false;
+  tokenInput.value = '';
+  setHint(getMessage('options_enterTokenForServer'), 'info');
+  return true;
+}
+
 /**
  * Store the connection form.
  * @param {{ tokenChecked?: boolean, quiet?: boolean }} [options]
@@ -136,15 +147,24 @@ export async function saveConnection({ tokenChecked = false, quiet = false } = {
     setHint(getMessage('options_serverUrlRequired'));
     return false;
   }
-  // A token must never be sent to a server it was not created for.
-  const serverChanged = serverOf(fields.gitProvider, fields.serverUrl) !== serverOf(stored.gitProvider, stored.serverUrl);
-  if (serverChanged && stored.token && !tokenChecked && (!fields.token || fields.token === stored.token)) {
-    tokenInput.value = '';
-    setHint(getMessage('options_enterTokenForServer'), 'info');
-    return false;
-  }
+  if (!tokenChecked && refuseForeignToken(fields)) return false;
 
-  const granted = await requestConnectionPermission(fields);
+  const permission = requestConnectionPermission(fields);
+  const previousSave = lastSave;
+  let finished = () => {};
+  lastSave = new Promise((resolve) => { finished = () => resolve(undefined); });
+  try {
+    const granted = await permission;
+    await previousSave;
+    // The save before may have stored the token of the previous server in the meantime.
+    if (!tokenChecked && refuseForeignToken(fields)) return false;
+    return await storeConnection(fields, filePath, granted, quiet);
+  } finally {
+    finished();
+  }
+}
+
+async function storeConnection(fields, filePath, granted, quiet) {
   if (stored.profileId !== await getActiveProfileId()) {
     showToast(getMessage('options_formProfileChanged'), 'error');
     return false;
@@ -184,7 +204,7 @@ function onProviderChange() {
   const back = gitProvider === stored.gitProvider;
   serverUrlInput.value = back ? stored.serverUrl : getProviderCaps(gitProvider).defaultServerUrl || '';
   gheInput.checked = back && gitProvider === 'github' && !!stored.serverUrl;
-  if (stored.token) tokenInput.value = back ? stored.token : '';
+  tokenInput.value = back ? stored.token : '';
   updateConnectionUi();
   void saveConnection();
 }

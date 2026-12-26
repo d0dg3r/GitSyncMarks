@@ -39,11 +39,8 @@
 
       <div id="onboarding-wizard-token-help" class="onboarding-wizard-section" style="display: none;">
         <div id="onboarding-wizard-token-help-github">
-          <p data-i18n="options_onboardingWizardTokenHelpIntro">A Personal Access Token (PAT) lets GitSyncMarks access
-            your GitHub repository to sync bookmarks. You create it in your GitHub account settings.</p>
-          <p data-i18n-html="options_onboardingWizardTokenHelpScopes">The token needs the <code>repo</code> scope. This
-            gives read/write access to your repositories (including private ones) and lets the extension create a repo if
-            you choose auto-create. Treat the token like a password and keep it private.</p>
+          <p data-i18n="options_onboardingWizardTokenHelpIntro">A Personal Access Token (PAT) lets GitSyncMarks access your GitHub repository to sync bookmarks. You create it in your GitHub account settings.</p>
+          <p data-i18n-html="options_onboardingWizardTokenHelpScopes">The token needs the <code>repo</code> scope (classic) or <code>Contents: Read/Write</code> and <code>Metadata: Read</code> (fine-grained). This gives access to your repositories and lets the extension create a repo if you choose auto-create. Keep it private.</p>
           <ol class="onboarding-wizard-token-steps">
             <li data-i18n="options_onboardingWizardTokenStep1">Click the link below to open GitHub's token creation page.
             </li>
@@ -61,7 +58,7 @@
           <p data-i18n-html="options_gitlabTokenWizardHelpHtml">In GitLab, open <strong>Edit profile → Access tokens → Add new token</strong>. Select the <code>api</code> scope and copy the token. It is shown only once.</p>
         </div>
         <div id="onboarding-wizard-token-help-gitea" class="hidden">
-          <p data-i18n-html="options_giteaTokenWizardHelpHtml">In Gitea, open User Settings → Applications.</p>
+          <p data-i18n-html="options_giteaTokenWizardHelpHtml">In Gitea, open <strong>User Settings → Applications → Generate New Token</strong>. Enable repository read and write. Copy the token — it is shown only once. Gitea tokens do not use GitHub prefixes like <code>ghp_</code>.</p>
         </div>
       </div>
 
@@ -207,7 +204,7 @@
             <div class="row stack"><label for="filepath"><b data-i18n="options_filePath">Folder Path in Repository</b><small data-i18n="options_filePathHint">Folder where bookmark files are stored (for example: bookmarks). Do not use a .json filename.</small></label><span class="input-row"><input type="text" id="filepath" placeholder="bookmarks" value="bookmarks"><button type="button" id="btn-browse-folder" class="btn-icon" title="Browse" aria-label="Browse" data-i18n-title="options_browseFolder" data-i18n-aria-label="options_browseFolder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-7l-2-3H5a2 2 0 0 0-2 2z"/></svg></button></span></div>
             <div id="folder-browser" class="folder-browser hidden">
               <div class="folder-browser-header">
-                <button type="button" id="btn-folder-up" class="btn-icon" disabled aria-label="Up">↑</button>
+                <button type="button" id="btn-folder-up" class="btn-icon" disabled aria-label="Up one folder" data-i18n-aria-label="options_folderUp">↑</button>
                 <span id="folder-browser-path" class="folder-browser-path">/</span>
               </div>
               <ul id="folder-browser-list" class="folder-browser-list"></ul>
@@ -542,7 +539,7 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
             <div class="row"><label for="import-type-select"><b data-i18n="options_importLabel">Import</b></label><select id="import-type-select">
                 <option value="bookmarks" data-i18n="options_importTypeBookmarks">Bookmarks (JSON)</option>
                 <option value="settings" data-i18n="options_importTypeSettings">Settings (JSON / ENC)</option></select></div>
-            <p id="import-warning" class="notice" data-i18n="options_importBookmarksWarning">Replaces all bookmarks in the active profile. Cannot be undone.</p>
+            <p id="import-warning" class="notice" data-i18n="options_importBookmarksWarning">Replaces all bookmarks in this browser. The current state is kept as a local backup.</p>
             <div class="actions"><input type="file" id="import-file" accept=".json" hidden><button type="button" id="import-file-trigger" class="btn btn-secondary" data-i18n="options_chooseFile">Choose file</button><span id="import-filename" class="hint"></span></div>
             <div class="actions">
               <button type="button" id="import-btn" class="btn btn-primary" data-i18n="options_importBtn" disabled>Import</button>
@@ -597,12 +594,10 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
               <h3 data-i18n="help_gettingStartedTitle">Getting Started</h3>
             </summary>
             <div class="help-details-body">
-              <p data-i18n-html="help_gettingStartedIntro">Create a Git repository for your bookmarks on <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong>, or <strong>Gogs</strong>. In <strong>Git → Connection</strong>, choose your provider, enter a Personal Access Token, repository owner, repository name (default: <code>my-bookmarks</code>), branch (usually <code>main</code>), and folder path (default: <code>bookmarks</code>, not a <code>.json</code> filename). Self-hosted providers need a server URL; allow host access when prompted. Click <strong>Test Connection</strong> to verify.</code> scope. In the GitHub tab, enter token, repository
-              owner, name, branch (usually <code>main</code>), and the folder path (default: <code>bookmarks</code>).
-              Click <strong>Test Connection</strong> to verify.</p>
-            <p data-i18n-html="help_transferDesc">Use <strong>Transfer…</strong> on the Profile tab to copy bookmarks from one profile to another without switching first. Typical use: migrate from GitHub to Gitea. Choose <strong>Replace target</strong> for a clean migration; <strong>Merge into target</strong> keeps existing target files and can create duplicate folders. After a messy migration, use <strong>Clean remote orphans</strong> on the Sync sub-tab. Mirror destinations on the Git Connection tab push a copy to backup remotes after each sync.</p>
+              <p data-i18n-html="help_gettingStartedIntro">Create a Git repository for your bookmarks on <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong>, or <strong>Gogs</strong>. The setup wizard guides you through the rest. To do it by hand, open <strong>Connection</strong> and enter provider, access token, owner, repository name (default: <code>my-bookmarks</code>), branch (usually <code>main</code>), and folder (default: <code>bookmarks</code>, not a <code>.json</code> file). Self-hosted servers also need their address. <strong>Test Connection</strong> checks everything.</p>
+            <p data-i18n-html="help_transferDesc">Under <strong>Profiles</strong> you can copy bookmarks from one profile to another without switching, for example to move from GitHub to Gitea. <strong>Replace target</strong> makes an exact copy. <strong>Merge into target</strong> keeps what is already there and can create duplicate folders; <strong>Clean remote orphans</strong> removes leftovers. Mirrors under <strong>Connection</strong> send a copy to further servers after every sync.</p>
             <h3 data-i18n="help_cleanOrphansTitle">Clean remote orphans</h3>
-            <p data-i18n="help_cleanOrphansDesc">On the Sync sub-tab, preview and remove remote bookmark files that are not in your local bookmarks (active profile). Useful after duplicate folders from a merge transfer.</p>
+            <p data-i18n="help_cleanOrphansDesc">Under "Safety and history" you can preview and remove bookmark files in the repository that no longer exist in this browser. Useful after a merge transfer that left duplicate folders.</p>
             <p data-i18n="help_onboarding">If the folder is empty, you can create the base structure (toolbar, other). If bookmarks already exist in the repo, you can pull them into this browser.</p>
             <p data-i18n-html="help_wizardSyncChoice">In the setup wizard, <strong>Check connection</strong> only validates access — it does not sync. You then choose pull, merge/sync, push, create folder structure, or skip, with a confirmation before anything is written to the repository.</p>
             <h3 data-i18n="options_gitProvider">Git provider</h3>
@@ -629,11 +624,11 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
             <p data-i18n="help_profilesIntro">Each profile has its own bookmark set and Git repo config. Use profiles for work/personal or different devices.</p>
             <dl class="help-dl">
               <dt data-i18n="help_profilesAdd">Add, Rename, Delete</dt>
-              <dd data-i18n="help_profilesAddDesc">Select a profile in the dropdown, then Add (new profile), Rename, or Delete. Up to 10 profiles. Deleting removes the selected profile.</dd>
+              <dd data-i18n="help_profilesAddDesc">Under "Profiles" you add, rename, switch, and delete profiles. Up to 10 are possible. Deleting a profile does not touch its repository.</dd>
               <dt data-i18n="help_profilesSwitch">Profile switch</dt>
-              <dd data-i18n="help_profilesSwitchDesc">Select another profile to switch. Your current bookmarks are saved and pushed to the current profile's repo before switching. The target profile's bookmarks replace the local ones. Use Switch without confirmation to skip the confirm dialog.</dd>
+              <dd data-i18n="help_profilesSwitchDesc">Choose another profile at the top of this page or in the popup. Your current bookmarks are uploaded to the current profile's repository first; then the bookmarks of the other profile replace them. Without a connection the changes are kept on this device and uploaded later. "Switch without confirmation" skips the question.</dd>
             </dl>
-            <p class="help-note" data-i18n="help_profilesNote">Profiles work reliably. With multiple profiles, sync conflicts can occasionally occur — trying Push or Pull 2–3 times usually resolves them. This feature is still evolving. If you encounter reproducible bugs, please open an issue on GitHub.</p>
+            <p class="help-note" data-i18n="help_profilesNote">Each browser remembers its own active profile, so switching on one device does not affect the others.</p>
           </div>
         </details>
         <details class="help-details">
@@ -641,12 +636,12 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
             <h3 data-i18n="help_historyTitle">Sync History &amp; Undo</h3>
           </summary>
           <div class="help-details-body">
-            <p data-i18n="help_historyIntro">Every sync creates a Git commit. You can browse recent commits in the History sub-tab (under Files) and restore bookmarks from any previous version.</p>
+            <p data-i18n="help_historyIntro">Every sync creates a Git commit. Under "Safety and history" you see the latest commits and can restore your bookmarks from any of them.</p>
             <dl class="help-dl">
               <dt data-i18n="help_historyLoadLabel">Load history</dt>
-              <dd data-i18n="help_historyLoadDesc">Fetches the last 20 commits that touched your bookmark path. The table header labels the columns (date, short commit hash, client id parsed from the commit message). Hover the client cell to see the full message. Each row has a preview icon (magnifying glass) to load a diff and a restore icon to replace local bookmarks with that commit.</dd>
+              <dd data-i18n="help_historyLoadDesc">The last 20 commits that changed your bookmarks, with date, commit, and device. The magnifying glass shows what a restore would change, the arrow restores that version.</dd>
               <dt data-i18n="help_historyRestoreLabel">Restore</dt>
-              <dd data-i18n="help_historyRestoreDesc">Replaces all local bookmarks with the state from that commit. In the list, click the restore icon, then click again while it shows a short confirm label (or the full “Click again to confirm” text in the diff panel). This does not rewrite the remote branch — your current remote data remains untouched. The next sync will push local state back.</dd>
+              <dd data-i18n="help_historyRestoreDesc">Replaces the bookmarks in this browser with the chosen version, after a confirmation. The current state is kept as a local backup. The repository stays as it is until the next sync uploads the restored state.</dd>
               <dt data-i18n="help_historyUndoLabel">Undo last sync</dt>
               <dd data-i18n="help_historyUndoDesc">One-click rollback to the commit before the most recent sync applied remote changes. Available after any pull or merge that modified local bookmarks.</dd>
             </dl>
@@ -657,7 +652,7 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
             <h3 data-i18n="help_githubReposTitle">GitHub Repos Folder</h3>
           </summary>
           <div class="help-details-body">
-            <p data-i18n-html="help_githubReposDesc">Optional: Create a folder with bookmarks to all your GitHub repositories (public and private). Choose the position (toolbar, other). The folder is synced like normal bookmarks; use <strong>Update GitHub Repos</strong> to refresh the list.</strong> to refresh the list.</p>
+            <p data-i18n-html="help_githubReposDesc">Optional: Create a folder with bookmarks to all your GitHub repositories (public and private). Choose the position (toolbar, other). The folder is synced like normal bookmarks; use <strong>Update GitHub Repos</strong> to refresh the list.</p>
         </div>
       </details>
       <details class="help-details">
@@ -667,13 +662,13 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
         <div class="help-details-body">
           <dl class="help-dl">
             <dt data-i18n="help_popupProfile">Profile selector</dt>
-            <dd data-i18n="help_popupProfileDesc">Switch profiles directly from the popup header.</dd>
+            <dd data-i18n="help_popupProfileDesc">Switch profiles at the top of the popup. It appears as soon as there is more than one profile.</dd>
             <dt data-i18n="help_popupSyncNow">Sync Now</dt>
             <dd data-i18n="help_popupSyncNowDesc">Full three-way merge sync: local and remote changes are merged automatically when possible.</dd>
-            <dt data-i18n="help_popupPush">Push ↑</dt>
-            <dd data-i18n="help_popupPushDesc">Upload local bookmarks to the remote repository (overwrites remote changes).</dd>
-            <dt data-i18n="help_popupPull">Pull ↓</dt>
-            <dd data-i18n="help_popupPullDesc">Download from the remote repository (overwrites local changes).</dd>
+            <dt data-i18n="help_popupPush">Upload only</dt>
+            <dd data-i18n="help_popupPushDesc">Replaces the bookmarks in the repository with the ones in this browser. Asks first and shows what would change.</dd>
+            <dt data-i18n="help_popupPull">Download only</dt>
+            <dd data-i18n="help_popupPullDesc">Replaces the bookmarks in this browser with the ones in the repository. Asks first and keeps a local backup.</dd>
           </dl>
         </div>
       </details>
@@ -690,9 +685,9 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
             <dt data-i18n="help_syncStartup">Sync on startup / focus</dt>
             <dd data-i18n="help_syncStartupDesc">Optional: sync when the browser starts or when you return to the browser window (with cooldown).</dd>
             <dt data-i18n="help_deleteGuardTitle">Bulk-deletion guard</dt>
-            <dd data-i18n="help_deleteGuardDesc">When enabled, bidirectional sync blocks both pushes and pulls that would delete a large share of bookmark files (default 15%, minimum 10 files). Use the popup conflict buttons to force Local → Remote or Remote → Local. Explicit Push and Pull are not blocked.</dd>
+            <dd data-i18n="help_deleteGuardDesc">Stops a sync that would delete a large share of your bookmarks on either side (default: 15 %, at least 10 files). You then decide on the start page or in the popup which side is right.</dd>
             <dt data-i18n="help_debugLogTitle">Debug Log</dt>
-            <dd data-i18n="help_debugLogDesc">Enable in the Sync tab to record detailed sync diagnostics — diffs, merge decisions, and commit hashes. Export the log to share for troubleshooting.</dd>
+            <dd data-i18n="help_debugLogDesc">Under "Appearance and app". Records details of every sync: differences, merge decisions, and commits. Export the log when you report a problem.</dd>
           </dl>
         </div>
       </details>
@@ -703,7 +698,7 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
         <div class="help-details-body">
           <dl class="help-dl">
             <dt data-i18n="help_contextMenuToolsTitle">Context menu tools</dt>
-            <dd data-i18n="help_contextMenuToolsDesc">In Files -&gt; Settings, you can pin up to 3 quick target folders for one-click Add actions and configure the Open All confirmation threshold. The context menu also includes Search Bookmarks, which opens a dedicated search popup.</dd>
+            <dd data-i18n="help_contextMenuToolsDesc">Under "Menu and shortcuts" you choose which entries the right-click menu shows and in which order, pin up to three folders for one-click adding, and set from how many tabs "Open all" asks first.</dd>
           </dl>
         </div>
       </details>
@@ -727,17 +722,17 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
         <div class="help-details-body">
           <dl class="help-dl">
             <dt data-i18n="help_gitAddTitle">Add bookmarks via Git</dt>
-            <dd data-i18n="help_gitAddDesc">In Files -&gt; Git Add you can add bookmarks straight to the repository — commit a JSON file with git on any host, or use the GitHub Action template. The section's _order.json (created by extension setup or the Action) lists which files belong to it; run Sync afterwards and the new bookmarks appear in your browser.</dd>
+            <dd data-i18n="help_gitAddDesc">You can add bookmarks straight in the repository: commit a JSON file with git, or use the GitHub Action template. "Files in the repo" shows how. The folder's _order.json lists which files belong to it. After the next sync the bookmarks appear in your browser.</dd>
             <dt data-i18n="help_generatedFilesTitle">Generated files</dt>
-            <dd data-i18n="help_generatedFilesDesc">README.md, bookmarks.html, feed.xml, and dashy-conf.yml can be created during sync. Choose Off, Manual, or Auto per file in the Files tab.</dd>
+            <dd data-i18n="help_generatedFilesDesc">README.md, bookmarks.html, feed.xml, and dashy-conf.yml can be created during sync. Under "Files in the repo" you choose Off, Manual, or Auto for each file.</dd>
             <dt data-i18n="help_settingsSyncTitle">Settings File</dt>
             <dd data-i18n="help_settingsSyncDesc">When enabled, extension settings (profiles, tokens, preferences) are encrypted and stored in the repo as profiles/<alias>/settings.enc. Enter a client name first; Import, Sync, and Create buttons are disabled until set. After a successful Import, Sync, or Create, the password is saved automatically. Password must be the same on all devices sharing the repo.</dd>
               <dt data-i18n="help_backupBookmarks">Export / Import Bookmarks</dt>
-              <dd data-i18n="help_backupBookmarksDesc2">Export bookmarks (JSON), Dashy config (YAML), or settings (plain JSON / encrypted .enc). Import bookmarks or settings — encrypted files are decrypted with your password. Bookmark import replaces all local bookmarks; settings import replaces all profiles and reloads the page.</dd>
+              <dd data-i18n="help_backupBookmarksDesc2">Under "Devices and backup". Export bookmarks (JSON), a Dashy config (YAML), or settings (plain or password-protected). Importing bookmarks replaces the ones in this browser and keeps a local backup. Importing settings replaces all profiles.</dd>
               <dt data-i18n="help_bitwardenBackupTitle">Bitwarden backup to Git</dt>
-              <dd data-i18n="help_bitwardenBackupDesc">Export your vault from Bitwarden or Vaultwarden as password-protected encrypted JSON, then upload it in Files → Bitwarden Backup or commit it under backups/bitwarden/ in your repo. List remote backups and download or delete them from the table. Optional additional Git encryption wraps the file with a local password (gitsyncmarks-enc:v1). GitSyncMarks does not connect to Bitwarden or decrypt vault contents.</dd>
+              <dd data-i18n="help_bitwardenBackupDesc">Export your vault from Bitwarden or Vaultwarden as password-protected JSON and upload it under "Integrations", or commit it to backups/bitwarden/ yourself. Uploaded backups can be downloaded and deleted there. An additional password can encrypt the file once more. GitSyncMarks never connects to Bitwarden and never decrypts your vault.</dd>
               <dt data-i18n="help_bitwardenBackupCliTitle">CLI example</dt>
-              <dd data-i18n="help_bitwardenBackupCliDesc">bw login &amp;&amp; bw export --format encrypted_json --password '…' --output vault.enc.json — then git add backups/bitwarden/ and commit. See the Bitwarden backup sub-tab for a copy-ready snippet.</dd>
+              <dd data-i18n="help_bitwardenBackupCliDesc">bw login &amp;&amp; bw export --format encrypted_json --password '…' --output vault.enc.json — then git add backups/bitwarden/ and commit. "Integrations" has a snippet to copy.</dd>
             </dl>
           </div>
         </details>
@@ -754,10 +749,8 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
             <h3 data-i18n="help_conflictTitle">Conflicts</h3>
           </summary>
           <div class="help-details-body">
-            <p data-i18n-html="help_conflictDesc">When the same bookmark changed on both sides, the popup lists it. For each one choose <strong>Keep this browser's version</strong> or <strong>Keep repository version</strong>; the next sync applies your choice. <strong>Push</strong> and <strong>Pull</strong> still overwrite everything on the other side. There is no automatic merge.</strong> or <strong>Keep repository version</strong>; the
-            next sync applies your choice. <strong>Push</strong> and <strong>Pull</strong> still overwrite everything on
-            the other side. There is no automatic merge.</p>
-          <p data-i18n="help_previewDesc">Before Push or Pull, the confirmation shows how many bookmarks would be added and removed.</p>
+            <p data-i18n-html="help_conflictDesc">When the same bookmark changed on both sides, the popup and the start page list it. For each one choose <strong>Keep this browser's version</strong> or <strong>Keep repository version</strong>; the choice is applied at once. Everything that does not collide is merged automatically.</p>
+          <p data-i18n="help_previewDesc">"Upload only" and "Download only" overwrite the other side completely. The question before shows how many bookmarks would be added and removed.</p>
         </div>
       </details>
       <details class="help-details">
@@ -765,23 +758,21 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
           <h3 data-i18n="help_localBackupTitle">Local backup</h3>
         </summary>
         <div class="help-details-body">
-          <p data-i18n-html="help_localBackupDesc">Before a pull or merge replaces your bookmarks, the previous state is kept on this browser (the last three). <strong>Restore local backup</strong> in the popup brings back the newest one. The current state is saved first, so the restore can be undone too. Backups stay on this device only.</strong> in the popup brings back the
-          newest one. The current state is saved first, so the restore can be undone too. Backups stay on this device
-          only.</p>
+          <p data-i18n-html="help_localBackupDesc">Before a sync, download, profile switch, import, or restore replaces your bookmarks, the previous state is kept in this browser (the last three per profile). <strong>Restore local backup</strong> in the popup or under "Safety and history" brings back the newest one. That can be undone too. Backups stay on this device.</p>
       </div>
     </details>
     <details class="help-details">
       <summary>
-        <h3 data-i18n="help_themeAutoSaveTitle">Theme &amp; Auto-save</h3>
+        <h3 data-i18n="help_themeAutoSaveTitle">Appearance and saving</h3>
       </summary>
       <div class="help-details-body">
         <dl class="help-dl">
           <dt data-i18n="help_headerLangTitle">Language</dt>
-          <dd data-i18n="help_headerLangDesc">The menu shows short codes (e.g. EN, DE). Hover an option to see the full language name. “Auto” follows the browser UI language when supported.</dd>
+          <dd data-i18n="help_headerLangDesc">"Auto" follows the language of the browser.</dd>
           <dt data-i18n="help_themeCycleTitle">Theme</dt>
-          <dd data-i18n="help_themeCycleDesc">Use the three icons in the header: Auto (follows system light/dark), Dark, or Light. The active choice is highlighted like the density buttons. The toolbar popup still follows the same saved theme from storage.</dd>
+          <dd data-i18n="help_themeCycleDesc">Auto follows the light or dark setting of your system. The choice applies to all GitSyncMarks windows.</dd>
           <dt data-i18n="help_densityTitle">UI Density</dt>
-          <dd data-i18n="help_densityDesc">Use the S / M / L buttons in the header to switch between Compact, Medium, and Large density. The setting applies to all extension surfaces (options, popup, search, Linkwarden save) and syncs across devices.</dd>
+          <dd data-i18n="help_densityDesc">Compact, Medium, or Large. The choice applies to all GitSyncMarks windows and to all your devices.</dd>
           <dt data-i18n="help_autoSaveTitle">Auto-save</dt>
           <dd data-i18n="help_autoSaveDesc">All settings save automatically when you change them — there are no Save buttons. Changes take effect immediately.</dd>
         </dl>
@@ -810,12 +801,9 @@ git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup
       <div class="about-mobile-block">
         <h3 data-i18n="options_mobileAppTitle">Mobile App</h3>
         <div class="about-mobile-alert">
-          <p data-i18n-html="options_mobileAppAlert"><strong>Note for Android users:</strong> Firefox for Android does not
-            support direct bookmark syncing via extensions. You must use the companion app to view your synced
-            bookmarks.</p>
+          <p data-i18n-html="options_mobileAppAlert"><strong>Note for Android users:</strong> Firefox for Android does not support direct bookmark syncing via extensions. You must use the companion app.</p>
         </div>
-        <p class="about-mobile-desc" data-i18n="options_mobileAppDesc">View your bookmarks on the go. GitSyncMarks-App
-          (iOS + Android) syncs from your GitHub repo — read-only companion.</p>
+        <p class="about-mobile-desc" data-i18n="options_mobileAppDesc">View your bookmarks on the go. GitSyncMarks-App (iOS + Android) syncs from your GitHub repo — read-only companion.</p>
         <ul class="about-mobile-links">
           <li><a href="https://github.com/d0dg3r/GitSyncMarks-App" target="_blank" rel="noopener" data-i18n="options_mobileAppLink">GitSyncMarks-App on GitHub</a></li>
         </ul>

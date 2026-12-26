@@ -175,7 +175,7 @@ A conflict is one bookmark changed differently on both sides. There are two kind
 On a conflict:
 
 1. The sync state stores `hasConflict: true` and `conflicts: [{ path, local: {title, url}, remote: {title, url} }]` (null = deleted).
-2. The popup lists each conflict with **Keep this browser's version** / **Keep repository version**. A click stores the choice in `conflictChoices[path]` (`resolveConflictFile`) and runs a sync.
+2. The popup and the start page list each conflict with **Keep this browser's version** / **Keep repository version**. A click stores the choice in `conflictChoices[path]` (`resolveConflictFile`) and runs a sync.
 3. The next sync applies the choices (`lib/conflict-choices.js`, `applyConflictChoices`): "local" pushes the local version, "remote" applies the remote version locally. For a rename conflict, the other side's renamed copy is removed. Conflicts without a choice stay open.
 4. A sync without open conflicts clears `hasConflict`, `conflicts` and `conflictChoices`.
 5. **Local → Remote** (force push) and **Remote → Local** (force pull) still resolve everything at once.
@@ -235,7 +235,7 @@ Uses **role-based mapping** for cross-browser compatibility:
    f. The caller clears the marker after `saveSyncStateFromMaps`. If the worker dies mid-apply, the next `sync()` / SW init runs `recoverPartialApplyIfNeeded()` → `pull({ fromSync: true })`
 4. Result: the local tree equals the remote. Unchanged bookmarks keep their IDs and `dateAdded`, so quick folders and other extensions keep working and the browser's own sync sees few changes. `replaceLocalBookmarks` returns `{ created, removed, updated, moved, failed[] }`; the debug log records the counts. Moving a bookmark into another folder is still a remove plus a create.
 
-Before every apply that replaces local content (pull, sync path 8 and the path-9 merge), the local file map is saved as a **local backup** (`lib/local-backup.js`, last three snapshots). The popup's **Restore local backup** applies the newest one and saves the current state first, so a restore can be undone.
+Before every apply that replaces local content (pull, sync path 8 and the path-9 merge), the local file map is saved as a **local backup** (`lib/local-backup.js`, last three snapshots). Backups belong to a profile and are also made before a profile switch, an import and a restore from the history. **Restore local backup** (popup, or Settings → Safety and history) applies the newest one and saves the current state first, so a restore can be undone.
 
 ## Stable-Snapshot Guard (Path 8)
 
@@ -257,14 +257,14 @@ Before Push or Pull, the popup calls `previewSync()`: it fetches the remote (reu
 
 ## Bulk-Deletion Guard
 
-Bidirectional. When sync would delete a large share of bookmark payload files — either **pushing** local deletes or **applying** a shrunken/empty remote — the engine blocks instead of wiping the other side (default **≥15%** and **≥10 files**, per profile in Settings → Sync). An empty remote with a non-empty base is always blocked on pull-side paths.
+Bidirectional. When sync would delete a large share of bookmark payload files — either **pushing** local deletes or **applying** a shrunken/empty remote — the engine blocks instead of wiping the other side (default **≥15%** and **≥10 files**, per profile in Settings → Safety and history). An empty remote with a non-empty base is always blocked on pull-side paths.
 
 | Direction | `conflictReason` | Paths |
 |---|---|---|
 | Local → remote | `bulkDelete` | 7, 8 (stale-base push), 9 (merge + orphan sweep); local-shrink check before path 9 |
 | Remote → local | `remoteBulkDelete` | 8 (apply), 9 |
 
-The popup shows the matching warning and **Local → Remote** / **Remote → Local**. Explicit **Push** and **Pull** are not guarded. Implementation: `lib/deletion-guard.js` plus `blockIfRemoteBulkDeletion()` in `lib/sync-core.js`.
+The popup and the start page show the matching warning and **Local → Remote** / **Remote → Local**. Explicit **Push** and **Pull** are not guarded. Implementation: `lib/deletion-guard.js` plus `blockIfRemoteBulkDeletion()` in `lib/sync-core.js`.
 
 Checks run on sync path 7 (local-only), path 8 (stale-base push), and path 9 (three-way merge, including the remote orphan sweep). In path 9 the check runs **before** the local tree is changed. Before path 9 merge, a local-shrink check compares the browser tree to `lastSyncFiles` (same threshold). A deletion whose URL is written at a new path in the same change set is a move (e.g. a renamed folder) and does not count (`listRealPayloadDeletions`). Implementation: `lib/deletion-guard.js`.
 
@@ -328,21 +328,25 @@ Before any operation that applies remote changes locally (`pull()`, sync path 8,
 
 **Leaving the current profile:**
 
-1. Snapshot browser bookmarks to a file map.
-2. `buildSwitchPushChanges()` compares against `lastSyncFiles` via `computeDiff()` / `filterForDiff()`.
-3. If no bookmark changes → skip commit; refresh `lastSyncFiles` via `mergeLocalIntoSyncFiles()` (updates content and SHAs; **keeps paths removed locally** so the next sync still sees them as `localDiff.removed`).
-4. If changes → `commitBookmarkChanges()` with only added/modified/removed paths, then `saveSyncState()` (no full-tree commit, no post-commit refetch).
+1. The browser's bookmarks are compared with the stored base. Without differences nothing is uploaded.
+2. With differences a normal `sync()` runs, including merge, conflicts and the bulk-deletion guard.
+3. If that sync does not succeed (offline, conflict, blocked deletion), the bookmarks are **parked**: `parkedBookmarks` in the profile's sync state keeps the files together with the base and commit they were edited against. The switch goes on and returns a `warning`.
+4. A local backup of the profile is saved in any case.
 
 **Loading the target profile:**
 
-1. If `lastSyncFiles` cache exists and `lastCommitSha` is set → `getLatestCommitSha()` (cheap HEAD check).
-2. HEAD equals cached SHA → use cache (no download).
-3. HEAD differs → `fetchRemoteFileMap()` with `lastSyncFiles` as base (delta blob fetch for changed files only).
-4. HEAD check fails (offline) → fall back to cache.
-5. Cache without `lastCommitSha` (legacy) → use cache; no blocking pull.
-6. No cache → full `fetchRemoteFileMap()` as before.
+1. Parked bookmarks exist → they are restored with their own base; the next sync merges them like any other local edit.
+2. Otherwise a cached base with `lastCommitSha` → `getLatestCommitSha()` (cheap HEAD check). Same SHA → cache, no download. Different → `fetchRemoteFileMap()` with delta blob fetch.
+3. HEAD check fails (offline) → cache. No cache → full `fetchRemoteFileMap()`.
+4. Nothing can be loaded: with 401, 403 or 404 the switch still happens with empty folders, so the connection can be corrected; the first sync then pulls. Any other error cancels the switch before anything changes.
 
-Local bookmarks are still replaced via `replaceLocalBookmarks()` (full remove/create per role folder).
+The recovery marker (`applyInProgress` with the target files) is written before the active profile changes, so an interrupted switch is completed on the next start. Bookmarks are reconciled with `replaceLocalBookmarks()`.
+
+## Merge Base per Target
+
+`lib/sync-base.js`: the base records what the **remote** held when both sides last agreed, plus marks for files the browser cannot represent (`unapplied`) or holds in an equivalent form (`localContent`). Without the marks such files would look like local deletions. The base also stores the target it belongs to (provider, server, repository, branch, folder); for another target it is ignored and the sync starts like a first sync.
+
+`lib/root-folder-guard.js`: when other root folders take part in sync than last time (Chrome keeps separate account and device bars), all bases are dropped, so the next sync asks which side to keep instead of deleting.
 
 ## Profile Transfer (Cross-Profile Copy)
 
@@ -350,7 +354,7 @@ Local bookmarks are still replaced via `replaceLocalBookmarks()` (full remove/cr
 
 ## Remote Orphan Cleanup
 
-`previewRemoteOrphans()` / `cleanRemoteOrphans()` in `lib/sync-core.js` compare the canonical local file map (browser tree for the active profile, else `lastSyncFiles`) to the remote repository. Paths on the remote under the profile's `filePath` that are absent locally (excluding generated/settings files) are orphans. `cleanRemoteOrphans()` runs `pushForProfile()` with `replaceRemote: true` and a dedicated commit message, deleting orphan files without changing local bookmarks. Options UI: Sync sub-tab.
+`previewRemoteOrphans()` / `cleanRemoteOrphans()` in `lib/sync-core.js` compare the canonical local file map (browser tree for the active profile, else `lastSyncFiles`) to the remote repository. Paths on the remote under the profile's `filePath` that are absent locally (excluding generated/settings files) are orphans. `cleanRemoteOrphans()` runs `pushForProfile()` with `replaceRemote: true` and a dedicated commit message, deleting orphan files without changing local bookmarks. Options UI: Safety and history.
 
 ## Push Mirror Destinations
 

@@ -1,12 +1,1153 @@
 {
+  "extName": {
+    "message": "GitSyncMarks"
+  },
+  "extDescription": {
+    "message": "书签同步到您的 Git 仓库。Linkwarden、智能搜索、配套应用。直接、安全、私密。"
+  },
+  "extDescriptionFirefox": {
+    "message": "书签同步到您的 Git 仓库。Linkwarden、Smart Search、Bitwarden 备份、引导式向导。双向、安全、私密。"
+  },
+  "commands_quickSync": {
+    "message": "快速同步书签"
+  },
+  "commands_openOptions": {
+    "message": "打开扩展设置"
+  },
+  "whatsnew_title": {
+    "message": "GitSyncMarks $1 的新功能"
+  },
+  "whatsnew_close": {
+    "message": "关闭"
+  },
+  "popup_configureFirst": {
+    "message": "请先配置扩展。"
+  },
+  "popup_openSettings": {
+    "message": "打开设置"
+  },
+  "popup_ready": {
+    "message": "就绪"
+  },
+  "popup_conflictDetected": {
+    "message": "检测到冲突"
+  },
+  "popup_conflictDescription": {
+    "message": "本地和远程书签均已修改。请选择解决方式："
+  },
+  "popup_bulkDeleteWarning": {
+    "message": "同步将删除远程仓库中 $2 个书签文件里的 $1 个。您的本地书签可能不完整。请选择处理方式："
+  },
+  "popup_remoteBulkDeleteWarning": {
+    "message": "同步将应用一个缺少 $2 个书签文件中 $1 个的远程目录树。远程内容可能不完整。请选择处理方式："
+  },
+  "popup_localToRemote": {
+    "message": "本地 → 远程"
+  },
+  "popup_remoteToLocal": {
+    "message": "远程 → 本地"
+  },
+  "popup_syncNow": {
+    "message": "立即同步"
+  },
+  "popup_autoSyncActive": {
+    "message": "自动同步已启用"
+  },
+  "popup_autoSyncDisabled": {
+    "message": "自动同步已禁用"
+  },
+  "popup_settings": {
+    "message": "设置"
+  },
+  "popup_notSyncedYet": {
+    "message": "尚未同步"
+  },
+  "popup_lastSync": {
+    "message": "上次同步：$1"
+  },
+  "popup_justNow": {
+    "message": "刚刚"
+  },
+  "popup_minAgo": {
+    "message": "$1 分钟前"
+  },
+  "popup_hoursAgo": {
+    "message": "$1 小时前"
+  },
+  "popup_syncing": {
+    "message": "同步中..."
+  },
+  "sync_progressFiles": {
+    "message": "$1 / $2 个文件"
+  },
+  "sync_progressFetching": {
+    "message": "正在获取远程…"
+  },
+  "sync_progressApplying": {
+    "message": "正在应用书签…"
+  },
+  "sync_progressApplyingBookmarks": {
+    "message": "$1 / $2 个书签"
+  },
+  "sync_progressGenerating": {
+    "message": "正在生成文件…"
+  },
+  "popup_profileSwitching": {
+    "message": "切换配置文件中..."
+  },
+  "popup_error": {
+    "message": "错误：$1"
+  },
+  "popup_nextSyncIn": {
+    "message": "下次同步：$1"
+  },
+  "popup_lastCommit": {
+    "message": "上次提交："
+  },
+  "options_subtitle": {
+    "message": "设置"
+  },
+  "options_profile": {
+    "message": "配置文件"
+  },
+  "options_profileAdd": {
+    "message": "+ 添加"
+  },
+  "options_profileAddNameLabel": {
+    "message": "配置文件名称"
+  },
+  "options_profileAddConfirmBtn": {
+    "message": "添加"
+  },
+  "options_profileRenameLabel": {
+    "message": "新名称"
+  },
+  "options_profileRename": {
+    "message": "重命名"
+  },
+  "options_profileRenamePrompt": {
+    "message": "\"$1\"的新名称："
+  },
+  "options_profileDelete": {
+    "message": "删除"
+  },
+  "options_profileSwitchConfirm": {
+    "message": "切换到\"$1\"？您的书签将被替换为该配置文件的书签。"
+  },
+  "options_profileDeleteConfirm": {
+    "message": "删除配置文件\"$1\"？此操作无法撤销。"
+  },
+  "options_profileSwitchWithoutConfirm": {
+    "message": "无需确认直接切换"
+  },
+  "options_profileSwitchConfirmBtn": {
+    "message": "切换"
+  },
+  "options_profilesLimit": {
+    "message": "$1/$2 个配置文件"
+  },
+  "options_gitProvider": {
+    "message": "Git 提供商"
+  },
+  "options_gitProvider_github": {
+    "message": "GitHub"
+  },
+  "options_gitProvider_gitea": {
+    "message": "Gitea"
+  },
+  "options_gitProvider_forgejo": {
+    "message": "Forgejo"
+  },
+  "options_gitProvider_codeberg": {
+    "message": "Codeberg"
+  },
+  "options_gitProvider_gogs": {
+    "message": "Gogs"
+  },
+  "options_gitProvider_gitlab": {
+    "message": "GitLab"
+  },
+  "options_serverUrl": {
+    "message": "服务器 URL"
+  },
+  "options_serverUrlHint": {
+    "message": "Git 服务器的基础 URL（无 /api/v1 或 /api/v4 后缀）。"
+  },
+  "options_serverUrlPlaceholder_gitlab": {
+    "message": "https://gitlab.com（GitLab.com 留空）"
+  },
+  "options_serverUrlPlaceholder_github": {
+    "message": "https://github.company.com"
+  },
+  "options_serverUrlRequired": {
+    "message": "此提供商需要服务器 URL。"
+  },
+  "options_gheServerUrlEnabled": {
+    "message": "使用自定义服务器 URL（GitHub Enterprise）"
+  },
+  "options_hostPermissionDenied": {
+    "message": "Git 服务器的主机权限被拒绝。请在提示时允许访问，然后重试。"
+  },
+  "options_tokenHintHtml_gitea": {
+    "message": "在 <strong>用户设置 → 应用程序</strong> 创建具有仓库读/写权限的令牌。"
+  },
+  "options_tokenHintHtml_forgejo": {
+    "message": "在 Forgejo 服务器的 <strong>用户设置 → 应用程序</strong> 创建具有仓库读/写权限的令牌。"
+  },
+  "options_tokenHintHtml_codeberg": {
+    "message": "在 <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → 用户设置 → 应用程序</a> 创建具有仓库读/写权限的令牌。"
+  },
+  "options_tokenHintHtml_gogs": {
+    "message": "在 Gogs 服务器的 <strong>用户设置 → 应用程序</strong> 创建具有仓库读/写权限的令牌。"
+  },
+  "options_tokenHintHtml_gitlab": {
+    "message": "在 <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → 用户设置 → 访问令牌</a> 创建具有 <code>api</code> 范围（仓库读/写）的令牌。"
+  },
+  "options_tokenPlaceholder_github": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_tokenPlaceholder_gitea": {
+    "message": "你的访问令牌"
+  },
+  "options_tokenPlaceholder_gitlab": {
+    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerHint_gitlab": {
+    "message": "用户名、组或 group/subgroup 路径（例如 mygroup/subgroup）。"
+  },
+  "options_ownerPlaceholder_gitlab": {
+    "message": "用户或 group/subgroup"
+  },
+  "help_provider_forgejo": {
+    "message": "<strong>Forgejo</strong> 使用与 Gitea 相同的 API。输入 Forgejo 服务器 URL 和用户设置 → 应用程序中的个人访问令牌。"
+  },
+  "help_provider_codeberg": {
+    "message": "<strong>Codeberg</strong> 是 <code>codeberg.org</code> 上的 Forgejo 主机。选择 Codeberg 作为提供商；服务器 URL 已预设。在用户设置 → 应用程序中创建令牌。"
+  },
+  "help_provider_gogs": {
+    "message": "<strong>Gogs</strong> 与 Gitea 共享类似 API。输入 Gogs 服务器 URL 和用户设置 → 应用程序中的访问令牌。"
+  },
+  "help_provider_gitlab": {
+    "message": "<strong>GitLab</strong> 支持 gitlab.com 和自托管实例。对于子组项目，使用 <code>group/subgroup</code> 作为所有者，项目名称作为仓库。GitLab.com 请将服务器 URL 留空。"
+  },
+  "options_giteaTokenWizardHelpHtml": {
+    "message": "在 Gitea 中打开 <strong>用户设置 → 应用程序 → 生成新令牌</strong>。启用仓库读/写。复制令牌 — 仅显示一次。Gitea 令牌不使用 <code>ghp_</code> 等 GitHub 前缀。"
+  },
+  "options_tokenPlaceholderGithub": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerPlaceholder_gitea": {
+    "message": "your-gitea-username"
+  },
+  "options_none": {
+    "message": "无"
+  },
+  "options_cancel": {
+    "message": "取消"
+  },
+  "options_parentToolbar": {
+    "message": "书签栏"
+  },
+  "options_parentOther": {
+    "message": "其他书签"
+  },
+  "options_linkwardenSyncDesc": {
+    "message": "将 Linkwarden 集合直接同步到浏览器的书签文件夹。"
+  },
+  "options_profileDeleteActive": {
+    "message": "请先切换到其他配置文件，再删除此配置文件。"
+  },
+  "options_formProfileChanged": {
+    "message": "当前配置文件已更改，表单已重新加载。"
+  },
+  "options_transferTitle": {
+    "message": "传输书签"
+  },
+  "options_transferDesc": {
+    "message": "将一个配置文件的书签复制到另一个（例如 GitHub → Gitea 迁移）。除非目标配置文件处于活动状态且选择本地应用，否则不会更改浏览器。"
+  },
+  "options_transferSource": {
+    "message": "源配置文件"
+  },
+  "options_transferTarget": {
+    "message": "目标配置文件"
+  },
+  "options_transferMode": {
+    "message": "模式"
+  },
+  "options_transferModeReplace": {
+    "message": "替换目标"
+  },
+  "options_transferModeMerge": {
+    "message": "合并到目标"
+  },
+  "options_transferFolder": {
+    "message": "文件夹（可选）"
+  },
+  "options_transferFolderHint": {
+    "message": "仓库文件夹下的相对路径，例如 toolbar/work。留空表示所有书签。"
+  },
+  "options_transferPush": {
+    "message": "推送到目标仓库"
+  },
+  "options_transferApplyLocal": {
+    "message": "应用到浏览器（仅当目标处于活动状态时）"
+  },
+  "options_transferPreview": {
+    "message": "预览"
+  },
+  "options_transferRun": {
+    "message": "传输"
+  },
+  "options_transferProgressFiles": {
+    "message": "$1 / $2 个文件"
+  },
+  "options_transferProgressLoadingStep": {
+    "message": "加载中… $1 / $2"
+  },
+  "options_transferProgressLoading": {
+    "message": "正在加载书签…"
+  },
+  "options_transferProgressFetching": {
+    "message": "正在读取远程仓库…"
+  },
+  "options_transferProgressPreparing": {
+    "message": "正在准备传输…"
+  },
+  "options_transferProgressApplying": {
+    "message": "正在应用到浏览器…"
+  },
+  "options_transferPreviewResult": {
+    "message": "源：$1（$2 个文件）。目标有 $3 个现有文件 → 传输后 $4。"
+  },
+  "options_transferSourceBrowser": {
+    "message": "浏览器"
+  },
+  "options_transferSourceRemote": {
+    "message": "远程"
+  },
+  "options_transferSourceCache": {
+    "message": "缓存"
+  },
+  "options_transferTargetWarning": {
+    "message": "警告：目标已有书签数据。"
+  },
+  "options_transferMergeHint": {
+    "message": "合并保留所有现有目标文件并添加源书签。可能产生重复文件夹（例如 books 和 books-2）。干净迁移请使用替换目标。"
+  },
+  "options_transferMergeWarning": {
+    "message": "目标已有 $1 个书签文件。合并保留全部并加上复制的源文件 — 很可能出现重复文件夹。"
+  },
+  "options_transferMergeConfirm": {
+    "message": "合并到已有 $1 个文件的目标？保留现有远程书签；可能产生重复文件夹。继续？"
+  },
+  "options_transferReplaceWarning": {
+    "message": "替换将删除传输结果中未包含的 $1 个远程文件。"
+  },
+  "options_transferDuplicateFoldersWarning": {
+    "message": "传输结果中的重复文件夹名称（slug 冲突）：$1。传输前在源配置文件的书签中合并这些文件夹，否则重复项将复制到目标远程。"
+  },
+  "options_cleanOrphansTitle": {
+    "message": "清理远程孤立文件"
+  },
+  "options_cleanOrphansDesc": {
+    "message": "删除不在本地书签（活动配置文件）中的远程书签文件。在传输混乱或服务器上有重复文件夹后使用。"
+  },
+  "options_cleanOrphansPreview": {
+    "message": "预览孤立文件"
+  },
+  "options_cleanOrphansRun": {
+    "message": "清理远程"
+  },
+  "cleanOrphans_none": {
+    "message": "远程没有孤立书签文件。"
+  },
+  "cleanOrphans_previewResult": {
+    "message": "将删除 $2 个顶级文件夹中的 $1 个孤立文件。"
+  },
+  "cleanOrphans_previewFailed": {
+    "message": "无法预览远程孤立文件。"
+  },
+  "cleanOrphans_remoteFetchFailed": {
+    "message": "无法读取远程仓库：$1"
+  },
+  "cleanOrphans_noLocalBaseline": {
+    "message": "此配置文件没有本地书签基准。请切换到该配置文件并同步一次，或在活动配置文件上使用清理远程。"
+  },
+  "cleanOrphans_confirm": {
+    "message": "从远程删除 $2 个顶级文件夹中的 $1 个孤立文件？本地书签不变。无法从 GitSyncMarks 撤销（请使用 Git 历史恢复）。"
+  },
+  "cleanOrphans_commitMessage": {
+    "message": "删除本地不存在的孤立书签文件"
+  },
+  "cleanOrphans_success": {
+    "message": "已从远程 $2 个顶级文件夹中删除 $1 个孤立文件。"
+  },
+  "help_cleanOrphansTitle": {
+    "message": "清理远程孤立文件"
+  },
+  "help_cleanOrphansDesc": {
+    "message": "在“安全与历史”中，您可以预览并删除仓库里在此浏览器中已不存在的书签文件。适用于合并传输后留下重复文件夹的情况。"
+  },
+  "transfer_profileNotFound": {
+    "message": "未找到配置文件"
+  },
+  "transfer_sameProfile": {
+    "message": "源和目标必须是不同的配置文件"
+  },
+  "transfer_noBookmarks": {
+    "message": "没有可传输的书签文件"
+  },
+  "transfer_mergeConflicts": {
+    "message": "合并被阻止：$1 个路径冲突。请解决重叠文件或使用替换模式。"
+  },
+  "transfer_success": {
+    "message": "已传输 $1 个书签文件"
+  },
+  "transfer_commitMessage": {
+    "message": "来自配置文件 $1 的书签传输"
+  },
+  "transfer_connectionLost": {
+    "message": "传输连接丢失。请重新加载选项页面并重试。"
+  },
+  "options_mirrorsTitle": {
+    "message": "镜像目标"
+  },
+  "options_mirrorsDesc": {
+    "message": "每次主同步成功后，将书签文件的仅推送副本发送到额外的 Git 远程。镜像上的直接编辑将在下次同步时被覆盖。"
+  },
+  "options_mirrorsAdd": {
+    "message": "+ 添加镜像"
+  },
+  "options_mirrorsRemove": {
+    "message": "删除"
+  },
+  "options_mirrorsTest": {
+    "message": "测试"
+  },
+  "options_mirrorsLabel": {
+    "message": "标签"
+  },
+  "options_mirrorsPaused": {
+    "message": "已暂停"
+  },
+  "options_mirrorsPushGenerated": {
+    "message": "包含生成的文件（README、HTML、订阅源、Dashy）"
+  },
+  "options_mirrorsPushSettings": {
+    "message": "包含加密设置"
+  },
+  "popup_mirrorStatus": {
+    "message": "已镜像：$1"
+  },
+  "help_transferDesc": {
+    "message": "在<strong>配置文件</strong>中，您无需切换即可将书签从一个配置文件复制到另一个，例如从 GitHub 迁移到 Gitea。<strong>替换目标</strong>会生成完全一致的副本。<strong>合并到目标</strong>保留已有内容，可能产生重复文件夹；<strong>清理远程孤立文件</strong>可删除残留文件。<strong>连接</strong>中的镜像会在每次同步后向其他服务器发送一份副本。"
+  },
+  "options_onboardingWizardStepProviderTitle": {
+    "message": "选择 Git 提供商"
+  },
+  "options_onboardingWizardStepProviderText": {
+    "message": "选择 GitHub、GitLab、Codeberg、Gitea、Forgejo 或 Gogs。每个配置文件存储自己的提供商和服务器 URL。"
+  },
+  "options_patLabel": {
+    "message": "个人访问令牌 (PAT)"
+  },
+  "options_tokenHint": {
+    "message": "需要 <code>repo</code> 权限范围 (classic) 或 <code>Contents: Read/Write</code> 和 <code>Metadata: Read</code> (fine-grained)。<a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">创建令牌</a>"
+  },
+  "options_repoOwner": {
+    "message": "仓库所有者"
+  },
+  "options_ownerPlaceholder": {
+    "message": "your-github-username"
+  },
+  "options_repoName": {
+    "message": "仓库名称"
+  },
+  "options_branch": {
+    "message": "分支"
+  },
+  "options_filePath": {
+    "message": "仓库中的文件路径"
+  },
+  "options_filePathHint": {
+    "message": "书签文件存储的文件夹。"
+  },
+  "options_filePathInvalidEmpty": {
+    "message": "文件夹路径为空。请输入文件夹名称，例如“bookmarks”。"
+  },
+  "options_filePathInvalidAbsolute": {
+    "message": "文件夹路径必须相对于仓库根目录（例如：bookmarks）。"
+  },
+  "options_filePathInvalidJsonFile": {
+    "message": "文件夹路径必须是文件夹（例如：bookmarks），而不是 .json 文件名。"
+  },
+  "options_browseFolder": {
+    "message": "浏览"
+  },
+  "options_browseFolderEmpty": {
+    "message": "未找到文件夹"
+  },
+  "options_browseFolderLoading": {
+    "message": "加载中…"
+  },
+  "options_browseFolderSelect": {
+    "message": "选择"
+  },
+  "options_browseFolderNotConfigured": {
+    "message": "请先配置令牌、所有者和仓库"
+  },
+  "options_filePathChangeHint": {
+    "message": "下次同步时可能会发生冲突。使用\"GitHub → 本地\"来采用远程状态。"
+  },
+  "options_testConnection": {
+    "message": "测试连接"
+  },
+  "options_githubReposTitle": {
+    "message": "GitHub 仓库文件夹"
+  },
+  "options_githubReposDesc": {
+    "message": "创建一个包含所有 GitHub 仓库（公开和私有）书签的文件夹。"
+  },
+  "options_githubReposEnabled": {
+    "message": "GitHub 仓库文件夹"
+  },
+  "options_githubReposParentLabel": {
+    "message": "位置"
+  },
+  "options_githubReposParentToolbar": {
+    "message": "书签栏"
+  },
+  "options_githubReposParentOther": {
+    "message": "其他书签"
+  },
+  "options_githubReposRefresh": {
+    "message": "更新 GitHub 仓库"
+  },
+  "options_githubReposRefreshSuccess": {
+    "message": "已为 $2 添加 $1 个仓库"
+  },
+  "options_autoSync": {
+    "message": "自动同步"
+  },
+  "options_syncInterval": {
+    "message": "同步间隔（分钟）"
+  },
+  "options_syncIntervalHint": {
+    "message": "检查远程变更的频率。"
+  },
+  "options_syncProfile": {
+    "message": "同步方案"
+  },
+  "options_syncProfileRealtime": {
+    "message": "实时（1 分钟，2 秒防抖）"
+  },
+  "options_syncProfileFrequent": {
+    "message": "频繁（5 分钟，3 秒防抖）"
+  },
+  "options_syncProfileNormal": {
+    "message": "正常（15 分钟，5 秒防抖）"
+  },
+  "options_syncProfilePowersave": {
+    "message": "省电（60 分钟，10 秒防抖）"
+  },
+  "options_syncProfileCustom": {
+    "message": "自定义"
+  },
+  "options_debounceDelay": {
+    "message": "防抖延迟（秒）"
+  },
+  "options_debounceDelayHint": {
+    "message": "书签更改后等待同步的时间。"
+  },
+  "options_syncOnStartup": {
+    "message": "浏览器启动时同步"
+  },
+  "options_syncOnFocus": {
+    "message": "浏览器获得焦点时同步"
+  },
+  "options_deleteGuardEnabled": {
+    "message": "同步时阻止有风险的批量删除"
+  },
+  "options_deleteGuardEnabledHint": {
+    "message": "当某一侧看起来不完整时，不会推送或拉取大量书签删除，而是报告冲突。"
+  },
+  "options_deleteGuardMaxPercent": {
+    "message": "批量删除阈值 (%)"
+  },
+  "options_deleteGuardMaxPercentHint": {
+    "message": "待删除书签文件达到此比例时阻止同步（同时至少需 10 个文件）。"
+  },
+  "options_generatedFilesTitle": {
+    "message": "生成的文件"
+  },
+  "options_generatedFilesDesc": {
+    "message": "同步时在仓库中创建的文件。为每个文件选择关闭、手动或自动。"
+  },
+  "options_generateModeOff": {
+    "message": "关闭"
+  },
+  "options_generateModeManual": {
+    "message": "手动"
+  },
+  "options_generateModeAuto": {
+    "message": "自动"
+  },
+  "options_generateNowBtn": {
+    "message": "立即生成"
+  },
+  "options_generateReadmeMd": {
+    "message": "README.md"
+  },
+  "options_generateReadmeMdDesc": {
+    "message": "仓库中的 Markdown 概览。"
+  },
+  "options_generateBookmarksHtml": {
+    "message": "生成 bookmarks.html"
+  },
+  "options_generateBookmarksHtmlDesc": {
+    "message": "Netscape 格式，可导入浏览器（Chrome、Firefox）。"
+  },
+  "options_generateFeedXml": {
+    "message": "生成 feed.xml"
+  },
+  "options_generateFeedXmlDesc": {
+    "message": "RSS 2.0 订阅源 — 可在任何 RSS 阅读器中订阅或用于自动化。"
+  },
+  "options_generateDashyYml": {
+    "message": "生成 dashy-conf.yml"
+  },
+  "options_generateDashyYmlDesc": {
+    "message": "Dashy 仪表板配置 — 作为分区导入到您的 conf.yml 中。"
+  },
+  "options_settingsSyncTitle": {
+    "message": "设置文件"
+  },
+  "options_settingsSyncDesc": {
+    "message": "仓库中加密备份的扩展设置。所有设备使用相同密码。"
+  },
+  "options_syncSettingsToGit": {
+    "message": "同步设置到 Git（加密）"
+  },
+  "options_settingsSyncPasswordLabel": {
+    "message": "加密密码"
+  },
+  "options_settingsSyncPasswordHint": {
+    "message": "每台设备设置一次。所有设备必须使用相同密码。"
+  },
+  "options_settingsSyncSaveBtn": {
+    "message": "保存密码"
+  },
+  "options_settingsSyncActive": {
+    "message": "设置同步已启用 — 设置将在下次同步时推送。"
+  },
+  "options_settingsSyncPasswordMissing": {
+    "message": "请输入密码。"
+  },
+  "options_settingsSyncClientNameLabel": {
+    "message": "客户端名称"
+  },
+  "options_settingsSyncClientNamePlaceholder": {
+    "message": "my-laptop"
+  },
+  "options_settingsSyncClientNameHint": {
+    "message": "必填。此名称用于识别您在仓库中的客户端设置配置文件。"
+  },
+  "options_settingsSyncClientNameConflict": {
+    "message": "客户端名称已存在于仓库中：$1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_settingsSyncCreateOwnBtn": {
+    "message": "创建我的客户端设置"
+  },
+  "options_settingsSyncImportEmpty": {
+    "message": "未找到设备配置"
+  },
+  "options_settingsRegistryTitle": {
+    "message": "仓库中可用的设置"
+  },
+  "options_settingsRegistryRefreshBtn": {
+    "message": "Refresh"
+  },
+  "options_settingsRegistryImportApplyBtn": {
+    "message": "导入并应用"
+  },
+  "options_settingsRegistrySyncSelectedBtn": {
+    "message": "将当前设置同步到所选项"
+  },
+  "options_settingsRegistryActionPasswordPrompt": {
+    "message": "请输入此设置操作的密码"
+  },
+  "options_settingsRegistryImportSuccess": {
+    "message": "设置已导入并应用"
+  },
+  "options_settingsRegistrySyncSuccess": {
+    "message": "当前设置已同步到所选配置"
+  },
+  "options_settingsRegistryCreateSuccess": {
+    "message": "已创建新的设置配置"
+  },
+  "options_settingsRegistryAliasNormalized": {
+    "message": "已使用别名创建新设置配置文件：$1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_resetTitle": {
+    "message": "重置扩展"
+  },
+  "options_resetDescription": {
+    "message": "删除所有配置文件、令牌和设置。浏览器书签不受影响。"
+  },
+  "options_resetBtn": {
+    "message": "重置所有数据"
+  },
+  "options_resetConfirmBtn": {
+    "message": "是的，删除所有数据"
+  },
+  "options_resetConfirm": {
+    "message": "确定要重置吗？此操作无法撤销。所有配置文件和设置将被永久删除。"
+  },
+  "options_notifications": {
+    "message": "同步通知"
+  },
+  "options_notificationsOff": {
+    "message": "关闭"
+  },
+  "options_notificationsAll": {
+    "message": "全部（成功和失败）"
+  },
+  "options_notificationsErrorsOnly": {
+    "message": "仅错误"
+  },
+  "options_notificationsHint": {
+    "message": "选择何时显示通知。"
+  },
+  "options_menu_showAsSubmenu": {
+    "message": "显示为子菜单"
+  },
+  "notification_titleSuccess": {
+    "message": "同步成功"
+  },
+  "notification_titleFailure": {
+    "message": "同步失败"
+  },
+  "contextMenu_category_ADD": {
+    "message": "添加书签"
+  },
+  "contextMenu_category_LINKWARDEN": {
+    "message": "Linkwarden"
+  },
+  "contextMenu_category_TOOLS": {
+    "message": "工具与同步"
+  },
+  "contextMenu_category_FAVICONS": {
+    "message": "Favicon 工具"
+  },
+  "contextMenu_saveToLinkwarden": {
+    "message": "保存到 Linkwarden..."
+  },
+  "options_theme": {
+    "message": "主题"
+  },
+  "options_densityGroupLabel": {
+    "message": "界面密度"
+  },
+  "options_themeAutoLabel": {
+    "message": "自动"
+  },
+  "options_themeLightLabel": {
+    "message": "浅色"
+  },
+  "options_themeDarkLabel": {
+    "message": "深色"
+  },
+  "options_densityCompact": {
+    "message": "紧凑"
+  },
+  "options_densityMedium": {
+    "message": "中等"
+  },
+  "options_densityLarge": {
+    "message": "大"
+  },
+  "options_themeAuto": {
+    "message": "A 自动（跟随系统）"
+  },
+  "options_themeLight": {
+    "message": "☀ 浅色"
+  },
+  "options_themeDark": {
+    "message": "☽ 深色"
+  },
+  "options_language": {
+    "message": "语言"
+  },
+  "options_langAuto": {
+    "message": "自动（浏览器）"
+  },
+  "options_pleaseEnterToken": {
+    "message": "请输入令牌。"
+  },
+  "options_checking": {
+    "message": "检查中..."
+  },
+  "options_invalidToken": {
+    "message": "无效的令牌。"
+  },
+  "options_tokenValidMissingScope": {
+    "message": "令牌有效（$1），但缺少 \"repo\" 权限范围。"
+  },
+  "options_tokenValidRepoNotFound": {
+    "message": "令牌有效（$1），但未找到仓库\"$2\"。"
+  },
+  "options_connectionOk": {
+    "message": "连接成功！用户：$1，仓库：$2"
+  },
+  "options_tokenValidSpecifyRepo": {
+    "message": "令牌有效！用户：$1。请指定一个仓库。"
+  },
+  "options_error": {
+    "message": "错误：$1"
+  },
+  "options_onboardingPullBtn": {
+    "message": "加载"
+  },
+  "options_onboardingPullNow": {
+    "message": "在仓库中找到书签。是否立即拉取到此浏览器？"
+  },
+  "options_onboardingInitPathBtn": {
+    "message": "创建路径并运行首次同步"
+  },
+  "options_onboardingInitPathHint": {
+    "message": "路径“$1”缺失或为空。这将创建文件夹结构并上传您当前的书签作为初始基线。",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathSuccess": {
+    "message": "路径“$1”已创建，首次同步已完成。",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathAlreadyExists": {
+    "message": "路径“$1”已包含书签数据。",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingPullSuccess": {
+    "message": "书签拉取成功。"
+  },
+  "options_onboardingWizardStart": {
+    "message": "启动设置向导"
+  },
+  "options_onboardingWizardTitle": {
+    "message": "设置向导"
+  },
+  "options_onboardingWizardStepWelcomeTitle": {
+    "message": "欢迎"
+  },
+  "options_onboardingWizardStepWelcomeText": {
+    "message": "此向导将引导你完成仓库设置、令牌配置、连接测试和首次sync。"
+  },
+  "options_onboardingWizardStepRepoTitle": {
+    "message": "仓库设置"
+  },
+  "options_onboardingWizardStepRepoText": {
+    "message": "请填写仓库所有者、仓库名、分支和基础路径。"
+  },
+  "options_onboardingWizardStepRepoText_autoCreate": {
+    "message": "为新仓库取名，并指定分支和书签文件夹路径。扩展会为您创建仓库。"
+  },
+  "options_onboardingWizardStepRepoText_manual": {
+    "message": "输入现有仓库的所有者、名称、分支和书签文件夹路径。"
+  },
+  "options_onboardingWizardStepTokenTitle": {
+    "message": "访问令牌"
+  },
+  "options_onboardingWizardStepTokenText": {
+    "message": "添加具有repo权限的GitHub令牌，并妥善保管。"
+  },
+  "options_onboardingWizardStepValidateTitle": {
+    "message": "测试连接"
+  },
+  "options_onboardingWizardStepValidateText": {
+    "message": "点击检查连接以验证令牌、仓库和路径访问。此步骤不会执行同步。"
+  },
+  "options_onboardingWizardStepValidateTitle_autoCreate": {
+    "message": "创建仓库"
+  },
+  "options_onboardingWizardStepValidateText_autoCreate": {
+    "message": "按需创建仓库并准备书签文件夹。此时不会上传您的书签。"
+  },
+  "options_onboardingWizardStepValidateTitle_manual": {
+    "message": "测试连接"
+  },
+  "options_onboardingWizardStepValidateText_manual": {
+    "message": "验证令牌、现有仓库和路径访问权限。此步骤不进行同步。"
+  },
+  "options_onboardingWizardCheckConnection": {
+    "message": "检查连接"
+  },
+  "options_onboardingWizardCheckConnection_autoCreate": {
+    "message": "创建并准备"
+  },
+  "options_onboardingWizardCheckConnection_manual": {
+    "message": "检查连接"
+  },
+  "options_onboardingWizardStartSync": {
+    "message": "开始同步"
+  },
+  "options_onboardingWizardStepSyncChoiceText": {
+    "message": "选择同步方式，阅读警告，然后点击开始同步。确认前不会写入仓库。"
+  },
+  "options_onboardingWizardStepSyncChoiceText_autoCreate": {
+    "message": "仓库已就绪。选择书签的上传方式，然后点击“开始同步”。确认前不会写入任何内容。"
+  },
+  "options_onboardingWizardSyncModeLabel": {
+    "message": "首次同步操作"
+  },
+  "options_onboardingWizardSyncMode_sync": {
+    "message": "合并 / 同步（双方都有书签时推荐）"
+  },
+  "options_onboardingWizardSyncMode_pull": {
+    "message": "仅拉取（从远程下载）"
+  },
+  "options_onboardingWizardSyncMode_push": {
+    "message": "仅推送（上传本地书签 — 覆盖远程）"
+  },
+  "options_onboardingWizardSyncMode_initialize": {
+    "message": "仅创建文件夹结构"
+  },
+  "options_onboardingWizardSyncMode_skip": {
+    "message": "暂时跳过"
+  },
+  "options_onboardingWizardSyncWarn_remoteOnly": {
+    "message": "远程有书签；此浏览器为空。建议拉取以免覆盖仓库。"
+  },
+  "options_onboardingWizardSyncWarn_both": {
+    "message": "双方都有书签。合并/同步会合并更改；拉取或推送会覆盖一方。"
+  },
+  "options_onboardingWizardSyncWarn_localOnly": {
+    "message": "远程路径为空；推送时将上传本地书签。"
+  },
+  "options_onboardingWizardSyncWarn_emptyBoth": {
+    "message": "远程路径和浏览器均为空。创建文件夹结构或跳过并稍后同步。"
+  },
+  "options_onboardingWizardSyncWarn_structureReady": {
+    "message": "文件夹结构已存在，但还没有书签。您可以继续，稍后再同步。"
+  },
+  "options_onboardingWizardSyncWarn_pushDanger": {
+    "message": "警告：推送将删除本地不存在的 $1 个远程书签文件，并用此浏览器的书签替换仓库。"
+  },
+  "options_onboardingWizardSyncConfirm_pull": {
+    "message": "从远程仓库下载 $2 个书签到此浏览器？"
+  },
+  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
+    "message": "拉取将用远程的 $2 个书签替换全部 $1 个本地书签。继续？"
+  },
+  "options_onboardingWizardSyncConfirm_sync": {
+    "message": "在 $1 个本地和 $2 个远程书签之间运行合并/同步？稍后可能需要解决冲突。"
+  },
+  "options_onboardingWizardSyncConfirm_push": {
+    "message": "将 $1 个本地书签上传到远程仓库？"
+  },
+  "options_onboardingWizardSyncConfirm_pushDanger": {
+    "message": "推送将覆盖远程仓库。可能删除 $2 个远程书签；仅保留 $1 个本地书签。继续？"
+  },
+  "options_onboardingWizardSyncConfirm_initialize": {
+    "message": "在远程仓库创建初始 bookmarks/ 文件夹结构（不上传本地书签）？"
+  },
+  "options_onboardingWizardSyncConfirm_skip": {
+    "message": "暂时跳过首次同步？稍后可在弹出窗口中手动同步。"
+  },
+  "options_onboardingWizardSyncConfirmRunBtn": {
+    "message": "运行"
+  },
+  "options_onboardingWizardSyncConfirmSkipBtn": {
+    "message": "跳过"
+  },
+  "options_onboardingWizardStepSyncTitle": {
+    "message": "首次sync操作"
+  },
+  "options_onboardingWizardStepFinishTitle": {
+    "message": "完成"
+  },
+  "options_onboardingWizardStepFinishText": {
+    "message": "设置已完成。你可以继续使用常规sync设置。"
+  },
+  "options_onboardingWizardNext": {
+    "message": "下一步"
+  },
+  "options_onboardingWizardBack": {
+    "message": "上一步"
+  },
+  "options_onboardingWizardSkip": {
+    "message": "退出"
+  },
+  "options_onboardingWizardFinish": {
+    "message": "完成"
+  },
+  "options_onboardingWizardNeedConnection": {
+    "message": "请先运行连接测试。"
+  },
+  "options_onboardingWizardNeedAction": {
+    "message": "请先完成首次sync操作。"
+  },
+  "options_onboardingWizardDismissed": {
+    "message": "向导已关闭。你可随时重新启动。"
+  },
+  "options_onboardingWizardCompleted": {
+    "message": "向导已成功完成。"
+  },
+  "options_onboardingWizardStepTokenHelpTitle": {
+    "message": "创建令牌"
+  },
+  "options_onboardingWizardStepTokenHelpText": {
+    "message": "打开GitHub令牌设置并创建具有repo范围的Personal Access Token。"
+  },
+  "options_onboardingWizardTokenHelpIntro": {
+    "message": "个人访问令牌 (PAT) 允许 GitSyncMarks 访问您的 GitHub 仓库来同步书签。您可以在 GitHub 账户设置中创建它。"
+  },
+  "options_onboardingWizardTokenHelpScopes": {
+    "message": "令牌需要 <code>repo</code> 范围（classic），或 <code>Contents: Read/Write</code> 和 <code>Metadata: Read</code>（fine-grained）。这将授予对您的仓库（包括私有仓库）的读写访问权。请像对待密码一样保管令牌。"
+  },
+  "options_onboardingWizardTokenStep1": {
+    "message": "点击下方链接打开 GitHub 令牌创建页面。"
+  },
+  "options_onboardingWizardTokenStep2": {
+    "message": "为令牌起个名称（例如“GitSyncMarks”），并根据需要设置过期时间。"
+  },
+  "options_onboardingWizardTokenStep3": {
+    "message": "在“Scopes”下勾选 <code>repo</code>（完全控制私有仓库）。"
+  },
+  "options_onboardingWizardTokenStep4": {
+    "message": "点击“Generate token”，复制并粘贴到下方字段。"
+  },
+  "options_onboardingWizardTokenHelpLink": {
+    "message": "打开GitHub令牌页面"
+  },
+  "options_onboardingWizardStepHasTokenTitle": {
+    "message": "你已经有令牌了吗？"
+  },
+  "options_onboardingWizardStepHasTokenText": {
+    "message": "如果没有，请先创建令牌，再继续输入步骤。"
+  },
+  "options_onboardingWizardHasTokenLabel": {
+    "message": "你已经有令牌了吗？"
+  },
+  "options_onboardingWizardHasTokenYes": {
+    "message": "是的，我已经有了"
+  },
+  "options_onboardingWizardHasTokenNo": {
+    "message": "没有，请告诉我怎么做"
+  },
+  "options_onboardingWizardStepRepoDecisionTitle": {
+    "message": "仓库模式"
+  },
+  "options_onboardingWizardStepRepoDecisionText": {
+    "message": "选择自动创建仓库，或使用现有仓库。"
+  },
+  "options_onboardingWizardRepoFlowLabel": {
+    "message": "仓库模式"
+  },
+  "options_onboardingWizardRepoFlowAuto": {
+    "message": "自动创建仓库"
+  },
+  "options_onboardingWizardRepoFlowManual": {
+    "message": "使用现有仓库"
+  },
+  "options_onboardingWizardTokenValidated": {
+    "message": "令牌有效且具备所需权限范围。"
+  },
+  "options_onboardingWizardRepoRequired": {
+    "message": "请输入仓库所有者和仓库名称。"
+  },
+  "options_onboardingWizardRepoCreateFailed": {
+    "message": "当前令牌/权限无法创建仓库。"
+  },
+  "options_onboardingWizardEnvironmentChecked": {
+    "message": "仓库与路径检查已完成。"
+  },
+  "options_onboardingWizardEnvironmentChecked_autoCreate": {
+    "message": "仓库已就绪。请选择书签的上传方式。"
+  },
+  "options_onboardingWizardAutoSeedSuccess": {
+    "message": "已在“$1”创建初始文件夹结构。可以继续设置。"
+  },
+  "options_onboardingWizardAutoSeedFailed": {
+    "message": "无法完成新仓库的准备。请稍候再试。"
+  },
+  "options_onboardingWizardEmptyRepoSeedFailed": {
+    "message": "此仓库还没有任何提交，无法准备书签文件夹。请稍候再试，或在托管平台上添加首个提交。"
+  },
+  "options_onboardingWizardPushFailed": {
+    "message": "推送失败。请检查仓库后重试。"
+  },
+  "options_onboardingWizardPreparingBaseline": {
+    "message": "正在准备仓库基线"
+  },
+  "options_onboardingWizardCreatingStructure": {
+    "message": "正在创建初始文件夹结构"
+  },
+  "options_onboardingWizardCheckingPath": {
+    "message": "正在检查仓库路径"
+  },
+  "options_onboardingWizardInspectingStructure": {
+    "message": "正在检查远程文件夹结构"
+  },
+  "options_onboardingWizardSyncInProgress": {
+    "message": "正在后台工作，请稍候..."
+  },
+  "options_onboardingWizardRepoOwnerMismatch": {
+    "message": "自动创建仅支持你自己的用户仓库。请将所有者设置为 $1。"
+  },
+  "options_onboardingWizardRepoUserOnlyHint": {
+    "message": "如果是组织仓库或其他所有者，请切换到“手动使用现有仓库”模式。"
+  },
+  "options_onboardingWizardRepoCreatePermissionDenied": {
+    "message": "此令牌无法创建仓库。请检查 repo 权限范围和账号权限。"
+  },
+  "options_settingsSaved": {
+    "message": "设置已保存！"
+  },
+  "api_invalidToken": {
+    "message": "无效的令牌。请检查您的个人访问令牌。"
+  },
+  "api_rateLimitExceeded": {
+    "message": "GitHub API 请求频率超限。请稍候。"
+  },
   "api_accessDenied": {
     "message": "访问被拒绝。请检查您的令牌权限。"
   },
-  "api_branchNotFound": {
-    "message": "未找到分支 '$1'。"
-  },
   "api_conflict": {
     "message": "冲突：文件已在此期间被修改。"
+  },
+  "api_repoEmpty": {
+    "message": "仓库还没有任何提交（没有分支）。请先创建初始文件夹结构或推送书签。"
+  },
+  "api_emptyRepoInitFailed": {
+    "message": "多次尝试后仍无法创建初始分支。请稍候再试，或在仓库中创建首个提交。"
+  },
+  "api_networkError": {
+    "message": "网络错误。请检查互联网连接后重试。"
+  },
+  "api_treeTruncated": {
+    "message": "仓库过大，无法在一次请求中读取（GitHub 截断了文件树）。已停止同步以避免数据丢失。"
   },
   "api_errorReading": {
     "message": "读取文件出错：$1"
@@ -14,59 +1155,838 @@
   "api_errorWriting": {
     "message": "写入文件出错：$1"
   },
-  "api_invalidToken": {
-    "message": "无效的令牌。请检查您的个人访问令牌。"
+  "api_branchNotFound": {
+    "message": "未找到分支 '$1'。"
   },
   "api_listCommitsFailed": {
     "message": "无法列出提交（HTTP $1）。"
   },
-  "api_networkError": {
-    "message": "网络错误。请检查互联网连接后重试。"
+  "sync_alreadyInProgress": {
+    "message": "同步正在进行中。"
   },
-  "api_rateLimitExceeded": {
-    "message": "GitHub API 请求频率超限。请稍候。"
+  "sync_notConfigured": {
+    "message": "扩展未配置。请打开设置。"
   },
-  "api_treeTruncated": {
-    "message": "仓库过大，无法在一次请求中读取（GitHub 截断了文件树）。已停止同步以避免数据丢失。"
+  "sync_noChanges": {
+    "message": "上次同步以来没有变更。"
   },
-  "cleanOrphans_commitMessage": {
-    "message": "删除本地不存在的孤立书签文件"
+  "sync_pushSuccess": {
+    "message": "书签已成功推送到 GitHub。"
   },
-  "cleanOrphans_confirm": {
-    "message": "从远程删除 $2 个顶级文件夹中的 $1 个孤立文件？本地书签不变。无法从 GitSyncMarks 撤销（请使用 Git 历史恢复）。"
+  "sync_pushFailed": {
+    "message": "推送失败：$1"
   },
-  "cleanOrphans_noLocalBaseline": {
-    "message": "此配置文件没有本地书签基准。请切换到该配置文件并同步一次，或在活动配置文件上使用清理远程。"
+  "sync_noBookmarksOnRemote": {
+    "message": "远程仓库中未找到书签。"
   },
-  "cleanOrphans_none": {
-    "message": "远程没有孤立书签文件。"
+  "sync_loadedFromRemote": {
+    "message": "已从远程仓库加载。"
   },
-  "cleanOrphans_previewFailed": {
-    "message": "无法预览远程孤立文件。"
+  "sync_pullFailed": {
+    "message": "拉取失败：$1"
   },
-  "cleanOrphans_previewResult": {
-    "message": "将删除 $2 个顶级文件夹中的 $1 个孤立文件。"
+  "sync_allInSync": {
+    "message": "全部同步完成，无变更。"
   },
-  "cleanOrphans_remoteFetchFailed": {
-    "message": "无法读取远程仓库：$1"
+  "sync_remoteChangedRetry": {
+    "message": "远程正在变更。请稍后再试同步。"
   },
-  "cleanOrphans_success": {
-    "message": "已从远程 $2 个顶级文件夹中删除 $1 个孤立文件。"
+  "sync_conflictBothModified": {
+    "message": "冲突：本地和远程书签均已修改。请选择推送或拉取。"
   },
-  "commands_openOptions": {
-    "message": "打开扩展设置"
+  "sync_bulkDeleteBlocked": {
+    "message": "同步已阻止：将删除远程仓库中 $2 个书签文件里的 $1 个。请打开弹出窗口，选择“本地 → 远程”或“远程 → 本地”。"
   },
-  "commands_quickSync": {
+  "sync_remoteBulkDeleteBlocked": {
+    "message": "同步已阻止：远程仓库缺少 $2 个书签文件中的 $1 个。请打开弹出窗口，选择“本地 → 远程”或“远程 → 本地”。"
+  },
+  "sync_branchNotFound": {
+    "message": "未找到远程分支。请检查仓库和分支后重试。"
+  },
+  "sync_applyPartialFailures": {
+    "message": "有 $1 个书签无法创建（网址无效），已跳过。"
+  },
+  "sync_syncFailed": {
+    "message": "同步失败：$1"
+  },
+  "serializer_invalidFormat": {
+    "message": "无效的书签数据格式。"
+  },
+  "popup_reportIssue": {
+    "message": "报告问题"
+  },
+  "options_version": {
+    "message": "版本"
+  },
+  "options_by": {
+    "message": "作者"
+  },
+  "options_specialThanks": {
+    "message": "特别鸣谢"
+  },
+  "options_mobileAppTitle": {
+    "message": "移动应用"
+  },
+  "options_mobileAppAlert": {
+    "message": "<strong>Android 用户注意：</strong>Android 版 Firefox 不支持通过扩展直接同步书签。您必须使用配套应用。"
+  },
+  "options_mobileAppDesc": {
+    "message": "随时随地查看书签。GitSyncMarks-App（iOS + Android）从您的 GitHub 仓库同步 — 只读伴侣应用。"
+  },
+  "options_mobileAppLink": {
+    "message": "GitSyncMarks-App on GitHub"
+  },
+  "options_mobileAppStores": {
+    "message": "F-Droid 和 Google Play 即将推出。"
+  },
+  "options_links": {
+    "message": "链接"
+  },
+  "options_githubRepo": {
+    "message": "GitHub 仓库"
+  },
+  "options_documentation": {
+    "message": "文档"
+  },
+  "options_privacyPolicy": {
+    "message": "隐私政策"
+  },
+  "options_license": {
+    "message": "许可证 (MIT)"
+  },
+  "options_debugLogTitle": {
+    "message": "调试日志"
+  },
+  "options_debugLogDesc": {
+    "message": "启用后可记录同步诊断信息（差异、合并决策、冲突、关键节点的提交哈希）。在排查同步问题时使用。导出并分享日志以获得支持。"
+  },
+  "options_debugLogEnabled": {
+    "message": "启用调试日志"
+  },
+  "options_debugLogExport": {
+    "message": "导出日志"
+  },
+  "options_debugLogExportEmpty": {
+    "message": "日志为空。请先启用调试日志并运行一次同步。"
+  },
+  "options_bitwardenBackupTitle": {
+    "message": "Bitwarden 备份"
+  },
+  "options_bitwardenBackupDesc": {
+    "message": "将受密码保护的 Bitwarden 或 Vaultwarden 导出文件作为版本化备份存入 Git 仓库。"
+  },
+  "options_bitwardenBackupWarning": {
+    "message": "请在 Bitwarden 中导出为受密码保护的加密 JSON（不要用明文 JSON/CSV 或账户受限类型）。GitSyncMarks 绝不会解密您的密码库。"
+  },
+  "options_bitwardenBackupPathLabel": {
+    "message": "仓库中的备份文件夹"
+  },
+  "options_bitwardenBackupPathHint": {
+    "message": "相对仓库根目录的路径（默认：backups/bitwarden）。"
+  },
+  "options_bitwardenBackupReEncrypt": {
+    "message": "额外的 Git 加密"
+  },
+  "options_bitwardenBackupPasswordLabel": {
+    "message": "Git 备份密码"
+  },
+  "options_bitwardenBackupPasswordHint": {
+    "message": "按配置文件保存在本设备上。用于推送前加密导出文件、下载时解密。"
+  },
+  "options_bitwardenBackupSavePasswordBtn": {
+    "message": "保存密码"
+  },
+  "options_bitwardenBackupUploadTitle": {
+    "message": "上传导出文件"
+  },
+  "options_bitwardenBackupChooseFile": {
+    "message": "Choose file"
+  },
+  "options_bitwardenBackupPushBtn": {
+    "message": "上传并推送"
+  },
+  "options_bitwardenBackupRefreshBtn": {
+    "message": "Refresh list"
+  },
+  "options_bitwardenBackupColFile": {
+    "message": "File"
+  },
+  "options_bitwardenBackupColActions": {
+    "message": "Actions"
+  },
+  "options_bitwardenBackupDownloadBtn": {
+    "message": "Download"
+  },
+  "options_bitwardenBackupDeleteBtn": {
+    "message": "Delete"
+  },
+  "options_bitwardenBackupDeleteConfirm": {
+    "message": "要从 Git 仓库中删除此备份吗？\n\n$1"
+  },
+  "options_bitwardenBackupDeleting": {
+    "message": "正在删除备份…"
+  },
+  "options_bitwardenBackupDeleteSuccess": {
+    "message": "已从仓库删除：$1"
+  },
+  "options_bitwardenBackupDeleteError": {
+    "message": "删除失败。"
+  },
+  "options_bitwardenBackupListEmpty": {
+    "message": "仓库文件夹中没有备份。"
+  },
+  "options_bitwardenBackupListReady": {
+    "message": "仓库中有 $1 个备份文件。"
+  },
+  "options_bitwardenBackupListError": {
+    "message": "无法列出备份。"
+  },
+  "options_bitwardenBackupLoading": {
+    "message": "Loading…"
+  },
+  "options_bitwardenBackupPushing": {
+    "message": "正在推送备份…"
+  },
+  "options_bitwardenBackupPushSuccess": {
+    "message": "备份已推送：$1"
+  },
+  "options_bitwardenBackupPushError": {
+    "message": "Push failed."
+  },
+  "options_bitwardenBackupPlaintextBlocked": {
+    "message": "不允许明文导出。请使用 Bitwarden 中受密码保护的加密 JSON。"
+  },
+  "options_bitwardenBackupNotEncrypted": {
+    "message": "需要 Bitwarden 的受密码保护的加密 JSON 导出文件。"
+  },
+  "options_bitwardenBackupTooLarge": {
+    "message": "文件过大（最大 25 MB）。"
+  },
+  "options_bitwardenBackupDownloading": {
+    "message": "Downloading…"
+  },
+  "options_bitwardenBackupDownloadSuccess": {
+    "message": "已开始下载。"
+  },
+  "options_bitwardenBackupDownloadError": {
+    "message": "下载失败。"
+  },
+  "options_bitwardenBackupDownloadNeedsPassword": {
+    "message": "请输入 Git 备份密码以下载此文件。"
+  },
+  "options_bitwardenBackupDownloadPasswordPrompt": {
+    "message": "请输入 Git 备份密码以解密此文件。"
+  },
+  "options_bitwardenBackupEncryptPasswordPrompt": {
+    "message": "请输入用于额外 Git 加密的密码。"
+  },
+  "options_bitwardenBackupPasswordRequired": {
+    "message": "请先输入并保存密码。"
+  },
+  "options_bitwardenBackupPasswordSaved": {
+    "message": "密码已保存在本地。"
+  },
+  "options_bitwardenBackupCliTitle": {
+    "message": "CLI / Git 工作流"
+  },
+  "options_bitwardenBackupCliDesc": {
+    "message": "使用 Bitwarden CLI（兼容 Vaultwarden）导出，然后提交到同一文件夹或在此上传。"
+  },
+  "help_bitwardenBackupTitle": {
+    "message": "将 Bitwarden 备份到 Git"
+  },
+  "help_bitwardenBackupDesc": {
+    "message": "从 Bitwarden 或 Vaultwarden 将密码库导出为受密码保护的 JSON，在“集成”中上传，或自行提交到 backups/bitwarden/。已上传的备份可在那里下载和删除。还可以用额外的密码再加密一次。GitSyncMarks 绝不连接 Bitwarden，也绝不解密您的密码库。"
+  },
+  "help_bitwardenBackupCliTitle": {
+    "message": "CLI example"
+  },
+  "help_bitwardenBackupCliDesc": {
+    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — 然后执行 git add backups/bitwarden/ 并提交。“集成”中有可复制的代码片段。"
+  },
+  "options_historyColDate": {
+    "message": "日期"
+  },
+  "options_historyColCommit": {
+    "message": "提交"
+  },
+  "options_historyColClient": {
+    "message": "客户端"
+  },
+  "options_historyColActions": {
+    "message": "操作"
+  },
+  "options_historyTitle": {
+    "message": "同步历史"
+  },
+  "options_historyDesc": {
+    "message": "浏览最近的同步提交并从先前版本恢复书签。恢复仅更改本地书签 — 不会重写远程分支。"
+  },
+  "options_historyLoadBtn": {
+    "message": "加载历史"
+  },
+  "options_historyUndoBtn": {
+    "message": "撤销上次同步"
+  },
+  "options_historyCurrent": {
+    "message": "当前"
+  },
+  "options_historyRestoreBtn": {
+    "message": "恢复"
+  },
+  "options_historyRestoring": {
+    "message": "正在恢复…"
+  },
+  "options_historyEmpty": {
+    "message": "未找到提交。"
+  },
+  "options_historyPreviewBtn": {
+    "message": "预览"
+  },
+  "options_historyDiffLoading": {
+    "message": "正在加载预览…"
+  },
+  "options_historyDiffAdded": {
+    "message": "已添加"
+  },
+  "options_historyDiffRemoved": {
+    "message": "已删除"
+  },
+  "options_historyDiffChanged": {
+    "message": "已更改"
+  },
+  "options_historyDiffNoChanges": {
+    "message": "无差异 — 此提交与当前书签一致。"
+  },
+  "options_historyDiffClose": {
+    "message": "关闭"
+  },
+  "options_linkwardenTitle": {
+    "message": "Linkwarden 集成"
+  },
+  "options_linkwardenIntro": {
+    "message": "配置您的 Linkwarden 实例，以便直接从右键菜单保存书签。"
+  },
+  "options_linkwardenInstanceUrl": {
+    "message": "实例 URL"
+  },
+  "options_linkwardenApiKey": {
+    "message": "API 密钥"
+  },
+  "options_linkwardenDefaultCollection": {
+    "message": "默认集合"
+  },
+  "options_linkwardenDefaultTags": {
+    "message": "默认标签"
+  },
+  "options_linkwardenEnabled": {
+    "message": "启用 Linkwarden"
+  },
+  "options_linkwardenTestConnection": {
+    "message": "测试连接"
+  },
+  "help_wizardRestartTitle": {
+    "message": "设置向导"
+  },
+  "help_wizardRestartDesc": {
+    "message": "分步指南：连接 Git 仓库并执行首次同步。"
+  },
+  "help_gettingStartedTitle": {
+    "message": "入门指南"
+  },
+  "help_gettingStartedIntro": {
+    "message": "在 <strong>GitHub</strong>、<strong>GitLab</strong>、<strong>Codeberg</strong>、<strong>Gitea</strong>、<strong>Forgejo</strong> 或 <strong>Gogs</strong> 上为书签创建一个 Git 仓库，设置向导会引导您完成其余步骤。如需手动设置，请打开<strong>连接</strong>，填写提供商、访问令牌、所有者、仓库名称（默认：<code>my-bookmarks</code>）、分支（通常为 <code>main</code>）和文件夹（默认：<code>bookmarks</code>，不是 <code>.json</code> 文件）。自托管服务器还需填写地址。<strong>测试连接</strong>会检查全部内容。"
+  },
+  "help_onboarding": {
+    "message": "如果文件夹为空，您可以创建基本结构（toolbar、other）。如果仓库中已有书签，您可以将其拉取到此浏览器。"
+  },
+  "help_wizardSyncChoice": {
+    "message": "在设置向导中，<strong>检查连接</strong> 仅验证访问 — 不同步。然后选择拉取、合并/同步、推送、创建文件夹结构或跳过，写入仓库前需确认。"
+  },
+  "help_profilesTitle": {
+    "message": "配置文件"
+  },
+  "help_profilesIntro": {
+    "message": "每个配置文件都有自己的书签集和 GitHub 仓库配置。可用于区分工作/个人或不同设备。"
+  },
+  "help_profilesAdd": {
+    "message": "添加、重命名、删除"
+  },
+  "help_profilesAddDesc": {
+    "message": "在“配置文件”中可添加、重命名、切换和删除配置文件，最多 10 个。删除配置文件不会影响其仓库。"
+  },
+  "help_profilesSwitch": {
+    "message": "配置文件切换"
+  },
+  "help_profilesSwitchDesc": {
+    "message": "在本页顶部或弹出窗口中选择其他配置文件。当前书签会先上传到当前配置文件的仓库，然后被另一个配置文件的书签替换。没有网络连接时，更改会保存在本设备上，稍后上传。“无需确认直接切换”可跳过询问。"
+  },
+  "help_profilesNote": {
+    "message": "每个浏览器单独记录自己的当前配置文件，因此在一台设备上切换不会影响其他设备。"
+  },
+  "help_historyTitle": {
+    "message": "同步历史与撤销"
+  },
+  "help_historyIntro": {
+    "message": "每次同步都会创建一个 Git 提交。在“安全与历史”中可查看最近的提交，并从任一提交恢复书签。"
+  },
+  "help_historyLoadLabel": {
+    "message": "加载历史"
+  },
+  "help_historyLoadDesc": {
+    "message": "最近 20 个更改过书签的提交，含日期、提交和设备。放大镜显示恢复将带来的变化，箭头用于恢复该版本。"
+  },
+  "help_historyRestoreLabel": {
+    "message": "恢复"
+  },
+  "help_historyRestoreDesc": {
+    "message": "确认后，用所选版本替换此浏览器中的书签。当前状态会保留为本地备份。下次同步上传恢复后的状态之前，仓库保持不变。"
+  },
+  "help_historyUndoLabel": {
+    "message": "撤销上次同步"
+  },
+  "help_historyUndoDesc": {
+    "message": "一键回滚到修改本地书签的最近一次同步之前的提交。在任何修改本地书签的拉取或合并后可用。"
+  },
+  "help_githubReposTitle": {
+    "message": "GitHub 仓库文件夹"
+  },
+  "help_githubReposDesc": {
+    "message": "可选：创建一个包含所有 GitHub 仓库（公开和私有）书签的文件夹。选择位置（书签栏、其他书签）。该文件夹与普通书签一样同步；使用<strong>更新 GitHub 仓库</strong>刷新列表。"
+  },
+  "help_popupTitle": {
+    "message": "弹出窗口（扩展图标）"
+  },
+  "help_popupProfile": {
+    "message": "配置文件选择器"
+  },
+  "help_popupProfileDesc": {
+    "message": "在弹出窗口顶部切换配置文件。有多个配置文件时才会显示。"
+  },
+  "help_popupSyncNow": {
+    "message": "立即同步"
+  },
+  "help_popupSyncNowDesc": {
+    "message": "完整的三方合并同步：本地和远程更改在可能的情况下自动合并。"
+  },
+  "help_popupPush": {
+    "message": "仅上传"
+  },
+  "help_popupPushDesc": {
+    "message": "用此浏览器中的书签替换仓库中的书签。执行前会询问并显示将发生的变化。"
+  },
+  "help_popupPull": {
+    "message": "仅下载"
+  },
+  "help_popupPullDesc": {
+    "message": "用仓库中的书签替换此浏览器中的书签。执行前会询问，并保留本地备份。"
+  },
+  "help_syncTitle": {
+    "message": "同步"
+  },
+  "help_autoSyncTitle": {
+    "message": "自动同步"
+  },
+  "help_autoSyncDesc": {
+    "message": "启用后，当您添加、编辑或删除书签时自动同步。防抖延迟会等待快速连续的更改完成后再同步。"
+  },
+  "help_syncProfiles": {
+    "message": "同步方案"
+  },
+  "help_syncProfilesDesc": {
+    "message": "实时（1 分钟）、频繁（5 分钟）、正常（15 分钟）或省电（60 分钟）。自定义模式可手动设置间隔和防抖。"
+  },
+  "help_syncStartup": {
+    "message": "启动 / 获得焦点时同步"
+  },
+  "help_syncStartupDesc": {
+    "message": "可选：浏览器启动时或返回浏览器窗口时同步（有冷却时间）。"
+  },
+  "help_deleteGuardTitle": {
+    "message": "批量删除保护"
+  },
+  "help_deleteGuardDesc": {
+    "message": "如果同步将删除任一侧的大量书签（默认：15 %，至少 10 个文件），则停止同步。然后由您在起始页或弹出窗口中决定以哪一侧为准。"
+  },
+  "help_generatedFilesTitle": {
+    "message": "生成的文件"
+  },
+  "help_generatedFilesDesc": {
+    "message": "同步时可生成 README.md、bookmarks.html、feed.xml 和 dashy-conf.yml。在“仓库中的文件”中为每个文件选择关闭、手动或自动。"
+  },
+  "help_gitAddTitle": {
+    "message": "通过 Git 添加书签"
+  },
+  "help_gitAddDesc": {
+    "message": "您可以直接在仓库中添加书签：用 git 提交 JSON 文件，或使用 GitHub Action 模板。方法见“仓库中的文件”。文件夹中的 _order.json 列出属于它的文件。下次同步后，书签会出现在浏览器中。"
+  },
+  "help_settingsSyncTitle": {
+    "message": "设置文件"
+  },
+  "help_settingsSyncDesc": {
+    "message": "位于“设备与备份”。配置文件、令牌和偏好设置以加密形式保存在仓库的 profiles/<alias>/settings.enc 中。请先输入密码和本设备名称。共用该仓库的所有设备需使用同一密码。"
+  },
+  "help_contextMenuToolsTitle": {
+    "message": "右键菜单工具"
+  },
+  "help_contextMenuToolsDesc": {
+    "message": "在“菜单与快捷键”中选择右键菜单显示哪些项目及其顺序，固定最多三个文件夹以便一键添加，并设置打开多少个标签页起“打开全部”需要先确认。"
+  },
+  "help_notificationsTitle": {
+    "message": "通知"
+  },
+  "help_notificationsDesc": {
+    "message": "选择何时显示同步通知：全部（成功和失败）、仅错误或关闭。"
+  },
+  "help_backupBookmarks": {
+    "message": "导出 / 导入书签"
+  },
+  "help_backupBookmarksDesc": {
+    "message": "将所有浏览器书签导出为 JSON。导入会用文件内容替换活动配置文件中的所有书签。"
+  },
+  "help_conflictTitle": {
+    "message": "冲突"
+  },
+  "help_conflictDesc": {
+    "message": "当同一书签在两侧都被更改时，弹出窗口和起始页会列出它。请逐个选择<strong>保留此浏览器的版本</strong>或<strong>保留仓库中的版本</strong>，选择立即生效。没有冲突的内容会自动合并。"
+  },
+  "help_shortcuts": {
+    "message": "键盘快捷键"
+  },
+  "help_quickSync": {
     "message": "快速同步书签"
   },
-  "contextMenu_addToFolderMenu": {
-    "message": "添加到文件夹..."
+  "help_openOptions": {
+    "message": "打开扩展设置"
+  },
+  "help_customizeShortcuts": {
+    "message": "自定义快捷键"
+  },
+  "help_shortcutNotSet": {
+    "message": "未设置"
+  },
+  "help_debugLogTitle": {
+    "message": "调试日志"
+  },
+  "help_debugLogDesc": {
+    "message": "位于“外观与应用”。记录每次同步的详情：差异、合并决定和提交。反馈问题时请导出日志。"
+  },
+  "help_backupBookmarksDesc2": {
+    "message": "位于“设备与备份”。可导出书签 (JSON)、Dashy 配置 (YAML) 或设置（明文或密码保护）。导入书签会替换此浏览器中的书签并保留本地备份。导入设置会替换所有配置文件。"
+  },
+  "help_themeAutoSaveTitle": {
+    "message": "外观与保存"
+  },
+  "help_headerLangTitle": {
+    "message": "语言"
+  },
+  "help_headerLangDesc": {
+    "message": "“自动”跟随浏览器语言。"
+  },
+  "help_themeCycleTitle": {
+    "message": "主题"
+  },
+  "help_themeCycleDesc": {
+    "message": "“自动”跟随系统的浅色或深色设置。此选择应用于所有 GitSyncMarks 窗口。"
+  },
+  "help_densityTitle": {
+    "message": "界面密度"
+  },
+  "help_densityDesc": {
+    "message": "紧凑、中等或大。此选择应用于所有 GitSyncMarks 窗口和您的所有设备。"
+  },
+  "help_autoSaveTitle": {
+    "message": "自动保存"
+  },
+  "help_autoSaveDesc": {
+    "message": "所有设置在更改时自动保存 — 没有保存按钮。更改立即生效。"
+  },
+  "help_whySlowTitle": {
+    "message": "为什么同步有时很慢？"
+  },
+  "help_whySlowIntro": {
+    "message": "GitSyncMarks 使用 GitHub 的 Git Data API 进行原子提交。每个更改或新增的书签文件都需要一次 API 调用。当变更较多时，耗时会累积。"
+  },
+  "help_linkwardenTitle": {
+    "message": "Linkwarden"
+  },
+  "help_linkwardenIntegrationTitle": {
+    "message": "Integration"
+  },
+  "help_linkwardenIntegrationDesc": {
+    "message": "连接您的 Linkwarden 实例，直接从右键菜单保存书签。可指定默认标签和自动截图。"
+  },
+  "help_linkwardenSyncTitle": {
+    "message": "同步集合"
+  },
+  "help_linkwardenSyncDesc": {
+    "message": "将 Linkwarden 集合同步到浏览器书签文件夹，并可选择推送到 Git 仓库。"
+  },
+  "help_menuTitle": {
+    "message": "菜单"
+  },
+  "help_whyAtomic": {
+    "message": "所有更改都在一次原子提交中写入：要么全部成功，要么全部失败。这可以防止同步中断时出现不完整或损坏的状态。单次提交而非多次提交还能避免触发 API 频率限制，并保持 Git 历史记录的整洁。"
+  },
+  "help_reportIssue": {
+    "message": "报告问题"
+  },
+  "help_discussions": {
+    "message": "讨论"
+  },
+  "help_voteBacklogBtn": {
+    "message": "为待开发功能投票"
+  },
+  "help_website": {
+    "message": "网站"
+  },
+  "options_exportBtn": {
+    "message": "导出"
+  },
+  "options_importBtn": {
+    "message": "导入"
+  },
+  "options_chooseFile": {
+    "message": "选择文件"
+  },
+  "options_importBookmarks": {
+    "message": "导入书签"
+  },
+  "options_importSettings": {
+    "message": "导入设置"
+  },
+  "options_importBookmarksWarning": {
+    "message": "替换此浏览器中的所有书签。当前状态会保留为本地备份。"
+  },
+  "options_importSettingsWarning": {
+    "message": "将替换所有设置（所有配置文件）。之后页面会重新加载。"
+  },
+  "options_importSuccess": {
+    "message": "导入成功！"
+  },
+  "options_exportSuccess": {
+    "message": "导出成功！"
+  },
+  "options_importError": {
+    "message": "导入失败：$1"
+  },
+  "options_exportPasswordPrompt": {
+    "message": "输入密码以加密设置文件。"
+  },
+  "options_importPasswordPrompt": {
+    "message": "输入密码以解密设置文件。"
+  },
+  "options_decryptError": {
+    "message": "解密失败。密码错误？"
+  },
+  "options_exportEncryptedSuccess": {
+    "message": "加密导出成功！"
+  },
+  "options_exportMissingTokens": {
+    "message": "无法导出设置：以下已配置的配置文件没有保存令牌：$1。请打开“连接”，输入各配置文件的令牌，然后重新导出。"
+  },
+  "options_automationTitle": {
+    "message": "通过 Git 添加书签"
+  },
+  "options_automationIntro": {
+    "message": "直接在仓库中添加书签。扩展会在下次同步时获取并自动规范化文件名。"
+  },
+  "options_automationPrereq": {
+    "message": "适用于任何 Git 托管平台：可从任何地方用 git 提交 JSON。GitHub Action 模板仅限 GitHub。"
+  },
+  "options_automationGithubActionTitle": {
+    "message": "GitHub Action"
+  },
+  "options_automationWorkflowLink": {
+    "message": "将 add-bookmark.yml 复制到您的仓库"
+  },
+  "options_automationCreateFileTitle": {
+    "message": "在仓库中创建文件"
+  },
+  "options_automationCreateFileDesc": {
+    "message": "在 <code>bookmarks/toolbar/</code> 或 <code>bookmarks/other/</code>（或子文件夹）中添加新的 JSON 文件。如有不同，请使用扩展的文件路径。"
+  },
+  "options_automationCopy": {
+    "message": "复制"
+  },
+  "options_automationWorkflowRaw": {
+    "message": "原始文件"
+  },
+  "options_automationSubfolderExample": {
+    "message": "示例：path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
+  },
+  "options_automationParamUrl": {
+    "message": "书签 URL（必填）"
+  },
+  "options_automationParamTitle": {
+    "message": "标题（可选；为空时使用 URL）"
+  },
+  "options_automationParamSection": {
+    "message": "分区：toolbar 或 other"
+  },
+  "options_automationParamFolder": {
+    "message": "分区内的文件夹（例如 dev-tools）"
+  },
+  "options_automationParamBasePath": {
+    "message": "仓库中的基础文件夹（默认 bookmarks；必须与文件路径设置一致）"
+  },
+  "options_exportLabel": {
+    "message": "导出"
+  },
+  "options_importLabel": {
+    "message": "导入"
+  },
+  "options_exportTypeBookmarks": {
+    "message": "书签 (JSON)"
+  },
+  "options_exportTypeDashy": {
+    "message": "Dashy 配置 (YAML)"
+  },
+  "options_exportTypeSettingsPlain": {
+    "message": "设置（纯 JSON）"
+  },
+  "options_exportTypeSettingsEncrypted": {
+    "message": "设置（加密）"
+  },
+  "options_importTypeBookmarks": {
+    "message": "书签 (JSON)"
+  },
+  "options_importTypeSettings": {
+    "message": "设置 (JSON / ENC)"
+  },
+  "help_filesTitle": {
+    "message": "文件"
+  },
+  "options_contextMenuQuickFoldersLabel": {
+    "message": "固定快速文件夹"
+  },
+  "options_contextMenuConfigTitle": {
+    "message": "菜单项可见性和顺序"
+  },
+  "options_contextMenuItem_ADD_TOOLBAR": {
+    "message": "添加到书签栏"
+  },
+  "options_contextMenuItem_ADD_OTHER": {
+    "message": "添加到其他书签"
+  },
+  "options_contextMenuItem_ADD_TO_FOLDER": {
+    "message": "添加到文件夹...（菜单）"
+  },
+  "options_contextMenuItem_QUICK_FOLDERS": {
+    "message": "固定快速文件夹"
+  },
+  "options_contextMenuItem_SYNC_NOW": {
+    "message": "立即同步"
+  },
+  "options_contextMenuItem_SEARCH_BOOKMARKS": {
+    "message": "搜索书签"
+  },
+  "options_contextMenuItem_OPEN_ALL_FOLDER": {
+    "message": "从文件夹打开全部"
+  },
+  "options_contextMenuItem_COPY_FAVICON": {
+    "message": "复制 Favicon URL"
+  },
+  "options_contextMenuItem_DOWNLOAD_FAVICON": {
+    "message": "下载 Favicon"
+  },
+  "options_contextMenuItem_SWITCH_PROFILE": {
+    "message": "切换配置文件"
+  },
+  "options_contextMenuResetBtn": {
+    "message": "重置为默认"
+  },
+  "options_contextMenuQuickFoldersHint": {
+    "message": "选择最多三个文件夹，作为右键菜单中的一键添加条目。"
+  },
+  "options_contextMenuQuickFolder1": {
+    "message": "快速文件夹 1"
+  },
+  "options_contextMenuQuickFolder2": {
+    "message": "快速文件夹 2"
+  },
+  "options_contextMenuQuickFolder3": {
+    "message": "快速文件夹 3"
+  },
+  "options_contextMenuQuickFolderNone": {
+    "message": "（无）"
+  },
+  "options_contextMenuRefreshFolders": {
+    "message": "刷新文件夹列表"
+  },
+  "options_contextMenuFoldersRefreshed": {
+    "message": "文件夹列表已更新"
+  },
+  "options_contextMenuOpenAllThresholdLabel": {
+    "message": "“打开全部”确认安全设置（标签页）"
+  },
+  "options_contextMenuOpenAllThresholdHint": {
+    "message": "如果文件夹的书签数超过此限制，打开前需要确认（双击）以防止打开太多标签页。"
+  },
+  "search_title": {
+    "message": "书签搜索"
+  },
+  "search_windowTitle": {
+    "message": "GitSyncMarks – 书签搜索"
+  },
+  "search_inputPlaceholder": {
+    "message": "输入标题或 URL..."
+  },
+  "search_closeBtn": {
+    "message": "关闭"
+  },
+  "search_clearBtn": {
+    "message": "清除"
+  },
+  "search_statusNoResults": {
+    "message": "未找到书签"
+  },
+  "search_statusResultCount": {
+    "message": "结果数：$1",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_resultsLabel": {
+    "message": "搜索结果"
+  },
+  "search_syncing": {
+    "message": "正在同步…"
+  },
+  "search_syncComplete": {
+    "message": "同步完成"
+  },
+  "search_syncFailed": {
+    "message": "同步失败：$1"
+  },
+  "search_unknownError": {
+    "message": "未知错误"
+  },
+  "contextMenu_addToToolbar": {
+    "message": "书签栏"
+  },
+  "contextMenu_addToOther": {
+    "message": "其他书签"
+  },
+  "contextMenu_addToToolbar_chrome": {
+    "message": "添加到书签栏"
+  },
+  "contextMenu_addToToolbar_firefox": {
+    "message": "添加到书签工具栏"
   },
   "contextMenu_addToOther_chrome": {
     "message": "添加到其他书签"
   },
   "contextMenu_addToOther_firefox": {
     "message": "添加到书签菜单"
+  },
+  "contextMenu_addToFolderMenu": {
+    "message": "添加到文件夹..."
+  },
+  "contextMenu_addToThisFolder": {
+    "message": "添加到此文件夹"
   },
   "contextMenu_addToQuickFolder": {
     "message": "添加到 $1",
@@ -76,26 +1996,14 @@
       }
     }
   },
-  "contextMenu_addToThisFolder": {
-    "message": "添加到此文件夹"
+  "contextMenu_syncNow": {
+    "message": "立即同步"
   },
-  "contextMenu_addToToolbar_chrome": {
-    "message": "添加到书签栏"
+  "contextMenu_searchBookmarks": {
+    "message": "搜索书签"
   },
-  "contextMenu_addToToolbar_firefox": {
-    "message": "添加到书签工具栏"
-  },
-  "contextMenu_category_ADD": {
-    "message": "添加书签"
-  },
-  "contextMenu_category_FAVICONS": {
-    "message": "Favicon 工具"
-  },
-  "contextMenu_category_LINKWARDEN": {
-    "message": "Linkwarden"
-  },
-  "contextMenu_category_TOOLS": {
-    "message": "工具与同步"
+  "contextMenu_openAllFromFolder": {
+    "message": "从文件夹打开全部"
   },
   "contextMenu_copyFaviconUrl": {
     "message": "复制网站图标 URL"
@@ -106,38 +2014,17 @@
   "contextMenu_notifAdded": {
     "message": "书签已添加到 $1"
   },
-  "contextMenu_notifError": {
-    "message": "操作失败 - 请重试"
-  },
   "contextMenu_notifFaviconCopied": {
     "message": "网站图标 URL 已复制"
   },
-  "contextMenu_notifFolderMissing": {
-    "message": "所选文件夹已不存在。请更新快速文件夹设置。"
-  },
-  "contextMenu_notifLinkwardenError": {
-    "message": "Linkwarden 错误：$1"
-  },
-  "contextMenu_notifLinkwardenGrantPermissions": {
-    "message": "请在选项中通过「测试连接」授予权限"
-  },
-  "contextMenu_notifLinkwardenNotConfigured": {
-    "message": "Linkwarden 未配置"
-  },
-  "contextMenu_notifLinkwardenSaved": {
-    "message": "链接已保存到 Linkwarden"
-  },
-  "contextMenu_notifLinkwardenSavedWithScreenshot": {
-    "message": "链接和截图已保存到 Linkwarden"
-  },
-  "contextMenu_notifLinkwardenUrlInvalid": {
-    "message": "Linkwarden URL 无效"
+  "contextMenu_notifNotConfigured": {
+    "message": "请先配置 GitSyncMarks"
   },
   "contextMenu_notifNoFavicon": {
     "message": "此页面没有可用的网站图标"
   },
-  "contextMenu_notifNotConfigured": {
-    "message": "请先配置 GitSyncMarks"
+  "contextMenu_notifFolderMissing": {
+    "message": "所选文件夹已不存在。请更新快速文件夹设置。"
   },
   "contextMenu_notifOpenAllEmpty": {
     "message": "所选文件夹没有可打开的书签。"
@@ -164,6 +2051,12 @@
       }
     }
   },
+  "contextMenu_notifError": {
+    "message": "操作失败 - 请重试"
+  },
+  "contextMenu_switchProfile": {
+    "message": "切换配置文件"
+  },
   "contextMenu_notifProfileSwitched": {
     "message": "已切换到 $1",
     "placeholders": {
@@ -172,350 +2065,11 @@
       }
     }
   },
-  "contextMenu_openAllFromFolder": {
-    "message": "从文件夹打开全部"
-  },
-  "contextMenu_saveToLinkwarden": {
-    "message": "保存到 Linkwarden..."
-  },
-  "contextMenu_searchBookmarks": {
-    "message": "搜索书签"
-  },
-  "contextMenu_switchProfile": {
-    "message": "切换配置文件"
-  },
-  "contextMenu_syncNow": {
-    "message": "立即同步"
-  },
-  "extDescription": {
-    "message": "书签同步到您的 Git 仓库。Linkwarden、智能搜索、配套应用。直接、安全、私密。"
-  },
-  "extDescriptionFirefox": {
-    "message": "书签同步到您的 Git 仓库。Linkwarden、Smart Search、Bitwarden 备份、引导式向导。双向、安全、私密。"
-  },
-  "extName": {
-    "message": "GitSyncMarks"
-  },
-  "help_autoSaveDesc": {
-    "message": "所有设置在更改时自动保存 — 没有保存按钮。更改立即生效。"
-  },
-  "help_autoSaveTitle": {
-    "message": "自动保存"
-  },
-  "help_autoSyncDesc": {
-    "message": "启用后，当您添加、编辑或删除书签时自动同步。防抖延迟会等待快速连续的更改完成后再同步。"
-  },
-  "help_autoSyncTitle": {
-    "message": "自动同步"
-  },
-  "help_backupBookmarks": {
-    "message": "导出 / 导入书签"
-  },
-  "help_backupBookmarksDesc": {
-    "message": "将所有浏览器书签导出为 JSON。导入会用文件内容替换活动配置文件中的所有书签。"
-  },
-  "help_backupBookmarksDesc2": {
-    "message": "导出书签（JSON）、Dashy 配置（YAML）或设置（纯 JSON / 加密 .enc）。导入书签或设置 — 加密文件将使用您的密码解密。书签导入会替换所有本地书签；设置导入会替换所有配置文件并重新加载页面。"
-  },
-  "help_backupSettings": {
-    "message": "导出 / 导入设置"
-  },
-  "help_backupSettingsDesc": {
-    "message": "导出为纯 .json 或密码加密的 .enc 文件。导入会替换所有设置（所有配置文件）；之后页面会重新加载。"
-  },
-  "help_backupTitle": {
-    "message": "备份"
-  },
-  "help_bitwardenBackupCliDesc": {
-    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — then git add backups/bitwarden/ and commit. See the Bitwarden backup sub-tab for a copy-ready snippet."
-  },
-  "help_bitwardenBackupCliTitle": {
-    "message": "CLI example"
-  },
-  "help_bitwardenBackupDesc": {
-    "message": "Export your vault from Bitwarden or Vaultwarden as password-protected encrypted JSON, then upload it in Files → Bitwarden Backup or commit it under backups/bitwarden/ in your repo. List remote backups and download or delete them from the table. Optional additional Git encryption wraps the file with a local password (gitsyncmarks-enc:v1). GitSyncMarks does not connect to Bitwarden or decrypt vault contents."
-  },
-  "help_bitwardenBackupTitle": {
-    "message": "Bitwarden backup to Git"
-  },
-  "help_cleanOrphansDesc": {
-    "message": "在同步子标签页中预览并删除不在本地书签（活动配置文件）中的远程书签文件。合并传输后出现重复文件夹时很有用。"
-  },
-  "help_cleanOrphansTitle": {
-    "message": "清理远程孤立文件"
-  },
-  "help_conflictDesc": {
-    "message": "同一书签两侧都有修改时，弹出窗口会列出它。请为每一项选择<strong>保留此浏览器的版本</strong>或<strong>保留仓库中的版本</strong>；下次同步会应用你的选择。<strong>推送</strong>和<strong>拉取</strong>仍会覆盖另一侧的全部内容。不会自动合并。"
-  },
-  "help_conflictTitle": {
-    "message": "冲突"
-  },
-  "help_contextMenuToolsDesc": {
-    "message": "在文件 → 设置中，您可以固定最多3个快速文件夹用于一键添加，并配置打开全部的确认阈值。右键菜单还包含书签搜索功能。"
-  },
-  "help_contextMenuToolsTitle": {
-    "message": "右键菜单工具"
-  },
-  "help_customizeShortcuts": {
-    "message": "自定义快捷键"
-  },
-  "help_debugLogDesc": {
-    "message": "在\"同步\"选项卡中启用，可记录详细的同步诊断信息 — 差异、合并决策和提交哈希。导出日志以供排查问题。"
-  },
-  "help_debugLogTitle": {
-    "message": "调试日志"
-  },
-  "help_densityDesc": {
-    "message": "使用标题栏中的 S / M / L 按钮在紧凑、中等和大之间切换。该设置适用于所有扩展界面（选项、弹出窗口、搜索、Linkwarden 保存）并在设备间同步。"
-  },
-  "help_densityTitle": {
-    "message": "界面密度"
-  },
-  "help_discussions": {
-    "message": "讨论"
-  },
-  "help_filesTitle": {
-    "message": "文件"
-  },
-  "help_generatedFilesDesc": {
-    "message": "README.md、bookmarks.html、feed.xml 和 dashy-conf.yml 可在同步时创建。在\"文件\"选项卡中为每个文件选择关闭、手动或自动。"
-  },
-  "help_generatedFilesTitle": {
-    "message": "生成的文件"
-  },
-  "help_gettingStartedIntro": {
-    "message": "在 <strong>GitHub</strong>、<strong>GitLab</strong>、<strong>Codeberg</strong>、<strong>Gitea</strong>、<strong>Forgejo</strong> 或 <strong>Gogs</strong> 上为书签创建 Git 仓库。在 <strong>Git → 连接</strong> 中选择提供商，输入个人访问令牌、仓库所有者/名称、分支（通常为 <code>main</code>）和文件夹路径（默认：<code>bookmarks</code>）。自托管提供商需要服务器 URL；提示时请允许主机访问。点击 <strong>测试连接</strong> 进行验证。"
-  },
-  "help_gettingStartedTitle": {
-    "message": "入门指南"
-  },
-  "help_githubReposDesc": {
-    "message": "可选：创建一个包含所有 GitHub 仓库（公开和私有）书签的文件夹。选择位置（书签栏、其他书签）。该文件夹与普通书签一样同步；使用<strong>更新 GitHub 仓库</strong>刷新列表。"
-  },
-  "help_githubReposTitle": {
-    "message": "GitHub 仓库文件夹"
-  },
-  "help_headerLangDesc": {
-    "message": "标题栏中的语言按钮可更改扩展的显示语言。设置会保存并在所有设备上同步。"
-  },
-  "help_headerLangTitle": {
-    "message": "语言"
-  },
-  "help_historyIntro": {
-    "message": "每次同步都会创建一个 Git 提交。可在历史子标签页（文件下）浏览最近提交，并从先前版本恢复书签。"
-  },
-  "help_historyLoadDesc": {
-    "message": "获取最近 20 个触及书签路径的提交。表头标注列（日期、短提交哈希、从提交消息解析的客户端 ID）。悬停客户端单元格可查看完整消息。每行有预览（放大镜）和恢复图标。"
-  },
-  "help_historyLoadLabel": {
-    "message": "加载历史"
-  },
-  "help_historyRestoreDesc": {
-    "message": "将所有本地书签替换为该提交的状态。在列表中点击恢复图标，然后在显示简短确认时再次点击（或在 diff 面板中的完整文本）。不会重写远程分支 — 当前远程数据保持不变。下次同步会将本地状态推回。"
-  },
-  "help_historyRestoreLabel": {
-    "message": "恢复"
-  },
-  "help_historyTitle": {
-    "message": "同步历史与撤销"
-  },
-  "help_historyUndoDesc": {
-    "message": "一键回滚到修改本地书签的最近一次同步之前的提交。在任何修改本地书签的拉取或合并后可用。"
-  },
-  "help_historyUndoLabel": {
-    "message": "撤销上次同步"
-  },
-  "help_links": {
-    "message": "链接"
-  },
-  "help_linkwardenIntegrationDesc": {
-    "message": "Connect to your Linkwarden instance to save bookmarks directly from the context menu. You can specify default tags and auto-capture screenshots."
-  },
-  "help_linkwardenIntegrationTitle": {
-    "message": "Integration"
-  },
-  "help_linkwardenSyncDesc": {
-    "message": "Sync your Linkwarden collections into your browser bookmark folders and optionally push them to your Git repository."
-  },
-  "help_linkwardenSyncTitle": {
-    "message": "Sync Collections"
-  },
-  "help_linkwardenTitle": {
-    "message": "Linkwarden"
-  },
-  "help_menuTitle": {
-    "message": "菜单"
-  },
-  "help_notificationsDesc": {
-    "message": "选择何时显示同步通知：全部（成功和失败）、仅错误或关闭。"
-  },
-  "help_notificationsTitle": {
-    "message": "通知"
-  },
-  "help_onboarding": {
-    "message": "如果文件夹为空，您可以创建基本结构（toolbar、other）。如果仓库中已有书签，您可以将其拉取到此浏览器。"
-  },
-  "help_openOptions": {
-    "message": "打开扩展设置"
-  },
-  "help_popupProfile": {
-    "message": "配置文件选择器"
-  },
-  "help_popupProfileDesc": {
-    "message": "直接从弹出窗口顶部切换配置文件。"
-  },
-  "help_popupPull": {
-    "message": "拉取 ↓"
-  },
-  "help_popupPullDesc": {
-    "message": "从 GitHub 下载（覆盖本地更改）。"
-  },
-  "help_popupPush": {
-    "message": "推送 ↑"
-  },
-  "help_popupPushDesc": {
-    "message": "将本地书签上传到 GitHub（覆盖远程更改）。"
-  },
-  "help_popupSyncNow": {
-    "message": "立即同步"
-  },
-  "help_popupSyncNowDesc": {
-    "message": "完整的三方合并同步：本地和远程更改在可能的情况下自动合并。"
-  },
-  "help_popupTitle": {
-    "message": "弹出窗口（扩展图标）"
-  },
-  "help_profilesAdd": {
-    "message": "添加、重命名、删除"
-  },
-  "help_profilesAddDesc": {
-    "message": "在下拉菜单中选择配置文件，然后添加（新配置文件）、重命名或删除。最多支持 10 个配置文件。删除操作会移除所选配置文件。"
-  },
-  "help_profilesIntro": {
-    "message": "每个配置文件都有自己的书签集和 GitHub 仓库配置。可用于区分工作/个人或不同设备。"
-  },
-  "help_profilesNote": {
-    "message": "配置文件功能运行可靠。使用多个配置文件时，偶尔可能出现同步冲突 — 尝试推送或拉取 2–3 次通常可以解决。此功能仍在完善中。如果您遇到可复现的错误，请在 GitHub 上提交问题。"
-  },
-  "help_profilesSwitch": {
-    "message": "配置文件切换"
-  },
-  "help_profilesSwitchDesc": {
-    "message": "选择另一个配置文件进行切换。切换前，当前书签会被保存并推送到当前配置文件的仓库。目标配置文件的书签将替换本地书签。使用\"无需确认直接切换\"可跳过确认对话框。"
-  },
-  "help_profilesTitle": {
-    "message": "配置文件"
-  },
-  "help_provider_codeberg": {
-    "message": "<strong>Codeberg</strong> 是 <code>codeberg.org</code> 上的 Forgejo 主机。选择 Codeberg 作为提供商；服务器 URL 已预设。在用户设置 → 应用程序中创建令牌。"
-  },
-  "help_provider_forgejo": {
-    "message": "<strong>Forgejo</strong> 使用与 Gitea 相同的 API。输入 Forgejo 服务器 URL 和用户设置 → 应用程序中的个人访问令牌。"
-  },
-  "help_provider_gitlab": {
-    "message": "<strong>GitLab</strong> 支持 gitlab.com 和自托管实例。对于子组项目，使用 <code>group/subgroup</code> 作为所有者，项目名称作为仓库。GitLab.com 请将服务器 URL 留空。"
-  },
-  "help_provider_gogs": {
-    "message": "<strong>Gogs</strong> 与 Gitea 共享类似 API。输入 Gogs 服务器 URL 和用户设置 → 应用程序中的访问令牌。"
-  },
-  "help_quickSync": {
-    "message": "快速同步书签"
-  },
-  "help_reportIssue": {
-    "message": "报告问题"
-  },
-  "help_settingsSyncDesc": {
-    "message": "启用后，扩展设置（配置文件、令牌、偏好设置）将加密存储在仓库中。选择全局模式（所有设备共享 settings.enc）或独立模式（设备专属 settings-{id}.enc）。在独立模式下，您可以从其他设备导入设置。密码存储在每台设备本地，共享仓库的所有设备必须使用相同密码。"
-  },
-  "help_settingsSyncTitle": {
-    "message": "设置文件"
-  },
-  "help_shortcutNotSet": {
-    "message": "未设置"
-  },
-  "help_shortcuts": {
-    "message": "键盘快捷键"
-  },
-  "help_syncProfiles": {
-    "message": "同步方案"
-  },
-  "help_syncProfilesDesc": {
-    "message": "实时（1 分钟）、频繁（5 分钟）、正常（15 分钟）或省电（60 分钟）。自定义模式可手动设置间隔和防抖。"
-  },
-  "help_syncStartup": {
-    "message": "启动 / 获得焦点时同步"
-  },
-  "help_syncStartupDesc": {
-    "message": "可选：浏览器启动时或返回浏览器窗口时同步（有冷却时间）。"
-  },
-  "help_syncTitle": {
-    "message": "同步"
-  },
-  "help_themeAutoSaveTitle": {
-    "message": "主题和自动保存"
-  },
-  "help_themeCycleDesc": {
-    "message": "点击顶部按钮循环切换：自动（系统）→ 深色 → 浅色 → 自动。图标显示当前模式。在选项页面和弹出窗口中均可使用。"
-  },
-  "help_themeCycleTitle": {
-    "message": "主题"
-  },
-  "help_transferDesc": {
-    "message": "在配置文件标签页使用 <strong>传输…</strong> 在不先切换的情况下将书签从一个配置文件复制到另一个。典型用途：从 GitHub 迁移到 Gitea。选择 <strong>替换目标</strong> 进行干净迁移；<strong>合并到目标</strong> 保留现有目标文件并可能产生重复文件夹。迁移混乱后，在同步子标签页使用 <strong>清理远程孤立文件</strong>。Git 连接标签页上的镜像目标在每次同步后将副本推送到备份远程。"
-  },
-  "help_transferTitle": {
-    "message": "在配置文件之间传输书签"
-  },
-  "help_voteBacklogBtn": {
-    "message": "为待开发功能投票"
-  },
-  "help_voteBacklogDesc": {
-    "message": "为下一个待开发功能投票。您的声音将影响产品路线图。"
-  },
-  "help_voteBacklogTitle": {
-    "message": "下一步是什么？"
-  },
-  "help_website": {
-    "message": "网站"
-  },
-  "help_whyAtomic": {
-    "message": "所有更改都在一次原子提交中写入：要么全部成功，要么全部失败。这可以防止同步中断时出现不完整或损坏的状态。单次提交而非多次提交还能避免触发 API 频率限制，并保持 Git 历史记录的整洁。"
-  },
-  "help_whySlowIntro": {
-    "message": "GitSyncMarks 使用 GitHub 的 Git Data API 进行原子提交。每个更改或新增的书签文件都需要一次 API 调用。当变更较多时，耗时会累积。"
-  },
-  "help_whySlowTitle": {
-    "message": "为什么同步有时很慢？"
-  },
-  "help_wizardRestartDesc": {
-    "message": "分步指南：连接 Git 仓库并执行首次同步。"
-  },
-  "help_wizardRestartTitle": {
-    "message": "设置向导"
-  },
-  "help_wizardSyncChoice": {
-    "message": "在设置向导中，<strong>检查连接</strong> 仅验证访问 — 不同步。然后选择拉取、合并/同步、推送、创建文件夹结构或跳过，写入仓库前需确认。"
-  },
-  "linkwardenSave_cancelBtn": {
-    "message": "取消"
-  },
-  "linkwardenSave_collectionLabel": {
-    "message": "集合"
-  },
-  "linkwardenSave_collectionNew": {
-    "message": "创建新集合"
-  },
-  "linkwardenSave_collectionNewPlaceholder": {
-    "message": "新集合名称..."
-  },
-  "linkwardenSave_collectionNone": {
-    "message": "未分类"
-  },
-  "linkwardenSave_deleteBtn": {
-    "message": "删除"
-  },
-  "linkwardenSave_deleteConfirm": {
-    "message": "您确定要从 Linkwarden 中删除此链接吗？"
+  "linkwardenSave_title": {
+    "message": "保存到 Linkwarden"
+  },
+  "linkwardenSave_titleLabel": {
+    "message": "标题"
   },
   "linkwardenSave_descriptionLabel": {
     "message": "描述"
@@ -523,29 +2077,17 @@
   "linkwardenSave_descriptionPlaceholder": {
     "message": "可选描述..."
   },
-  "linkwardenSave_quickSaveBtn": {
-    "message": "快速保存"
+  "linkwardenSave_collectionLabel": {
+    "message": "集合"
   },
-  "linkwardenSave_saveBtn": {
-    "message": "保存"
+  "linkwardenSave_collectionNone": {
+    "message": "未分类"
   },
-  "linkwardenSave_screenshotLabel": {
-    "message": "包含截图"
+  "linkwardenSave_collectionNew": {
+    "message": "创建新集合"
   },
-  "linkwardenSave_statusDeleted": {
-    "message": "链接删除成功！"
-  },
-  "linkwardenSave_statusDuplicate": {
-    "message": "已保存在 Linkwarden 中"
-  },
-  "linkwardenSave_statusError": {
-    "message": "错误"
-  },
-  "linkwardenSave_statusSaved": {
-    "message": "已保存！"
-  },
-  "linkwardenSave_statusSaving": {
-    "message": "保存中..."
+  "linkwardenSave_collectionNewPlaceholder": {
+    "message": "新集合名称..."
   },
   "linkwardenSave_tagsLabel": {
     "message": "标签"
@@ -553,689 +2095,32 @@
   "linkwardenSave_tagsPlaceholder": {
     "message": "添加标签..."
   },
-  "linkwardenSave_title": {
-    "message": "保存到 Linkwarden"
+  "linkwardenSave_screenshotLabel": {
+    "message": "包含截图"
   },
-  "linkwardenSave_titleLabel": {
-    "message": "标题"
+  "linkwardenSave_saveBtn": {
+    "message": "保存"
   },
-  "linkwardenSave_urlLabel": {
-    "message": "URL"
+  "linkwardenSave_cancelBtn": {
+    "message": "取消"
   },
-  "notification_titleFailure": {
-    "message": "同步失败"
+  "linkwardenSave_statusSaving": {
+    "message": "保存中..."
   },
-  "notification_titleSuccess": {
-    "message": "同步成功"
+  "linkwardenSave_statusSaved": {
+    "message": "已保存！"
   },
-  "options_about": {
-    "message": "关于"
+  "linkwardenSave_statusDuplicate": {
+    "message": "已保存在 Linkwarden 中"
   },
-  "options_autoSync": {
-    "message": "自动同步"
-  },
-  "options_automationCopy": {
-    "message": "复制"
-  },
-  "options_automationCreateFileDesc": {
-    "message": "在 <code>bookmarks/toolbar/</code> 或 <code>bookmarks/other/</code>（或子文件夹）中添加新的 JSON 文件。如有不同，请使用扩展的文件路径。"
-  },
-  "options_automationCreateFileTitle": {
-    "message": "在仓库中创建文件"
-  },
-  "options_automationFoldersLabel": {
-    "message": "分区："
-  },
-  "options_automationFormatTitle": {
-    "message": "文件格式"
-  },
-  "options_automationGithubActionParams": {
-    "message": "folder = 根目录；path = 可选子文件夹；如果文件路径不是 bookmarks，请设置 base-path"
-  },
-  "options_automationGithubActionTitle": {
-    "message": "GitHub Action"
-  },
-  "options_automationIntro": {
-    "message": "直接在仓库中添加书签。扩展会在下次同步时获取并自动规范化文件名。"
-  },
-  "options_automationParamBasePath": {
-    "message": "仓库中的基础文件夹（默认 bookmarks；必须与文件路径设置一致）"
-  },
-  "options_automationParamFolder": {
-    "message": "分区内的文件夹（例如 dev-tools）"
-  },
-  "options_automationParamSection": {
-    "message": "分区：toolbar 或 other"
-  },
-  "options_automationParamTitle": {
-    "message": "标题（可选；为空时使用 URL）"
-  },
-  "options_automationParamUrl": {
-    "message": "书签 URL（必填）"
-  },
-  "options_automationSubfolderExample": {
-    "message": "示例：path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
-  },
-  "options_automationTitle": {
-    "message": "通过 Git 添加书签"
-  },
-  "options_automationWorkflowLink": {
-    "message": "将 add-bookmark.yml 复制到您的仓库"
-  },
-  "options_automationWorkflowRaw": {
-    "message": "原始文件"
-  },
-  "options_backupIntro": {
-    "message": "导出或导入书签（JSON）；设置可导出为 JSON 或密码加密的 .enc 文件。"
-  },
-  "options_backupTitle": {
-    "message": "备份"
-  },
-  "options_bitwardenBackupChooseFile": {
-    "message": "Choose file"
-  },
-  "options_bitwardenBackupCliDesc": {
-    "message": "Export with the Bitwarden CLI (Vaultwarden-compatible), then commit to the same folder or upload here."
-  },
-  "options_bitwardenBackupCliTitle": {
-    "message": "CLI / Git workflow"
-  },
-  "options_bitwardenBackupColActions": {
-    "message": "Actions"
-  },
-  "options_bitwardenBackupColFile": {
-    "message": "File"
-  },
-  "options_bitwardenBackupDeleteBtn": {
-    "message": "Delete"
-  },
-  "options_bitwardenBackupDeleteConfirm": {
-    "message": "Remove this backup from the Git repository?\n\n$1"
-  },
-  "options_bitwardenBackupDeleteError": {
-    "message": "Delete failed."
-  },
-  "options_bitwardenBackupDeleteSuccess": {
-    "message": "Removed from repository: $1"
-  },
-  "options_bitwardenBackupDeleting": {
-    "message": "Deleting backup…"
-  },
-  "options_bitwardenBackupDesc": {
-    "message": "Store a password-protected Bitwarden or Vaultwarden export in your Git repo as a versioned backup."
-  },
-  "options_bitwardenBackupDownloadBtn": {
-    "message": "Download"
-  },
-  "options_bitwardenBackupDownloadError": {
-    "message": "Download failed."
-  },
-  "options_bitwardenBackupDownloadNeedsPassword": {
-    "message": "Enter the Git backup password to download this file."
-  },
-  "options_bitwardenBackupDownloadPasswordPrompt": {
-    "message": "Enter the Git backup password to unwrap this file."
-  },
-  "options_bitwardenBackupDownloadSuccess": {
-    "message": "Download started."
-  },
-  "options_bitwardenBackupDownloading": {
-    "message": "Downloading…"
-  },
-  "options_bitwardenBackupEncryptPasswordPrompt": {
-    "message": "Enter a password for additional Git encryption."
-  },
-  "options_bitwardenBackupListEmpty": {
-    "message": "No backups found in the repository folder."
-  },
-  "options_bitwardenBackupListError": {
-    "message": "Could not list backups."
-  },
-  "options_bitwardenBackupListReady": {
-    "message": "$1 backup file(s) in repository."
-  },
-  "options_bitwardenBackupLoading": {
-    "message": "Loading…"
-  },
-  "options_bitwardenBackupNotEncrypted": {
-    "message": "Expected a Bitwarden password-protected encrypted JSON export."
-  },
-  "options_bitwardenBackupPasswordHint": {
-    "message": "Stored locally per profile on this device. Used to wrap the export before push and unwrap on download."
-  },
-  "options_bitwardenBackupPasswordLabel": {
-    "message": "Git backup password"
-  },
-  "options_bitwardenBackupPasswordRequired": {
-    "message": "Enter and save a password first."
-  },
-  "options_bitwardenBackupPasswordSaved": {
-    "message": "Password saved locally."
-  },
-  "options_bitwardenBackupPathHint": {
-    "message": "Repo-root path (default: backups/bitwarden)."
-  },
-  "options_bitwardenBackupPathLabel": {
-    "message": "Backup folder in repo"
-  },
-  "options_bitwardenBackupPlaintextBlocked": {
-    "message": "Plaintext exports are not allowed. Use password-protected encrypted JSON from Bitwarden."
-  },
-  "options_bitwardenBackupPushBtn": {
-    "message": "Upload & push"
-  },
-  "options_bitwardenBackupPushError": {
-    "message": "Push failed."
-  },
-  "options_bitwardenBackupPushSuccess": {
-    "message": "Backup pushed: $1"
-  },
-  "options_bitwardenBackupPushing": {
-    "message": "Pushing backup…"
-  },
-  "options_bitwardenBackupReEncrypt": {
-    "message": "Additional Git encryption"
-  },
-  "options_bitwardenBackupRefreshBtn": {
-    "message": "Refresh list"
-  },
-  "options_bitwardenBackupSavePasswordBtn": {
-    "message": "Save password"
-  },
-  "options_bitwardenBackupTitle": {
-    "message": "Bitwarden backup"
-  },
-  "options_bitwardenBackupTooLarge": {
-    "message": "File is too large (max 25 MB)."
-  },
-  "options_bitwardenBackupUploadTitle": {
-    "message": "Upload export"
-  },
-  "options_bitwardenBackupWarning": {
-    "message": "Export as password-protected encrypted JSON in Bitwarden (not plaintext JSON/CSV or account-restricted). GitSyncMarks never decrypts your vault."
-  },
-  "options_bookmarksCard": {
-    "message": "书签"
-  },
-  "options_branch": {
-    "message": "分支"
-  },
-  "options_browseFolder": {
-    "message": "浏览"
-  },
-  "options_browseFolderEmpty": {
-    "message": "未找到文件夹"
-  },
-  "options_browseFolderLoading": {
-    "message": "加载中…"
-  },
-  "options_browseFolderNotConfigured": {
-    "message": "请先配置令牌、所有者和仓库"
-  },
-  "options_browseFolderSelect": {
-    "message": "选择"
-  },
-  "options_by": {
-    "message": "作者"
-  },
-  "options_checking": {
-    "message": "检查中..."
-  },
-  "options_chooseFile": {
-    "message": "选择文件"
-  },
-  "options_cleanOrphansDesc": {
-    "message": "删除不在本地书签（活动配置文件）中的远程书签文件。在传输混乱或服务器上有重复文件夹后使用。"
-  },
-  "options_cleanOrphansPreview": {
-    "message": "预览孤立文件"
-  },
-  "options_cleanOrphansRun": {
-    "message": "清理远程"
-  },
-  "options_cleanOrphansTitle": {
-    "message": "清理远程孤立文件"
-  },
-  "options_connectionOk": {
-    "message": "连接成功！用户：$1，仓库：$2"
-  },
-  "options_contextMenuConfigDesc": {
-    "message": "切换项目以在右键菜单中显示。拖动或使用箭头更改顺序。"
-  },
-  "options_contextMenuConfigTitle": {
-    "message": "菜单项可见性和顺序"
-  },
-  "options_contextMenuFoldersRefreshed": {
-    "message": "文件夹列表已更新"
-  },
-  "options_contextMenuItem_ADD_OTHER": {
-    "message": "添加到其他书签"
-  },
-  "options_contextMenuItem_ADD_TOOLBAR": {
-    "message": "添加到书签栏"
-  },
-  "options_contextMenuItem_ADD_TO_FOLDER": {
-    "message": "添加到文件夹...（菜单）"
-  },
-  "options_contextMenuItem_COPY_FAVICON": {
-    "message": "复制 Favicon URL"
-  },
-  "options_contextMenuItem_DOWNLOAD_FAVICON": {
-    "message": "下载 Favicon"
+  "linkwardenSave_quickSaveBtn": {
+    "message": "快速保存"
   },
   "options_contextMenuItem_LINKWARDEN_SAVE": {
     "message": "保存到 Linkwarden..."
   },
-  "options_contextMenuItem_OPEN_ALL_FOLDER": {
-    "message": "从文件夹打开全部"
-  },
-  "options_contextMenuItem_QUICK_FOLDERS": {
-    "message": "固定快速文件夹"
-  },
-  "options_contextMenuItem_SEARCH_BOOKMARKS": {
-    "message": "搜索书签"
-  },
-  "options_contextMenuItem_SWITCH_PROFILE": {
-    "message": "切换配置文件"
-  },
-  "options_contextMenuItem_SYNC_NOW": {
-    "message": "立即同步"
-  },
-  "options_contextMenuOpenAllThresholdHint": {
-    "message": "如果文件夹的书签数超过此限制，打开前需要确认（双击）以防止打开太多标签页。"
-  },
-  "options_contextMenuOpenAllThresholdLabel": {
-    "message": "“打开全部”确认安全设置（标签页）"
-  },
-  "options_contextMenuQuickFolder1": {
-    "message": "快速文件夹 1"
-  },
-  "options_contextMenuQuickFolder2": {
-    "message": "快速文件夹 2"
-  },
-  "options_contextMenuQuickFolder3": {
-    "message": "快速文件夹 3"
-  },
-  "options_contextMenuQuickFolderNone": {
-    "message": "（无）"
-  },
-  "options_contextMenuQuickFoldersHint": {
-    "message": "选择最多三个文件夹，作为右键菜单中的一键添加条目。"
-  },
-  "options_contextMenuQuickFoldersLabel": {
-    "message": "固定快速文件夹"
-  },
-  "options_contextMenuRefreshFolders": {
-    "message": "刷新文件夹列表"
-  },
-  "options_contextMenuResetBtn": {
-    "message": "重置为默认"
-  },
-  "options_contextMenuToolsDesc": {
-    "message": "配置固定文件夹操作、打开全部安全设置和菜单项可见性。"
-  },
-  "options_contextMenuToolsTitle": {
-    "message": "右键菜单工具"
-  },
-  "options_debounceDelay": {
-    "message": "防抖延迟（秒）"
-  },
-  "options_debounceDelayHint": {
-    "message": "书签更改后等待同步的时间。"
-  },
-  "options_debugLogDesc": {
-    "message": "启用后可记录同步诊断信息（差异、合并决策、冲突、关键节点的提交哈希）。在排查同步问题时使用。导出并分享日志以获得支持。"
-  },
-  "options_debugLogEnabled": {
-    "message": "启用调试日志"
-  },
-  "options_debugLogExport": {
-    "message": "导出日志"
-  },
-  "options_debugLogExportEmpty": {
-    "message": "日志为空。请先启用调试日志并运行一次同步。"
-  },
-  "options_debugLogTitle": {
-    "message": "调试日志"
-  },
-  "options_decryptError": {
-    "message": "解密失败。密码错误？"
-  },
-  "options_densityCompact": {
-    "message": "紧凑"
-  },
-  "options_densityGroupLabel": {
-    "message": "界面密度"
-  },
-  "options_densityLarge": {
-    "message": "大"
-  },
-  "options_densityMedium": {
-    "message": "中等"
-  },
-  "options_documentation": {
-    "message": "文档"
-  },
-  "options_error": {
-    "message": "错误：$1"
-  },
-  "options_errorSaving": {
-    "message": "保存设置时出错：$1"
-  },
-  "options_exportBookmarks": {
-    "message": "导出书签"
-  },
-  "options_exportBookmarksDesc": {
-    "message": "将所有书签保存为 JSON。"
-  },
-  "options_exportBtn": {
-    "message": "导出"
-  },
-  "options_exportDashy": {
-    "message": "导出 Dashy 配置"
-  },
-  "options_exportDashyDesc": {
-    "message": "将书签导出为 Dashy 仪表板分区（YAML）。"
-  },
-  "options_exportEncryptedSuccess": {
-    "message": "加密导出成功！"
-  },
-  "options_exportImportDesc": {
-    "message": "导出或导入书签和扩展设置。"
-  },
-  "options_exportImportTitle": {
-    "message": "导出 / 导入"
-  },
-  "options_exportLabel": {
-    "message": "导出"
-  },
-  "options_exportPasswordPrompt": {
-    "message": "输入密码以加密设置文件。"
-  },
-  "options_exportSettings": {
-    "message": "导出设置"
-  },
-  "options_exportSettingsDesc": {
-    "message": "GitHub 连接和同步设置（含配置文件）。"
-  },
-  "options_exportSettingsEncrypted": {
-    "message": "导出加密文件"
-  },
-  "options_exportSettingsPlain": {
-    "message": "导出（纯文本）"
-  },
-  "options_exportSuccess": {
-    "message": "导出成功！"
-  },
-  "options_exportTypeBookmarks": {
-    "message": "书签 (JSON)"
-  },
-  "options_exportTypeDashy": {
-    "message": "Dashy 配置 (YAML)"
-  },
-  "options_exportTypeSettingsEncrypted": {
-    "message": "设置（加密）"
-  },
-  "options_exportTypeSettingsPlain": {
-    "message": "设置（纯 JSON）"
-  },
-  "options_filePath": {
-    "message": "仓库中的文件路径"
-  },
-  "options_filePathChangeHint": {
-    "message": "下次同步时可能会发生冲突。使用\"GitHub → 本地\"来采用远程状态。"
-  },
-  "options_filePathHint": {
-    "message": "书签文件存储的文件夹。"
-  },
-  "options_generateBookmarksHtml": {
-    "message": "生成 bookmarks.html"
-  },
-  "options_generateBookmarksHtmlDesc": {
-    "message": "Netscape 格式，可导入浏览器（Chrome、Firefox）。"
-  },
-  "options_generateDashyYml": {
-    "message": "生成 dashy-conf.yml"
-  },
-  "options_generateDashyYmlDesc": {
-    "message": "Dashy 仪表板配置 — 作为分区导入到您的 conf.yml 中。"
-  },
-  "options_generateFeedXml": {
-    "message": "生成 feed.xml"
-  },
-  "options_generateFeedXmlDesc": {
-    "message": "RSS 2.0 订阅源 — 可在任何 RSS 阅读器中订阅或用于自动化。"
-  },
-  "options_generateModeAuto": {
-    "message": "自动"
-  },
-  "options_generateModeManual": {
-    "message": "手动"
-  },
-  "options_generateModeOff": {
-    "message": "关闭"
-  },
-  "options_generateNowBtn": {
-    "message": "立即生成"
-  },
-  "options_generateReadmeMd": {
-    "message": "README.md"
-  },
-  "options_generateReadmeMdDesc": {
-    "message": "仓库中的 Markdown 概览。"
-  },
-  "options_generatedFilesDesc": {
-    "message": "同步时在仓库中创建的文件。为每个文件选择关闭、手动或自动。"
-  },
-  "options_generatedFilesTitle": {
-    "message": "生成的文件"
-  },
-  "options_gheServerUrlEnabled": {
-    "message": "使用自定义服务器 URL（GitHub Enterprise）"
-  },
-  "options_gitConnection": {
-    "message": "Git 连接"
-  },
-  "options_gitProvider": {
-    "message": "Git 提供商"
-  },
-  "options_gitProviderGitea": {
-    "message": "Gitea / Forgejo"
-  },
-  "options_gitProviderGithub": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_codeberg": {
-    "message": "Codeberg"
-  },
-  "options_gitProvider_forgejo": {
-    "message": "Forgejo"
-  },
-  "options_gitProvider_gitea": {
-    "message": "Gitea"
-  },
-  "options_gitProvider_github": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_gitlab": {
-    "message": "GitLab"
-  },
-  "options_gitProvider_gogs": {
-    "message": "Gogs"
-  },
-  "options_giteaPermissionDenied": {
-    "message": "Gitea 服务器的主机权限被拒绝。请在提示时允许访问，然后重试。"
-  },
-  "options_giteaTokenHelpLink": {
-    "message": "打开 Gitea 用户设置（应用程序）"
-  },
-  "options_giteaTokenHintHtml": {
-    "message": "在 Gitea 的 <strong>用户设置 → 应用程序</strong> 中创建具有仓库读/写权限的令牌。Gitea 令牌<em>不是</em> GitHub 风格的 <code>ghp_…</code> 字符串。"
-  },
-  "options_giteaTokenWizardHelpHtml": {
-    "message": "在 Gitea 中打开 <strong>用户设置 → 应用程序 → 生成新令牌</strong>。启用仓库读/写。复制令牌 — 仅显示一次。Gitea 令牌不使用 <code>ghp_</code> 等 GitHub 前缀。"
-  },
-  "options_githubConnection": {
-    "message": "GitHub 连接"
-  },
-  "options_githubRepo": {
-    "message": "GitHub 仓库"
-  },
-  "options_githubReposDesc": {
-    "message": "创建一个包含所有 GitHub 仓库（公开和私有）书签的文件夹。"
-  },
-  "options_githubReposEnabled": {
-    "message": "GitHub 仓库文件夹"
-  },
-  "options_githubReposParentLabel": {
-    "message": "位置"
-  },
-  "options_githubReposParentMenu": {
-    "message": "书签菜单"
-  },
-  "options_githubReposParentOther": {
-    "message": "其他书签"
-  },
-  "options_githubReposParentToolbar": {
-    "message": "书签栏"
-  },
-  "options_githubReposRefresh": {
-    "message": "更新 GitHub 仓库"
-  },
-  "options_githubReposRefreshSuccess": {
-    "message": "已为 $2 添加 $1 个仓库"
-  },
-  "options_githubReposTitle": {
-    "message": "GitHub 仓库文件夹"
-  },
-  "options_historyColActions": {
-    "message": "操作"
-  },
-  "options_historyColClient": {
-    "message": "客户端"
-  },
-  "options_historyColCommit": {
-    "message": "提交"
-  },
-  "options_historyColDate": {
-    "message": "日期"
-  },
-  "options_historyCurrent": {
-    "message": "当前"
-  },
-  "options_historyDesc": {
-    "message": "浏览最近的同步提交并从先前版本恢复书签。恢复仅更改本地书签 — 不会重写远程分支。"
-  },
-  "options_historyDiffAdded": {
-    "message": "已添加"
-  },
-  "options_historyDiffChanged": {
-    "message": "已更改"
-  },
-  "options_historyDiffClose": {
-    "message": "关闭"
-  },
-  "options_historyDiffLoading": {
-    "message": "正在加载预览…"
-  },
-  "options_historyDiffNoChanges": {
-    "message": "无差异 — 此提交与当前书签一致。"
-  },
-  "options_historyDiffRemoved": {
-    "message": "已删除"
-  },
-  "options_historyEmpty": {
-    "message": "未找到提交。"
-  },
-  "options_historyLoadBtn": {
-    "message": "加载历史"
-  },
-  "options_historyPreviewBtn": {
-    "message": "预览"
-  },
-  "options_historyRestoreBtn": {
-    "message": "恢复"
-  },
-  "options_historyRestoreConfirmBtn": {
-    "message": "再次点击以确认"
-  },
-  "options_historyRestoreConfirmShort": {
-    "message": "再次点击"
-  },
-  "options_historyRestoring": {
-    "message": "正在恢复…"
-  },
-  "options_historyTitle": {
-    "message": "同步历史"
-  },
-  "options_historyUndoBtn": {
-    "message": "撤销上次同步"
-  },
-  "options_hostPermissionDenied": {
-    "message": "Git 服务器的主机权限被拒绝。请在提示时允许访问，然后重试。"
-  },
-  "options_importBookmarks": {
-    "message": "导入书签"
-  },
-  "options_importBookmarksWarning": {
-    "message": "将替换活动配置文件中的所有书签。此操作无法撤销。"
-  },
-  "options_importBtn": {
-    "message": "导入"
-  },
-  "options_importError": {
-    "message": "导入失败：$1"
-  },
-  "options_importLabel": {
-    "message": "导入"
-  },
-  "options_importPasswordPrompt": {
-    "message": "输入密码以解密设置文件。"
-  },
-  "options_importSettings": {
-    "message": "导入设置"
-  },
-  "options_importSettingsFormats": {
-    "message": "接受 .json（纯文本）或 .enc（加密）文件。"
-  },
-  "options_importSettingsWarning": {
-    "message": "将替换所有设置（所有配置文件）。之后页面会重新加载。"
-  },
-  "options_importSuccess": {
-    "message": "导入成功！"
-  },
-  "options_importTypeBookmarks": {
-    "message": "书签 (JSON)"
-  },
-  "options_importTypeSettings": {
-    "message": "设置 (JSON / ENC)"
-  },
-  "options_invalidToken": {
-    "message": "无效的令牌。"
-  },
-  "options_langAuto": {
-    "message": "自动（浏览器）"
-  },
-  "options_language": {
-    "message": "语言"
-  },
-  "options_license": {
-    "message": "许可证 (MIT)"
-  },
-  "options_links": {
-    "message": "链接"
-  },
-  "options_linkwardenApiKey": {
-    "message": "API 密钥"
-  },
-  "options_linkwardenConnectionFailed": {
-    "message": "连接失败：$1"
-  },
-  "options_linkwardenConnectionOk": {
-    "message": "连接成功！"
-  },
-  "options_linkwardenDefaultCollection": {
-    "message": "默认集合"
+  "options_linkwardenDefaultTagsHint": {
+    "message": "点击添加现有标签或输入创建新标签。每次保存时应用。"
   },
   "options_linkwardenDefaultScreenshot": {
     "message": "默认截图"
@@ -1243,35 +2128,20 @@
   "options_linkwardenDefaultScreenshotHint": {
     "message": "保存弹出窗口中是否默认启用截图。"
   },
-  "options_linkwardenDefaultTags": {
-    "message": "默认标签"
+  "linkwardenSave_deleteBtn": {
+    "message": "删除"
   },
-  "options_linkwardenDefaultTagsHint": {
-    "message": "点击添加现有标签或输入创建新标签。每次保存时应用。"
+  "linkwardenSave_deleteConfirm": {
+    "message": "您确定要从 Linkwarden 中删除此链接吗？"
   },
-  "options_linkwardenEnabled": {
-    "message": "启用 Linkwarden"
-  },
-  "options_linkwardenHostPermissionDenied": {
-    "message": "主机权限被拒绝。请检查地址栏或弹出窗口阻止程序。"
-  },
-  "options_linkwardenInstanceUrl": {
-    "message": "实例 URL"
-  },
-  "options_linkwardenIntro": {
-    "message": "配置您的 Linkwarden 实例，以便直接从右键菜单保存书签。"
-  },
-  "options_linkwardenInvalidUrlFormat": {
-    "message": "URL 格式无效"
+  "linkwardenSave_statusDeleted": {
+    "message": "链接删除成功！"
   },
   "options_linkwardenSyncEnabled": {
     "message": "将集合同步到书签"
   },
   "options_linkwardenSyncParent": {
     "message": "父文件夹"
-  },
-  "options_linkwardenSyncPushToGit": {
-    "message": "将 Linkwarden 书签推送到 Git"
   },
   "options_linkwardenSyncRefresh": {
     "message": "立即同步"
@@ -1287,1277 +2157,23 @@
       }
     }
   },
-  "options_linkwardenTestConnection": {
-    "message": "测试连接"
+  "options_linkwardenSyncPushToGit": {
+    "message": "将 Linkwarden 书签推送到 Git"
   },
-  "options_linkwardenTitle": {
-    "message": "Linkwarden 集成"
+  "options_linkwardenConnectionOk": {
+    "message": "连接成功！"
+  },
+  "options_linkwardenConnectionFailed": {
+    "message": "连接失败：$1"
   },
   "options_linkwardenUrlTokenRequired": {
     "message": "需要 URL 和令牌"
   },
-  "options_menu_showAsSubmenu": {
-    "message": "显示为子菜单"
-  },
-  "options_mirrorsAdd": {
-    "message": "+ 添加镜像"
-  },
-  "options_mirrorsDesc": {
-    "message": "每次主同步成功后，将书签文件的仅推送副本发送到额外的 Git 远程。镜像上的直接编辑将在下次同步时被覆盖。"
-  },
-  "options_mirrorsLabel": {
-    "message": "标签"
-  },
-  "options_mirrorsPaused": {
-    "message": "已暂停"
-  },
-  "options_mirrorsPushGenerated": {
-    "message": "包含生成的文件（README、HTML、订阅源、Dashy）"
-  },
-  "options_mirrorsPushSettings": {
-    "message": "包含加密设置"
-  },
-  "options_mirrorsRemove": {
-    "message": "删除"
-  },
-  "options_mirrorsStatusError": {
-    "message": "镜像错误：$1"
-  },
-  "options_mirrorsStatusOk": {
-    "message": "上次推送成功"
-  },
-  "options_mirrorsTest": {
-    "message": "测试"
-  },
-  "options_mirrorsTitle": {
-    "message": "镜像目标"
-  },
-  "options_mobileAppAlert": {
-    "message": "<strong>Android 用户注意：</strong>Android 版 Firefox 不支持通过扩展直接同步书签。您必须使用配套应用。"
-  },
-  "options_mobileAppDesc": {
-    "message": "随时随地查看书签。GitSyncMarks-App（iOS + Android）从您的 GitHub 仓库同步 — 只读伴侣应用。"
-  },
-  "options_mobileAppLink": {
-    "message": "GitSyncMarks-App on GitHub"
-  },
-  "options_mobileAppStores": {
-    "message": "F-Droid 和 Google Play 即将推出。"
-  },
-  "options_mobileAppTitle": {
-    "message": "移动应用"
-  },
-  "options_notifications": {
-    "message": "同步通知"
-  },
-  "options_notificationsAll": {
-    "message": "全部（成功和失败）"
-  },
-  "options_notificationsErrorsOnly": {
-    "message": "仅错误"
-  },
-  "options_notificationsHint": {
-    "message": "选择何时显示通知。"
-  },
-  "options_notificationsOff": {
-    "message": "关闭"
-  },
-  "options_onboardingCreateBtn": {
-    "message": "创建"
-  },
-  "options_onboardingCreateFolder": {
-    "message": "文件夹 $1 尚不存在。是否创建基本结构（toolbar、other）？"
-  },
-  "options_onboardingCreateSuccess": {
-    "message": "文件夹创建成功。"
-  },
-  "options_onboardingInitPathAlreadyExists": {
-    "message": "路径“$1”已包含书签数据。",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathBtn": {
-    "message": "创建路径并运行首次同步"
-  },
-  "options_onboardingInitPathHint": {
-    "message": "路径“$1”缺失或为空。这将创建文件夹结构并上传您当前的书签作为初始基线。",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathSuccess": {
-    "message": "路径“$1”已创建，首次同步已完成。",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingPullBtn": {
-    "message": "加载"
-  },
-  "options_onboardingPullNow": {
-    "message": "在仓库中找到书签。是否立即拉取到此浏览器？"
-  },
-  "options_onboardingPullSuccess": {
-    "message": "书签拉取成功。"
-  },
-  "options_onboardingWizardActionCheckEnvironment": {
-    "message": "检查仓库和路径"
-  },
-  "options_onboardingWizardActionCreate": {
-    "message": "创建结构"
-  },
-  "options_onboardingWizardActionPull": {
-    "message": "立即拉取"
-  },
-  "options_onboardingWizardActionTest": {
-    "message": "运行测试"
-  },
-  "options_onboardingWizardBack": {
-    "message": "上一步"
-  },
-  "options_onboardingWizardCheckConnection": {
-    "message": "检查连接"
-  },
-  "options_onboardingWizardCompleted": {
-    "message": "向导已成功完成。"
-  },
-  "options_onboardingWizardDismissed": {
-    "message": "向导已关闭。你可随时重新启动。"
-  },
-  "options_onboardingWizardEnvironmentChecked": {
-    "message": "仓库与路径检查已完成。"
-  },
-  "options_onboardingWizardFinish": {
-    "message": "完成"
-  },
-  "options_onboardingWizardFirstSyncHint": {
-    "message": "首次同步可能需要更长时间，因为需要进行仓库检查和初始配置。"
-  },
-  "options_onboardingWizardHasTokenLabel": {
-    "message": "你已经有令牌了吗？"
-  },
-  "options_onboardingWizardHasTokenNo": {
-    "message": "没有，请告诉我怎么做"
-  },
-  "options_onboardingWizardHasTokenYes": {
-    "message": "是的，我已经有了"
-  },
-  "options_onboardingWizardNeedAction": {
-    "message": "请先完成首次sync操作。"
-  },
-  "options_onboardingWizardNeedConnection": {
-    "message": "请先运行连接测试。"
-  },
-  "options_onboardingWizardNext": {
-    "message": "下一步"
-  },
-  "options_onboardingWizardPhaseApplying": {
-    "message": "正在应用书签到浏览器"
-  },
-  "options_onboardingWizardPhaseCommit": {
-    "message": "正在创建仓库提交"
-  },
-  "options_onboardingWizardPhaseDownloading": {
-    "message": "正在下载书签"
-  },
-  "options_onboardingWizardPhasePreparing": {
-    "message": "正在准备书签数据"
-  },
-  "options_onboardingWizardPhaseSaving": {
-    "message": "正在保存同步状态"
-  },
-  "options_onboardingWizardPhaseUploading": {
-    "message": "正在将书签上传到远程"
-  },
-  "options_onboardingWizardRepoCreateFailed": {
-    "message": "当前令牌/权限无法创建仓库。"
-  },
-  "options_onboardingWizardRepoCreatePermissionDenied": {
-    "message": "此令牌无法创建仓库。请检查 repo 权限范围和账号权限。"
-  },
-  "options_onboardingWizardRepoFlowAuto": {
-    "message": "自动创建仓库"
-  },
-  "options_onboardingWizardRepoFlowLabel": {
-    "message": "仓库模式"
-  },
-  "options_onboardingWizardRepoFlowManual": {
-    "message": "使用现有仓库"
-  },
-  "options_onboardingWizardRepoOwnerMismatch": {
-    "message": "自动创建仅支持你自己的用户仓库。请将所有者设置为 $1。"
-  },
-  "options_onboardingWizardRepoRequired": {
-    "message": "请输入仓库所有者和仓库名称。"
-  },
-  "options_onboardingWizardRepoUserOnlyHint": {
-    "message": "如果是组织仓库或其他所有者，请切换到“手动使用现有仓库”模式。"
-  },
-  "options_onboardingWizardSkip": {
-    "message": "退出"
-  },
-  "options_onboardingWizardStart": {
-    "message": "启动设置向导"
-  },
-  "options_onboardingWizardStartSync": {
-    "message": "开始同步"
-  },
-  "options_onboardingWizardStepFinishText": {
-    "message": "设置已完成。你可以继续使用常规sync设置。"
-  },
-  "options_onboardingWizardStepFinishTitle": {
-    "message": "完成"
-  },
-  "options_onboardingWizardStepHasTokenText": {
-    "message": "如果没有，请先创建令牌，再继续输入步骤。"
-  },
-  "options_onboardingWizardStepHasTokenTitle": {
-    "message": "你已经有令牌了吗？"
-  },
-  "options_onboardingWizardStepProviderText": {
-    "message": "选择 GitHub、GitLab、Codeberg、Gitea、Forgejo 或 Gogs。每个配置文件存储自己的提供商和服务器 URL。"
-  },
-  "options_onboardingWizardStepProviderTitle": {
-    "message": "选择 Git 提供商"
-  },
-  "options_onboardingWizardStepRepoDecisionText": {
-    "message": "选择自动创建仓库，或使用现有仓库。"
-  },
-  "options_onboardingWizardStepRepoDecisionTitle": {
-    "message": "仓库模式"
-  },
-  "options_onboardingWizardStepRepoText": {
-    "message": "请填写仓库所有者、仓库名、分支和基础路径。"
-  },
-  "options_onboardingWizardStepRepoTitle": {
-    "message": "仓库设置"
-  },
-  "options_onboardingWizardStepSyncChoiceText": {
-    "message": "选择同步方式，阅读警告，然后点击开始同步。确认前不会写入仓库。"
-  },
-  "options_onboardingWizardStepSyncTextEmpty": {
-    "message": "路径为空。请先创建初始目录结构后再开始。"
-  },
-  "options_onboardingWizardStepSyncTextExisting": {
-    "message": "仓库中已有书签。现在拉取到此浏览器。"
-  },
-  "options_onboardingWizardStepSyncTitle": {
-    "message": "首次sync操作"
-  },
-  "options_onboardingWizardStepTokenHelpText": {
-    "message": "打开GitHub令牌设置并创建具有repo范围的Personal Access Token。"
-  },
-  "options_onboardingWizardStepTokenHelpTitle": {
-    "message": "创建令牌"
-  },
-  "options_onboardingWizardStepTokenText": {
-    "message": "添加具有repo权限的GitHub令牌，并妥善保管。"
-  },
-  "options_onboardingWizardStepTokenTitle": {
-    "message": "访问令牌"
-  },
-  "options_onboardingWizardStepValidateText": {
-    "message": "点击检查连接以验证令牌、仓库和路径访问。此步骤不会执行同步。"
-  },
-  "options_onboardingWizardStepValidateTitle": {
-    "message": "测试连接"
-  },
-  "options_onboardingWizardStepWelcomeText": {
-    "message": "此向导将引导你完成仓库设置、令牌配置、连接测试和首次sync。"
-  },
-  "options_onboardingWizardStepWelcomeTitle": {
-    "message": "欢迎"
-  },
-  "options_onboardingWizardSyncConfirmRunBtn": {
-    "message": "运行"
-  },
-  "options_onboardingWizardSyncConfirmSkipBtn": {
-    "message": "跳过"
-  },
-  "options_onboardingWizardSyncConfirm_initialize": {
-    "message": "在远程仓库创建初始 bookmarks/ 文件夹结构（不上传本地书签）？"
-  },
-  "options_onboardingWizardSyncConfirm_pull": {
-    "message": "从远程仓库下载 $2 个书签到此浏览器？"
-  },
-  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
-    "message": "拉取将用远程的 $2 个书签替换全部 $1 个本地书签。继续？"
-  },
-  "options_onboardingWizardSyncConfirm_push": {
-    "message": "将 $1 个本地书签上传到远程仓库？"
-  },
-  "options_onboardingWizardSyncConfirm_pushDanger": {
-    "message": "推送将覆盖远程仓库。可能删除 $2 个远程书签；仅保留 $1 个本地书签。继续？"
-  },
-  "options_onboardingWizardSyncConfirm_skip": {
-    "message": "暂时跳过首次同步？稍后可在弹出窗口中手动同步。"
-  },
-  "options_onboardingWizardSyncConfirm_sync": {
-    "message": "在 $1 个本地和 $2 个远程书签之间运行合并/同步？稍后可能需要解决冲突。"
-  },
-  "options_onboardingWizardSyncInProgress": {
-    "message": "正在后台工作，请稍候..."
-  },
-  "options_onboardingWizardSyncModeLabel": {
-    "message": "首次同步操作"
-  },
-  "options_onboardingWizardSyncMode_initialize": {
-    "message": "仅创建文件夹结构"
-  },
-  "options_onboardingWizardSyncMode_pull": {
-    "message": "仅拉取（从远程下载）"
-  },
-  "options_onboardingWizardSyncMode_push": {
-    "message": "仅推送（上传本地书签 — 覆盖远程）"
-  },
-  "options_onboardingWizardSyncMode_skip": {
-    "message": "暂时跳过"
-  },
-  "options_onboardingWizardSyncMode_sync": {
-    "message": "合并 / 同步（双方都有书签时推荐）"
-  },
-  "options_onboardingWizardSyncWarn_both": {
-    "message": "双方都有书签。合并/同步会合并更改；拉取或推送会覆盖一方。"
-  },
-  "options_onboardingWizardSyncWarn_emptyBoth": {
-    "message": "远程路径和浏览器均为空。创建文件夹结构或跳过并稍后同步。"
-  },
-  "options_onboardingWizardSyncWarn_localOnly": {
-    "message": "远程路径为空；推送时将上传本地书签。"
-  },
-  "options_onboardingWizardSyncWarn_pushDanger": {
-    "message": "警告：推送将删除本地不存在的 $1 个远程书签文件，并用此浏览器的书签替换仓库。"
-  },
-  "options_onboardingWizardSyncWarn_remoteOnly": {
-    "message": "远程有书签；此浏览器为空。建议拉取以免覆盖仓库。"
-  },
-  "options_onboardingWizardTitle": {
-    "message": "设置向导"
-  },
-  "options_onboardingWizardTokenHelpIntro": {
-    "message": "个人访问令牌 (PAT) 允许 GitSyncMarks 访问您的 GitHub 仓库来同步书签。您可以在 GitHub 账户设置中创建它。"
-  },
-  "options_onboardingWizardTokenHelpLink": {
-    "message": "打开GitHub令牌页面"
-  },
-  "options_onboardingWizardTokenHelpScopes": {
-    "message": "令牌需要 <code>repo</code> 范围。这将授予对您的仓库（包括私有仓库）的读写访问权。请像对待密码一样保管令牌。"
-  },
-  "options_onboardingWizardTokenHelpText": {
-    "message": "请在GitHub设置中创建具有repo范围的Personal Access Token。"
-  },
-  "options_onboardingWizardTokenStep1": {
-    "message": "点击下方链接打开 GitHub 令牌创建页面。"
-  },
-  "options_onboardingWizardTokenStep2": {
-    "message": "为令牌起个名称（例如“GitSyncMarks”），并根据需要设置过期时间。"
-  },
-  "options_onboardingWizardTokenStep3": {
-    "message": "在“Scopes”下勾选 <code>repo</code>（完全控制私有仓库）。"
-  },
-  "options_onboardingWizardTokenStep4": {
-    "message": "点击“Generate token”，复制并粘贴到下方字段。"
-  },
-  "options_onboardingWizardTokenValidated": {
-    "message": "令牌有效且具备所需权限范围。"
-  },
-  "options_ownerHint_gitlab": {
-    "message": "用户名、组或 group/subgroup 路径（例如 mygroup/subgroup）。"
-  },
-  "options_ownerPlaceholder": {
-    "message": "your-github-username"
-  },
-  "options_ownerPlaceholderGitea": {
-    "message": "你的-gitea-用户名"
-  },
-  "options_ownerPlaceholder_gitlab": {
-    "message": "用户或 group/subgroup"
-  },
-  "options_passwordPlaceholder": {
-    "message": "密码"
-  },
-  "options_patLabel": {
-    "message": "个人访问令牌 (PAT)"
-  },
-  "options_pleaseEnterLinkwardenConfig": {
-    "message": "请先输入 Linkwarden URL 和令牌。"
-  },
-  "options_pleaseEnterToken": {
-    "message": "请输入令牌。"
-  },
-  "options_privacyPolicy": {
-    "message": "隐私政策"
-  },
-  "options_profile": {
-    "message": "配置文件"
-  },
-  "options_profileAdd": {
-    "message": "+ 添加"
-  },
-  "options_profileAddConfirmBtn": {
-    "message": "添加"
-  },
-  "options_profileAddNameLabel": {
-    "message": "配置文件名称"
-  },
-  "options_profileAddPlaceholder": {
-    "message": "新配置文件"
-  },
-  "options_profileDelete": {
-    "message": "删除"
-  },
-  "options_profileDeleteConfirm": {
-    "message": "删除配置文件\"$1\"？此操作无法撤销。"
-  },
-  "options_profileRename": {
-    "message": "重命名"
-  },
-  "options_profileRenameLabel": {
-    "message": "新名称"
-  },
-  "options_profileRenamePrompt": {
-    "message": "\"$1\"的新名称："
-  },
-  "options_profileSwitchCancelBtn": {
-    "message": "取消"
-  },
-  "options_profileSwitchConfirm": {
-    "message": "切换到\"$1\"？您的书签将被替换为该配置文件的书签。"
-  },
-  "options_profileSwitchConfirmBtn": {
-    "message": "切换"
-  },
-  "options_profileSwitchWithoutConfirm": {
-    "message": "无需确认直接切换"
-  },
-  "options_profileSwitching": {
-    "message": "切换配置文件中..."
-  },
-  "options_profilesLimit": {
-    "message": "$1/$2 个配置文件"
-  },
-  "options_repoName": {
-    "message": "仓库名称"
-  },
-  "options_repoOwner": {
-    "message": "仓库所有者"
-  },
-  "options_reportBug": {
-    "message": "报告错误 / 功能请求"
-  },
-  "options_resetBtn": {
-    "message": "重置所有数据"
-  },
-  "options_resetConfirm": {
-    "message": "确定要重置吗？此操作无法撤销。所有配置文件和设置将被永久删除。"
-  },
-  "options_resetConfirmBtn": {
-    "message": "是的，删除所有数据"
-  },
-  "options_resetDescription": {
-    "message": "删除所有配置文件、令牌和设置。浏览器书签不受影响。"
-  },
-  "options_resetSuccess": {
-    "message": "扩展已重置。"
-  },
-  "options_resetTitle": {
-    "message": "重置扩展"
-  },
-  "options_saveSettings": {
-    "message": "保存设置"
-  },
-  "options_selectFile": {
-    "message": "选择文件..."
-  },
-  "options_serverUrl": {
-    "message": "服务器 URL"
-  },
-  "options_serverUrlHint": {
-    "message": "Git 服务器的基础 URL（无 /api/v1 或 /api/v4 后缀）。"
-  },
-  "options_serverUrlPlaceholder_github": {
-    "message": "https://github.company.com"
-  },
-  "options_serverUrlPlaceholder_gitlab": {
-    "message": "https://gitlab.com（GitLab.com 留空）"
-  },
-  "options_serverUrlRequired": {
-    "message": "此提供商需要服务器 URL。"
-  },
-  "options_settingsCard": {
-    "message": "设置"
-  },
-  "options_settingsRegistryActionPasswordPrompt": {
-    "message": "Enter password for this settings action"
-  },
-  "options_settingsRegistryAliasNormalized": {
-    "message": "已使用别名创建新设置配置文件：$1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsRegistryCreateBtn": {
-    "message": "Create new setting"
-  },
-  "options_settingsRegistryCreateNameRequired": {
-    "message": "Please enter a name for the new setting"
-  },
-  "options_settingsRegistryCreateSuccess": {
-    "message": "New settings profile created"
-  },
-  "options_settingsRegistryImportApplyBtn": {
-    "message": "Import & Apply"
-  },
-  "options_settingsRegistryImportSuccess": {
-    "message": "Settings imported and applied"
-  },
-  "options_settingsRegistryNewNamePlaceholder": {
-    "message": "New setting name"
-  },
-  "options_settingsRegistryRefreshBtn": {
-    "message": "Refresh"
-  },
-  "options_settingsRegistrySyncSelectedBtn": {
-    "message": "Sync current to selected"
-  },
-  "options_settingsRegistrySyncSuccess": {
-    "message": "Current settings synced to selected profile"
-  },
-  "options_settingsRegistryTitle": {
-    "message": "Available settings in repository"
-  },
-  "options_settingsSaved": {
-    "message": "设置已保存！"
-  },
-  "options_settingsSyncActive": {
-    "message": "设置同步已启用 — 设置将在下次同步时推送。"
-  },
-  "options_settingsSyncClientNameConflict": {
-    "message": "客户端名称已存在于仓库中：$1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsSyncClientNameHint": {
-    "message": "必填。此名称用于识别您在仓库中的客户端设置配置文件。"
-  },
-  "options_settingsSyncClientNameLabel": {
-    "message": "客户端名称"
-  },
-  "options_settingsSyncClientNamePlaceholder": {
-    "message": "my-laptop"
-  },
-  "options_settingsSyncClientNameRequired": {
-    "message": "请先输入客户端名称。"
-  },
-  "options_settingsSyncCreateOwnBtn": {
-    "message": "创建我的客户端设置"
-  },
-  "options_settingsSyncDesc": {
-    "message": "仓库中加密备份的扩展设置。所有设备使用相同密码。"
-  },
-  "options_settingsSyncGlobalWriteEnabled": {
-    "message": "Allow writing to global settings (settings.enc)"
-  },
-  "options_settingsSyncGlobalWriteHint": {
-    "message": "Recommended OFF. If enabled, this client can overwrite global settings for all devices."
-  },
-  "options_settingsSyncImportApply": {
-    "message": "导入"
-  },
-  "options_settingsSyncImportBtn": {
-    "message": "加载可用配置"
-  },
-  "options_settingsSyncImportEmpty": {
-    "message": "未找到设备配置"
-  },
-  "options_settingsSyncImportGlobalConfirm": {
-    "message": "Apply the global settings file now? This will overwrite current local settings on this device."
-  },
-  "options_settingsSyncImportGlobalConfirmBtn": {
-    "message": "Apply global config"
-  },
-  "options_settingsSyncImportReloadConfirm": {
-    "message": "Settings were imported. Reload now to apply them everywhere?"
-  },
-  "options_settingsSyncImportReloadConfirmBtn": {
-    "message": "Reload now"
-  },
-  "options_settingsSyncImportSuccess": {
-    "message": "设置导入成功"
-  },
-  "options_settingsSyncImportTitle": {
-    "message": "从其他设备导入"
-  },
-  "options_settingsSyncMigrationDone": {
-    "message": "旧版设置配置文件已迁移到可读的客户端名称。"
-  },
-  "options_settingsSyncModeGlobal": {
-    "message": "全局 — 所有设备共享"
-  },
-  "options_settingsSyncModeGlobalTemporarilyDisabled": {
-    "message": "全局模式暂时不可用。请使用基于配置文件的客户端设置。"
-  },
-  "options_settingsSyncModeIndividual": {
-    "message": "独立 — 仅限此设备"
-  },
-  "options_settingsSyncModeLabel": {
-    "message": "同步模式"
-  },
-  "options_settingsSyncPasswordHint": {
-    "message": "每台设备设置一次。所有设备必须使用相同密码。"
-  },
-  "options_settingsSyncPasswordLabel": {
-    "message": "加密密码"
-  },
-  "options_settingsSyncPasswordMissing": {
-    "message": "请输入密码。"
-  },
-  "options_settingsSyncSaveBtn": {
-    "message": "保存密码"
-  },
-  "options_settingsSyncTitle": {
-    "message": "设置文件"
-  },
-  "options_specialThanks": {
-    "message": "特别鸣谢"
-  },
-  "options_subTabBitwardenBackup": {
-    "message": "Bitwarden Backup"
-  },
-  "options_subTabConnection": {
-    "message": "连接"
-  },
-  "options_subTabExportImport": {
-    "message": "导出 / 导入"
-  },
-  "options_subTabGeneral": {
-    "message": "常规"
-  },
-  "options_subTabGenerated": {
-    "message": "生成"
-  },
-  "options_subTabGitAdd": {
-    "message": "Git 添加"
-  },
-  "options_subTabHistory": {
-    "message": "历史"
-  },
-  "options_subTabMenuAdvanced": {
-    "message": "高级与安全"
-  },
-  "options_subTabMenuFolders": {
-    "message": "固定文件夹"
-  },
-  "options_subTabMenuItems": {
-    "message": "可见性与顺序"
-  },
-  "options_subTabProfile": {
-    "message": "配置文件"
-  },
-  "options_subTabRepos": {
-    "message": "GitHub 文件夹"
-  },
-  "options_subTabSettings": {
-    "message": "设置"
-  },
-  "options_subTabSync": {
-    "message": "同步"
-  },
-  "options_subtitle": {
-    "message": "设置"
-  },
-  "options_syncInterval": {
-    "message": "同步间隔（分钟）"
-  },
-  "options_syncIntervalHint": {
-    "message": "检查远程变更的频率。"
-  },
-  "options_syncOnFocus": {
-    "message": "浏览器获得焦点时同步"
-  },
-  "options_syncOnStartup": {
-    "message": "浏览器启动时同步"
-  },
-  "options_syncProfile": {
-    "message": "同步方案"
-  },
-  "options_syncProfileCustom": {
-    "message": "自定义"
-  },
-  "options_syncProfileFrequent": {
-    "message": "频繁（5 分钟，3 秒防抖）"
-  },
-  "options_syncProfileNormal": {
-    "message": "正常（15 分钟，5 秒防抖）"
-  },
-  "options_syncProfilePowersave": {
-    "message": "省电（60 分钟，10 秒防抖）"
-  },
-  "options_syncProfileRealtime": {
-    "message": "实时（1 分钟，2 秒防抖）"
-  },
-  "options_syncSettingsToGit": {
-    "message": "同步设置到 Git（加密）"
-  },
-  "options_synchronization": {
-    "message": "同步"
-  },
-  "options_tabAbout": {
-    "message": "关于"
-  },
-  "options_tabAutomation": {
-    "message": "自动化"
-  },
-  "options_tabFiles": {
-    "message": "文件"
-  },
-  "options_tabGit": {
-    "message": "Git"
-  },
-  "options_tabGitHub": {
-    "message": "GitHub"
-  },
-  "options_tabHelp": {
-    "message": "帮助"
-  },
-  "options_tabLinkwarden": {
-    "message": "Linkwarden"
-  },
-  "options_tabMenu": {
-    "message": "菜单"
-  },
-  "options_tabSynchronization": {
-    "message": "同步"
-  },
-  "options_testConnection": {
-    "message": "测试连接"
-  },
-  "options_theme": {
-    "message": "主题"
-  },
-  "options_themeAuto": {
-    "message": "A 自动（跟随系统）"
-  },
-  "options_themeAutoLabel": {
-    "message": "自动"
-  },
-  "options_themeDark": {
-    "message": "☽ 深色"
-  },
-  "options_themeDarkLabel": {
-    "message": "深色"
-  },
-  "options_themeLight": {
-    "message": "☀ 浅色"
-  },
-  "options_themeLightLabel": {
-    "message": "浅色"
-  },
-  "options_toggleToken": {
-    "message": "显示/隐藏令牌"
-  },
-  "options_tokenHint": {
-    "message": "需要 <code>repo</code> 权限范围 (classic) 或 <code>Contents: Read/Write</code> 和 <code>Metadata: Read</code> (fine-grained)。<a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">创建令牌</a>"
-  },
-  "options_tokenHintHtml_codeberg": {
-    "message": "在 <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → 用户设置 → 应用程序</a> 创建具有仓库读/写权限的令牌。"
-  },
-  "options_tokenHintHtml_forgejo": {
-    "message": "在 Forgejo 服务器的 <strong>用户设置 → 应用程序</strong> 创建具有仓库读/写权限的令牌。"
-  },
-  "options_tokenHintHtml_gitea": {
-    "message": "在 <strong>用户设置 → 应用程序</strong> 创建具有仓库读/写权限的令牌。"
-  },
-  "options_tokenHintHtml_gitlab": {
-    "message": "在 <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → 用户设置 → 访问令牌</a> 创建具有 <code>api</code> 范围（仓库读/写）的令牌。"
-  },
-  "options_tokenHintHtml_gogs": {
-    "message": "在 Gogs 服务器的 <strong>用户设置 → 应用程序</strong> 创建具有仓库读/写权限的令牌。"
-  },
-  "options_tokenPlaceholderGitea": {
-    "message": "你的-gitea-访问令牌"
-  },
-  "options_tokenPlaceholderGithub": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitea": {
-    "message": "你的访问令牌"
-  },
-  "options_tokenPlaceholder_github": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitlab": {
-    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenValidMissingScope": {
-    "message": "令牌有效（$1），但缺少 \"repo\" 权限范围。"
-  },
-  "options_tokenValidRepoNotFound": {
-    "message": "令牌有效（$1），但未找到仓库\"$2\"。"
-  },
-  "options_tokenValidSpecifyRepo": {
-    "message": "令牌有效！用户：$1。请指定一个仓库。"
-  },
-  "options_transferApplyLocal": {
-    "message": "应用到浏览器（仅当目标处于活动状态时）"
-  },
-  "options_transferCancel": {
-    "message": "取消"
-  },
-  "options_transferDesc": {
-    "message": "将一个配置文件的书签复制到另一个（例如 GitHub → Gitea 迁移）。除非目标配置文件处于活动状态且选择本地应用，否则不会更改浏览器。"
-  },
-  "options_transferDuplicateFoldersWarning": {
-    "message": "传输结果中的重复文件夹名称（slug 冲突）：$1。传输前在源配置文件的书签中合并这些文件夹，否则重复项将复制到目标远程。"
-  },
-  "options_transferFolder": {
-    "message": "文件夹（可选）"
-  },
-  "options_transferFolderHint": {
-    "message": "仓库文件夹下的相对路径，例如 toolbar/work。留空表示所有书签。"
-  },
-  "options_transferMergeConfirm": {
-    "message": "合并到已有 $1 个文件的目标？保留现有远程书签；可能产生重复文件夹。继续？"
-  },
-  "options_transferMergeHint": {
-    "message": "合并保留所有现有目标文件并添加源书签。可能产生重复文件夹（例如 books 和 books-2）。干净迁移请使用替换目标。"
-  },
-  "options_transferMergeWarning": {
-    "message": "目标已有 $1 个书签文件。合并保留全部并加上复制的源文件 — 很可能出现重复文件夹。"
-  },
-  "options_transferMode": {
-    "message": "模式"
-  },
-  "options_transferModeMerge": {
-    "message": "合并到目标"
-  },
-  "options_transferModeReplace": {
-    "message": "替换目标"
-  },
-  "options_transferOpen": {
-    "message": "传输…"
-  },
-  "options_transferPreview": {
-    "message": "预览"
-  },
-  "options_transferPreviewResult": {
-    "message": "源：$1（$2 个文件）。目标有 $3 个现有文件 → 传输后 $4。"
-  },
-  "options_transferProgressApplying": {
-    "message": "正在应用到浏览器…"
-  },
-  "options_transferProgressFetching": {
-    "message": "正在读取远程仓库…"
-  },
-  "options_transferProgressFiles": {
-    "message": "$1 / $2 个文件"
-  },
-  "options_transferProgressLoading": {
-    "message": "正在加载书签…"
-  },
-  "options_transferProgressLoadingStep": {
-    "message": "加载中… $1 / $2"
-  },
-  "options_transferProgressPreparing": {
-    "message": "正在准备传输…"
-  },
-  "options_transferPush": {
-    "message": "推送到目标仓库"
-  },
-  "options_transferReplaceWarning": {
-    "message": "替换将删除传输结果中未包含的 $1 个远程文件。"
-  },
-  "options_transferRun": {
-    "message": "传输"
-  },
-  "options_transferSource": {
-    "message": "源配置文件"
-  },
-  "options_transferSourceBrowser": {
-    "message": "浏览器"
-  },
-  "options_transferSourceCache": {
-    "message": "缓存"
-  },
-  "options_transferSourceRemote": {
-    "message": "远程"
-  },
-  "options_transferTarget": {
-    "message": "目标配置文件"
-  },
-  "options_transferTargetWarning": {
-    "message": "警告：目标已有书签数据。"
-  },
-  "options_transferTitle": {
-    "message": "传输书签"
-  },
-  "options_version": {
-    "message": "版本"
-  },
-  "popup_autoSyncActive": {
-    "message": "自动同步已启用"
-  },
-  "popup_autoSyncDisabled": {
-    "message": "自动同步已禁用"
-  },
-  "popup_configureFirst": {
-    "message": "请先配置扩展。"
-  },
-  "popup_conflictDescription": {
-    "message": "本地和远程书签均已修改。请选择解决方式："
-  },
-  "popup_conflictDetected": {
-    "message": "检测到冲突"
-  },
-  "popup_error": {
-    "message": "错误：$1"
-  },
-  "popup_githubToLocal": {
-    "message": "GitHub → 本地"
-  },
-  "popup_hoursAgo": {
-    "message": "$1 小时前"
-  },
-  "popup_justNow": {
-    "message": "刚刚"
-  },
-  "popup_lastCommit": {
-    "message": "上次提交："
-  },
-  "popup_lastDataChange": {
-    "message": "上次数据变更：$1"
-  },
-  "popup_lastSync": {
-    "message": "上次同步：$1"
-  },
-  "popup_localToGithub": {
-    "message": "本地 → GitHub"
-  },
-  "popup_localToRemote": {
-    "message": "本地 → 远程"
-  },
-  "popup_minAgo": {
-    "message": "$1 分钟前"
-  },
-  "popup_mirrorStatus": {
-    "message": "已镜像：$1"
-  },
-  "popup_nextSyncIn": {
-    "message": "下次同步：$1"
-  },
-  "popup_notSyncedYet": {
-    "message": "尚未同步"
-  },
-  "popup_openSettings": {
-    "message": "打开设置"
-  },
-  "popup_profileSwitching": {
-    "message": "切换配置文件中..."
-  },
-  "popup_pullDown": {
-    "message": "拉取 ↓"
-  },
-  "popup_pushUp": {
-    "message": "推送 ↑"
-  },
-  "popup_ready": {
-    "message": "就绪"
-  },
-  "popup_remoteToLocal": {
-    "message": "远程 → 本地"
-  },
-  "popup_reportIssue": {
-    "message": "报告问题"
-  },
-  "popup_settings": {
-    "message": "设置"
-  },
-  "popup_syncNow": {
-    "message": "立即同步"
-  },
-  "popup_synced": {
-    "message": "已同步"
-  },
-  "popup_syncing": {
-    "message": "同步中..."
-  },
-  "popup_website": {
-    "message": "网站"
-  },
-  "search_clearBtn": {
-    "message": "清除"
-  },
-  "search_closeBtn": {
-    "message": "关闭"
-  },
-  "search_inputPlaceholder": {
-    "message": "输入标题或 URL..."
-  },
-  "search_openBtn": {
-    "message": "打开"
-  },
-  "search_resultsLabel": {
-    "message": "搜索结果"
-  },
-  "search_statusNoResults": {
-    "message": "未找到书签"
-  },
-  "search_statusResultCount": {
-    "message": "$1 个结果",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "search_statusSearching": {
-    "message": "搜索中..."
-  },
-  "search_subtitle": {
-    "message": "搜索本地书签并在新标签页中打开匹配项。"
-  },
-  "search_syncComplete": {
-    "message": "同步完成"
-  },
-  "search_syncFailed": {
-    "message": "同步失败：$1"
-  },
-  "search_syncing": {
-    "message": "正在同步…"
-  },
-  "search_title": {
-    "message": "书签搜索"
-  },
-  "search_unknownError": {
-    "message": "未知错误"
-  },
-  "search_windowTitle": {
-    "message": "GitSyncMarks – 书签搜索"
-  },
-  "serializer_device": {
-    "message": "设备：$1"
-  },
-  "serializer_invalidFormat": {
-    "message": "无效的书签数据格式。"
-  },
-  "serializer_lastSynced": {
-    "message": "上次同步：$1"
-  },
-  "serializer_untitled": {
-    "message": "（无标题）"
-  },
-  "sync_allInSync": {
-    "message": "全部同步完成，无变更。"
-  },
-  "sync_alreadyInProgress": {
-    "message": "同步正在进行中。"
-  },
-  "sync_alreadyUpToDate": {
-    "message": "书签已是最新。"
-  },
-  "sync_conflictBothModified": {
-    "message": "冲突：本地和远程书签均已修改。请选择推送或拉取。"
-  },
-  "sync_conflictFileModified": {
-    "message": "冲突：文件已在此期间被修改。"
-  },
-  "sync_conflictRemoteModified": {
-    "message": "检测到冲突：远程也已修改。"
-  },
-  "sync_loadedFromRemote": {
-    "message": "已从远程仓库加载。"
-  },
-  "sync_noBookmarksOnGithub": {
-    "message": "在 GitHub 上未找到书签。"
-  },
-  "sync_noBookmarksOnRemote": {
-    "message": "远程仓库中未找到书签。"
-  },
-  "sync_noChanges": {
-    "message": "上次同步以来没有变更。"
-  },
-  "sync_notConfigured": {
-    "message": "扩展未配置。请打开设置。"
-  },
-  "sync_progressApplying": {
-    "message": "正在应用书签…"
-  },
-  "sync_progressApplyingBookmarks": {
-    "message": "$1 / $2 个书签"
-  },
-  "sync_progressFetching": {
-    "message": "正在获取远程…"
-  },
-  "sync_progressFiles": {
-    "message": "$1 / $2 个文件"
-  },
-  "sync_progressGenerating": {
-    "message": "正在生成文件…"
-  },
-  "sync_pullFailed": {
-    "message": "拉取失败：$1"
-  },
-  "sync_pullSuccess": {
-    "message": "已从 GitHub 加载。"
-  },
-  "sync_pushFailed": {
-    "message": "推送失败：$1"
-  },
-  "sync_pushSuccess": {
-    "message": "书签已成功推送到 GitHub。"
-  },
-  "sync_remoteChangedRetry": {
-    "message": "远程正在变更。请稍后再试同步。"
-  },
-  "sync_syncFailed": {
-    "message": "同步失败：$1"
-  },
-  "transfer_commitMessage": {
-    "message": "来自配置文件 $1 的书签传输"
-  },
-  "transfer_connectionLost": {
-    "message": "传输连接丢失。请重新加载选项页面并重试。"
-  },
-  "transfer_mergeConflicts": {
-    "message": "合并被阻止：$1 个路径冲突。请解决重叠文件或使用替换模式。"
-  },
-  "transfer_noBookmarks": {
-    "message": "没有可传输的书签文件"
-  },
-  "transfer_profileNotFound": {
-    "message": "未找到配置文件"
-  },
-  "transfer_sameProfile": {
-    "message": "源和目标必须是不同的配置文件"
-  },
-  "transfer_success": {
-    "message": "已传输 $1 个书签文件"
-  },
-  "whatsnew_close": {
-    "message": "关闭"
-  },
-  "whatsnew_title": {
-    "message": "GitSyncMarks $1 的新功能"
-  },
-  "popup_bulkDeleteWarning": {
-    "message": "Sync would delete $1 of $2 bookmark files on the remote. Your local bookmarks may be incomplete. Choose a resolution:"
-  },
-  "popup_remoteBulkDeleteWarning": {
-    "message": "Sync would apply a remote tree that is missing $1 of $2 bookmark files. The remote may be incomplete. Choose a resolution:"
-  },
-  "options_profileSwitchingStep": {
-    "message": "Switching profile — $1 of $2"
-  },
-  "options_profileSwitchingStepFiles": {
-    "message": "Switching profile — $1 of $2 — $3 of $4 files"
-  },
-  "options_ownerPlaceholder_gitea": {
-    "message": "your-gitea-username"
-  },
-  "options_none": {
-    "message": "无"
-  },
-  "options_cancel": {
-    "message": "取消"
-  },
-  "options_parentToolbar": {
-    "message": "书签栏"
-  },
-  "options_parentOther": {
-    "message": "其他书签"
-  },
-  "options_linkwardenSyncDesc": {
-    "message": "将 Linkwarden 集合直接同步到浏览器的书签文件夹。"
-  },
-  "options_linkwardenStatusDisabled": {
-    "message": "Linkwarden 集成已禁用。请在“常规”标签页中启用后再使用同步。"
-  },
-  "options_profileDeleteActive": {
-    "message": "Switch to another profile before deleting this one."
-  },
-  "options_formProfileChanged": {
-    "message": "The active profile changed. The form was reloaded."
-  },
-  "options_filePathInvalidEmpty": {
-    "message": "Folder path is empty. Enter a folder name like \"bookmarks\"."
-  },
-  "options_filePathInvalidAbsolute": {
-    "message": "Folder path must be relative to the repository root (for example: bookmarks)."
-  },
-  "options_filePathInvalidJsonFile": {
-    "message": "Folder path must be a folder (for example: bookmarks), not a .json file name."
-  },
-  "options_deleteGuardEnabled": {
-    "message": "Block risky bulk deletions during sync"
-  },
-  "options_deleteGuardEnabledHint": {
-    "message": "Raises a conflict instead of pushing or pulling many bookmark deletions when one side looks incomplete."
-  },
-  "options_deleteGuardMaxPercent": {
-    "message": "Bulk deletion threshold (%)"
-  },
-  "options_deleteGuardMaxPercentHint": {
-    "message": "Minimum share of bookmark files that would be deleted before sync is blocked (also requires at least 10 files)."
-  },
-  "options_onboardingWizardSyncWarn_structureReady": {
-    "message": "Folder structure already exists and there are no bookmarks yet. You can continue and sync later."
-  },
-  "options_onboardingWizardAutoSeedSuccess": {
-    "message": "Created initial folder structure at \"$1\". Setup can continue."
-  },
-  "sync_bulkDeleteBlocked": {
-    "message": "Sync blocked: would delete $1 of $2 bookmark files on the remote. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_remoteBulkDeleteBlocked": {
-    "message": "Sync blocked: remote is missing $1 of $2 bookmark files. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_branchNotFound": {
-    "message": "Remote branch was not found. Check the repository and branch, then try again."
-  },
-  "sync_applyPartialFailures": {
-    "message": "$1 bookmark(s) could not be created (invalid URL) and were skipped."
-  },
-  "help_deleteGuardTitle": {
-    "message": "Bulk-deletion guard"
-  },
-  "help_deleteGuardDesc": {
-    "message": "When enabled, bidirectional sync blocks both pushes and pulls that would delete a large share of bookmark files (default 15%, minimum 10 files). Use the popup conflict buttons to force Local → Remote or Remote → Local. Explicit Push and Pull are not blocked."
-  },
-  "help_gitAddTitle": {
-    "message": "Add bookmarks via Git"
-  },
-  "help_gitAddDesc": {
-    "message": "In Files -> Git Add you can add bookmarks straight to the repository — commit a JSON file with git on any host, or use the GitHub Action template. The section's _order.json (created by extension setup or the Action) lists which files belong to it; run Sync afterwards and the new bookmarks appear in your browser."
-  },
-  "options_importNoFile": {
-    "message": "Choose a file first."
-  },
-  "options_importPasswordCancelled": {
-    "message": "Import cancelled — no password entered."
-  },
-  "options_exportMissingTokens": {
-    "message": "Cannot export settings: these configured profiles have no token saved: $1. Open Git → Connection, save each profile token, then export again."
-  },
-  "options_automationPrereq": {
-    "message": "Works on any Git host: commit JSON with git from anywhere. The GitHub Action template is GitHub-only."
-  },
-  "contextMenu_addToToolbar": {
-    "message": "Bookmarks Bar"
-  },
-  "contextMenu_addToOther": {
-    "message": "Other Bookmarks"
+  "options_linkwardenInvalidUrlFormat": {
+    "message": "URL 格式无效"
+  },
+  "options_linkwardenHostPermissionDenied": {
+    "message": "主机权限被拒绝。请检查地址栏或弹出窗口阻止程序。"
   },
   "popup_confirmPush": {
     "message": "用此浏览器的书签覆盖远程仓库？"
@@ -2617,12 +2233,339 @@
     "message": "（已删除）"
   },
   "help_previewDesc": {
-    "message": "推送或拉取前，确认窗口会显示将新增和删除的书签数量。"
+    "message": "“仅上传”和“仅下载”会完全覆盖另一侧。执行前的询问会显示将添加和删除多少书签。"
   },
   "help_localBackupTitle": {
     "message": "本地备份"
   },
   "help_localBackupDesc": {
-    "message": "拉取或合并替换书签前，会在此浏览器中保留之前的状态（最近三份）。弹出窗口中的<strong>恢复本地备份</strong>可恢复最新一份；恢复前会先保存当前状态，因此恢复本身也可以撤销。备份仅保存在此设备上。"
+    "message": "在同步、下载、切换配置文件、导入或恢复替换书签之前，先前状态会保存在此浏览器中（每个配置文件保留最近三份）。弹出窗口或“安全与历史”中的<strong>恢复本地备份</strong>可还原最新的一份，此操作也可撤销。备份只保留在本设备上。"
+  },
+  "popup_noBackup": {
+    "message": "此配置文件没有本地备份。"
+  },
+  "profileSwitch_targetUnavailable": {
+    "message": "未切换配置文件：无法加载其书签（$1）。请在仓库可访问时重试。"
+  },
+  "profileSwitch_targetNotLoaded": {
+    "message": "已切换，但无法加载此配置文件的书签（$1）。请检查其连接设置，然后同步。"
+  },
+  "profileSwitch_changesParked": {
+    "message": "已切换。“$1”中的更改尚未上传（$2）。它们保存在本设备上，切换回来时会同步。"
+  },
+  "transfer_nothingToDo": {
+    "message": "请选择“推送到目标仓库”或“应用到浏览器”。"
+  },
+  "popup_setupTitle": {
+    "message": "尚未设置"
+  },
+  "popup_bookmarkCount": {
+    "message": "书签数：$1"
+  },
+  "popup_syncFailedTitle": {
+    "message": "同步失败"
+  },
+  "popup_restoreBtn": {
+    "message": "恢复"
+  },
+  "popup_pushOnly": {
+    "message": "仅上传"
+  },
+  "popup_pullOnly": {
+    "message": "仅下载"
+  },
+  "popup_search": {
+    "message": "搜索"
+  },
+  "popup_history": {
+    "message": "历史"
+  },
+  "options_close": {
+    "message": "关闭"
+  },
+  "options_moreHelp": {
+    "message": "帮助"
+  },
+  "options_startSetup": {
+    "message": "开始设置"
+  },
+  "options_flowBrowser": {
+    "message": "此浏览器"
+  },
+  "options_flowProfile": {
+    "message": "配置文件 $1"
+  },
+  "options_flowNoMirror": {
+    "message": "无镜像"
+  },
+  "options_flowMirrors": {
+    "message": "镜像：$1"
+  },
+  "options_flowMirrorHint": {
+    "message": "可选：在其他服务器上保存副本"
+  },
+  "options_flowEvery": {
+    "message": "$1 分钟"
+  },
+  "options_flowManual": {
+    "message": "手动"
+  },
+  "options_flowCopy": {
+    "message": "复制"
+  },
+  "options_areaConn": {
+    "message": "连接"
+  },
+  "options_areaConnDesc": {
+    "message": "书签的存储位置"
+  },
+  "options_areaAuto": {
+    "message": "自动同步"
+  },
+  "options_areaAutoDesc": {
+    "message": "何时同步、何时通知您"
+  },
+  "options_areaSafe": {
+    "message": "安全与历史"
+  },
+  "options_areaSafeDesc": {
+    "message": "撤销、恢复、删除保护、清理"
+  },
+  "options_areaProf": {
+    "message": "配置文件"
+  },
+  "options_areaProfDesc": {
+    "message": "独立的书签集合，例如工作和私人"
+  },
+  "options_areaFiles": {
+    "message": "仓库中的文件"
+  },
+  "options_areaFilesDesc": {
+    "message": "README、HTML、RSS 和 Dashy"
+  },
+  "options_areaInt": {
+    "message": "集成"
+  },
+  "options_areaIntDesc": {
+    "message": "Linkwarden、Bitwarden、GitHub 仓库"
+  },
+  "options_areaMenu": {
+    "message": "菜单与快捷键"
+  },
+  "options_areaMenuDesc": {
+    "message": "右键菜单、文件夹、键盘"
+  },
+  "options_areaDev": {
+    "message": "设备与备份"
+  },
+  "options_areaDevDesc": {
+    "message": "迁移设置、导出、导入"
+  },
+  "options_areaApp": {
+    "message": "外观与应用"
+  },
+  "options_areaAppDesc": {
+    "message": "语言、颜色、大小、重置"
+  },
+  "options_areaHelp": {
+    "message": "帮助与关于"
+  },
+  "options_tileEveryMinutes": {
+    "message": "每 $1 分钟"
+  },
+  "options_tileAutoOff": {
+    "message": "关闭"
+  },
+  "options_tileGuardOn": {
+    "message": "删除保护阈值 $1 %"
+  },
+  "options_tileGuardOff": {
+    "message": "删除保护已关闭"
+  },
+  "options_tileFilesAuto": {
+    "message": "4 项中 $1 项自动"
+  },
+  "options_tileNone": {
+    "message": "未启用任何项"
+  },
+  "options_tileMenuCount": {
+    "message": "显示 $1/$2 个菜单项"
+  },
+  "options_tileSettingsInRepo": {
+    "message": "设置已备份到仓库"
+  },
+  "options_tileSettingsLocal": {
+    "message": "设置仅保存在本设备"
+  },
+  "options_sectionRepository": {
+    "message": "仓库"
+  },
+  "options_sectionSchedule": {
+    "message": "计划"
+  },
+  "options_sectionNotifications": {
+    "message": "通知"
+  },
+  "options_sectionGuard": {
+    "message": "删除保护"
+  },
+  "options_sectionProfiles": {
+    "message": "您的配置文件"
+  },
+  "options_sectionBehavior": {
+    "message": "行为"
+  },
+  "options_sectionAppearance": {
+    "message": "外观"
+  },
+  "options_sectionRestore": {
+    "message": "恢复"
+  },
+  "options_profileActive": {
+    "message": "当前"
+  },
+  "options_profileSwitchRow": {
+    "message": "切换"
+  },
+  "options_profileNotSetUp": {
+    "message": "尚未设置"
+  },
+  "options_enterTokenForServer": {
+    "message": "请输入此服务器的访问令牌。在此之前将继续使用原来的连接。"
+  },
+  "options_restoreLocalBackupHint": {
+    "message": "上次同步、下载或切换配置文件之前此浏览器的状态。"
+  },
+  "options_historyUndoConfirm": {
+    "message": "要撤销上次同步吗？此浏览器中的书签将回到同步前的状态。当前状态会保留为本地备份。"
+  },
+  "options_historyRestoreConfirm": {
+    "message": "要恢复 $1 的书签吗？此浏览器中的书签将被替换。当前状态会保留为本地备份。"
+  },
+  "options_historyLoadFailed": {
+    "message": "无法加载历史记录。"
+  },
+  "options_mirrorRemoveConfirm": {
+    "message": "要移除镜像“$1”吗？该服务器上的文件会保留。"
+  },
+  "options_mirrorIncomplete": {
+    "message": "请输入所有者、仓库和令牌以使用此镜像。"
+  },
+  "options_mirrorsTestFailed": {
+    "message": "连接测试失败。"
+  },
+  "options_moveUp": {
+    "message": "上移“$1”"
+  },
+  "options_moveDown": {
+    "message": "下移“$1”"
+  },
+  "options_contextMenuResetConfirm": {
+    "message": "要重置所有菜单项的顺序和显示状态吗？"
+  },
+  "options_contextMenuConfigHint": {
+    "message": "开启或关闭菜单项，并用箭头调整顺序。"
+  },
+  "options_importBookmarksConfirm": {
+    "message": "要用文件中的 $2 个书签替换此浏览器中的 $1 个书签吗？当前状态会保留为本地备份。"
+  },
+  "options_importSettingsConfirm": {
+    "message": "要用文件中的内容替换本设备上的所有设置和配置文件吗？"
+  },
+  "options_importEmptyFile": {
+    "message": "该文件不包含书签。"
+  },
+  "options_importInvalidSettings": {
+    "message": "这不是设置文件。"
+  },
+  "options_importLooksLikeBookmarks": {
+    "message": "此文件包含书签。请将导入类型选为“书签”。"
+  },
+  "options_settingsRegistryOverwriteConfirm": {
+    "message": "要用本设备的设置覆盖仓库中的设置“$1”吗？"
+  },
+  "options_settingsRegistryApplyConfirm": {
+    "message": "要用“$1”替换本设备上的所有设置和配置文件吗？"
+  },
+  "options_factoryResetFailed": {
+    "message": "重置失败：$1"
+  },
+  "options_transferFailed": {
+    "message": "传输失败。"
+  },
+  "options_transferConflicts": {
+    "message": "$1 个冲突"
+  },
+  "options_removeTag": {
+    "message": "移除标签 $1"
+  },
+  "options_showToken": {
+    "message": "显示或隐藏"
+  },
+  "options_onboardingPullFailed": {
+    "message": "下载失败。"
+  },
+  "options_gitlabTokenWizardHelpHtml": {
+    "message": "在 GitLab 中打开 <strong>Edit profile → Access tokens → Add new token</strong>。选择 <code>api</code> 权限范围并复制令牌。令牌仅显示一次。"
+  },
+  "search_syncBtn": {
+    "message": "立即同步"
+  },
+  "linkwardenSave_notConfigured": {
+    "message": "尚未设置 Linkwarden。请先在设置中输入地址和 API 密钥。"
+  },
+  "linkwardenSave_openSettings": {
+    "message": "打开设置"
+  },
+  "whatsnew_v320_item1": {
+    "message": "全新外观：集状态、流程图和磁贴于一体的起始页，以及可切换配置文件的新弹出窗口。"
+  },
+  "whatsnew_v320_item2": {
+    "message": "同步更安全：中断或失败的同步不再删除书签，所有覆盖操作都会先询问。"
+  },
+  "whatsnew_v320_item3": {
+    "message": "撤销集中一处：历史、本地备份和删除保护都在“安全与历史”中。"
+  },
+  "options_connectFirst": {
+    "message": "请先设置此配置文件的连接。"
+  },
+  "popup_allSynced": {
+    "message": "全部已同步"
+  },
+  "popup_readyTitle": {
+    "message": "可以进行首次同步"
+  },
+  "options_profileAddHint": {
+    "message": "新配置文件拥有自己的仓库和书签。创建后再进行连接。"
+  },
+  "search_keysHint": {
+    "message": "↑ ↓ 选择，Enter 打开，Esc 关闭"
+  },
+  "search_openFailed": {
+    "message": "无法打开：$1"
+  },
+  "search_statusLimited": {
+    "message": "显示 $2 条结果中的前 $1 条"
+  },
+  "linkwardenSave_createFailed": {
+    "message": "无法创建集合：$1"
+  },
+  "linkwardenSave_loadFailed": {
+    "message": "无法加载集合和标签：$1"
+  },
+  "linkwardenSave_quickSaveHint": {
+    "message": "保存时不含描述和截图"
+  },
+  "linkwardenSave_savedNoScreenshot": {
+    "message": "已保存，但没有截图。"
+  },
+  "linkwardenSave_saveFailed": {
+    "message": "无法保存：$1"
+  },
+  "linkwardenSave_deleteFailed": {
+    "message": "无法删除：$1"
+  },
+  "options_folderUp": {
+    "message": "上级文件夹"
   }
 }

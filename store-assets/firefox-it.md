@@ -16,7 +16,7 @@ In evidenza
 - Trasferimento profili e mirror push: Copia segnalibri tra profili (sostituisci o unisci); remote di backup push-only opzionali dopo ogni sync.
 - Progresso sync live: Testo di fase durante push, pull e cambio profilo (es. `3 / 12 file` o `1 di 3` passi).
 - Backup compatibile Bitwarden su Git: Archivia export del vault protetti da password nel repo, crittografia extra opzionale; elenca, scarica o elimina backup remoti.
-- UI nested-card: Sezioni raggruppate più chiare in Opzioni, wizard, popup e ricerca.
+- Nuova pagina iniziale: stato, flusso e tutte le impostazioni in riquadri, e un popup con cambio profilo.
 - Cronologia sync e ripristino: Sfoglia commit passati, anteprima modifiche con diff e ripristina qualsiasi stato precedente con un clic.
 - Pulizia orfani remoti: Anteprima ed elimina file segnalibri remoti che non esistono più localmente.
 - Sinergia Linkwarden: Salva pagine o link nella tua istanza Linkwarden — screenshot viewport, sync collezioni e tag predefiniti.

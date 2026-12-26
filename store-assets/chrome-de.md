@@ -16,7 +16,7 @@ Highlights
 - Profil-Transfer & Push-Mirrors: Lesezeichen zwischen Profilen kopieren (ersetzen oder zusammenführen); optionale Push-only-Backup-Remotes nach jedem Sync.
 - Live-Sync-Fortschritt: Schritttext beim Push, Pull und Profilwechsel (z. B. `3 / 12 Dateien` oder `1 von 3` Schritte).
 - Bitwarden-kompatibles Vault-Backup zu Git: Passwortgeschützte Vault-Exporte im Repo speichern, optional extra verschlüsselt; Remote-Backups auflisten, herunterladen oder löschen.
-- Nested-Card-UI: Klarere gruppierte Bereiche in Einstellungen, Setup-Assistent, Popup und Suche.
+- Neue Startseite: Status, Ablauf und alle Einstellungen als Kacheln, dazu ein Popup mit Profilwechsel.
 - Sync-Verlauf & Wiederherstellung: Vergangene Commits durchsuchen, Änderungen per Diff-Vorschau prüfen und jeden früheren Lesezeichen-Stand mit einem Klick wiederherstellen.
 - Remote-Waisen bereinigen: Remote-Lesezeichendateien in der Vorschau anzeigen und löschen, die lokal nicht mehr existieren.
 - Linkwarden-Synergie: Seiten oder Links direkt in Ihre Linkwarden-Instanz speichern — Viewport-Screenshots, Kollektions-Sync und vordefinierte Tags.

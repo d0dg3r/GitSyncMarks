@@ -1,12 +1,1153 @@
 {
+  "extName": {
+    "message": "GitSyncMarks"
+  },
+  "extDescription": {
+    "message": "Synchro de favoris vers votre dépôt Git. Linkwarden, recherche intelligente, application mobile. Direct, sécurisé, privé."
+  },
+  "extDescriptionFirefox": {
+    "message": "Synchro de favoris vers votre dépôt Git. Linkwarden, Smart Search, sauvegarde Bitwarden, assistant guidé. Bidirectionnel, sécurisé, privé."
+  },
+  "commands_quickSync": {
+    "message": "Synchroniser les favoris rapidement"
+  },
+  "commands_openOptions": {
+    "message": "Ouvrir les paramètres de l'extension"
+  },
+  "whatsnew_title": {
+    "message": "Nouveautés dans GitSyncMarks $1"
+  },
+  "whatsnew_close": {
+    "message": "Fermer"
+  },
+  "popup_configureFirst": {
+    "message": "Veuillez configurer l'extension d'abord."
+  },
+  "popup_openSettings": {
+    "message": "Ouvrir les paramètres"
+  },
+  "popup_ready": {
+    "message": "Prêt"
+  },
+  "popup_conflictDetected": {
+    "message": "Conflit détecté"
+  },
+  "popup_conflictDescription": {
+    "message": "Les favoris locaux et distants ont été modifiés. Choisissez une résolution :"
+  },
+  "popup_bulkDeleteWarning": {
+    "message": "La synchronisation supprimerait $1 fichiers de favoris sur $2 du dépôt distant. Vos favoris locaux sont peut-être incomplets. Choisissez une solution :"
+  },
+  "popup_remoteBulkDeleteWarning": {
+    "message": "La synchronisation appliquerait une arborescence distante à laquelle il manque $1 fichiers de favoris sur $2. Le dépôt distant est peut-être incomplet. Choisissez une solution :"
+  },
+  "popup_localToRemote": {
+    "message": "Local → Distant"
+  },
+  "popup_remoteToLocal": {
+    "message": "Distant → Local"
+  },
+  "popup_syncNow": {
+    "message": "Synchroniser maintenant"
+  },
+  "popup_autoSyncActive": {
+    "message": "Auto-sync actif"
+  },
+  "popup_autoSyncDisabled": {
+    "message": "Auto-sync désactivé"
+  },
+  "popup_settings": {
+    "message": "Paramètres"
+  },
+  "popup_notSyncedYet": {
+    "message": "Pas encore synchronisé"
+  },
+  "popup_lastSync": {
+    "message": "Dernière sync : $1"
+  },
+  "popup_justNow": {
+    "message": "à l'instant"
+  },
+  "popup_minAgo": {
+    "message": "il y a $1 min"
+  },
+  "popup_hoursAgo": {
+    "message": "il y a $1 h"
+  },
+  "popup_syncing": {
+    "message": "Synchronisation..."
+  },
+  "sync_progressFiles": {
+    "message": "$1 / $2 fichiers"
+  },
+  "sync_progressFetching": {
+    "message": "Récupération du dépôt distant…"
+  },
+  "sync_progressApplying": {
+    "message": "Application des signets…"
+  },
+  "sync_progressApplyingBookmarks": {
+    "message": "$1 / $2 signets"
+  },
+  "sync_progressGenerating": {
+    "message": "Génération des fichiers…"
+  },
+  "popup_profileSwitching": {
+    "message": "Changement de profil..."
+  },
+  "popup_error": {
+    "message": "Erreur : $1"
+  },
+  "popup_nextSyncIn": {
+    "message": "Prochaine sync dans $1"
+  },
+  "popup_lastCommit": {
+    "message": "Dernier commit :"
+  },
+  "options_subtitle": {
+    "message": "Paramètres"
+  },
+  "options_profile": {
+    "message": "Profil"
+  },
+  "options_profileAdd": {
+    "message": "+ Ajouter"
+  },
+  "options_profileAddNameLabel": {
+    "message": "Nom du profil"
+  },
+  "options_profileAddConfirmBtn": {
+    "message": "Ajouter"
+  },
+  "options_profileRenameLabel": {
+    "message": "Nouveau nom"
+  },
+  "options_profileRename": {
+    "message": "Renommer"
+  },
+  "options_profileRenamePrompt": {
+    "message": "Nouveau nom pour \"$1\" :"
+  },
+  "options_profileDelete": {
+    "message": "Supprimer"
+  },
+  "options_profileSwitchConfirm": {
+    "message": "Passer à \"$1\" ? Vos favoris seront remplacés par ceux de ce profil."
+  },
+  "options_profileDeleteConfirm": {
+    "message": "Supprimer le profil \"$1\" ? Cette action est irréversible."
+  },
+  "options_profileSwitchWithoutConfirm": {
+    "message": "Changer sans confirmation"
+  },
+  "options_profileSwitchConfirmBtn": {
+    "message": "Changer"
+  },
+  "options_profilesLimit": {
+    "message": "$1/$2 profils"
+  },
+  "options_gitProvider": {
+    "message": "Fournisseur Git"
+  },
+  "options_gitProvider_github": {
+    "message": "GitHub"
+  },
+  "options_gitProvider_gitea": {
+    "message": "Gitea"
+  },
+  "options_gitProvider_forgejo": {
+    "message": "Forgejo"
+  },
+  "options_gitProvider_codeberg": {
+    "message": "Codeberg"
+  },
+  "options_gitProvider_gogs": {
+    "message": "Gogs"
+  },
+  "options_gitProvider_gitlab": {
+    "message": "GitLab"
+  },
+  "options_serverUrl": {
+    "message": "URL du serveur"
+  },
+  "options_serverUrlHint": {
+    "message": "URL de base de votre serveur Git (sans suffixe /api/v1 ou /api/v4)."
+  },
+  "options_serverUrlPlaceholder_gitlab": {
+    "message": "https://gitlab.com (laisser vide pour GitLab.com)"
+  },
+  "options_serverUrlPlaceholder_github": {
+    "message": "https://github.entreprise.com"
+  },
+  "options_serverUrlRequired": {
+    "message": "L'URL du serveur est requise pour ce fournisseur."
+  },
+  "options_gheServerUrlEnabled": {
+    "message": "Utiliser une URL serveur personnalisée (GitHub Enterprise)"
+  },
+  "options_hostPermissionDenied": {
+    "message": "Permission d'hôte pour le serveur Git refusée. Autorisez l'accès si demandé, puis réessayez."
+  },
+  "options_tokenHintHtml_gitea": {
+    "message": "Créez un jeton sous <strong>Paramètres utilisateur → Applications</strong> avec accès lecture/écriture au dépôt."
+  },
+  "options_tokenHintHtml_forgejo": {
+    "message": "Créez un jeton sur votre serveur Forgejo sous <strong>Paramètres utilisateur → Applications</strong> avec accès lecture/écriture au dépôt."
+  },
+  "options_tokenHintHtml_codeberg": {
+    "message": "Créez un jeton sur <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → Paramètres utilisateur → Applications</a> avec accès lecture/écriture au dépôt."
+  },
+  "options_tokenHintHtml_gogs": {
+    "message": "Créez un jeton sur votre serveur Gogs sous <strong>Paramètres utilisateur → Applications</strong> avec accès lecture/écriture au dépôt."
+  },
+  "options_tokenHintHtml_gitlab": {
+    "message": "Créez un jeton sur <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → Paramètres utilisateur → Jetons d'accès</a> avec la portée <code>api</code> (lecture/écriture du dépôt)."
+  },
+  "options_tokenPlaceholder_github": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_tokenPlaceholder_gitea": {
+    "message": "votre-jeton-acces"
+  },
+  "options_tokenPlaceholder_gitlab": {
+    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerHint_gitlab": {
+    "message": "Nom d'utilisateur, groupe ou chemin groupe/sous-groupe (ex. mongroupe/sousgroupe)."
+  },
+  "options_ownerPlaceholder_gitlab": {
+    "message": "utilisateur ou groupe/sous-groupe"
+  },
+  "help_provider_forgejo": {
+    "message": "<strong>Forgejo</strong> utilise la même API que Gitea. Saisissez l'URL de votre serveur Forgejo et un jeton d'accès personnel depuis Paramètres utilisateur → Applications."
+  },
+  "help_provider_codeberg": {
+    "message": "<strong>Codeberg</strong> est un hébergeur Forgejo sur <code>codeberg.org</code>. Sélectionnez Codeberg comme fournisseur ; l'URL serveur est prédéfinie. Créez un jeton dans Paramètres utilisateur → Applications."
+  },
+  "help_provider_gogs": {
+    "message": "<strong>Gogs</strong> partage une API similaire à Gitea. Saisissez l'URL de votre serveur Gogs et un jeton d'accès depuis Paramètres utilisateur → Applications."
+  },
+  "help_provider_gitlab": {
+    "message": "<strong>GitLab</strong> prend en charge gitlab.com et les instances auto-hébergées. Pour les projets de sous-groupe, utilisez <code>groupe/sous-groupe</code> comme propriétaire et le nom du projet comme dépôt. Laissez l'URL serveur vide pour GitLab.com."
+  },
+  "options_giteaTokenWizardHelpHtml": {
+    "message": "Dans Gitea, ouvrez <strong>Paramètres utilisateur → Applications → Générer un nouveau jeton</strong>. Activez la lecture et l'écriture du dépôt. Copiez le jeton — il n'est affiché qu'une fois. Les jetons Gitea n'utilisent pas de préfixes GitHub comme <code>ghp_</code>."
+  },
+  "options_tokenPlaceholderGithub": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerPlaceholder_gitea": {
+    "message": "your-gitea-username"
+  },
+  "options_none": {
+    "message": "Aucun"
+  },
+  "options_cancel": {
+    "message": "Annuler"
+  },
+  "options_parentToolbar": {
+    "message": "Barre de favoris"
+  },
+  "options_parentOther": {
+    "message": "Autres favoris"
+  },
+  "options_linkwardenSyncDesc": {
+    "message": "Synchronisez vos collections Linkwarden directement dans les dossiers de favoris de votre navigateur."
+  },
+  "options_profileDeleteActive": {
+    "message": "Passez à un autre profil avant de supprimer celui-ci."
+  },
+  "options_formProfileChanged": {
+    "message": "Le profil actif a changé. Le formulaire a été rechargé."
+  },
+  "options_transferTitle": {
+    "message": "Transférer les favoris"
+  },
+  "options_transferDesc": {
+    "message": "Copier les favoris d'un profil à un autre (ex. migration GitHub → Gitea). Ne modifie pas le navigateur sauf si le profil cible est actif et que vous choisissez d'appliquer localement."
+  },
+  "options_transferSource": {
+    "message": "Profil source"
+  },
+  "options_transferTarget": {
+    "message": "Profil cible"
+  },
+  "options_transferMode": {
+    "message": "Mode"
+  },
+  "options_transferModeReplace": {
+    "message": "Remplacer la cible"
+  },
+  "options_transferModeMerge": {
+    "message": "Fusionner dans la cible"
+  },
+  "options_transferFolder": {
+    "message": "Dossier (optionnel)"
+  },
+  "options_transferFolderHint": {
+    "message": "Chemin relatif sous le dossier du dépôt, ex. toolbar/travail. Laissez vide pour tous les favoris."
+  },
+  "options_transferPush": {
+    "message": "Pousser vers le dépôt cible"
+  },
+  "options_transferApplyLocal": {
+    "message": "Appliquer au navigateur (uniquement si la cible est active)"
+  },
+  "options_transferPreview": {
+    "message": "Aperçu"
+  },
+  "options_transferRun": {
+    "message": "Transférer"
+  },
+  "options_transferProgressFiles": {
+    "message": "$1 sur $2 fichiers"
+  },
+  "options_transferProgressLoadingStep": {
+    "message": "Chargement… $1 sur $2"
+  },
+  "options_transferProgressLoading": {
+    "message": "Chargement des signets…"
+  },
+  "options_transferProgressFetching": {
+    "message": "Lecture du dépôt distant…"
+  },
+  "options_transferProgressPreparing": {
+    "message": "Préparation du transfert…"
+  },
+  "options_transferProgressApplying": {
+    "message": "Application dans le navigateur…"
+  },
+  "options_transferPreviewResult": {
+    "message": "Source : $1 ($2 fichiers). La cible a $3 fichiers existants → $4 après transfert."
+  },
+  "options_transferSourceBrowser": {
+    "message": "navigateur"
+  },
+  "options_transferSourceRemote": {
+    "message": "distant"
+  },
+  "options_transferSourceCache": {
+    "message": "cache"
+  },
+  "options_transferTargetWarning": {
+    "message": "Attention : la cible contient déjà des données de favoris."
+  },
+  "options_transferMergeHint": {
+    "message": "La fusion conserve tous les fichiers cibles existants et ajoute les favoris source. Cela peut créer des dossiers en double (ex. livres et livres-2). Pour une migration propre, utilisez Remplacer la cible."
+  },
+  "options_transferMergeWarning": {
+    "message": "La cible a déjà $1 fichier(s) favori(s). La fusion les conserve tous plus les fichiers source copiés — des dossiers en double sont probables."
+  },
+  "options_transferMergeConfirm": {
+    "message": "Fusionner dans une cible avec $1 fichier(s) existant(s) ? Les favoris distants existants sont conservés ; des dossiers en double peuvent en résulter. Continuer ?"
+  },
+  "options_transferReplaceWarning": {
+    "message": "Remplacer supprimera $1 fichier(s) distant(s) non inclus dans le résultat du transfert."
+  },
+  "options_transferDuplicateFoldersWarning": {
+    "message": "Noms de dossiers en double dans le résultat du transfert (collision de slug) : $1. Fusionnez ces dossiers dans les favoris du profil source avant le transfert, sinon les doublons seront copiés vers le distant cible."
+  },
+  "options_cleanOrphansTitle": {
+    "message": "Nettoyer les orphelins distants"
+  },
+  "options_cleanOrphansDesc": {
+    "message": "Supprimez les fichiers favoris distants absents de vos favoris locaux (profil actif). À utiliser après un transfert désordonné ou des dossiers en double sur le serveur."
+  },
+  "options_cleanOrphansPreview": {
+    "message": "Aperçu des orphelins"
+  },
+  "options_cleanOrphansRun": {
+    "message": "Nettoyer le distant"
+  },
+  "cleanOrphans_none": {
+    "message": "Aucun fichier favori orphelin sur le distant."
+  },
+  "cleanOrphans_previewResult": {
+    "message": "$1 fichier(s) orphelin(s) dans $2 dossier(s) de premier niveau seraient supprimés."
+  },
+  "cleanOrphans_previewFailed": {
+    "message": "Impossible de prévisualiser les orphelins distants."
+  },
+  "cleanOrphans_remoteFetchFailed": {
+    "message": "Impossible de lire le dépôt distant : $1"
+  },
+  "cleanOrphans_noLocalBaseline": {
+    "message": "Aucune base locale de favoris pour ce profil. Basculez vers le profil et synchronisez une fois, ou utilisez Nettoyer le distant sur le profil actif."
+  },
+  "cleanOrphans_confirm": {
+    "message": "Supprimer $1 fichier(s) orphelin(s) dans $2 dossier(s) de premier niveau du distant ? Les favoris locaux restent inchangés. Irréversible depuis GitSyncMarks (utilisez l'historique Git pour restaurer)."
+  },
+  "cleanOrphans_commitMessage": {
+    "message": "Supprimer les fichiers favoris orphelins absents localement"
+  },
+  "cleanOrphans_success": {
+    "message": "$1 fichier(s) orphelin(s) supprimé(s) de $2 dossier(s) de premier niveau sur le distant."
+  },
+  "help_cleanOrphansTitle": {
+    "message": "Nettoyer les orphelins distants"
+  },
+  "help_cleanOrphansDesc": {
+    "message": "Sous « Sécurité et historique », vous pouvez prévisualiser et supprimer les fichiers de favoris du dépôt qui n’existent plus dans ce navigateur. Utile après un transfert par fusion qui a laissé des dossiers en double."
+  },
+  "transfer_profileNotFound": {
+    "message": "Profil introuvable"
+  },
+  "transfer_sameProfile": {
+    "message": "La source et la cible doivent être des profils différents"
+  },
+  "transfer_noBookmarks": {
+    "message": "Aucun fichier favori à transférer"
+  },
+  "transfer_mergeConflicts": {
+    "message": "Fusion bloquée : $1 conflit(s) de chemin. Résolvez les fichiers qui se chevauchent ou utilisez le mode Remplacer."
+  },
+  "transfer_success": {
+    "message": "$1 fichier(s) favori(s) transféré(s)"
+  },
+  "transfer_commitMessage": {
+    "message": "Transfert de favoris depuis le profil $1"
+  },
+  "transfer_connectionLost": {
+    "message": "Connexion de transfert perdue. Rechargez la page des options et réessayez."
+  },
+  "options_mirrorsTitle": {
+    "message": "Destinations miroir"
+  },
+  "options_mirrorsDesc": {
+    "message": "Copies en push uniquement des fichiers favoris vers des distants Git supplémentaires après chaque synchro principale réussie. Les modifications directes sur un miroir sont écrasées à la prochaine synchro."
+  },
+  "options_mirrorsAdd": {
+    "message": "+ Ajouter un miroir"
+  },
+  "options_mirrorsRemove": {
+    "message": "Supprimer"
+  },
+  "options_mirrorsTest": {
+    "message": "Tester"
+  },
+  "options_mirrorsLabel": {
+    "message": "Libellé"
+  },
+  "options_mirrorsPaused": {
+    "message": "En pause"
+  },
+  "options_mirrorsPushGenerated": {
+    "message": "Inclure les fichiers générés (README, HTML, flux, Dashy)"
+  },
+  "options_mirrorsPushSettings": {
+    "message": "Inclure les paramètres chiffrés"
+  },
+  "popup_mirrorStatus": {
+    "message": "Miroir : $1"
+  },
+  "help_transferDesc": {
+    "message": "Sous <strong>Profils</strong>, vous pouvez copier des favoris d’un profil à un autre sans changer de profil, par exemple pour passer de GitHub à Gitea. <strong>Remplacer la cible</strong> crée une copie exacte. <strong>Fusionner dans la cible</strong> conserve l’existant et peut créer des dossiers en double ; <strong>Nettoyer les orphelins distants</strong> supprime les restes. Les miroirs sous <strong>Connexion</strong> envoient une copie vers d’autres serveurs après chaque synchronisation."
+  },
+  "options_onboardingWizardStepProviderTitle": {
+    "message": "Choisir votre fournisseur Git"
+  },
+  "options_onboardingWizardStepProviderText": {
+    "message": "Sélectionnez GitHub, GitLab, Codeberg, Gitea, Forgejo ou Gogs. Chaque profil stocke son propre fournisseur et URL serveur."
+  },
+  "options_patLabel": {
+    "message": "Jeton d’accès personnel (PAT)"
+  },
+  "options_tokenHint": {
+    "message": "Nécessite le scope <code>repo</code> (classic) ou <code>Contents: Read/Write</code> et <code>Metadata: Read</code> (fine-grained). <a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">Créer un token</a>"
+  },
+  "options_repoOwner": {
+    "message": "Propriétaire du dépôt"
+  },
+  "options_ownerPlaceholder": {
+    "message": "votre-identifiant-github"
+  },
+  "options_repoName": {
+    "message": "Nom du dépôt"
+  },
+  "options_branch": {
+    "message": "Branche"
+  },
+  "options_filePath": {
+    "message": "Chemin du dossier dans le dépôt"
+  },
+  "options_filePathHint": {
+    "message": "Dossier où seront stockés les fichiers de favoris."
+  },
+  "options_filePathInvalidEmpty": {
+    "message": "Le chemin du dossier est vide. Saisissez un nom de dossier comme « bookmarks »."
+  },
+  "options_filePathInvalidAbsolute": {
+    "message": "Le chemin du dossier doit être relatif à la racine du dépôt (par exemple : bookmarks)."
+  },
+  "options_filePathInvalidJsonFile": {
+    "message": "Le chemin doit désigner un dossier (par exemple : bookmarks), pas un fichier .json."
+  },
+  "options_browseFolder": {
+    "message": "Parcourir"
+  },
+  "options_browseFolderEmpty": {
+    "message": "Aucun dossier trouvé"
+  },
+  "options_browseFolderLoading": {
+    "message": "Chargement…"
+  },
+  "options_browseFolderSelect": {
+    "message": "Sélectionner"
+  },
+  "options_browseFolderNotConfigured": {
+    "message": "Veuillez d'abord configurer le token, le propriétaire et le dépôt"
+  },
+  "options_filePathChangeHint": {
+    "message": "Lors de la prochaine sync, un conflit peut survenir. Utilisez \"GitHub → Local\" pour adopter l'état distant."
+  },
+  "options_testConnection": {
+    "message": "Tester la connexion"
+  },
+  "options_githubReposTitle": {
+    "message": "Dossier Repos GitHub"
+  },
+  "options_githubReposDesc": {
+    "message": "Créer un dossier avec des favoris vers tous vos dépôts GitHub (publics et privés)."
+  },
+  "options_githubReposEnabled": {
+    "message": "Dossier Repos GitHub"
+  },
+  "options_githubReposParentLabel": {
+    "message": "Position"
+  },
+  "options_githubReposParentToolbar": {
+    "message": "Barre des favoris"
+  },
+  "options_githubReposParentOther": {
+    "message": "Autres favoris"
+  },
+  "options_githubReposRefresh": {
+    "message": "Mettre à jour les repos GitHub"
+  },
+  "options_githubReposRefreshSuccess": {
+    "message": "$1 dépôts ajoutés pour $2"
+  },
+  "options_autoSync": {
+    "message": "Synchronisation automatique"
+  },
+  "options_syncInterval": {
+    "message": "Intervalle de sync (minutes)"
+  },
+  "options_syncIntervalHint": {
+    "message": "Fréquence de vérification des changements distants."
+  },
+  "options_syncProfile": {
+    "message": "Profil de sync"
+  },
+  "options_syncProfileRealtime": {
+    "message": "Temps réel (1 min, 2 s de délai)"
+  },
+  "options_syncProfileFrequent": {
+    "message": "Fréquent (5 min, 3 s de délai)"
+  },
+  "options_syncProfileNormal": {
+    "message": "Normal (15 min, 5 s de délai)"
+  },
+  "options_syncProfilePowersave": {
+    "message": "Économie d'énergie (60 min, 10 s de délai)"
+  },
+  "options_syncProfileCustom": {
+    "message": "Personnalisé"
+  },
+  "options_debounceDelay": {
+    "message": "Délai avant sync (secondes)"
+  },
+  "options_debounceDelayHint": {
+    "message": "Temps d'attente avant de synchroniser après des changements de favoris."
+  },
+  "options_syncOnStartup": {
+    "message": "Sync au démarrage du navigateur"
+  },
+  "options_syncOnFocus": {
+    "message": "Sync lorsque le navigateur reprend le focus"
+  },
+  "options_deleteGuardEnabled": {
+    "message": "Bloquer les suppressions massives risquées lors de la synchronisation"
+  },
+  "options_deleteGuardEnabledHint": {
+    "message": "Signale un conflit au lieu d’envoyer ou de recevoir de nombreuses suppressions de favoris quand un côté semble incomplet."
+  },
+  "options_deleteGuardMaxPercent": {
+    "message": "Seuil de suppression massive (%)"
+  },
+  "options_deleteGuardMaxPercentHint": {
+    "message": "Part minimale de fichiers de favoris à supprimer pour que la synchronisation soit bloquée (avec au moins 10 fichiers)."
+  },
+  "options_generatedFilesTitle": {
+    "message": "Fichiers générés"
+  },
+  "options_generatedFilesDesc": {
+    "message": "Fichiers créés dans le dépôt pendant la synchronisation. Choisissez Désactivé, Manuel ou Auto par fichier."
+  },
+  "options_generateModeOff": {
+    "message": "Désactivé"
+  },
+  "options_generateModeManual": {
+    "message": "Manuel"
+  },
+  "options_generateModeAuto": {
+    "message": "Auto"
+  },
+  "options_generateNowBtn": {
+    "message": "Générer maintenant"
+  },
+  "options_generateReadmeMd": {
+    "message": "README.md"
+  },
+  "options_generateReadmeMdDesc": {
+    "message": "Aperçu Markdown dans le dépôt."
+  },
+  "options_generateBookmarksHtml": {
+    "message": "bookmarks.html"
+  },
+  "options_generateBookmarksHtmlDesc": {
+    "message": "Format Netscape pour l'import navigateur (Chrome, Firefox)."
+  },
+  "options_generateFeedXml": {
+    "message": "feed.xml"
+  },
+  "options_generateFeedXmlDesc": {
+    "message": "Flux RSS 2.0 — abonnez-vous dans un lecteur RSS ou utilisez-le pour des automatisations."
+  },
+  "options_generateDashyYml": {
+    "message": "Générer dashy-conf.yml"
+  },
+  "options_generateDashyYmlDesc": {
+    "message": "Configuration de dashboard Dashy — importer comme sections dans votre conf.yml."
+  },
+  "options_settingsSyncTitle": {
+    "message": "Fichier de paramètres"
+  },
+  "options_settingsSyncDesc": {
+    "message": "Sauvegarde chiffrée des paramètres de l'extension dans le dépôt. Même mot de passe sur chaque appareil."
+  },
+  "options_syncSettingsToGit": {
+    "message": "Synchroniser les paramètres avec Git (chiffré)"
+  },
+  "options_settingsSyncPasswordLabel": {
+    "message": "Mot de passe de chiffrement"
+  },
+  "options_settingsSyncPasswordHint": {
+    "message": "Défini une seule fois par appareil. Doit être identique sur tous les appareils."
+  },
+  "options_settingsSyncSaveBtn": {
+    "message": "Enregistrer le mot de passe"
+  },
+  "options_settingsSyncActive": {
+    "message": "Sync des paramètres active — les paramètres seront poussés lors de la prochaine sync."
+  },
+  "options_settingsSyncPasswordMissing": {
+    "message": "Veuillez entrer un mot de passe."
+  },
+  "options_settingsSyncClientNameLabel": {
+    "message": "Nom du client"
+  },
+  "options_settingsSyncClientNamePlaceholder": {
+    "message": "mon-portable"
+  },
+  "options_settingsSyncClientNameHint": {
+    "message": "Obligatoire. Ce nom identifie votre profil de paramètres client dans le dépôt."
+  },
+  "options_settingsSyncClientNameConflict": {
+    "message": "Le nom du client existe déjà dans le dépôt : $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_settingsSyncCreateOwnBtn": {
+    "message": "Créer mon paramètre client"
+  },
+  "options_settingsSyncImportEmpty": {
+    "message": "Aucune config d'appareil trouvée"
+  },
+  "options_settingsRegistryTitle": {
+    "message": "Paramètres disponibles dans le dépôt"
+  },
+  "options_settingsRegistryRefreshBtn": {
+    "message": "Refresh"
+  },
+  "options_settingsRegistryImportApplyBtn": {
+    "message": "Importer et appliquer"
+  },
+  "options_settingsRegistrySyncSelectedBtn": {
+    "message": "Synchroniser vers la sélection"
+  },
+  "options_settingsRegistryActionPasswordPrompt": {
+    "message": "Saisissez le mot de passe pour cette action"
+  },
+  "options_settingsRegistryImportSuccess": {
+    "message": "Paramètres importés et appliqués"
+  },
+  "options_settingsRegistrySyncSuccess": {
+    "message": "Paramètres actuels synchronisés vers le profil sélectionné"
+  },
+  "options_settingsRegistryCreateSuccess": {
+    "message": "Nouveau profil de paramètres créé"
+  },
+  "options_settingsRegistryAliasNormalized": {
+    "message": "Nouveau profil de paramètres créé avec l'alias : $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_resetTitle": {
+    "message": "Réinitialiser l'extension"
+  },
+  "options_resetDescription": {
+    "message": "Supprimer tous les profils, jetons et paramètres. Vos favoris du navigateur ne seront pas affectés."
+  },
+  "options_resetBtn": {
+    "message": "Réinitialiser toutes les données"
+  },
+  "options_resetConfirmBtn": {
+    "message": "Oui, supprimer toutes les données"
+  },
+  "options_resetConfirm": {
+    "message": "Êtes-vous sûr ? Cette action est irréversible. Tous les profils et paramètres seront définitivement supprimés."
+  },
+  "options_notifications": {
+    "message": "Notifications de sync"
+  },
+  "options_notificationsOff": {
+    "message": "Désactivé"
+  },
+  "options_notificationsAll": {
+    "message": "Toutes (succès et échec)"
+  },
+  "options_notificationsErrorsOnly": {
+    "message": "Erreurs uniquement"
+  },
+  "options_notificationsHint": {
+    "message": "Choisissez quand afficher les notifications."
+  },
+  "options_menu_showAsSubmenu": {
+    "message": "Afficher comme sous-menu"
+  },
+  "notification_titleSuccess": {
+    "message": "Sync réussi"
+  },
+  "notification_titleFailure": {
+    "message": "Sync échoué"
+  },
+  "contextMenu_category_ADD": {
+    "message": "Ajouter un marque-page"
+  },
+  "contextMenu_category_LINKWARDEN": {
+    "message": "Linkwarden"
+  },
+  "contextMenu_category_TOOLS": {
+    "message": "Outils et Synchronisation"
+  },
+  "contextMenu_category_FAVICONS": {
+    "message": "Outils Favicon"
+  },
+  "contextMenu_saveToLinkwarden": {
+    "message": "Enregistrer dans Linkwarden..."
+  },
+  "options_theme": {
+    "message": "Thème"
+  },
+  "options_densityGroupLabel": {
+    "message": "Densité de l'interface"
+  },
+  "options_themeAutoLabel": {
+    "message": "Auto"
+  },
+  "options_themeLightLabel": {
+    "message": "Clair"
+  },
+  "options_themeDarkLabel": {
+    "message": "Sombre"
+  },
+  "options_densityCompact": {
+    "message": "Compact"
+  },
+  "options_densityMedium": {
+    "message": "Moyen"
+  },
+  "options_densityLarge": {
+    "message": "Grand"
+  },
+  "options_themeAuto": {
+    "message": "A Auto (système)"
+  },
+  "options_themeLight": {
+    "message": "☀ Clair"
+  },
+  "options_themeDark": {
+    "message": "☽ Sombre"
+  },
+  "options_language": {
+    "message": "Langue"
+  },
+  "options_langAuto": {
+    "message": "Auto (navigateur)"
+  },
+  "options_pleaseEnterToken": {
+    "message": "Veuillez entrer un token."
+  },
+  "options_checking": {
+    "message": "Vérification..."
+  },
+  "options_invalidToken": {
+    "message": "Token invalide."
+  },
+  "options_tokenValidMissingScope": {
+    "message": "Token valide ($1), mais le scope \"repo\" est manquant."
+  },
+  "options_tokenValidRepoNotFound": {
+    "message": "Token valide ($1), mais le dépôt \"$2\" est introuvable."
+  },
+  "options_connectionOk": {
+    "message": "Connexion OK ! Utilisateur : $1, Dépôt : $2"
+  },
+  "options_tokenValidSpecifyRepo": {
+    "message": "Token valide ! Utilisateur : $1. Veuillez préciser un dépôt."
+  },
+  "options_error": {
+    "message": "Erreur : $1"
+  },
+  "options_onboardingPullBtn": {
+    "message": "Charger"
+  },
+  "options_onboardingPullNow": {
+    "message": "Des favoris ont été trouvés dans le dépôt. Les importer dans ce navigateur maintenant ?"
+  },
+  "options_onboardingInitPathBtn": {
+    "message": "Créer le chemin et lancer la première synchronisation"
+  },
+  "options_onboardingInitPathHint": {
+    "message": "Le chemin \"$1\" est manquant ou vide. Cela créera la structure des dossiers et téléchargera vos marque-pages actuels comme base.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathSuccess": {
+    "message": "Chemin \"$1\" créé et première synchronisation terminée.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathAlreadyExists": {
+    "message": "Le chemin \"$1\" contient déjà des données de marque-pages.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingPullSuccess": {
+    "message": "Favoris importés avec succès."
+  },
+  "options_onboardingWizardStart": {
+    "message": "Démarrer l'assistant de configuration"
+  },
+  "options_onboardingWizardTitle": {
+    "message": "Assistant de configuration"
+  },
+  "options_onboardingWizardStepWelcomeTitle": {
+    "message": "Bienvenue"
+  },
+  "options_onboardingWizardStepWelcomeText": {
+    "message": "Cet assistant vous guide pour le dépôt, le token, le test de connexion et le premier sync."
+  },
+  "options_onboardingWizardStepRepoTitle": {
+    "message": "Paramètres du dépôt"
+  },
+  "options_onboardingWizardStepRepoText": {
+    "message": "Renseignez propriétaire, nom du dépôt, branche et chemin de base."
+  },
+  "options_onboardingWizardStepRepoText_autoCreate": {
+    "message": "Choisissez un nom pour le nouveau dépôt, ainsi que la branche et le chemin du dossier de favoris. L’extension créera le dépôt pour vous."
+  },
+  "options_onboardingWizardStepRepoText_manual": {
+    "message": "Indiquez le propriétaire, le nom, la branche et le chemin du dossier de favoris d’un dépôt existant."
+  },
+  "options_onboardingWizardStepTokenTitle": {
+    "message": "Token d'accès"
+  },
+  "options_onboardingWizardStepTokenText": {
+    "message": "Ajoutez un token GitHub avec le scope repo et gardez-le privé."
+  },
+  "options_onboardingWizardStepValidateTitle": {
+    "message": "Tester la connexion"
+  },
+  "options_onboardingWizardStepValidateText": {
+    "message": "Cliquez sur Vérifier la connexion pour valider le jeton, le dépôt et l'accès au chemin. Aucune synchronisation n'est effectuée à cette étape."
+  },
+  "options_onboardingWizardStepValidateTitle_autoCreate": {
+    "message": "Créer le dépôt"
+  },
+  "options_onboardingWizardStepValidateText_autoCreate": {
+    "message": "Crée le dépôt si nécessaire et prépare le dossier de favoris. Vos favoris ne sont pas encore envoyés."
+  },
+  "options_onboardingWizardStepValidateTitle_manual": {
+    "message": "Tester la connexion"
+  },
+  "options_onboardingWizardStepValidateText_manual": {
+    "message": "Vérifie votre jeton, le dépôt existant et l’accès au chemin. Aucune synchronisation à cette étape."
+  },
+  "options_onboardingWizardCheckConnection": {
+    "message": "Vérifier la connexion"
+  },
+  "options_onboardingWizardCheckConnection_autoCreate": {
+    "message": "Créer et préparer"
+  },
+  "options_onboardingWizardCheckConnection_manual": {
+    "message": "Vérifier la connexion"
+  },
+  "options_onboardingWizardStartSync": {
+    "message": "Démarrer la synchro"
+  },
+  "options_onboardingWizardStepSyncChoiceText": {
+    "message": "Choisissez comment synchroniser, lisez l'avertissement, puis cliquez sur Démarrer la synchro. Rien n'est écrit dans le dépôt tant que vous n'avez pas confirmé."
+  },
+  "options_onboardingWizardStepSyncChoiceText_autoCreate": {
+    "message": "Le dépôt est prêt. Choisissez comment envoyer vos favoris, puis cliquez sur Démarrer la synchro. Rien n’est écrit tant que vous n’avez pas confirmé."
+  },
+  "options_onboardingWizardSyncModeLabel": {
+    "message": "Première action de synchro"
+  },
+  "options_onboardingWizardSyncMode_sync": {
+    "message": "Fusion / synchro (recommandé quand les deux côtés ont des favoris)"
+  },
+  "options_onboardingWizardSyncMode_pull": {
+    "message": "Pull uniquement (télécharger depuis le distant)"
+  },
+  "options_onboardingWizardSyncMode_push": {
+    "message": "Push uniquement (téléverser les favoris locaux — écrase le distant)"
+  },
+  "options_onboardingWizardSyncMode_initialize": {
+    "message": "Créer uniquement la structure de dossiers"
+  },
+  "options_onboardingWizardSyncMode_skip": {
+    "message": "Ignorer pour l'instant"
+  },
+  "options_onboardingWizardSyncWarn_remoteOnly": {
+    "message": "Le distant contient des favoris ; ce navigateur est vide. Le pull est recommandé pour ne pas écraser le dépôt."
+  },
+  "options_onboardingWizardSyncWarn_both": {
+    "message": "Des favoris existent des deux côtés. Fusion/synchro combine les changements ; pull ou push écrase un côté."
+  },
+  "options_onboardingWizardSyncWarn_localOnly": {
+    "message": "Le chemin distant est vide ; les favoris locaux seront téléversés lors du push."
+  },
+  "options_onboardingWizardSyncWarn_emptyBoth": {
+    "message": "Le chemin distant et le navigateur sont vides. Créez la structure de dossiers ou ignorez et synchronisez plus tard."
+  },
+  "options_onboardingWizardSyncWarn_structureReady": {
+    "message": "La structure de dossiers existe déjà et il n’y a pas encore de favoris. Vous pouvez continuer et synchroniser plus tard."
+  },
+  "options_onboardingWizardSyncWarn_pushDanger": {
+    "message": "Attention : le push supprimera $1 fichier(s) favori(s) distant(s) absents localement et remplacera le dépôt par les favoris de ce navigateur."
+  },
+  "options_onboardingWizardSyncConfirm_pull": {
+    "message": "Télécharger $2 favori(s) du dépôt distant dans ce navigateur ?"
+  },
+  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
+    "message": "Le pull remplace les $1 favori(s) locaux par $2 du dépôt distant. Continuer ?"
+  },
+  "options_onboardingWizardSyncConfirm_sync": {
+    "message": "Exécuter une fusion/synchro entre $1 favori(s) local(aux) et $2 distant(s) ? Des conflits pourront nécessiter une résolution ultérieure."
+  },
+  "options_onboardingWizardSyncConfirm_push": {
+    "message": "Téléverser $1 favori(s) locaux vers le dépôt distant ?"
+  },
+  "options_onboardingWizardSyncConfirm_pushDanger": {
+    "message": "Le push écrasera le dépôt distant. $2 favori(s) distant(s) peuvent être supprimés ; seuls $1 favori(s) locaux resteront. Continuer ?"
+  },
+  "options_onboardingWizardSyncConfirm_initialize": {
+    "message": "Créer la structure initiale du dossier bookmarks/ sur le dépôt distant (sans téléverser de favoris locaux) ?"
+  },
+  "options_onboardingWizardSyncConfirm_skip": {
+    "message": "Ignorer la première synchro pour l'instant ? Vous pourrez synchroniser manuellement depuis le popup plus tard."
+  },
+  "options_onboardingWizardSyncConfirmRunBtn": {
+    "message": "Exécuter"
+  },
+  "options_onboardingWizardSyncConfirmSkipBtn": {
+    "message": "Ignorer"
+  },
+  "options_onboardingWizardStepSyncTitle": {
+    "message": "Première action de sync"
+  },
+  "options_onboardingWizardStepFinishTitle": {
+    "message": "Terminer"
+  },
+  "options_onboardingWizardStepFinishText": {
+    "message": "Configuration terminée. Vous pouvez continuer avec les réglages standard."
+  },
+  "options_onboardingWizardNext": {
+    "message": "Suivant"
+  },
+  "options_onboardingWizardBack": {
+    "message": "Retour"
+  },
+  "options_onboardingWizardSkip": {
+    "message": "Quitter"
+  },
+  "options_onboardingWizardFinish": {
+    "message": "Terminer"
+  },
+  "options_onboardingWizardNeedConnection": {
+    "message": "Veuillez d'abord lancer le test de connexion."
+  },
+  "options_onboardingWizardNeedAction": {
+    "message": "Veuillez d'abord terminer la première action de sync."
+  },
+  "options_onboardingWizardDismissed": {
+    "message": "Assistant fermé. Vous pouvez le relancer à tout moment."
+  },
+  "options_onboardingWizardCompleted": {
+    "message": "Assistant terminé avec succès."
+  },
+  "options_onboardingWizardStepTokenHelpTitle": {
+    "message": "Créer un token"
+  },
+  "options_onboardingWizardStepTokenHelpText": {
+    "message": "Ouvrez les paramètres de tokens GitHub et créez un Personal Access Token avec le scope repo."
+  },
+  "options_onboardingWizardTokenHelpIntro": {
+    "message": "Un jeton d'accès personnel (PAT) permet à GitSyncMarks d'accéder à votre dépôt GitHub pour synchroniser les marque-pages. Vous le créez dans les paramètres de votre compte GitHub."
+  },
+  "options_onboardingWizardTokenHelpScopes": {
+    "message": "Le jeton a besoin de la portée <code>repo</code> (classique) ou de <code>Contents: Read/Write</code> et <code>Metadata: Read</code> (fine-grained). Cela donne un accès en lecture/écriture à vos dépôts (y compris privés) et permet à l'extension d'en créer un automatiquement. Traitez le jeton comme un mot de passe."
+  },
+  "options_onboardingWizardTokenStep1": {
+    "message": "Cliquez sur le lien ci-dessous pour ouvrir la page de création de jetons GitHub."
+  },
+  "options_onboardingWizardTokenStep2": {
+    "message": "Donnez un nom au jeton (ex. \"GitSyncMarks\") et définissez une date d'expiration si vous le souhaitez."
+  },
+  "options_onboardingWizardTokenStep3": {
+    "message": "Sous \"Scopes\", cochez <code>repo</code> (contrôle total des dépôts privés)."
+  },
+  "options_onboardingWizardTokenStep4": {
+    "message": "Cliquez sur \"Generate token\", copiez-le et collez-le dans le champ ci-dessous."
+  },
+  "options_onboardingWizardTokenHelpLink": {
+    "message": "Ouvrir la page des tokens GitHub"
+  },
+  "options_onboardingWizardStepHasTokenTitle": {
+    "message": "Avez-vous déjà un token ?"
+  },
+  "options_onboardingWizardStepHasTokenText": {
+    "message": "Sinon, créez-en un d'abord puis continuez avec la saisie du token."
+  },
+  "options_onboardingWizardHasTokenLabel": {
+    "message": "Avez-vous déjà un token ?"
+  },
+  "options_onboardingWizardHasTokenYes": {
+    "message": "Oui, j'en ai déjà un"
+  },
+  "options_onboardingWizardHasTokenNo": {
+    "message": "Non, montrez-moi comment"
+  },
+  "options_onboardingWizardStepRepoDecisionTitle": {
+    "message": "Mode de dépôt"
+  },
+  "options_onboardingWizardStepRepoDecisionText": {
+    "message": "Choisissez entre créer automatiquement le dépôt ou utiliser un dépôt existant."
+  },
+  "options_onboardingWizardRepoFlowLabel": {
+    "message": "Mode de dépôt"
+  },
+  "options_onboardingWizardRepoFlowAuto": {
+    "message": "Créer le dépôt automatiquement"
+  },
+  "options_onboardingWizardRepoFlowManual": {
+    "message": "Utiliser un dépôt existant"
+  },
+  "options_onboardingWizardTokenValidated": {
+    "message": "Le token est valide et a le scope requis."
+  },
+  "options_onboardingWizardRepoRequired": {
+    "message": "Veuillez saisir le propriétaire et le nom du dépôt."
+  },
+  "options_onboardingWizardRepoCreateFailed": {
+    "message": "Impossible de créer le dépôt avec ce token/ces permissions."
+  },
+  "options_onboardingWizardEnvironmentChecked": {
+    "message": "Vérification du dépôt et du chemin terminée."
+  },
+  "options_onboardingWizardEnvironmentChecked_autoCreate": {
+    "message": "Dépôt prêt. Choisissez comment envoyer vos favoris."
+  },
+  "options_onboardingWizardAutoSeedSuccess": {
+    "message": "Structure de dossiers initiale créée dans « $1 ». La configuration peut continuer."
+  },
+  "options_onboardingWizardAutoSeedFailed": {
+    "message": "Impossible de terminer la préparation du nouveau dépôt. Patientez un instant et réessayez."
+  },
+  "options_onboardingWizardEmptyRepoSeedFailed": {
+    "message": "Ce dépôt n’a pas encore de commit. Impossible de préparer le dossier de favoris. Patientez un instant et réessayez, ou ajoutez un premier commit sur le serveur."
+  },
+  "options_onboardingWizardPushFailed": {
+    "message": "Échec de l’envoi. Vérifiez le dépôt et réessayez."
+  },
+  "options_onboardingWizardPreparingBaseline": {
+    "message": "Préparation de la base du dépôt"
+  },
+  "options_onboardingWizardCreatingStructure": {
+    "message": "Création de la structure de dossiers initiale"
+  },
+  "options_onboardingWizardCheckingPath": {
+    "message": "Vérification du chemin dans le dépôt"
+  },
+  "options_onboardingWizardInspectingStructure": {
+    "message": "Analyse de la structure de dossiers distante"
+  },
+  "options_onboardingWizardSyncInProgress": {
+    "message": "Travail en arrière-plan, veuillez patienter..."
+  },
+  "options_onboardingWizardRepoOwnerMismatch": {
+    "message": "La création automatique prend uniquement en charge vos dépôts utilisateur. Définissez le propriétaire sur $1."
+  },
+  "options_onboardingWizardRepoUserOnlyHint": {
+    "message": "Pour un dépôt d'organisation ou d'un autre propriétaire, passez en mode manuel (dépôt existant)."
+  },
+  "options_onboardingWizardRepoCreatePermissionDenied": {
+    "message": "Ce token ne peut pas créer de dépôt. Vérifiez le scope repo et les permissions du compte."
+  },
+  "options_settingsSaved": {
+    "message": "Paramètres enregistrés !"
+  },
+  "api_invalidToken": {
+    "message": "Token invalide. Vérifiez votre Personal Access Token."
+  },
+  "api_rateLimitExceeded": {
+    "message": "Limite de débit de l'API GitHub dépassée. Veuillez patienter."
+  },
   "api_accessDenied": {
     "message": "Accès refusé. Vérifiez les permissions de votre token."
   },
-  "api_branchNotFound": {
-    "message": "Branche \"$1\" introuvable."
-  },
   "api_conflict": {
     "message": "Conflit : le fichier a été modifié entre-temps."
+  },
+  "api_repoEmpty": {
+    "message": "Le dépôt n’a pas encore de commit (aucune branche). Créez d’abord la structure de dossiers initiale ou envoyez des favoris."
+  },
+  "api_emptyRepoInitFailed": {
+    "message": "Impossible de créer la branche initiale après plusieurs essais. Patientez un instant et réessayez, ou créez un premier commit dans le dépôt."
+  },
+  "api_networkError": {
+    "message": "Erreur réseau. Vérifiez votre connexion Internet et réessayez."
+  },
+  "api_treeTruncated": {
+    "message": "Le dépôt est trop volumineux pour être lu en une requête (GitHub a tronqué l'arborescence). La synchro a été arrêtée pour éviter toute perte de données."
   },
   "api_errorReading": {
     "message": "Erreur lors de la lecture du fichier : $1"
@@ -14,59 +1155,838 @@
   "api_errorWriting": {
     "message": "Erreur lors de l'écriture du fichier : $1"
   },
-  "api_invalidToken": {
-    "message": "Token invalide. Vérifiez votre Personal Access Token."
+  "api_branchNotFound": {
+    "message": "Branche \"$1\" introuvable."
   },
   "api_listCommitsFailed": {
     "message": "Échec de la liste des commits (HTTP $1)."
   },
-  "api_networkError": {
-    "message": "Erreur réseau. Vérifiez votre connexion Internet et réessayez."
+  "sync_alreadyInProgress": {
+    "message": "Synchronisation déjà en cours."
   },
-  "api_rateLimitExceeded": {
-    "message": "Limite de débit de l'API GitHub dépassée. Veuillez patienter."
+  "sync_notConfigured": {
+    "message": "Extension non configurée. Veuillez ouvrir les paramètres."
   },
-  "api_treeTruncated": {
-    "message": "Le dépôt est trop volumineux pour être lu en une requête (GitHub a tronqué l'arborescence). La synchro a été arrêtée pour éviter toute perte de données."
+  "sync_noChanges": {
+    "message": "Aucun changement depuis la dernière sync."
   },
-  "cleanOrphans_commitMessage": {
-    "message": "Supprimer les fichiers favoris orphelins absents localement"
+  "sync_pushSuccess": {
+    "message": "Favoris poussés avec succès vers GitHub."
   },
-  "cleanOrphans_confirm": {
-    "message": "Supprimer $1 fichier(s) orphelin(s) dans $2 dossier(s) de premier niveau du distant ? Les favoris locaux restent inchangés. Irréversible depuis GitSyncMarks (utilisez l'historique Git pour restaurer)."
+  "sync_pushFailed": {
+    "message": "Push échoué : $1"
   },
-  "cleanOrphans_noLocalBaseline": {
-    "message": "Aucune base locale de favoris pour ce profil. Basculez vers le profil et synchronisez une fois, ou utilisez Nettoyer le distant sur le profil actif."
+  "sync_noBookmarksOnRemote": {
+    "message": "Aucun favori trouvé sur le dépôt distant."
   },
-  "cleanOrphans_none": {
-    "message": "Aucun fichier favori orphelin sur le distant."
+  "sync_loadedFromRemote": {
+    "message": "Chargé depuis le dépôt distant."
   },
-  "cleanOrphans_previewFailed": {
-    "message": "Impossible de prévisualiser les orphelins distants."
+  "sync_pullFailed": {
+    "message": "Pull échoué : $1"
   },
-  "cleanOrphans_previewResult": {
-    "message": "$1 fichier(s) orphelin(s) dans $2 dossier(s) de premier niveau seraient supprimés."
+  "sync_allInSync": {
+    "message": "Tout est synchronisé. Aucun changement."
   },
-  "cleanOrphans_remoteFetchFailed": {
-    "message": "Impossible de lire le dépôt distant : $1"
+  "sync_remoteChangedRetry": {
+    "message": "Le distant est en cours de modification. Veuillez réessayer la synchro dans un instant."
   },
-  "cleanOrphans_success": {
-    "message": "$1 fichier(s) orphelin(s) supprimé(s) de $2 dossier(s) de premier niveau sur le distant."
+  "sync_conflictBothModified": {
+    "message": "Conflit : les favoris locaux et distants ont été modifiés. Choisissez Push ou Pull."
   },
-  "commands_openOptions": {
-    "message": "Ouvrir les paramètres de l'extension"
+  "sync_bulkDeleteBlocked": {
+    "message": "Synchronisation bloquée : elle supprimerait $1 fichiers de favoris sur $2 du dépôt distant. Ouvrez la fenêtre contextuelle et choisissez Local → Distant ou Distant → Local."
   },
-  "commands_quickSync": {
+  "sync_remoteBulkDeleteBlocked": {
+    "message": "Synchronisation bloquée : il manque $1 fichiers de favoris sur $2 sur le dépôt distant. Ouvrez la fenêtre contextuelle et choisissez Local → Distant ou Distant → Local."
+  },
+  "sync_branchNotFound": {
+    "message": "Branche distante introuvable. Vérifiez le dépôt et la branche, puis réessayez."
+  },
+  "sync_applyPartialFailures": {
+    "message": "$1 favori(s) n’ont pas pu être créés (URL non valide) et ont été ignorés."
+  },
+  "sync_syncFailed": {
+    "message": "Synchronisation échouée : $1"
+  },
+  "serializer_invalidFormat": {
+    "message": "Format de données de favoris invalide."
+  },
+  "popup_reportIssue": {
+    "message": "Signaler un problème"
+  },
+  "options_version": {
+    "message": "Version"
+  },
+  "options_by": {
+    "message": "Par"
+  },
+  "options_specialThanks": {
+    "message": "Remerciements"
+  },
+  "options_mobileAppTitle": {
+    "message": "Application mobile"
+  },
+  "options_mobileAppAlert": {
+    "message": "<strong>Note pour les utilisateurs Android :</strong> Firefox pour Android ne prend pas en charge la synchronisation directe des marque-pages via les extensions. Vous devez utiliser l'application compagnon."
+  },
+  "options_mobileAppDesc": {
+    "message": "Consultez vos favoris en déplacement. GitSyncMarks-App (iOS + Android) synchronise depuis votre dépôt GitHub — lecture seule."
+  },
+  "options_mobileAppLink": {
+    "message": "GitSyncMarks-App sur GitHub"
+  },
+  "options_mobileAppStores": {
+    "message": "F-Droid et Google Play bientôt disponibles."
+  },
+  "options_links": {
+    "message": "Liens"
+  },
+  "options_githubRepo": {
+    "message": "Dépôt GitHub"
+  },
+  "options_documentation": {
+    "message": "Documentation"
+  },
+  "options_privacyPolicy": {
+    "message": "Politique de confidentialité"
+  },
+  "options_license": {
+    "message": "Licence (MIT)"
+  },
+  "options_debugLogTitle": {
+    "message": "Journal de débogage"
+  },
+  "options_debugLogDesc": {
+    "message": "Activer pour enregistrer les diagnostics de sync (diffs, décisions de merge, conflits, hash des commits aux points clés). Utile pour le dépannage. Exporter et partager le journal pour le support."
+  },
+  "options_debugLogEnabled": {
+    "message": "Activer le journal de débogage"
+  },
+  "options_debugLogExport": {
+    "message": "Exporter le journal"
+  },
+  "options_debugLogExportEmpty": {
+    "message": "Journal vide. Activer le debug et lancer une sync d'abord."
+  },
+  "options_bitwardenBackupTitle": {
+    "message": "Sauvegarde Bitwarden"
+  },
+  "options_bitwardenBackupDesc": {
+    "message": "Conservez dans votre dépôt Git un export Bitwarden ou Vaultwarden protégé par mot de passe, sous forme de sauvegarde versionnée."
+  },
+  "options_bitwardenBackupWarning": {
+    "message": "Dans Bitwarden, exportez en JSON chiffré protégé par mot de passe (pas en JSON/CSV en clair ni limité au compte). GitSyncMarks ne déchiffre jamais votre coffre."
+  },
+  "options_bitwardenBackupPathLabel": {
+    "message": "Dossier de sauvegarde dans le dépôt"
+  },
+  "options_bitwardenBackupPathHint": {
+    "message": "Chemin depuis la racine du dépôt (par défaut : backups/bitwarden)."
+  },
+  "options_bitwardenBackupReEncrypt": {
+    "message": "Chiffrement supplémentaire pour Git"
+  },
+  "options_bitwardenBackupPasswordLabel": {
+    "message": "Mot de passe de sauvegarde Git"
+  },
+  "options_bitwardenBackupPasswordHint": {
+    "message": "Enregistré localement par profil sur cet appareil. Sert à chiffrer l’export avant l’envoi et à le déchiffrer au téléchargement."
+  },
+  "options_bitwardenBackupSavePasswordBtn": {
+    "message": "Enregistrer le mot de passe"
+  },
+  "options_bitwardenBackupUploadTitle": {
+    "message": "Envoyer un export"
+  },
+  "options_bitwardenBackupChooseFile": {
+    "message": "Choose file"
+  },
+  "options_bitwardenBackupPushBtn": {
+    "message": "Envoyer et pousser"
+  },
+  "options_bitwardenBackupRefreshBtn": {
+    "message": "Refresh list"
+  },
+  "options_bitwardenBackupColFile": {
+    "message": "File"
+  },
+  "options_bitwardenBackupColActions": {
+    "message": "Actions"
+  },
+  "options_bitwardenBackupDownloadBtn": {
+    "message": "Download"
+  },
+  "options_bitwardenBackupDeleteBtn": {
+    "message": "Delete"
+  },
+  "options_bitwardenBackupDeleteConfirm": {
+    "message": "Supprimer cette sauvegarde du dépôt Git ?\n\n$1"
+  },
+  "options_bitwardenBackupDeleting": {
+    "message": "Suppression de la sauvegarde…"
+  },
+  "options_bitwardenBackupDeleteSuccess": {
+    "message": "Supprimé du dépôt : $1"
+  },
+  "options_bitwardenBackupDeleteError": {
+    "message": "Échec de la suppression."
+  },
+  "options_bitwardenBackupListEmpty": {
+    "message": "Aucune sauvegarde dans le dossier du dépôt."
+  },
+  "options_bitwardenBackupListReady": {
+    "message": "$1 fichier(s) de sauvegarde dans le dépôt."
+  },
+  "options_bitwardenBackupListError": {
+    "message": "Impossible de lister les sauvegardes."
+  },
+  "options_bitwardenBackupLoading": {
+    "message": "Loading…"
+  },
+  "options_bitwardenBackupPushing": {
+    "message": "Envoi de la sauvegarde…"
+  },
+  "options_bitwardenBackupPushSuccess": {
+    "message": "Sauvegarde envoyée : $1"
+  },
+  "options_bitwardenBackupPushError": {
+    "message": "Push failed."
+  },
+  "options_bitwardenBackupPlaintextBlocked": {
+    "message": "Les exports en clair ne sont pas autorisés. Utilisez le JSON chiffré protégé par mot de passe de Bitwarden."
+  },
+  "options_bitwardenBackupNotEncrypted": {
+    "message": "Un export JSON chiffré Bitwarden protégé par mot de passe était attendu."
+  },
+  "options_bitwardenBackupTooLarge": {
+    "message": "Fichier trop volumineux (max. 25 Mo)."
+  },
+  "options_bitwardenBackupDownloading": {
+    "message": "Downloading…"
+  },
+  "options_bitwardenBackupDownloadSuccess": {
+    "message": "Téléchargement lancé."
+  },
+  "options_bitwardenBackupDownloadError": {
+    "message": "Échec du téléchargement."
+  },
+  "options_bitwardenBackupDownloadNeedsPassword": {
+    "message": "Saisissez le mot de passe de sauvegarde Git pour télécharger ce fichier."
+  },
+  "options_bitwardenBackupDownloadPasswordPrompt": {
+    "message": "Saisissez le mot de passe de sauvegarde Git pour déchiffrer ce fichier."
+  },
+  "options_bitwardenBackupEncryptPasswordPrompt": {
+    "message": "Saisissez un mot de passe pour le chiffrement supplémentaire Git."
+  },
+  "options_bitwardenBackupPasswordRequired": {
+    "message": "Saisissez et enregistrez d’abord un mot de passe."
+  },
+  "options_bitwardenBackupPasswordSaved": {
+    "message": "Mot de passe enregistré localement."
+  },
+  "options_bitwardenBackupCliTitle": {
+    "message": "Méthode CLI / Git"
+  },
+  "options_bitwardenBackupCliDesc": {
+    "message": "Exportez avec la CLI Bitwarden (compatible Vaultwarden), puis faites un commit dans le même dossier ou envoyez le fichier ici."
+  },
+  "help_bitwardenBackupTitle": {
+    "message": "Sauvegarde Bitwarden dans Git"
+  },
+  "help_bitwardenBackupDesc": {
+    "message": "Exportez votre coffre Bitwarden ou Vaultwarden en JSON protégé par mot de passe et envoyez-le sous « Intégrations », ou faites vous-même un commit dans backups/bitwarden/. Les sauvegardes envoyées peuvent y être téléchargées et supprimées. Un mot de passe supplémentaire peut chiffrer le fichier une seconde fois. GitSyncMarks ne se connecte jamais à Bitwarden et ne déchiffre jamais votre coffre."
+  },
+  "help_bitwardenBackupCliTitle": {
+    "message": "CLI example"
+  },
+  "help_bitwardenBackupCliDesc": {
+    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — puis git add backups/bitwarden/ et commit. « Intégrations » propose un extrait à copier."
+  },
+  "options_historyColDate": {
+    "message": "Date"
+  },
+  "options_historyColCommit": {
+    "message": "Commit"
+  },
+  "options_historyColClient": {
+    "message": "Client"
+  },
+  "options_historyColActions": {
+    "message": "Actions"
+  },
+  "options_historyTitle": {
+    "message": "Historique de synchro"
+  },
+  "options_historyDesc": {
+    "message": "Parcourez les commits de synchro récents et restaurez les favoris d'une version antérieure. La restauration ne modifie que les favoris locaux — la branche distante n'est pas réécrite."
+  },
+  "options_historyLoadBtn": {
+    "message": "Charger l'historique"
+  },
+  "options_historyUndoBtn": {
+    "message": "Annuler la dernière synchro"
+  },
+  "options_historyCurrent": {
+    "message": "actuel"
+  },
+  "options_historyRestoreBtn": {
+    "message": "Restaurer"
+  },
+  "options_historyRestoring": {
+    "message": "Restauration…"
+  },
+  "options_historyEmpty": {
+    "message": "Aucun commit trouvé."
+  },
+  "options_historyPreviewBtn": {
+    "message": "Aperçu"
+  },
+  "options_historyDiffLoading": {
+    "message": "Chargement de l'aperçu…"
+  },
+  "options_historyDiffAdded": {
+    "message": "Ajouté"
+  },
+  "options_historyDiffRemoved": {
+    "message": "Supprimé"
+  },
+  "options_historyDiffChanged": {
+    "message": "Modifié"
+  },
+  "options_historyDiffNoChanges": {
+    "message": "Aucune différence — ce commit correspond à vos favoris actuels."
+  },
+  "options_historyDiffClose": {
+    "message": "Fermer"
+  },
+  "options_linkwardenTitle": {
+    "message": "Intégration Linkwarden"
+  },
+  "options_linkwardenIntro": {
+    "message": "Configurez votre instance Linkwarden pour enregistrer des marque-pages directement depuis le menu contextuel."
+  },
+  "options_linkwardenInstanceUrl": {
+    "message": "URL de l'instance"
+  },
+  "options_linkwardenApiKey": {
+    "message": "Clé API"
+  },
+  "options_linkwardenDefaultCollection": {
+    "message": "Collection par défaut"
+  },
+  "options_linkwardenDefaultTags": {
+    "message": "Étiquettes par défaut"
+  },
+  "options_linkwardenEnabled": {
+    "message": "Activer Linkwarden"
+  },
+  "options_linkwardenTestConnection": {
+    "message": "Tester la connexion"
+  },
+  "help_wizardRestartTitle": {
+    "message": "Assistant de configuration"
+  },
+  "help_wizardRestartDesc": {
+    "message": "Guide pas à pas pour connecter votre dépôt Git et effectuer la première synchronisation."
+  },
+  "help_gettingStartedTitle": {
+    "message": "Démarrage"
+  },
+  "help_gettingStartedIntro": {
+    "message": "Créez un dépôt Git pour vos favoris sur <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong> ou <strong>Gogs</strong>. L’assistant de configuration vous guide pour la suite. Pour le faire à la main, ouvrez <strong>Connexion</strong> et saisissez le fournisseur, le jeton d’accès, le propriétaire, le nom du dépôt (par défaut : <code>my-bookmarks</code>), la branche (généralement <code>main</code>) et le dossier (par défaut : <code>bookmarks</code>, pas un fichier <code>.json</code>). Les serveurs auto-hébergés demandent aussi leur adresse. <strong>Tester la connexion</strong> vérifie tout."
+  },
+  "help_onboarding": {
+    "message": "Si le dossier est vide, vous pouvez créer la structure de base (toolbar, other). Si des favoris existent déjà dans le dépôt, vous pouvez les importer dans ce navigateur."
+  },
+  "help_wizardSyncChoice": {
+    "message": "Dans l'assistant de configuration, <strong>Vérifier la connexion</strong> valide uniquement l'accès — aucune synchro n'est effectuée. Vous choisissez ensuite pull, fusion/synchro, push, créer la structure de dossiers ou ignorer, avec une confirmation avant toute écriture dans le dépôt."
+  },
+  "help_profilesTitle": {
+    "message": "Profils"
+  },
+  "help_profilesIntro": {
+    "message": "Chaque profil a son propre ensemble de favoris et sa propre config GitHub. Idéal pour travail/perso ou plusieurs appareils."
+  },
+  "help_profilesAdd": {
+    "message": "Ajouter, Renommer, Supprimer"
+  },
+  "help_profilesAddDesc": {
+    "message": "Sous « Profils », vous ajoutez, renommez, changez et supprimez des profils. Jusqu’à 10 sont possibles. Supprimer un profil ne touche pas à son dépôt."
+  },
+  "help_profilesSwitch": {
+    "message": "Changer de profil"
+  },
+  "help_profilesSwitchDesc": {
+    "message": "Choisissez un autre profil en haut de cette page ou dans la fenêtre contextuelle. Vos favoris actuels sont d’abord envoyés vers le dépôt du profil actuel, puis ceux de l’autre profil les remplacent. Sans connexion, les modifications sont conservées sur cet appareil et envoyées plus tard. « Changer sans confirmation » supprime la question."
+  },
+  "help_profilesNote": {
+    "message": "Chaque navigateur mémorise son propre profil actif : changer sur un appareil n’affecte pas les autres."
+  },
+  "help_historyTitle": {
+    "message": "Historique de synchro et annulation"
+  },
+  "help_historyIntro": {
+    "message": "Chaque synchronisation crée un commit Git. Sous « Sécurité et historique », vous voyez les derniers commits et pouvez restaurer vos favoris depuis l’un d’eux."
+  },
+  "help_historyLoadLabel": {
+    "message": "Charger l'historique"
+  },
+  "help_historyLoadDesc": {
+    "message": "Les 20 derniers commits qui ont modifié vos favoris, avec date, commit et appareil. La loupe montre ce qu’une restauration changerait, la flèche restaure cette version."
+  },
+  "help_historyRestoreLabel": {
+    "message": "Restaurer"
+  },
+  "help_historyRestoreDesc": {
+    "message": "Après confirmation, remplace les favoris de ce navigateur par la version choisie. L’état actuel est conservé en sauvegarde locale. Le dépôt reste tel quel jusqu’à ce que la prochaine synchronisation envoie l’état restauré."
+  },
+  "help_historyUndoLabel": {
+    "message": "Annuler la dernière synchro"
+  },
+  "help_historyUndoDesc": {
+    "message": "Retour en un clic au commit précédant la dernière synchro ayant modifié les favoris locaux. Disponible après tout pull ou fusion ayant modifié les favoris locaux."
+  },
+  "help_githubReposTitle": {
+    "message": "Dossier Repos GitHub"
+  },
+  "help_githubReposDesc": {
+    "message": "Optionnel : dossier avec des favoris vers tous vos dépôts GitHub (publics et privés). Position : toolbar, other. Le dossier est synchronisé comme les favoris ; <strong>Mettre à jour les repos GitHub</strong> rafraîchit la liste."
+  },
+  "help_popupTitle": {
+    "message": "Popup (icône)"
+  },
+  "help_popupProfile": {
+    "message": "Sélection du profil"
+  },
+  "help_popupProfileDesc": {
+    "message": "Changez de profil en haut de la fenêtre contextuelle. Le choix apparaît dès qu’il y a plus d’un profil."
+  },
+  "help_popupSyncNow": {
+    "message": "Synchroniser maintenant"
+  },
+  "help_popupSyncNowDesc": {
+    "message": "Fusion triple complète : les changements locaux et distants sont fusionnés automatiquement."
+  },
+  "help_popupPush": {
+    "message": "Envoyer seulement"
+  },
+  "help_popupPushDesc": {
+    "message": "Remplace les favoris du dépôt par ceux de ce navigateur. Demande d’abord confirmation et montre ce qui changerait."
+  },
+  "help_popupPull": {
+    "message": "Recevoir seulement"
+  },
+  "help_popupPullDesc": {
+    "message": "Remplace les favoris de ce navigateur par ceux du dépôt. Demande d’abord confirmation et conserve une sauvegarde locale."
+  },
+  "help_syncTitle": {
+    "message": "Sync"
+  },
+  "help_autoSyncTitle": {
+    "message": "Auto-sync"
+  },
+  "help_autoSyncDesc": {
+    "message": "Quand activé, synchronise automatiquement à l'ajout, modification ou suppression. Un délai attend la fin des changements rapides avant de synchroniser."
+  },
+  "help_syncProfiles": {
+    "message": "Profils de sync"
+  },
+  "help_syncProfilesDesc": {
+    "message": "Temps réel (1 min), Fréquent (5 min), Normal (15 min), Économie (60 min). Personnalisé : intervalle et délai manuels."
+  },
+  "help_syncStartup": {
+    "message": "Sync au démarrage / focus"
+  },
+  "help_syncStartupDesc": {
+    "message": "Optionnel : synchroniser au lancement du navigateur ou au retour sur la fenêtre (avec pause)."
+  },
+  "help_deleteGuardTitle": {
+    "message": "Protection contre les suppressions massives"
+  },
+  "help_deleteGuardDesc": {
+    "message": "Arrête une synchronisation qui supprimerait une grande partie de vos favoris d’un côté ou de l’autre (par défaut : 15 %, au moins 10 fichiers). Vous décidez ensuite, sur la page d’accueil ou dans la fenêtre contextuelle, quel côté est le bon."
+  },
+  "help_generatedFilesTitle": {
+    "message": "Fichiers générés"
+  },
+  "help_generatedFilesDesc": {
+    "message": "README.md, bookmarks.html, feed.xml et dashy-conf.yml peuvent être créés lors de la synchronisation. Sous « Fichiers dans le dépôt », vous choisissez Désactivé, Manuel ou Auto pour chaque fichier."
+  },
+  "help_gitAddTitle": {
+    "message": "Ajouter des favoris avec Git"
+  },
+  "help_gitAddDesc": {
+    "message": "Vous pouvez ajouter des favoris directement dans le dépôt : faites un commit d’un fichier JSON avec git ou utilisez le modèle GitHub Action. « Fichiers dans le dépôt » explique comment. Le fichier _order.json du dossier liste les fichiers qui en font partie. Après la prochaine synchronisation, les favoris apparaissent dans votre navigateur."
+  },
+  "help_settingsSyncTitle": {
+    "message": "Fichier de paramètres"
+  },
+  "help_settingsSyncDesc": {
+    "message": "Sous « Appareils et sauvegarde ». Les profils, jetons et préférences sont enregistrés chiffrés dans le dépôt sous profiles/<alias>/settings.enc. Saisissez d’abord un mot de passe et un nom pour cet appareil. Tous les appareils qui partagent le dépôt doivent utiliser le même mot de passe."
+  },
+  "help_contextMenuToolsTitle": {
+    "message": "Outils du menu contextuel"
+  },
+  "help_contextMenuToolsDesc": {
+    "message": "Sous « Menu et raccourcis », vous choisissez les entrées du menu contextuel et leur ordre, épinglez jusqu’à trois dossiers pour ajouter en un clic et indiquez à partir de combien d’onglets « Tout ouvrir » demande confirmation."
+  },
+  "help_notificationsTitle": {
+    "message": "Notifications"
+  },
+  "help_notificationsDesc": {
+    "message": "Choisir quand afficher les notifications : Toutes, Erreurs uniquement, ou Désactivé."
+  },
+  "help_backupBookmarks": {
+    "message": "Exporter / Importer les favoris"
+  },
+  "help_backupBookmarksDesc": {
+    "message": "Exporter tous les favoris en JSON. L'import remplace tous les favoris du profil actif."
+  },
+  "help_conflictTitle": {
+    "message": "Conflits"
+  },
+  "help_conflictDesc": {
+    "message": "Quand un même favori a été modifié des deux côtés, la fenêtre contextuelle et la page d’accueil le signalent. Pour chacun, choisissez <strong>Garder la version de ce navigateur</strong> ou <strong>Garder la version du dépôt</strong> ; le choix est appliqué immédiatement. Tout ce qui n’entre pas en conflit est fusionné automatiquement."
+  },
+  "help_shortcuts": {
+    "message": "Raccourcis clavier"
+  },
+  "help_quickSync": {
     "message": "Synchroniser les favoris rapidement"
   },
-  "contextMenu_addToFolderMenu": {
-    "message": "Ajouter au dossier..."
+  "help_openOptions": {
+    "message": "Ouvrir les paramètres de l'extension"
+  },
+  "help_customizeShortcuts": {
+    "message": "Personnaliser les raccourcis"
+  },
+  "help_shortcutNotSet": {
+    "message": "Non défini"
+  },
+  "help_debugLogTitle": {
+    "message": "Journal de débogage"
+  },
+  "help_debugLogDesc": {
+    "message": "Sous « Apparence et application ». Enregistre les détails de chaque synchronisation : différences, décisions de fusion et commits. Exportez le journal lorsque vous signalez un problème."
+  },
+  "help_backupBookmarksDesc2": {
+    "message": "Sous « Appareils et sauvegarde ». Exportez les favoris (JSON), une configuration Dashy (YAML) ou les paramètres (en clair ou protégés par mot de passe). L’import de favoris remplace ceux de ce navigateur et conserve une sauvegarde locale. L’import de paramètres remplace tous les profils."
+  },
+  "help_themeAutoSaveTitle": {
+    "message": "Apparence et enregistrement"
+  },
+  "help_headerLangTitle": {
+    "message": "Langue"
+  },
+  "help_headerLangDesc": {
+    "message": "« Auto » suit la langue du navigateur."
+  },
+  "help_themeCycleTitle": {
+    "message": "Thème"
+  },
+  "help_themeCycleDesc": {
+    "message": "Auto suit le thème clair ou sombre de votre système. Le choix s’applique à toutes les fenêtres GitSyncMarks."
+  },
+  "help_densityTitle": {
+    "message": "Densité de l'interface"
+  },
+  "help_densityDesc": {
+    "message": "Compact, Moyen ou Grand. Le choix s’applique à toutes les fenêtres GitSyncMarks et à tous vos appareils."
+  },
+  "help_autoSaveTitle": {
+    "message": "Enregistrement automatique"
+  },
+  "help_autoSaveDesc": {
+    "message": "Tous les paramètres se sauvegardent automatiquement à la modification — il n'y a pas de bouton Enregistrer. Les changements prennent effet immédiatement."
+  },
+  "help_whySlowTitle": {
+    "message": "Pourquoi la sync prend-elle parfois du temps ?"
+  },
+  "help_whySlowIntro": {
+    "message": "GitSyncMarks utilise l'API Git Data de GitHub pour des commits atomiques. Chaque fichier de favori modifié ou nouveau nécessite un appel API. Avec beaucoup de changements, ça s'accumule."
+  },
+  "help_linkwardenTitle": {
+    "message": "Linkwarden"
+  },
+  "help_linkwardenIntegrationTitle": {
+    "message": "Integration"
+  },
+  "help_linkwardenIntegrationDesc": {
+    "message": "Connectez votre instance Linkwarden pour enregistrer des favoris directement depuis le menu contextuel. Vous pouvez définir des tags par défaut et capturer automatiquement des captures d’écran."
+  },
+  "help_linkwardenSyncTitle": {
+    "message": "Synchroniser les collections"
+  },
+  "help_linkwardenSyncDesc": {
+    "message": "Synchronisez vos collections Linkwarden avec les dossiers de favoris du navigateur et, si vous le souhaitez, envoyez-les vers votre dépôt Git."
+  },
+  "help_menuTitle": {
+    "message": "Menu"
+  },
+  "help_whyAtomic": {
+    "message": "Tous les changements sont écrits dans un seul commit atomique : tout réussit ou rien. Cela évite un état partiel ou corrompu si la sync est interrompue. Un commit au lieu de plusieurs évite aussi les limites de débit de l'API et garde l'historique Git propre."
+  },
+  "help_reportIssue": {
+    "message": "Signaler un problème"
+  },
+  "help_discussions": {
+    "message": "Discussions"
+  },
+  "help_voteBacklogBtn": {
+    "message": "Voter sur le backlog"
+  },
+  "help_website": {
+    "message": "Site web"
+  },
+  "options_exportBtn": {
+    "message": "Exporter"
+  },
+  "options_importBtn": {
+    "message": "Importer"
+  },
+  "options_chooseFile": {
+    "message": "Choisir un fichier"
+  },
+  "options_importBookmarks": {
+    "message": "Importer des favoris"
+  },
+  "options_importSettings": {
+    "message": "Importer les paramètres"
+  },
+  "options_importBookmarksWarning": {
+    "message": "Remplace tous les favoris de ce navigateur. L’état actuel est conservé en sauvegarde locale."
+  },
+  "options_importSettingsWarning": {
+    "message": "Remplace tous les paramètres (tous les profils). Rechargement après."
+  },
+  "options_importSuccess": {
+    "message": "Import réussi !"
+  },
+  "options_exportSuccess": {
+    "message": "Export réussi !"
+  },
+  "options_importError": {
+    "message": "Import échoué : $1"
+  },
+  "options_exportPasswordPrompt": {
+    "message": "Entrez un mot de passe pour chiffrer le fichier de paramètres."
+  },
+  "options_importPasswordPrompt": {
+    "message": "Entrez le mot de passe pour déchiffrer le fichier de paramètres."
+  },
+  "options_decryptError": {
+    "message": "Déchiffrement échoué. Mauvais mot de passe ?"
+  },
+  "options_exportEncryptedSuccess": {
+    "message": "Export chiffré réussi !"
+  },
+  "options_exportMissingTokens": {
+    "message": "Impossible d’exporter les paramètres : aucun jeton enregistré pour ces profils configurés : $1. Ouvrez « Connexion », saisissez le jeton de chaque profil, puis relancez l’export."
+  },
+  "options_automationTitle": {
+    "message": "Ajouter des favoris via Git"
+  },
+  "options_automationIntro": {
+    "message": "Ajoutez des favoris directement dans votre dépôt. L'extension les détecte à la prochaine sync et normalise les noms de fichiers."
+  },
+  "options_automationPrereq": {
+    "message": "Fonctionne avec tout hébergeur Git : faites un commit de JSON avec git depuis n’importe où. Le modèle GitHub Action est réservé à GitHub."
+  },
+  "options_automationGithubActionTitle": {
+    "message": "GitHub Action"
+  },
+  "options_automationWorkflowLink": {
+    "message": "Copier add-bookmark.yml dans votre dépôt"
+  },
+  "options_automationCreateFileTitle": {
+    "message": "Créer un fichier dans le dépôt"
+  },
+  "options_automationCreateFileDesc": {
+    "message": "Ajoutez un fichier JSON dans <code>bookmarks/toolbar/</code> ou <code>bookmarks/other/</code> (ou un sous-dossier). Utilisez le chemin de l'extension si différent."
+  },
+  "options_automationCopy": {
+    "message": "Copier"
+  },
+  "options_automationWorkflowRaw": {
+    "message": "Raw"
+  },
+  "options_automationSubfolderExample": {
+    "message": "Exemple : path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
+  },
+  "options_automationParamUrl": {
+    "message": "URL du favori (requis)"
+  },
+  "options_automationParamTitle": {
+    "message": "Titre (optionnel ; URL si vide)"
+  },
+  "options_automationParamSection": {
+    "message": "Section : toolbar ou other"
+  },
+  "options_automationParamFolder": {
+    "message": "Dossier dans la section (ex. dev-tools)"
+  },
+  "options_automationParamBasePath": {
+    "message": "Dossier de base dans le dépôt (défaut bookmarks ; doit correspondre à File Path)"
+  },
+  "options_exportLabel": {
+    "message": "Export"
+  },
+  "options_importLabel": {
+    "message": "Import"
+  },
+  "options_exportTypeBookmarks": {
+    "message": "Favoris (JSON)"
+  },
+  "options_exportTypeDashy": {
+    "message": "Config Dashy (YAML)"
+  },
+  "options_exportTypeSettingsPlain": {
+    "message": "Paramètres (clair)"
+  },
+  "options_exportTypeSettingsEncrypted": {
+    "message": "Paramètres (chiffré)"
+  },
+  "options_importTypeBookmarks": {
+    "message": "Favoris (JSON)"
+  },
+  "options_importTypeSettings": {
+    "message": "Paramètres (JSON / ENC)"
+  },
+  "help_filesTitle": {
+    "message": "Fichiers"
+  },
+  "options_contextMenuQuickFoldersLabel": {
+    "message": "Dossiers rapides épinglés"
+  },
+  "options_contextMenuConfigTitle": {
+    "message": "Visibilité et ordre des éléments"
+  },
+  "options_contextMenuItem_ADD_TOOLBAR": {
+    "message": "Ajouter à la barre de marque-pages"
+  },
+  "options_contextMenuItem_ADD_OTHER": {
+    "message": "Ajouter aux Autres marque-pages"
+  },
+  "options_contextMenuItem_ADD_TO_FOLDER": {
+    "message": "Ajouter au dossier... (Menu)"
+  },
+  "options_contextMenuItem_QUICK_FOLDERS": {
+    "message": "Dossiers rapides épinglés"
+  },
+  "options_contextMenuItem_SYNC_NOW": {
+    "message": "Synchroniser maintenant"
+  },
+  "options_contextMenuItem_SEARCH_BOOKMARKS": {
+    "message": "Rechercher des marque-pages"
+  },
+  "options_contextMenuItem_OPEN_ALL_FOLDER": {
+    "message": "Tout ouvrir depuis le dossier"
+  },
+  "options_contextMenuItem_COPY_FAVICON": {
+    "message": "Copier l'URL du Favicon"
+  },
+  "options_contextMenuItem_DOWNLOAD_FAVICON": {
+    "message": "Télécharger le Favicon"
+  },
+  "options_contextMenuItem_SWITCH_PROFILE": {
+    "message": "Changer de profil"
+  },
+  "options_contextMenuResetBtn": {
+    "message": "Réinitialiser"
+  },
+  "options_contextMenuQuickFoldersHint": {
+    "message": "Choisissez jusqu'à trois dossiers affichés comme entrées en un clic dans le menu contextuel."
+  },
+  "options_contextMenuQuickFolder1": {
+    "message": "Dossier rapide 1"
+  },
+  "options_contextMenuQuickFolder2": {
+    "message": "Dossier rapide 2"
+  },
+  "options_contextMenuQuickFolder3": {
+    "message": "Dossier rapide 3"
+  },
+  "options_contextMenuQuickFolderNone": {
+    "message": "(aucun)"
+  },
+  "options_contextMenuRefreshFolders": {
+    "message": "Actualiser la liste des dossiers"
+  },
+  "options_contextMenuFoldersRefreshed": {
+    "message": "Liste des dossiers actualisée"
+  },
+  "options_contextMenuOpenAllThresholdLabel": {
+    "message": "Sécurité de confirmation pour \"Tout ouvrir\" (onglets)"
+  },
+  "options_contextMenuOpenAllThresholdHint": {
+    "message": "Si un dossier a plus de marque-pages que cette limite, vous devrez confirmer (double-clic) avant l'ouverture pour éviter d'ouvrir trop d'onglets."
+  },
+  "search_title": {
+    "message": "Recherche de marque-pages"
+  },
+  "search_windowTitle": {
+    "message": "GitSyncMarks – Recherche de marque-pages"
+  },
+  "search_inputPlaceholder": {
+    "message": "Tapez un titre ou une URL..."
+  },
+  "search_closeBtn": {
+    "message": "Fermer"
+  },
+  "search_clearBtn": {
+    "message": "Effacer"
+  },
+  "search_statusNoResults": {
+    "message": "Aucun marque-page trouvé"
+  },
+  "search_statusResultCount": {
+    "message": "Résultats : $1",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_resultsLabel": {
+    "message": "Résultats de recherche"
+  },
+  "search_syncing": {
+    "message": "Synchronisation…"
+  },
+  "search_syncComplete": {
+    "message": "Synchro terminée"
+  },
+  "search_syncFailed": {
+    "message": "Échec de la synchro : $1"
+  },
+  "search_unknownError": {
+    "message": "Erreur inconnue"
+  },
+  "contextMenu_addToToolbar": {
+    "message": "Barre de favoris"
+  },
+  "contextMenu_addToOther": {
+    "message": "Autres favoris"
+  },
+  "contextMenu_addToToolbar_chrome": {
+    "message": "Ajouter à la barre de favoris"
+  },
+  "contextMenu_addToToolbar_firefox": {
+    "message": "Ajouter à la barre personnelle"
   },
   "contextMenu_addToOther_chrome": {
     "message": "Ajouter aux autres favoris"
   },
   "contextMenu_addToOther_firefox": {
     "message": "Ajouter au menu des marque-pages"
+  },
+  "contextMenu_addToFolderMenu": {
+    "message": "Ajouter au dossier..."
+  },
+  "contextMenu_addToThisFolder": {
+    "message": "Ajouter à ce dossier"
   },
   "contextMenu_addToQuickFolder": {
     "message": "Ajouter à $1",
@@ -76,26 +1996,14 @@
       }
     }
   },
-  "contextMenu_addToThisFolder": {
-    "message": "Ajouter à ce dossier"
+  "contextMenu_syncNow": {
+    "message": "Synchroniser maintenant"
   },
-  "contextMenu_addToToolbar_chrome": {
-    "message": "Ajouter à la barre de favoris"
+  "contextMenu_searchBookmarks": {
+    "message": "Rechercher des marque-pages"
   },
-  "contextMenu_addToToolbar_firefox": {
-    "message": "Ajouter à la barre personnelle"
-  },
-  "contextMenu_category_ADD": {
-    "message": "Ajouter un marque-page"
-  },
-  "contextMenu_category_FAVICONS": {
-    "message": "Outils Favicon"
-  },
-  "contextMenu_category_LINKWARDEN": {
-    "message": "Linkwarden"
-  },
-  "contextMenu_category_TOOLS": {
-    "message": "Outils et Synchronisation"
+  "contextMenu_openAllFromFolder": {
+    "message": "Tout ouvrir depuis le dossier"
   },
   "contextMenu_copyFaviconUrl": {
     "message": "Copier l'URL du favicon"
@@ -106,38 +2014,17 @@
   "contextMenu_notifAdded": {
     "message": "Favori ajouté à $1"
   },
-  "contextMenu_notifError": {
-    "message": "Échec de l'action — veuillez réessayer"
-  },
   "contextMenu_notifFaviconCopied": {
     "message": "URL du favicon copiée"
   },
-  "contextMenu_notifFolderMissing": {
-    "message": "Le dossier sélectionné n'existe plus. Actualisez vos paramètres de dossiers rapides."
-  },
-  "contextMenu_notifLinkwardenError": {
-    "message": "Erreur Linkwarden : $1"
-  },
-  "contextMenu_notifLinkwardenGrantPermissions": {
-    "message": "Veuillez accorder les permissions via « Tester la connexion » dans les Options"
-  },
-  "contextMenu_notifLinkwardenNotConfigured": {
-    "message": "Linkwarden non configuré"
-  },
-  "contextMenu_notifLinkwardenSaved": {
-    "message": "Lien enregistré dans Linkwarden"
-  },
-  "contextMenu_notifLinkwardenSavedWithScreenshot": {
-    "message": "Lien et capture enregistrés dans Linkwarden"
-  },
-  "contextMenu_notifLinkwardenUrlInvalid": {
-    "message": "L'URL Linkwarden est invalide"
+  "contextMenu_notifNotConfigured": {
+    "message": "Veuillez d'abord configurer GitSyncMarks"
   },
   "contextMenu_notifNoFavicon": {
     "message": "Aucun favicon disponible pour cette page"
   },
-  "contextMenu_notifNotConfigured": {
-    "message": "Veuillez d'abord configurer GitSyncMarks"
+  "contextMenu_notifFolderMissing": {
+    "message": "Le dossier sélectionné n'existe plus. Actualisez vos paramètres de dossiers rapides."
   },
   "contextMenu_notifOpenAllEmpty": {
     "message": "Le dossier sélectionné ne contient aucun marque-page."
@@ -164,6 +2051,12 @@
       }
     }
   },
+  "contextMenu_notifError": {
+    "message": "Échec de l'action — veuillez réessayer"
+  },
+  "contextMenu_switchProfile": {
+    "message": "Changer de profil"
+  },
   "contextMenu_notifProfileSwitched": {
     "message": "Basculé vers $1",
     "placeholders": {
@@ -172,350 +2065,11 @@
       }
     }
   },
-  "contextMenu_openAllFromFolder": {
-    "message": "Tout ouvrir depuis le dossier"
-  },
-  "contextMenu_saveToLinkwarden": {
-    "message": "Enregistrer dans Linkwarden..."
-  },
-  "contextMenu_searchBookmarks": {
-    "message": "Rechercher des marque-pages"
-  },
-  "contextMenu_switchProfile": {
-    "message": "Changer de profil"
-  },
-  "contextMenu_syncNow": {
-    "message": "Synchroniser maintenant"
-  },
-  "extDescription": {
-    "message": "Synchro de favoris vers votre dépôt Git. Linkwarden, recherche intelligente, application mobile. Direct, sécurisé, privé."
-  },
-  "extDescriptionFirefox": {
-    "message": "Synchro de favoris vers votre dépôt Git. Linkwarden, Smart Search, sauvegarde Bitwarden, assistant guidé. Bidirectionnel, sécurisé, privé."
-  },
-  "extName": {
-    "message": "GitSyncMarks"
-  },
-  "help_autoSaveDesc": {
-    "message": "Tous les paramètres se sauvegardent automatiquement à la modification — il n'y a pas de bouton Enregistrer. Les changements prennent effet immédiatement."
-  },
-  "help_autoSaveTitle": {
-    "message": "Enregistrement automatique"
-  },
-  "help_autoSyncDesc": {
-    "message": "Quand activé, synchronise automatiquement à l'ajout, modification ou suppression. Un délai attend la fin des changements rapides avant de synchroniser."
-  },
-  "help_autoSyncTitle": {
-    "message": "Auto-sync"
-  },
-  "help_backupBookmarks": {
-    "message": "Exporter / Importer les favoris"
-  },
-  "help_backupBookmarksDesc": {
-    "message": "Exporter tous les favoris en JSON. L'import remplace tous les favoris du profil actif."
-  },
-  "help_backupBookmarksDesc2": {
-    "message": "Exportez des favoris (JSON), la configuration Dashy (YAML) ou les paramètres (JSON / .enc chiffré). Importez des favoris ou paramètres — les fichiers chiffrés sont déchiffrés avec votre mot de passe. L'import de favoris remplace tous les favoris locaux ; l'import de paramètres remplace tous les profils et recharge la page."
-  },
-  "help_backupSettings": {
-    "message": "Exporter / Importer les paramètres"
-  },
-  "help_backupSettingsDesc": {
-    "message": "Export en .json (clair) ou .enc (chiffré). L'import remplace tous les paramètres (tous les profils) ; la page se recharge."
-  },
-  "help_backupTitle": {
-    "message": "Sauvegarde"
-  },
-  "help_bitwardenBackupCliDesc": {
-    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — then git add backups/bitwarden/ and commit. See the Bitwarden backup sub-tab for a copy-ready snippet."
-  },
-  "help_bitwardenBackupCliTitle": {
-    "message": "CLI example"
-  },
-  "help_bitwardenBackupDesc": {
-    "message": "Export your vault from Bitwarden or Vaultwarden as password-protected encrypted JSON, then upload it in Files → Bitwarden Backup or commit it under backups/bitwarden/ in your repo. List remote backups and download or delete them from the table. Optional additional Git encryption wraps the file with a local password (gitsyncmarks-enc:v1). GitSyncMarks does not connect to Bitwarden or decrypt vault contents."
-  },
-  "help_bitwardenBackupTitle": {
-    "message": "Bitwarden backup to Git"
-  },
-  "help_cleanOrphansDesc": {
-    "message": "Dans le sous-onglet Synchro, prévisualisez et supprimez les fichiers favoris distants absents de vos favoris locaux (profil actif). Utile après des dossiers en double suite à un transfert par fusion."
-  },
-  "help_cleanOrphansTitle": {
-    "message": "Nettoyer les orphelins distants"
-  },
-  "help_conflictDesc": {
-    "message": "Lorsque le même favori a changé des deux côtés, le popup le signale. Pour chacun, choisissez <strong>Garder la version de ce navigateur</strong> ou <strong>Garder la version du dépôt</strong> ; la prochaine synchronisation applique votre choix. <strong>Envoyer</strong> et <strong>Récupérer</strong> écrasent toujours tout de l'autre côté. Il n'y a pas de fusion automatique."
-  },
-  "help_conflictTitle": {
-    "message": "Conflits"
-  },
-  "help_contextMenuToolsDesc": {
-    "message": "Dans Fichiers → Paramètres, vous pouvez épingler jusqu'à 3 dossiers pour des ajouts en un clic et configurer le seuil de confirmation Tout ouvrir. Le menu contextuel inclut aussi la Recherche de marque-pages."
-  },
-  "help_contextMenuToolsTitle": {
-    "message": "Outils du menu contextuel"
-  },
-  "help_customizeShortcuts": {
-    "message": "Personnaliser les raccourcis"
-  },
-  "help_debugLogDesc": {
-    "message": "Activez dans l'onglet Sync pour enregistrer les diagnostics de synchronisation — diffs, décisions de fusion et hashes de commit. Exportez le journal pour le dépannage."
-  },
-  "help_debugLogTitle": {
-    "message": "Journal de débogage"
-  },
-  "help_densityDesc": {
-    "message": "Utilisez les boutons S / M / L dans l'en-tête pour basculer entre Compact, Moyen et Grand. Le réglage s'applique à toutes les surfaces de l'extension (options, popup, recherche, enregistrement Linkwarden) et se synchronise entre appareils."
-  },
-  "help_densityTitle": {
-    "message": "Densité de l'interface"
-  },
-  "help_discussions": {
-    "message": "Discussions"
-  },
-  "help_filesTitle": {
-    "message": "Fichiers"
-  },
-  "help_generatedFilesDesc": {
-    "message": "README.md, bookmarks.html, feed.xml et dashy-conf.yml peuvent être créés lors de la synchronisation. Choisissez Désactivé, Manuel ou Auto par fichier dans l'onglet Fichiers."
-  },
-  "help_generatedFilesTitle": {
-    "message": "Fichiers générés"
-  },
-  "help_gettingStartedIntro": {
-    "message": "Créez un dépôt Git pour vos favoris sur <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong> ou <strong>Gogs</strong>. Dans <strong>Git → Connexion</strong>, choisissez votre fournisseur, saisissez un jeton d'accès personnel, propriétaire/nom du dépôt, branche (généralement <code>main</code>) et chemin du dossier (par défaut : <code>bookmarks</code>). Les fournisseurs auto-hébergés nécessitent une URL serveur ; autorisez l'accès à l'hôte si demandé. Cliquez sur <strong>Tester la connexion</strong> pour vérifier."
-  },
-  "help_gettingStartedTitle": {
-    "message": "Démarrage"
-  },
-  "help_githubReposDesc": {
-    "message": "Optionnel : dossier avec des favoris vers tous vos dépôts GitHub (publics et privés). Position : toolbar, other. Le dossier est synchronisé comme les favoris ; <strong>Mettre à jour les repos GitHub</strong> rafraîchit la liste."
-  },
-  "help_githubReposTitle": {
-    "message": "Dossier Repos GitHub"
-  },
-  "help_headerLangDesc": {
-    "message": "Le bouton de langue dans l'en-tête change la langue d'affichage de l'extension. Le réglage est enregistré et synchronisé sur tous vos appareils."
-  },
-  "help_headerLangTitle": {
-    "message": "Langue"
-  },
-  "help_historyIntro": {
-    "message": "Chaque synchro crée un commit Git. Parcourez les commits récents dans le sous-onglet Historique (sous Fichiers) et restaurez les favoris d'une version antérieure."
-  },
-  "help_historyLoadDesc": {
-    "message": "Récupère les 20 derniers commits ayant touché votre chemin de favoris. L'en-tête du tableau indique les colonnes (date, hash court, identifiant client extrait du message de commit). Survolez la cellule client pour le message complet. Chaque ligne a une icône d'aperçu (loupe) et une icône de restauration."
-  },
-  "help_historyLoadLabel": {
-    "message": "Charger l'historique"
-  },
-  "help_historyRestoreDesc": {
-    "message": "Remplace tous les favoris locaux par l'état de ce commit. Dans la liste, cliquez sur l'icône de restauration, puis cliquez à nouveau lorsque la confirmation courte s'affiche (ou le texte complet dans le panneau de diff). La branche distante n'est pas réécrite — vos données distantes actuelles restent intactes. La prochaine synchro renverra l'état local."
-  },
-  "help_historyRestoreLabel": {
-    "message": "Restaurer"
-  },
-  "help_historyTitle": {
-    "message": "Historique de synchro et annulation"
-  },
-  "help_historyUndoDesc": {
-    "message": "Retour en un clic au commit précédant la dernière synchro ayant modifié les favoris locaux. Disponible après tout pull ou fusion ayant modifié les favoris locaux."
-  },
-  "help_historyUndoLabel": {
-    "message": "Annuler la dernière synchro"
-  },
-  "help_links": {
-    "message": "Liens"
-  },
-  "help_linkwardenIntegrationDesc": {
-    "message": "Connect to your Linkwarden instance to save bookmarks directly from the context menu. You can specify default tags and auto-capture screenshots."
-  },
-  "help_linkwardenIntegrationTitle": {
-    "message": "Integration"
-  },
-  "help_linkwardenSyncDesc": {
-    "message": "Sync your Linkwarden collections into your browser bookmark folders and optionally push them to your Git repository."
-  },
-  "help_linkwardenSyncTitle": {
-    "message": "Sync Collections"
-  },
-  "help_linkwardenTitle": {
-    "message": "Linkwarden"
-  },
-  "help_menuTitle": {
-    "message": "Menu"
-  },
-  "help_notificationsDesc": {
-    "message": "Choisir quand afficher les notifications : Toutes, Erreurs uniquement, ou Désactivé."
-  },
-  "help_notificationsTitle": {
-    "message": "Notifications"
-  },
-  "help_onboarding": {
-    "message": "Si le dossier est vide, vous pouvez créer la structure de base (toolbar, other). Si des favoris existent déjà dans le dépôt, vous pouvez les importer dans ce navigateur."
-  },
-  "help_openOptions": {
-    "message": "Ouvrir les paramètres de l'extension"
-  },
-  "help_popupProfile": {
-    "message": "Sélection du profil"
-  },
-  "help_popupProfileDesc": {
-    "message": "Changer de profil directement dans l'en-tête du popup."
-  },
-  "help_popupPull": {
-    "message": "Pull ↓"
-  },
-  "help_popupPullDesc": {
-    "message": "Télécharger depuis GitHub (écrase les changements locaux)."
-  },
-  "help_popupPush": {
-    "message": "Push ↑"
-  },
-  "help_popupPushDesc": {
-    "message": "Envoyer les favoris locaux vers GitHub (écrase les changements distants)."
-  },
-  "help_popupSyncNow": {
-    "message": "Synchroniser maintenant"
-  },
-  "help_popupSyncNowDesc": {
-    "message": "Fusion triple complète : les changements locaux et distants sont fusionnés automatiquement."
-  },
-  "help_popupTitle": {
-    "message": "Popup (icône)"
-  },
-  "help_profilesAdd": {
-    "message": "Ajouter, Renommer, Supprimer"
-  },
-  "help_profilesAddDesc": {
-    "message": "Sélectionnez un profil dans la liste, puis Ajouter, Renommer ou Supprimer. Jusqu'à 10 profils. La suppression enlève le profil sélectionné."
-  },
-  "help_profilesIntro": {
-    "message": "Chaque profil a son propre ensemble de favoris et sa propre config GitHub. Idéal pour travail/perso ou plusieurs appareils."
-  },
-  "help_profilesNote": {
-    "message": "Les profils fonctionnent de façon fiable. Avec plusieurs profils, des conflits de sync peuvent parfois survenir — réessayer Push ou Pull 2–3 fois les résout généralement. Cette fonctionnalité évolue encore. En cas de bug reproductible, ouvrez une issue sur GitHub."
-  },
-  "help_profilesSwitch": {
-    "message": "Changer de profil"
-  },
-  "help_profilesSwitchDesc": {
-    "message": "Sélectionnez un autre profil pour changer. Vos favoris actuels sont sauvegardés et poussés vers le dépôt du profil actif. Les favoris du profil cible remplacent les locaux. « Changer sans confirmation » évite le dialogue."
-  },
-  "help_profilesTitle": {
-    "message": "Profils"
-  },
-  "help_provider_codeberg": {
-    "message": "<strong>Codeberg</strong> est un hébergeur Forgejo sur <code>codeberg.org</code>. Sélectionnez Codeberg comme fournisseur ; l'URL serveur est prédéfinie. Créez un jeton dans Paramètres utilisateur → Applications."
-  },
-  "help_provider_forgejo": {
-    "message": "<strong>Forgejo</strong> utilise la même API que Gitea. Saisissez l'URL de votre serveur Forgejo et un jeton d'accès personnel depuis Paramètres utilisateur → Applications."
-  },
-  "help_provider_gitlab": {
-    "message": "<strong>GitLab</strong> prend en charge gitlab.com et les instances auto-hébergées. Pour les projets de sous-groupe, utilisez <code>groupe/sous-groupe</code> comme propriétaire et le nom du projet comme dépôt. Laissez l'URL serveur vide pour GitLab.com."
-  },
-  "help_provider_gogs": {
-    "message": "<strong>Gogs</strong> partage une API similaire à Gitea. Saisissez l'URL de votre serveur Gogs et un jeton d'accès depuis Paramètres utilisateur → Applications."
-  },
-  "help_quickSync": {
-    "message": "Synchroniser les favoris rapidement"
-  },
-  "help_reportIssue": {
-    "message": "Signaler un problème"
-  },
-  "help_settingsSyncDesc": {
-    "message": "Lorsqu'activé, les paramètres de l'extension (profils, tokens, préférences) sont chiffrés et stockés dans le dépôt. Choisissez Global (settings.enc partagé entre tous les appareils) ou Individuel (settings-{id}.enc spécifique à l'appareil). En mode individuel, vous pouvez importer les paramètres d'autres appareils. Le mot de passe est stocké localement par appareil et doit être identique sur tous les appareils."
-  },
-  "help_settingsSyncTitle": {
-    "message": "Fichier de paramètres"
-  },
-  "help_shortcutNotSet": {
-    "message": "Non défini"
-  },
-  "help_shortcuts": {
-    "message": "Raccourcis clavier"
-  },
-  "help_syncProfiles": {
-    "message": "Profils de sync"
-  },
-  "help_syncProfilesDesc": {
-    "message": "Temps réel (1 min), Fréquent (5 min), Normal (15 min), Économie (60 min). Personnalisé : intervalle et délai manuels."
-  },
-  "help_syncStartup": {
-    "message": "Sync au démarrage / focus"
-  },
-  "help_syncStartupDesc": {
-    "message": "Optionnel : synchroniser au lancement du navigateur ou au retour sur la fenêtre (avec pause)."
-  },
-  "help_syncTitle": {
-    "message": "Sync"
-  },
-  "help_themeAutoSaveTitle": {
-    "message": "Thème et enregistrement auto"
-  },
-  "help_themeCycleDesc": {
-    "message": "Cliquez sur le bouton dans l'en-tête pour alterner : Auto (système) → Sombre → Clair → Auto. L'icône montre le mode actuel. Fonctionne dans les options et le popup."
-  },
-  "help_themeCycleTitle": {
-    "message": "Thème"
-  },
-  "help_transferDesc": {
-    "message": "Utilisez <strong>Transférer…</strong> dans l'onglet Profil pour copier les favoris d'un profil à un autre sans changer de profil d'abord. Usage typique : migrer de GitHub vers Gitea. Choisissez <strong>Remplacer la cible</strong> pour une migration propre ; <strong>Fusionner dans la cible</strong> conserve les fichiers existants et peut créer des dossiers en double. Après une migration désordonnée, utilisez <strong>Nettoyer les orphelins distants</strong> dans le sous-onglet Synchro. Les miroirs dans l'onglet Connexion Git envoient une copie vers des distants de sauvegarde après chaque synchro."
-  },
-  "help_transferTitle": {
-    "message": "Transférer les favoris entre profils"
-  },
-  "help_voteBacklogBtn": {
-    "message": "Voter sur le backlog"
-  },
-  "help_voteBacklogDesc": {
-    "message": "Votez pour la prochaine fonctionnalité à développer. Votre avis façonne la roadmap."
-  },
-  "help_voteBacklogTitle": {
-    "message": "Et ensuite ?"
-  },
-  "help_website": {
-    "message": "Site web"
-  },
-  "help_whyAtomic": {
-    "message": "Tous les changements sont écrits dans un seul commit atomique : tout réussit ou rien. Cela évite un état partiel ou corrompu si la sync est interrompue. Un commit au lieu de plusieurs évite aussi les limites de débit de l'API et garde l'historique Git propre."
-  },
-  "help_whySlowIntro": {
-    "message": "GitSyncMarks utilise l'API Git Data de GitHub pour des commits atomiques. Chaque fichier de favori modifié ou nouveau nécessite un appel API. Avec beaucoup de changements, ça s'accumule."
-  },
-  "help_whySlowTitle": {
-    "message": "Pourquoi la sync prend-elle parfois du temps ?"
-  },
-  "help_wizardRestartDesc": {
-    "message": "Guide pas à pas pour connecter votre dépôt Git et effectuer la première synchronisation."
-  },
-  "help_wizardRestartTitle": {
-    "message": "Assistant de configuration"
-  },
-  "help_wizardSyncChoice": {
-    "message": "Dans l'assistant de configuration, <strong>Vérifier la connexion</strong> valide uniquement l'accès — aucune synchro n'est effectuée. Vous choisissez ensuite pull, fusion/synchro, push, créer la structure de dossiers ou ignorer, avec une confirmation avant toute écriture dans le dépôt."
-  },
-  "linkwardenSave_cancelBtn": {
-    "message": "Annuler"
-  },
-  "linkwardenSave_collectionLabel": {
-    "message": "Collection"
-  },
-  "linkwardenSave_collectionNew": {
-    "message": "Créer une nouvelle collection"
-  },
-  "linkwardenSave_collectionNewPlaceholder": {
-    "message": "Nom de la nouvelle collection..."
-  },
-  "linkwardenSave_collectionNone": {
-    "message": "Non classé"
-  },
-  "linkwardenSave_deleteBtn": {
-    "message": "Supprimer"
-  },
-  "linkwardenSave_deleteConfirm": {
-    "message": "Êtes-vous sûr de vouloir supprimer ce lien de Linkwarden ?"
+  "linkwardenSave_title": {
+    "message": "Enregistrer dans Linkwarden"
+  },
+  "linkwardenSave_titleLabel": {
+    "message": "Titre"
   },
   "linkwardenSave_descriptionLabel": {
     "message": "Description"
@@ -523,29 +2077,17 @@
   "linkwardenSave_descriptionPlaceholder": {
     "message": "Description optionnelle..."
   },
-  "linkwardenSave_quickSaveBtn": {
-    "message": "Sauvegarde rapide"
+  "linkwardenSave_collectionLabel": {
+    "message": "Collection"
   },
-  "linkwardenSave_saveBtn": {
-    "message": "Enregistrer"
+  "linkwardenSave_collectionNone": {
+    "message": "Non classé"
   },
-  "linkwardenSave_screenshotLabel": {
-    "message": "Inclure une capture d'écran"
+  "linkwardenSave_collectionNew": {
+    "message": "Créer une nouvelle collection"
   },
-  "linkwardenSave_statusDeleted": {
-    "message": "Lien supprimé avec succès !"
-  },
-  "linkwardenSave_statusDuplicate": {
-    "message": "Déjà enregistré dans Linkwarden"
-  },
-  "linkwardenSave_statusError": {
-    "message": "Erreur"
-  },
-  "linkwardenSave_statusSaved": {
-    "message": "Enregistré !"
-  },
-  "linkwardenSave_statusSaving": {
-    "message": "Enregistrement..."
+  "linkwardenSave_collectionNewPlaceholder": {
+    "message": "Nom de la nouvelle collection..."
   },
   "linkwardenSave_tagsLabel": {
     "message": "Étiquettes"
@@ -553,689 +2095,32 @@
   "linkwardenSave_tagsPlaceholder": {
     "message": "Ajouter des étiquettes..."
   },
-  "linkwardenSave_title": {
-    "message": "Enregistrer dans Linkwarden"
+  "linkwardenSave_screenshotLabel": {
+    "message": "Inclure une capture d'écran"
   },
-  "linkwardenSave_titleLabel": {
-    "message": "Titre"
+  "linkwardenSave_saveBtn": {
+    "message": "Enregistrer"
   },
-  "linkwardenSave_urlLabel": {
-    "message": "URL"
+  "linkwardenSave_cancelBtn": {
+    "message": "Annuler"
   },
-  "notification_titleFailure": {
-    "message": "Sync échoué"
+  "linkwardenSave_statusSaving": {
+    "message": "Enregistrement..."
   },
-  "notification_titleSuccess": {
-    "message": "Sync réussi"
+  "linkwardenSave_statusSaved": {
+    "message": "Enregistré !"
   },
-  "options_about": {
-    "message": "À propos"
+  "linkwardenSave_statusDuplicate": {
+    "message": "Déjà enregistré dans Linkwarden"
   },
-  "options_autoSync": {
-    "message": "Synchronisation automatique"
-  },
-  "options_automationCopy": {
-    "message": "Copier"
-  },
-  "options_automationCreateFileDesc": {
-    "message": "Ajoutez un fichier JSON dans <code>bookmarks/toolbar/</code> ou <code>bookmarks/other/</code> (ou un sous-dossier). Utilisez le chemin de l'extension si différent."
-  },
-  "options_automationCreateFileTitle": {
-    "message": "Créer un fichier dans le dépôt"
-  },
-  "options_automationFoldersLabel": {
-    "message": "Sections :"
-  },
-  "options_automationFormatTitle": {
-    "message": "Format de fichier"
-  },
-  "options_automationGithubActionParams": {
-    "message": "folder = racine ; path = sous-dossier optionnel ; base-path si chemin différent"
-  },
-  "options_automationGithubActionTitle": {
-    "message": "GitHub Action"
-  },
-  "options_automationIntro": {
-    "message": "Ajoutez des favoris directement dans votre dépôt. L'extension les détecte à la prochaine sync et normalise les noms de fichiers."
-  },
-  "options_automationParamBasePath": {
-    "message": "Dossier de base dans le dépôt (défaut bookmarks ; doit correspondre à File Path)"
-  },
-  "options_automationParamFolder": {
-    "message": "Dossier dans la section (ex. dev-tools)"
-  },
-  "options_automationParamSection": {
-    "message": "Section : toolbar ou other"
-  },
-  "options_automationParamTitle": {
-    "message": "Titre (optionnel ; URL si vide)"
-  },
-  "options_automationParamUrl": {
-    "message": "URL du favori (requis)"
-  },
-  "options_automationSubfolderExample": {
-    "message": "Exemple : path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
-  },
-  "options_automationTitle": {
-    "message": "Ajouter des favoris via Git"
-  },
-  "options_automationWorkflowLink": {
-    "message": "Copier add-bookmark.yml dans votre dépôt"
-  },
-  "options_automationWorkflowRaw": {
-    "message": "Raw"
-  },
-  "options_backupIntro": {
-    "message": "Exporter ou importer favoris en JSON ; paramètres en JSON ou .enc chiffré par mot de passe."
-  },
-  "options_backupTitle": {
-    "message": "Sauvegarde"
-  },
-  "options_bitwardenBackupChooseFile": {
-    "message": "Choose file"
-  },
-  "options_bitwardenBackupCliDesc": {
-    "message": "Export with the Bitwarden CLI (Vaultwarden-compatible), then commit to the same folder or upload here."
-  },
-  "options_bitwardenBackupCliTitle": {
-    "message": "CLI / Git workflow"
-  },
-  "options_bitwardenBackupColActions": {
-    "message": "Actions"
-  },
-  "options_bitwardenBackupColFile": {
-    "message": "File"
-  },
-  "options_bitwardenBackupDeleteBtn": {
-    "message": "Delete"
-  },
-  "options_bitwardenBackupDeleteConfirm": {
-    "message": "Remove this backup from the Git repository?\n\n$1"
-  },
-  "options_bitwardenBackupDeleteError": {
-    "message": "Delete failed."
-  },
-  "options_bitwardenBackupDeleteSuccess": {
-    "message": "Removed from repository: $1"
-  },
-  "options_bitwardenBackupDeleting": {
-    "message": "Deleting backup…"
-  },
-  "options_bitwardenBackupDesc": {
-    "message": "Store a password-protected Bitwarden or Vaultwarden export in your Git repo as a versioned backup."
-  },
-  "options_bitwardenBackupDownloadBtn": {
-    "message": "Download"
-  },
-  "options_bitwardenBackupDownloadError": {
-    "message": "Download failed."
-  },
-  "options_bitwardenBackupDownloadNeedsPassword": {
-    "message": "Enter the Git backup password to download this file."
-  },
-  "options_bitwardenBackupDownloadPasswordPrompt": {
-    "message": "Enter the Git backup password to unwrap this file."
-  },
-  "options_bitwardenBackupDownloadSuccess": {
-    "message": "Download started."
-  },
-  "options_bitwardenBackupDownloading": {
-    "message": "Downloading…"
-  },
-  "options_bitwardenBackupEncryptPasswordPrompt": {
-    "message": "Enter a password for additional Git encryption."
-  },
-  "options_bitwardenBackupListEmpty": {
-    "message": "No backups found in the repository folder."
-  },
-  "options_bitwardenBackupListError": {
-    "message": "Could not list backups."
-  },
-  "options_bitwardenBackupListReady": {
-    "message": "$1 backup file(s) in repository."
-  },
-  "options_bitwardenBackupLoading": {
-    "message": "Loading…"
-  },
-  "options_bitwardenBackupNotEncrypted": {
-    "message": "Expected a Bitwarden password-protected encrypted JSON export."
-  },
-  "options_bitwardenBackupPasswordHint": {
-    "message": "Stored locally per profile on this device. Used to wrap the export before push and unwrap on download."
-  },
-  "options_bitwardenBackupPasswordLabel": {
-    "message": "Git backup password"
-  },
-  "options_bitwardenBackupPasswordRequired": {
-    "message": "Enter and save a password first."
-  },
-  "options_bitwardenBackupPasswordSaved": {
-    "message": "Password saved locally."
-  },
-  "options_bitwardenBackupPathHint": {
-    "message": "Repo-root path (default: backups/bitwarden)."
-  },
-  "options_bitwardenBackupPathLabel": {
-    "message": "Backup folder in repo"
-  },
-  "options_bitwardenBackupPlaintextBlocked": {
-    "message": "Plaintext exports are not allowed. Use password-protected encrypted JSON from Bitwarden."
-  },
-  "options_bitwardenBackupPushBtn": {
-    "message": "Upload & push"
-  },
-  "options_bitwardenBackupPushError": {
-    "message": "Push failed."
-  },
-  "options_bitwardenBackupPushSuccess": {
-    "message": "Backup pushed: $1"
-  },
-  "options_bitwardenBackupPushing": {
-    "message": "Pushing backup…"
-  },
-  "options_bitwardenBackupReEncrypt": {
-    "message": "Additional Git encryption"
-  },
-  "options_bitwardenBackupRefreshBtn": {
-    "message": "Refresh list"
-  },
-  "options_bitwardenBackupSavePasswordBtn": {
-    "message": "Save password"
-  },
-  "options_bitwardenBackupTitle": {
-    "message": "Bitwarden backup"
-  },
-  "options_bitwardenBackupTooLarge": {
-    "message": "File is too large (max 25 MB)."
-  },
-  "options_bitwardenBackupUploadTitle": {
-    "message": "Upload export"
-  },
-  "options_bitwardenBackupWarning": {
-    "message": "Export as password-protected encrypted JSON in Bitwarden (not plaintext JSON/CSV or account-restricted). GitSyncMarks never decrypts your vault."
-  },
-  "options_bookmarksCard": {
-    "message": "Favoris"
-  },
-  "options_branch": {
-    "message": "Branche"
-  },
-  "options_browseFolder": {
-    "message": "Parcourir"
-  },
-  "options_browseFolderEmpty": {
-    "message": "Aucun dossier trouvé"
-  },
-  "options_browseFolderLoading": {
-    "message": "Chargement…"
-  },
-  "options_browseFolderNotConfigured": {
-    "message": "Veuillez d'abord configurer le token, le propriétaire et le dépôt"
-  },
-  "options_browseFolderSelect": {
-    "message": "Sélectionner"
-  },
-  "options_by": {
-    "message": "Par"
-  },
-  "options_checking": {
-    "message": "Vérification..."
-  },
-  "options_chooseFile": {
-    "message": "Choisir un fichier"
-  },
-  "options_cleanOrphansDesc": {
-    "message": "Supprimez les fichiers favoris distants absents de vos favoris locaux (profil actif). À utiliser après un transfert désordonné ou des dossiers en double sur le serveur."
-  },
-  "options_cleanOrphansPreview": {
-    "message": "Aperçu des orphelins"
-  },
-  "options_cleanOrphansRun": {
-    "message": "Nettoyer le distant"
-  },
-  "options_cleanOrphansTitle": {
-    "message": "Nettoyer les orphelins distants"
-  },
-  "options_connectionOk": {
-    "message": "Connexion OK ! Utilisateur : $1, Dépôt : $2"
-  },
-  "options_contextMenuConfigDesc": {
-    "message": "Activez ou désactivez les éléments du menu contextuel. Glissez ou utilisez les flèches pour modifier l'ordre."
-  },
-  "options_contextMenuConfigTitle": {
-    "message": "Visibilité et ordre des éléments"
-  },
-  "options_contextMenuFoldersRefreshed": {
-    "message": "Liste des dossiers actualisée"
-  },
-  "options_contextMenuItem_ADD_OTHER": {
-    "message": "Ajouter aux Autres marque-pages"
-  },
-  "options_contextMenuItem_ADD_TOOLBAR": {
-    "message": "Ajouter à la barre de marque-pages"
-  },
-  "options_contextMenuItem_ADD_TO_FOLDER": {
-    "message": "Ajouter au dossier... (Menu)"
-  },
-  "options_contextMenuItem_COPY_FAVICON": {
-    "message": "Copier l'URL du Favicon"
-  },
-  "options_contextMenuItem_DOWNLOAD_FAVICON": {
-    "message": "Télécharger le Favicon"
+  "linkwardenSave_quickSaveBtn": {
+    "message": "Sauvegarde rapide"
   },
   "options_contextMenuItem_LINKWARDEN_SAVE": {
     "message": "Enregistrer dans Linkwarden..."
   },
-  "options_contextMenuItem_OPEN_ALL_FOLDER": {
-    "message": "Tout ouvrir depuis le dossier"
-  },
-  "options_contextMenuItem_QUICK_FOLDERS": {
-    "message": "Dossiers rapides épinglés"
-  },
-  "options_contextMenuItem_SEARCH_BOOKMARKS": {
-    "message": "Rechercher des marque-pages"
-  },
-  "options_contextMenuItem_SWITCH_PROFILE": {
-    "message": "Changer de profil"
-  },
-  "options_contextMenuItem_SYNC_NOW": {
-    "message": "Synchroniser maintenant"
-  },
-  "options_contextMenuOpenAllThresholdHint": {
-    "message": "Si un dossier a plus de marque-pages que cette limite, vous devrez confirmer (double-clic) avant l'ouverture pour éviter d'ouvrir trop d'onglets."
-  },
-  "options_contextMenuOpenAllThresholdLabel": {
-    "message": "Sécurité de confirmation pour \"Tout ouvrir\" (onglets)"
-  },
-  "options_contextMenuQuickFolder1": {
-    "message": "Dossier rapide 1"
-  },
-  "options_contextMenuQuickFolder2": {
-    "message": "Dossier rapide 2"
-  },
-  "options_contextMenuQuickFolder3": {
-    "message": "Dossier rapide 3"
-  },
-  "options_contextMenuQuickFolderNone": {
-    "message": "(aucun)"
-  },
-  "options_contextMenuQuickFoldersHint": {
-    "message": "Choisissez jusqu'à trois dossiers affichés comme entrées en un clic dans le menu contextuel."
-  },
-  "options_contextMenuQuickFoldersLabel": {
-    "message": "Dossiers rapides épinglés"
-  },
-  "options_contextMenuRefreshFolders": {
-    "message": "Actualiser la liste des dossiers"
-  },
-  "options_contextMenuResetBtn": {
-    "message": "Réinitialiser"
-  },
-  "options_contextMenuToolsDesc": {
-    "message": "Configurez les actions des dossiers épinglés, la sécurité Tout ouvrir et la visibilité des éléments du menu."
-  },
-  "options_contextMenuToolsTitle": {
-    "message": "Outils du menu contextuel"
-  },
-  "options_debounceDelay": {
-    "message": "Délai avant sync (secondes)"
-  },
-  "options_debounceDelayHint": {
-    "message": "Temps d'attente avant de synchroniser après des changements de favoris."
-  },
-  "options_debugLogDesc": {
-    "message": "Activer pour enregistrer les diagnostics de sync (diffs, décisions de merge, conflits, hash des commits aux points clés). Utile pour le dépannage. Exporter et partager le journal pour le support."
-  },
-  "options_debugLogEnabled": {
-    "message": "Activer le journal de débogage"
-  },
-  "options_debugLogExport": {
-    "message": "Exporter le journal"
-  },
-  "options_debugLogExportEmpty": {
-    "message": "Journal vide. Activer le debug et lancer une sync d'abord."
-  },
-  "options_debugLogTitle": {
-    "message": "Journal de débogage"
-  },
-  "options_decryptError": {
-    "message": "Déchiffrement échoué. Mauvais mot de passe ?"
-  },
-  "options_densityCompact": {
-    "message": "Compact"
-  },
-  "options_densityGroupLabel": {
-    "message": "Densité de l'interface"
-  },
-  "options_densityLarge": {
-    "message": "Grand"
-  },
-  "options_densityMedium": {
-    "message": "Moyen"
-  },
-  "options_documentation": {
-    "message": "Documentation"
-  },
-  "options_error": {
-    "message": "Erreur : $1"
-  },
-  "options_errorSaving": {
-    "message": "Erreur lors de l'enregistrement : $1"
-  },
-  "options_exportBookmarks": {
-    "message": "Exporter les favoris"
-  },
-  "options_exportBookmarksDesc": {
-    "message": "Tous les favoris en JSON."
-  },
-  "options_exportBtn": {
-    "message": "Exporter"
-  },
-  "options_exportDashy": {
-    "message": "Exporter config Dashy"
-  },
-  "options_exportDashyDesc": {
-    "message": "Exporter les favoris comme sections de dashboard Dashy (YAML)."
-  },
-  "options_exportEncryptedSuccess": {
-    "message": "Export chiffré réussi !"
-  },
-  "options_exportImportDesc": {
-    "message": "Exporter ou importer favoris et paramètres."
-  },
-  "options_exportImportTitle": {
-    "message": "Export / Import"
-  },
-  "options_exportLabel": {
-    "message": "Export"
-  },
-  "options_exportPasswordPrompt": {
-    "message": "Entrez un mot de passe pour chiffrer le fichier de paramètres."
-  },
-  "options_exportSettings": {
-    "message": "Exporter les paramètres"
-  },
-  "options_exportSettingsDesc": {
-    "message": "Connexion GitHub et sync (incl. profils)."
-  },
-  "options_exportSettingsEncrypted": {
-    "message": "Export chiffré"
-  },
-  "options_exportSettingsPlain": {
-    "message": "Export (clair)"
-  },
-  "options_exportSuccess": {
-    "message": "Export réussi !"
-  },
-  "options_exportTypeBookmarks": {
-    "message": "Favoris (JSON)"
-  },
-  "options_exportTypeDashy": {
-    "message": "Config Dashy (YAML)"
-  },
-  "options_exportTypeSettingsEncrypted": {
-    "message": "Paramètres (chiffré)"
-  },
-  "options_exportTypeSettingsPlain": {
-    "message": "Paramètres (clair)"
-  },
-  "options_filePath": {
-    "message": "Chemin du dossier dans le dépôt"
-  },
-  "options_filePathChangeHint": {
-    "message": "Lors de la prochaine sync, un conflit peut survenir. Utilisez \"GitHub → Local\" pour adopter l'état distant."
-  },
-  "options_filePathHint": {
-    "message": "Dossier où seront stockés les fichiers de favoris."
-  },
-  "options_generateBookmarksHtml": {
-    "message": "bookmarks.html"
-  },
-  "options_generateBookmarksHtmlDesc": {
-    "message": "Format Netscape pour l'import navigateur (Chrome, Firefox)."
-  },
-  "options_generateDashyYml": {
-    "message": "Générer dashy-conf.yml"
-  },
-  "options_generateDashyYmlDesc": {
-    "message": "Configuration de dashboard Dashy — importer comme sections dans votre conf.yml."
-  },
-  "options_generateFeedXml": {
-    "message": "feed.xml"
-  },
-  "options_generateFeedXmlDesc": {
-    "message": "Flux RSS 2.0 — abonnez-vous dans un lecteur RSS ou utilisez-le pour des automatisations."
-  },
-  "options_generateModeAuto": {
-    "message": "Auto"
-  },
-  "options_generateModeManual": {
-    "message": "Manuel"
-  },
-  "options_generateModeOff": {
-    "message": "Désactivé"
-  },
-  "options_generateNowBtn": {
-    "message": "Générer maintenant"
-  },
-  "options_generateReadmeMd": {
-    "message": "README.md"
-  },
-  "options_generateReadmeMdDesc": {
-    "message": "Aperçu Markdown dans le dépôt."
-  },
-  "options_generatedFilesDesc": {
-    "message": "Fichiers créés dans le dépôt pendant la synchronisation. Choisissez Désactivé, Manuel ou Auto par fichier."
-  },
-  "options_generatedFilesTitle": {
-    "message": "Fichiers générés"
-  },
-  "options_gheServerUrlEnabled": {
-    "message": "Utiliser une URL serveur personnalisée (GitHub Enterprise)"
-  },
-  "options_gitConnection": {
-    "message": "Connexion Git"
-  },
-  "options_gitProvider": {
-    "message": "Fournisseur Git"
-  },
-  "options_gitProviderGitea": {
-    "message": "Gitea / Forgejo"
-  },
-  "options_gitProviderGithub": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_codeberg": {
-    "message": "Codeberg"
-  },
-  "options_gitProvider_forgejo": {
-    "message": "Forgejo"
-  },
-  "options_gitProvider_gitea": {
-    "message": "Gitea"
-  },
-  "options_gitProvider_github": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_gitlab": {
-    "message": "GitLab"
-  },
-  "options_gitProvider_gogs": {
-    "message": "Gogs"
-  },
-  "options_giteaPermissionDenied": {
-    "message": "Permission d'hôte pour le serveur Gitea refusée. Autorisez l'accès si demandé, puis réessayez."
-  },
-  "options_giteaTokenHelpLink": {
-    "message": "Ouvrir les paramètres utilisateur Gitea (Applications)"
-  },
-  "options_giteaTokenHintHtml": {
-    "message": "Créez un jeton dans Gitea sous <strong>Paramètres utilisateur → Applications</strong> avec accès lecture/écriture au dépôt. Les jetons Gitea ne sont <em>pas</em> des chaînes de type GitHub <code>ghp_…</code>."
-  },
-  "options_giteaTokenWizardHelpHtml": {
-    "message": "Dans Gitea, ouvrez <strong>Paramètres utilisateur → Applications → Générer un nouveau jeton</strong>. Activez la lecture et l'écriture du dépôt. Copiez le jeton — il n'est affiché qu'une fois. Les jetons Gitea n'utilisent pas de préfixes GitHub comme <code>ghp_</code>."
-  },
-  "options_githubConnection": {
-    "message": "Connexion GitHub"
-  },
-  "options_githubRepo": {
-    "message": "Dépôt GitHub"
-  },
-  "options_githubReposDesc": {
-    "message": "Créer un dossier avec des favoris vers tous vos dépôts GitHub (publics et privés)."
-  },
-  "options_githubReposEnabled": {
-    "message": "Dossier Repos GitHub"
-  },
-  "options_githubReposParentLabel": {
-    "message": "Position"
-  },
-  "options_githubReposParentMenu": {
-    "message": "Menu favoris"
-  },
-  "options_githubReposParentOther": {
-    "message": "Autres favoris"
-  },
-  "options_githubReposParentToolbar": {
-    "message": "Barre des favoris"
-  },
-  "options_githubReposRefresh": {
-    "message": "Mettre à jour les repos GitHub"
-  },
-  "options_githubReposRefreshSuccess": {
-    "message": "$1 dépôts ajoutés pour $2"
-  },
-  "options_githubReposTitle": {
-    "message": "Dossier Repos GitHub"
-  },
-  "options_historyColActions": {
-    "message": "Actions"
-  },
-  "options_historyColClient": {
-    "message": "Client"
-  },
-  "options_historyColCommit": {
-    "message": "Commit"
-  },
-  "options_historyColDate": {
-    "message": "Date"
-  },
-  "options_historyCurrent": {
-    "message": "actuel"
-  },
-  "options_historyDesc": {
-    "message": "Parcourez les commits de synchro récents et restaurez les favoris d'une version antérieure. La restauration ne modifie que les favoris locaux — la branche distante n'est pas réécrite."
-  },
-  "options_historyDiffAdded": {
-    "message": "Ajouté"
-  },
-  "options_historyDiffChanged": {
-    "message": "Modifié"
-  },
-  "options_historyDiffClose": {
-    "message": "Fermer"
-  },
-  "options_historyDiffLoading": {
-    "message": "Chargement de l'aperçu…"
-  },
-  "options_historyDiffNoChanges": {
-    "message": "Aucune différence — ce commit correspond à vos favoris actuels."
-  },
-  "options_historyDiffRemoved": {
-    "message": "Supprimé"
-  },
-  "options_historyEmpty": {
-    "message": "Aucun commit trouvé."
-  },
-  "options_historyLoadBtn": {
-    "message": "Charger l'historique"
-  },
-  "options_historyPreviewBtn": {
-    "message": "Aperçu"
-  },
-  "options_historyRestoreBtn": {
-    "message": "Restaurer"
-  },
-  "options_historyRestoreConfirmBtn": {
-    "message": "Cliquez à nouveau pour confirmer"
-  },
-  "options_historyRestoreConfirmShort": {
-    "message": "Cliquez à nouveau"
-  },
-  "options_historyRestoring": {
-    "message": "Restauration…"
-  },
-  "options_historyTitle": {
-    "message": "Historique de synchro"
-  },
-  "options_historyUndoBtn": {
-    "message": "Annuler la dernière synchro"
-  },
-  "options_hostPermissionDenied": {
-    "message": "Permission d'hôte pour le serveur Git refusée. Autorisez l'accès si demandé, puis réessayez."
-  },
-  "options_importBookmarks": {
-    "message": "Importer des favoris"
-  },
-  "options_importBookmarksWarning": {
-    "message": "Remplace tous les favoris du profil actif. Irréversible."
-  },
-  "options_importBtn": {
-    "message": "Importer"
-  },
-  "options_importError": {
-    "message": "Import échoué : $1"
-  },
-  "options_importLabel": {
-    "message": "Import"
-  },
-  "options_importPasswordPrompt": {
-    "message": "Entrez le mot de passe pour déchiffrer le fichier de paramètres."
-  },
-  "options_importSettings": {
-    "message": "Importer les paramètres"
-  },
-  "options_importSettingsFormats": {
-    "message": "Accepte .json (clair) ou .enc (chiffré)."
-  },
-  "options_importSettingsWarning": {
-    "message": "Remplace tous les paramètres (tous les profils). Rechargement après."
-  },
-  "options_importSuccess": {
-    "message": "Import réussi !"
-  },
-  "options_importTypeBookmarks": {
-    "message": "Favoris (JSON)"
-  },
-  "options_importTypeSettings": {
-    "message": "Paramètres (JSON / ENC)"
-  },
-  "options_invalidToken": {
-    "message": "Token invalide."
-  },
-  "options_langAuto": {
-    "message": "Auto (navigateur)"
-  },
-  "options_language": {
-    "message": "Langue"
-  },
-  "options_license": {
-    "message": "Licence (MIT)"
-  },
-  "options_links": {
-    "message": "Liens"
-  },
-  "options_linkwardenApiKey": {
-    "message": "Clé API"
-  },
-  "options_linkwardenConnectionFailed": {
-    "message": "Échec de la connexion : $1"
-  },
-  "options_linkwardenConnectionOk": {
-    "message": "Connexion réussie !"
-  },
-  "options_linkwardenDefaultCollection": {
-    "message": "Collection par défaut"
+  "options_linkwardenDefaultTagsHint": {
+    "message": "Cliquez pour ajouter des étiquettes existantes ou tapez pour en créer de nouvelles. Appliqué à chaque sauvegarde."
   },
   "options_linkwardenDefaultScreenshot": {
     "message": "Captures d'écran par défaut"
@@ -1243,35 +2128,20 @@
   "options_linkwardenDefaultScreenshotHint": {
     "message": "Si les captures d'écran doivent être activées par défaut dans la fenêtre contextuelle d'enregistrement."
   },
-  "options_linkwardenDefaultTags": {
-    "message": "Étiquettes par défaut"
+  "linkwardenSave_deleteBtn": {
+    "message": "Supprimer"
   },
-  "options_linkwardenDefaultTagsHint": {
-    "message": "Cliquez pour ajouter des étiquettes existantes ou tapez pour en créer de nouvelles. Appliqué à chaque sauvegarde."
+  "linkwardenSave_deleteConfirm": {
+    "message": "Êtes-vous sûr de vouloir supprimer ce lien de Linkwarden ?"
   },
-  "options_linkwardenEnabled": {
-    "message": "Activer Linkwarden"
-  },
-  "options_linkwardenHostPermissionDenied": {
-    "message": "Permission d'hôte refusée. Vérifiez la barre d'adresse ou le bloqueur de popups."
-  },
-  "options_linkwardenInstanceUrl": {
-    "message": "URL de l'instance"
-  },
-  "options_linkwardenIntro": {
-    "message": "Configurez votre instance Linkwarden pour enregistrer des marque-pages directement depuis le menu contextuel."
-  },
-  "options_linkwardenInvalidUrlFormat": {
-    "message": "Format d'URL invalide"
+  "linkwardenSave_statusDeleted": {
+    "message": "Lien supprimé avec succès !"
   },
   "options_linkwardenSyncEnabled": {
     "message": "Synchroniser les collections avec les signets"
   },
   "options_linkwardenSyncParent": {
     "message": "Dossier parent"
-  },
-  "options_linkwardenSyncPushToGit": {
-    "message": "Pousser les signets Linkwarden vers Git"
   },
   "options_linkwardenSyncRefresh": {
     "message": "Synchroniser maintenant"
@@ -1287,1277 +2157,23 @@
       }
     }
   },
-  "options_linkwardenTestConnection": {
-    "message": "Tester la connexion"
+  "options_linkwardenSyncPushToGit": {
+    "message": "Pousser les signets Linkwarden vers Git"
   },
-  "options_linkwardenTitle": {
-    "message": "Intégration Linkwarden"
+  "options_linkwardenConnectionOk": {
+    "message": "Connexion réussie !"
+  },
+  "options_linkwardenConnectionFailed": {
+    "message": "Échec de la connexion : $1"
   },
   "options_linkwardenUrlTokenRequired": {
     "message": "L'URL et le jeton sont requis"
   },
-  "options_menu_showAsSubmenu": {
-    "message": "Afficher comme sous-menu"
-  },
-  "options_mirrorsAdd": {
-    "message": "+ Ajouter un miroir"
-  },
-  "options_mirrorsDesc": {
-    "message": "Copies en push uniquement des fichiers favoris vers des distants Git supplémentaires après chaque synchro principale réussie. Les modifications directes sur un miroir sont écrasées à la prochaine synchro."
-  },
-  "options_mirrorsLabel": {
-    "message": "Libellé"
-  },
-  "options_mirrorsPaused": {
-    "message": "En pause"
-  },
-  "options_mirrorsPushGenerated": {
-    "message": "Inclure les fichiers générés (README, HTML, flux, Dashy)"
-  },
-  "options_mirrorsPushSettings": {
-    "message": "Inclure les paramètres chiffrés"
-  },
-  "options_mirrorsRemove": {
-    "message": "Supprimer"
-  },
-  "options_mirrorsStatusError": {
-    "message": "Erreur miroir : $1"
-  },
-  "options_mirrorsStatusOk": {
-    "message": "Dernier push OK"
-  },
-  "options_mirrorsTest": {
-    "message": "Tester"
-  },
-  "options_mirrorsTitle": {
-    "message": "Destinations miroir"
-  },
-  "options_mobileAppAlert": {
-    "message": "<strong>Note pour les utilisateurs Android :</strong> Firefox pour Android ne prend pas en charge la synchronisation directe des marque-pages via les extensions. Vous devez utiliser l'application compagnon."
-  },
-  "options_mobileAppDesc": {
-    "message": "Consultez vos favoris en déplacement. GitSyncMarks-App (iOS + Android) synchronise depuis votre dépôt GitHub — lecture seule."
-  },
-  "options_mobileAppLink": {
-    "message": "GitSyncMarks-App sur GitHub"
-  },
-  "options_mobileAppStores": {
-    "message": "F-Droid et Google Play bientôt disponibles."
-  },
-  "options_mobileAppTitle": {
-    "message": "Application mobile"
-  },
-  "options_notifications": {
-    "message": "Notifications de sync"
-  },
-  "options_notificationsAll": {
-    "message": "Toutes (succès et échec)"
-  },
-  "options_notificationsErrorsOnly": {
-    "message": "Erreurs uniquement"
-  },
-  "options_notificationsHint": {
-    "message": "Choisissez quand afficher les notifications."
-  },
-  "options_notificationsOff": {
-    "message": "Désactivé"
-  },
-  "options_onboardingCreateBtn": {
-    "message": "Créer"
-  },
-  "options_onboardingCreateFolder": {
-    "message": "Le dossier $1 n'existe pas encore. Le créer avec la structure de base (toolbar, other) ?"
-  },
-  "options_onboardingCreateSuccess": {
-    "message": "Dossier créé avec succès."
-  },
-  "options_onboardingInitPathAlreadyExists": {
-    "message": "Le chemin \"$1\" contient déjà des données de marque-pages.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathBtn": {
-    "message": "Créer le chemin et lancer la première synchronisation"
-  },
-  "options_onboardingInitPathHint": {
-    "message": "Le chemin \"$1\" est manquant ou vide. Cela créera la structure des dossiers et téléchargera vos marque-pages actuels comme base.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathSuccess": {
-    "message": "Chemin \"$1\" créé et première synchronisation terminée.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingPullBtn": {
-    "message": "Charger"
-  },
-  "options_onboardingPullNow": {
-    "message": "Des favoris ont été trouvés dans le dépôt. Les importer dans ce navigateur maintenant ?"
-  },
-  "options_onboardingPullSuccess": {
-    "message": "Favoris importés avec succès."
-  },
-  "options_onboardingWizardActionCheckEnvironment": {
-    "message": "Vérifier dépôt et chemin"
-  },
-  "options_onboardingWizardActionCreate": {
-    "message": "Créer la structure"
-  },
-  "options_onboardingWizardActionPull": {
-    "message": "Importer maintenant"
-  },
-  "options_onboardingWizardActionTest": {
-    "message": "Lancer le test"
-  },
-  "options_onboardingWizardBack": {
-    "message": "Retour"
-  },
-  "options_onboardingWizardCheckConnection": {
-    "message": "Vérifier la connexion"
-  },
-  "options_onboardingWizardCompleted": {
-    "message": "Assistant terminé avec succès."
-  },
-  "options_onboardingWizardDismissed": {
-    "message": "Assistant fermé. Vous pouvez le relancer à tout moment."
-  },
-  "options_onboardingWizardEnvironmentChecked": {
-    "message": "Vérification du dépôt et du chemin terminée."
-  },
-  "options_onboardingWizardFinish": {
-    "message": "Terminer"
-  },
-  "options_onboardingWizardFirstSyncHint": {
-    "message": "La première synchronisation peut prendre un peu plus de temps pendant les vérifications du dépôt et la configuration initiale."
-  },
-  "options_onboardingWizardHasTokenLabel": {
-    "message": "Avez-vous déjà un token ?"
-  },
-  "options_onboardingWizardHasTokenNo": {
-    "message": "Non, montrez-moi comment"
-  },
-  "options_onboardingWizardHasTokenYes": {
-    "message": "Oui, j'en ai déjà un"
-  },
-  "options_onboardingWizardNeedAction": {
-    "message": "Veuillez d'abord terminer la première action de sync."
-  },
-  "options_onboardingWizardNeedConnection": {
-    "message": "Veuillez d'abord lancer le test de connexion."
-  },
-  "options_onboardingWizardNext": {
-    "message": "Suivant"
-  },
-  "options_onboardingWizardPhaseApplying": {
-    "message": "Application des favoris au navigateur"
-  },
-  "options_onboardingWizardPhaseCommit": {
-    "message": "Création du commit dans le dépôt"
-  },
-  "options_onboardingWizardPhaseDownloading": {
-    "message": "Téléchargement des favoris"
-  },
-  "options_onboardingWizardPhasePreparing": {
-    "message": "Préparation des données des favoris"
-  },
-  "options_onboardingWizardPhaseSaving": {
-    "message": "Enregistrement de l'état de synchronisation"
-  },
-  "options_onboardingWizardPhaseUploading": {
-    "message": "Téléversement des favoris vers le distant"
-  },
-  "options_onboardingWizardRepoCreateFailed": {
-    "message": "Impossible de créer le dépôt avec ce token/ces permissions."
-  },
-  "options_onboardingWizardRepoCreatePermissionDenied": {
-    "message": "Ce token ne peut pas créer de dépôt. Vérifiez le scope repo et les permissions du compte."
-  },
-  "options_onboardingWizardRepoFlowAuto": {
-    "message": "Créer le dépôt automatiquement"
-  },
-  "options_onboardingWizardRepoFlowLabel": {
-    "message": "Mode de dépôt"
-  },
-  "options_onboardingWizardRepoFlowManual": {
-    "message": "Utiliser un dépôt existant"
-  },
-  "options_onboardingWizardRepoOwnerMismatch": {
-    "message": "La création automatique prend uniquement en charge vos dépôts utilisateur. Définissez le propriétaire sur $1."
-  },
-  "options_onboardingWizardRepoRequired": {
-    "message": "Veuillez saisir le propriétaire et le nom du dépôt."
-  },
-  "options_onboardingWizardRepoUserOnlyHint": {
-    "message": "Pour un dépôt d'organisation ou d'un autre propriétaire, passez en mode manuel (dépôt existant)."
-  },
-  "options_onboardingWizardSkip": {
-    "message": "Quitter"
-  },
-  "options_onboardingWizardStart": {
-    "message": "Démarrer l'assistant de configuration"
-  },
-  "options_onboardingWizardStartSync": {
-    "message": "Démarrer la synchro"
-  },
-  "options_onboardingWizardStepFinishText": {
-    "message": "Configuration terminée. Vous pouvez continuer avec les réglages standard."
-  },
-  "options_onboardingWizardStepFinishTitle": {
-    "message": "Terminer"
-  },
-  "options_onboardingWizardStepHasTokenText": {
-    "message": "Sinon, créez-en un d'abord puis continuez avec la saisie du token."
-  },
-  "options_onboardingWizardStepHasTokenTitle": {
-    "message": "Avez-vous déjà un token ?"
-  },
-  "options_onboardingWizardStepProviderText": {
-    "message": "Sélectionnez GitHub, GitLab, Codeberg, Gitea, Forgejo ou Gogs. Chaque profil stocke son propre fournisseur et URL serveur."
-  },
-  "options_onboardingWizardStepProviderTitle": {
-    "message": "Choisir votre fournisseur Git"
-  },
-  "options_onboardingWizardStepRepoDecisionText": {
-    "message": "Choisissez entre créer automatiquement le dépôt ou utiliser un dépôt existant."
-  },
-  "options_onboardingWizardStepRepoDecisionTitle": {
-    "message": "Mode de dépôt"
-  },
-  "options_onboardingWizardStepRepoText": {
-    "message": "Renseignez propriétaire, nom du dépôt, branche et chemin de base."
-  },
-  "options_onboardingWizardStepRepoTitle": {
-    "message": "Paramètres du dépôt"
-  },
-  "options_onboardingWizardStepSyncChoiceText": {
-    "message": "Choisissez comment synchroniser, lisez l'avertissement, puis cliquez sur Démarrer la synchro. Rien n'est écrit dans le dépôt tant que vous n'avez pas confirmé."
-  },
-  "options_onboardingWizardStepSyncTextEmpty": {
-    "message": "Le chemin est vide. Créez la structure initiale pour commencer."
-  },
-  "options_onboardingWizardStepSyncTextExisting": {
-    "message": "Des favoris existent déjà dans le dépôt. Les importer maintenant dans ce navigateur."
-  },
-  "options_onboardingWizardStepSyncTitle": {
-    "message": "Première action de sync"
-  },
-  "options_onboardingWizardStepTokenHelpText": {
-    "message": "Ouvrez les paramètres de tokens GitHub et créez un Personal Access Token avec le scope repo."
-  },
-  "options_onboardingWizardStepTokenHelpTitle": {
-    "message": "Créer un token"
-  },
-  "options_onboardingWizardStepTokenText": {
-    "message": "Ajoutez un token GitHub avec le scope repo et gardez-le privé."
-  },
-  "options_onboardingWizardStepTokenTitle": {
-    "message": "Token d'accès"
-  },
-  "options_onboardingWizardStepValidateText": {
-    "message": "Cliquez sur Vérifier la connexion pour valider le jeton, le dépôt et l'accès au chemin. Aucune synchronisation n'est effectuée à cette étape."
-  },
-  "options_onboardingWizardStepValidateTitle": {
-    "message": "Tester la connexion"
-  },
-  "options_onboardingWizardStepWelcomeText": {
-    "message": "Cet assistant vous guide pour le dépôt, le token, le test de connexion et le premier sync."
-  },
-  "options_onboardingWizardStepWelcomeTitle": {
-    "message": "Bienvenue"
-  },
-  "options_onboardingWizardSyncConfirmRunBtn": {
-    "message": "Exécuter"
-  },
-  "options_onboardingWizardSyncConfirmSkipBtn": {
-    "message": "Ignorer"
-  },
-  "options_onboardingWizardSyncConfirm_initialize": {
-    "message": "Créer la structure initiale du dossier bookmarks/ sur le dépôt distant (sans téléverser de favoris locaux) ?"
-  },
-  "options_onboardingWizardSyncConfirm_pull": {
-    "message": "Télécharger $2 favori(s) du dépôt distant dans ce navigateur ?"
-  },
-  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
-    "message": "Le pull remplace les $1 favori(s) locaux par $2 du dépôt distant. Continuer ?"
-  },
-  "options_onboardingWizardSyncConfirm_push": {
-    "message": "Téléverser $1 favori(s) locaux vers le dépôt distant ?"
-  },
-  "options_onboardingWizardSyncConfirm_pushDanger": {
-    "message": "Le push écrasera le dépôt distant. $2 favori(s) distant(s) peuvent être supprimés ; seuls $1 favori(s) locaux resteront. Continuer ?"
-  },
-  "options_onboardingWizardSyncConfirm_skip": {
-    "message": "Ignorer la première synchro pour l'instant ? Vous pourrez synchroniser manuellement depuis le popup plus tard."
-  },
-  "options_onboardingWizardSyncConfirm_sync": {
-    "message": "Exécuter une fusion/synchro entre $1 favori(s) local(aux) et $2 distant(s) ? Des conflits pourront nécessiter une résolution ultérieure."
-  },
-  "options_onboardingWizardSyncInProgress": {
-    "message": "Travail en arrière-plan, veuillez patienter..."
-  },
-  "options_onboardingWizardSyncModeLabel": {
-    "message": "Première action de synchro"
-  },
-  "options_onboardingWizardSyncMode_initialize": {
-    "message": "Créer uniquement la structure de dossiers"
-  },
-  "options_onboardingWizardSyncMode_pull": {
-    "message": "Pull uniquement (télécharger depuis le distant)"
-  },
-  "options_onboardingWizardSyncMode_push": {
-    "message": "Push uniquement (téléverser les favoris locaux — écrase le distant)"
-  },
-  "options_onboardingWizardSyncMode_skip": {
-    "message": "Ignorer pour l'instant"
-  },
-  "options_onboardingWizardSyncMode_sync": {
-    "message": "Fusion / synchro (recommandé quand les deux côtés ont des favoris)"
-  },
-  "options_onboardingWizardSyncWarn_both": {
-    "message": "Des favoris existent des deux côtés. Fusion/synchro combine les changements ; pull ou push écrase un côté."
-  },
-  "options_onboardingWizardSyncWarn_emptyBoth": {
-    "message": "Le chemin distant et le navigateur sont vides. Créez la structure de dossiers ou ignorez et synchronisez plus tard."
-  },
-  "options_onboardingWizardSyncWarn_localOnly": {
-    "message": "Le chemin distant est vide ; les favoris locaux seront téléversés lors du push."
-  },
-  "options_onboardingWizardSyncWarn_pushDanger": {
-    "message": "Attention : le push supprimera $1 fichier(s) favori(s) distant(s) absents localement et remplacera le dépôt par les favoris de ce navigateur."
-  },
-  "options_onboardingWizardSyncWarn_remoteOnly": {
-    "message": "Le distant contient des favoris ; ce navigateur est vide. Le pull est recommandé pour ne pas écraser le dépôt."
-  },
-  "options_onboardingWizardTitle": {
-    "message": "Assistant de configuration"
-  },
-  "options_onboardingWizardTokenHelpIntro": {
-    "message": "Un jeton d'accès personnel (PAT) permet à GitSyncMarks d'accéder à votre dépôt GitHub pour synchroniser les marque-pages. Vous le créez dans les paramètres de votre compte GitHub."
-  },
-  "options_onboardingWizardTokenHelpLink": {
-    "message": "Ouvrir la page des tokens GitHub"
-  },
-  "options_onboardingWizardTokenHelpScopes": {
-    "message": "Le jeton a besoin de la portée <code>repo</code>. Cela accorde un accès en lecture/écriture à vos dépôts (y compris privés) et permet à l'extension de créer un dépôt automatiquement. Traitez le jeton comme un mot de passe."
-  },
-  "options_onboardingWizardTokenHelpText": {
-    "message": "Créez un Personal Access Token GitHub avec le scope repo dans vos paramètres GitHub."
-  },
-  "options_onboardingWizardTokenStep1": {
-    "message": "Cliquez sur le lien ci-dessous pour ouvrir la page de création de jetons GitHub."
-  },
-  "options_onboardingWizardTokenStep2": {
-    "message": "Donnez un nom au jeton (ex. \"GitSyncMarks\") et définissez une date d'expiration si vous le souhaitez."
-  },
-  "options_onboardingWizardTokenStep3": {
-    "message": "Sous \"Scopes\", cochez <code>repo</code> (contrôle total des dépôts privés)."
-  },
-  "options_onboardingWizardTokenStep4": {
-    "message": "Cliquez sur \"Generate token\", copiez-le et collez-le dans le champ ci-dessous."
-  },
-  "options_onboardingWizardTokenValidated": {
-    "message": "Le token est valide et a le scope requis."
-  },
-  "options_ownerHint_gitlab": {
-    "message": "Nom d'utilisateur, groupe ou chemin groupe/sous-groupe (ex. mongroupe/sousgroupe)."
-  },
-  "options_ownerPlaceholder": {
-    "message": "votre-identifiant-github"
-  },
-  "options_ownerPlaceholderGitea": {
-    "message": "votre-nom-gitea"
-  },
-  "options_ownerPlaceholder_gitlab": {
-    "message": "utilisateur ou groupe/sous-groupe"
-  },
-  "options_passwordPlaceholder": {
-    "message": "Mot de passe"
-  },
-  "options_patLabel": {
-    "message": "Personal Access Token (PAT)"
-  },
-  "options_pleaseEnterLinkwardenConfig": {
-    "message": "Veuillez d'abord saisir l'URL et le jeton Linkwarden."
-  },
-  "options_pleaseEnterToken": {
-    "message": "Veuillez entrer un token."
-  },
-  "options_privacyPolicy": {
-    "message": "Politique de confidentialité"
-  },
-  "options_profile": {
-    "message": "Profil"
-  },
-  "options_profileAdd": {
-    "message": "+ Ajouter"
-  },
-  "options_profileAddConfirmBtn": {
-    "message": "Ajouter"
-  },
-  "options_profileAddNameLabel": {
-    "message": "Nom du profil"
-  },
-  "options_profileAddPlaceholder": {
-    "message": "Nouveau profil"
-  },
-  "options_profileDelete": {
-    "message": "Supprimer"
-  },
-  "options_profileDeleteConfirm": {
-    "message": "Supprimer le profil \"$1\" ? Cette action est irréversible."
-  },
-  "options_profileRename": {
-    "message": "Renommer"
-  },
-  "options_profileRenameLabel": {
-    "message": "Nouveau nom"
-  },
-  "options_profileRenamePrompt": {
-    "message": "Nouveau nom pour \"$1\" :"
-  },
-  "options_profileSwitchCancelBtn": {
-    "message": "Annuler"
-  },
-  "options_profileSwitchConfirm": {
-    "message": "Passer à \"$1\" ? Vos favoris seront remplacés par ceux de ce profil."
-  },
-  "options_profileSwitchConfirmBtn": {
-    "message": "Changer"
-  },
-  "options_profileSwitchWithoutConfirm": {
-    "message": "Changer sans confirmation"
-  },
-  "options_profileSwitching": {
-    "message": "Changement de profil..."
-  },
-  "options_profilesLimit": {
-    "message": "$1/$2 profils"
-  },
-  "options_repoName": {
-    "message": "Nom du dépôt"
-  },
-  "options_repoOwner": {
-    "message": "Propriétaire du dépôt"
-  },
-  "options_reportBug": {
-    "message": "Signaler un bug / Demander une fonctionnalité"
-  },
-  "options_resetBtn": {
-    "message": "Réinitialiser toutes les données"
-  },
-  "options_resetConfirm": {
-    "message": "Êtes-vous sûr ? Cette action est irréversible. Tous les profils et paramètres seront définitivement supprimés."
-  },
-  "options_resetConfirmBtn": {
-    "message": "Oui, supprimer toutes les données"
-  },
-  "options_resetDescription": {
-    "message": "Supprimer tous les profils, jetons et paramètres. Vos favoris du navigateur ne seront pas affectés."
-  },
-  "options_resetSuccess": {
-    "message": "L'extension a été réinitialisée."
-  },
-  "options_resetTitle": {
-    "message": "Réinitialiser l'extension"
-  },
-  "options_saveSettings": {
-    "message": "Enregistrer"
-  },
-  "options_selectFile": {
-    "message": "Sélectionner un fichier..."
-  },
-  "options_serverUrl": {
-    "message": "URL du serveur"
-  },
-  "options_serverUrlHint": {
-    "message": "URL de base de votre serveur Git (sans suffixe /api/v1 ou /api/v4)."
-  },
-  "options_serverUrlPlaceholder_github": {
-    "message": "https://github.entreprise.com"
-  },
-  "options_serverUrlPlaceholder_gitlab": {
-    "message": "https://gitlab.com (laisser vide pour GitLab.com)"
-  },
-  "options_serverUrlRequired": {
-    "message": "L'URL du serveur est requise pour ce fournisseur."
-  },
-  "options_settingsCard": {
-    "message": "Paramètres"
-  },
-  "options_settingsRegistryActionPasswordPrompt": {
-    "message": "Enter password for this settings action"
-  },
-  "options_settingsRegistryAliasNormalized": {
-    "message": "Nouveau profil de paramètres créé avec l'alias : $1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsRegistryCreateBtn": {
-    "message": "Create new setting"
-  },
-  "options_settingsRegistryCreateNameRequired": {
-    "message": "Please enter a name for the new setting"
-  },
-  "options_settingsRegistryCreateSuccess": {
-    "message": "New settings profile created"
-  },
-  "options_settingsRegistryImportApplyBtn": {
-    "message": "Import & Apply"
-  },
-  "options_settingsRegistryImportSuccess": {
-    "message": "Settings imported and applied"
-  },
-  "options_settingsRegistryNewNamePlaceholder": {
-    "message": "New setting name"
-  },
-  "options_settingsRegistryRefreshBtn": {
-    "message": "Refresh"
-  },
-  "options_settingsRegistrySyncSelectedBtn": {
-    "message": "Sync current to selected"
-  },
-  "options_settingsRegistrySyncSuccess": {
-    "message": "Current settings synced to selected profile"
-  },
-  "options_settingsRegistryTitle": {
-    "message": "Available settings in repository"
-  },
-  "options_settingsSaved": {
-    "message": "Paramètres enregistrés !"
-  },
-  "options_settingsSyncActive": {
-    "message": "Sync des paramètres active — les paramètres seront poussés lors de la prochaine sync."
-  },
-  "options_settingsSyncClientNameConflict": {
-    "message": "Le nom du client existe déjà dans le dépôt : $1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsSyncClientNameHint": {
-    "message": "Obligatoire. Ce nom identifie votre profil de paramètres client dans le dépôt."
-  },
-  "options_settingsSyncClientNameLabel": {
-    "message": "Nom du client"
-  },
-  "options_settingsSyncClientNamePlaceholder": {
-    "message": "mon-portable"
-  },
-  "options_settingsSyncClientNameRequired": {
-    "message": "Veuillez d'abord saisir un nom de client."
-  },
-  "options_settingsSyncCreateOwnBtn": {
-    "message": "Créer mon paramètre client"
-  },
-  "options_settingsSyncDesc": {
-    "message": "Sauvegarde chiffrée des paramètres de l'extension dans le dépôt. Même mot de passe sur chaque appareil."
-  },
-  "options_settingsSyncGlobalWriteEnabled": {
-    "message": "Allow writing to global settings (settings.enc)"
-  },
-  "options_settingsSyncGlobalWriteHint": {
-    "message": "Recommended OFF. If enabled, this client can overwrite global settings for all devices."
-  },
-  "options_settingsSyncImportApply": {
-    "message": "Importer"
-  },
-  "options_settingsSyncImportBtn": {
-    "message": "Charger les configs disponibles"
-  },
-  "options_settingsSyncImportEmpty": {
-    "message": "Aucune config d'appareil trouvée"
-  },
-  "options_settingsSyncImportGlobalConfirm": {
-    "message": "Apply the global settings file now? This will overwrite current local settings on this device."
-  },
-  "options_settingsSyncImportGlobalConfirmBtn": {
-    "message": "Apply global config"
-  },
-  "options_settingsSyncImportReloadConfirm": {
-    "message": "Settings were imported. Reload now to apply them everywhere?"
-  },
-  "options_settingsSyncImportReloadConfirmBtn": {
-    "message": "Reload now"
-  },
-  "options_settingsSyncImportSuccess": {
-    "message": "Paramètres importés avec succès"
-  },
-  "options_settingsSyncImportTitle": {
-    "message": "Importer depuis un autre appareil"
-  },
-  "options_settingsSyncMigrationDone": {
-    "message": "Les profils de paramètres hérités ont été migrés vers des noms de clients lisibles."
-  },
-  "options_settingsSyncModeGlobal": {
-    "message": "Global — partagé entre tous les appareils"
-  },
-  "options_settingsSyncModeGlobalTemporarilyDisabled": {
-    "message": "Le mode global est temporairement indisponible. Utilisez les paramètres clients par profil."
-  },
-  "options_settingsSyncModeIndividual": {
-    "message": "Individuel — cet appareil uniquement"
-  },
-  "options_settingsSyncModeLabel": {
-    "message": "Mode de sync"
-  },
-  "options_settingsSyncPasswordHint": {
-    "message": "Défini une seule fois par appareil. Doit être identique sur tous les appareils."
-  },
-  "options_settingsSyncPasswordLabel": {
-    "message": "Mot de passe de chiffrement"
-  },
-  "options_settingsSyncPasswordMissing": {
-    "message": "Veuillez entrer un mot de passe."
-  },
-  "options_settingsSyncSaveBtn": {
-    "message": "Enregistrer le mot de passe"
-  },
-  "options_settingsSyncTitle": {
-    "message": "Fichier de paramètres"
-  },
-  "options_specialThanks": {
-    "message": "Remerciements"
-  },
-  "options_subTabBitwardenBackup": {
-    "message": "Bitwarden Backup"
-  },
-  "options_subTabConnection": {
-    "message": "Connexion"
-  },
-  "options_subTabExportImport": {
-    "message": "Export / Import"
-  },
-  "options_subTabGeneral": {
-    "message": "Général"
-  },
-  "options_subTabGenerated": {
-    "message": "Générés"
-  },
-  "options_subTabGitAdd": {
-    "message": "Git Add"
-  },
-  "options_subTabHistory": {
-    "message": "Historique"
-  },
-  "options_subTabMenuAdvanced": {
-    "message": "Avancé et Sécurité"
-  },
-  "options_subTabMenuFolders": {
-    "message": "Dossiers épinglés"
-  },
-  "options_subTabMenuItems": {
-    "message": "Visibilité et ordre"
-  },
-  "options_subTabProfile": {
-    "message": "Profil"
-  },
-  "options_subTabRepos": {
-    "message": "Dossier GitHub"
-  },
-  "options_subTabSettings": {
-    "message": "Paramètres"
-  },
-  "options_subTabSync": {
-    "message": "Synchronisation"
-  },
-  "options_subtitle": {
-    "message": "Paramètres"
-  },
-  "options_syncInterval": {
-    "message": "Intervalle de sync (minutes)"
-  },
-  "options_syncIntervalHint": {
-    "message": "Fréquence de vérification des changements distants."
-  },
-  "options_syncOnFocus": {
-    "message": "Sync lorsque le navigateur reprend le focus"
-  },
-  "options_syncOnStartup": {
-    "message": "Sync au démarrage du navigateur"
-  },
-  "options_syncProfile": {
-    "message": "Profil de sync"
-  },
-  "options_syncProfileCustom": {
-    "message": "Personnalisé"
-  },
-  "options_syncProfileFrequent": {
-    "message": "Fréquent (5 min, 3 s de délai)"
-  },
-  "options_syncProfileNormal": {
-    "message": "Normal (15 min, 5 s de délai)"
-  },
-  "options_syncProfilePowersave": {
-    "message": "Économie d'énergie (60 min, 10 s de délai)"
-  },
-  "options_syncProfileRealtime": {
-    "message": "Temps réel (1 min, 2 s de délai)"
-  },
-  "options_syncSettingsToGit": {
-    "message": "Synchroniser les paramètres avec Git (chiffré)"
-  },
-  "options_synchronization": {
-    "message": "Synchronisation"
-  },
-  "options_tabAbout": {
-    "message": "À propos"
-  },
-  "options_tabAutomation": {
-    "message": "Automatisation"
-  },
-  "options_tabFiles": {
-    "message": "Fichiers"
-  },
-  "options_tabGit": {
-    "message": "Git"
-  },
-  "options_tabGitHub": {
-    "message": "GitHub"
-  },
-  "options_tabHelp": {
-    "message": "Aide"
-  },
-  "options_tabLinkwarden": {
-    "message": "Linkwarden"
-  },
-  "options_tabMenu": {
-    "message": "Menu"
-  },
-  "options_tabSynchronization": {
-    "message": "Sync"
-  },
-  "options_testConnection": {
-    "message": "Tester la connexion"
-  },
-  "options_theme": {
-    "message": "Thème"
-  },
-  "options_themeAuto": {
-    "message": "A Auto (système)"
-  },
-  "options_themeAutoLabel": {
-    "message": "Auto"
-  },
-  "options_themeDark": {
-    "message": "☽ Sombre"
-  },
-  "options_themeDarkLabel": {
-    "message": "Sombre"
-  },
-  "options_themeLight": {
-    "message": "☀ Clair"
-  },
-  "options_themeLightLabel": {
-    "message": "Clair"
-  },
-  "options_toggleToken": {
-    "message": "Afficher/masquer le token"
-  },
-  "options_tokenHint": {
-    "message": "Nécessite le scope <code>repo</code> (classic) ou <code>Contents: Read/Write</code> et <code>Metadata: Read</code> (fine-grained). <a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">Créer un token</a>"
-  },
-  "options_tokenHintHtml_codeberg": {
-    "message": "Créez un jeton sur <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → Paramètres utilisateur → Applications</a> avec accès lecture/écriture au dépôt."
-  },
-  "options_tokenHintHtml_forgejo": {
-    "message": "Créez un jeton sur votre serveur Forgejo sous <strong>Paramètres utilisateur → Applications</strong> avec accès lecture/écriture au dépôt."
-  },
-  "options_tokenHintHtml_gitea": {
-    "message": "Créez un jeton sous <strong>Paramètres utilisateur → Applications</strong> avec accès lecture/écriture au dépôt."
-  },
-  "options_tokenHintHtml_gitlab": {
-    "message": "Créez un jeton sur <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → Paramètres utilisateur → Jetons d'accès</a> avec la portée <code>api</code> (lecture/écriture du dépôt)."
-  },
-  "options_tokenHintHtml_gogs": {
-    "message": "Créez un jeton sur votre serveur Gogs sous <strong>Paramètres utilisateur → Applications</strong> avec accès lecture/écriture au dépôt."
-  },
-  "options_tokenPlaceholderGitea": {
-    "message": "votre-jeton-acces-gitea"
-  },
-  "options_tokenPlaceholderGithub": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitea": {
-    "message": "votre-jeton-acces"
-  },
-  "options_tokenPlaceholder_github": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitlab": {
-    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenValidMissingScope": {
-    "message": "Token valide ($1), mais le scope \"repo\" est manquant."
-  },
-  "options_tokenValidRepoNotFound": {
-    "message": "Token valide ($1), mais le dépôt \"$2\" est introuvable."
-  },
-  "options_tokenValidSpecifyRepo": {
-    "message": "Token valide ! Utilisateur : $1. Veuillez préciser un dépôt."
-  },
-  "options_transferApplyLocal": {
-    "message": "Appliquer au navigateur (uniquement si la cible est active)"
-  },
-  "options_transferCancel": {
-    "message": "Annuler"
-  },
-  "options_transferDesc": {
-    "message": "Copier les favoris d'un profil à un autre (ex. migration GitHub → Gitea). Ne modifie pas le navigateur sauf si le profil cible est actif et que vous choisissez d'appliquer localement."
-  },
-  "options_transferDuplicateFoldersWarning": {
-    "message": "Noms de dossiers en double dans le résultat du transfert (collision de slug) : $1. Fusionnez ces dossiers dans les favoris du profil source avant le transfert, sinon les doublons seront copiés vers le distant cible."
-  },
-  "options_transferFolder": {
-    "message": "Dossier (optionnel)"
-  },
-  "options_transferFolderHint": {
-    "message": "Chemin relatif sous le dossier du dépôt, ex. toolbar/travail. Laissez vide pour tous les favoris."
-  },
-  "options_transferMergeConfirm": {
-    "message": "Fusionner dans une cible avec $1 fichier(s) existant(s) ? Les favoris distants existants sont conservés ; des dossiers en double peuvent en résulter. Continuer ?"
-  },
-  "options_transferMergeHint": {
-    "message": "La fusion conserve tous les fichiers cibles existants et ajoute les favoris source. Cela peut créer des dossiers en double (ex. livres et livres-2). Pour une migration propre, utilisez Remplacer la cible."
-  },
-  "options_transferMergeWarning": {
-    "message": "La cible a déjà $1 fichier(s) favori(s). La fusion les conserve tous plus les fichiers source copiés — des dossiers en double sont probables."
-  },
-  "options_transferMode": {
-    "message": "Mode"
-  },
-  "options_transferModeMerge": {
-    "message": "Fusionner dans la cible"
-  },
-  "options_transferModeReplace": {
-    "message": "Remplacer la cible"
-  },
-  "options_transferOpen": {
-    "message": "Transférer…"
-  },
-  "options_transferPreview": {
-    "message": "Aperçu"
-  },
-  "options_transferPreviewResult": {
-    "message": "Source : $1 ($2 fichiers). La cible a $3 fichiers existants → $4 après transfert."
-  },
-  "options_transferProgressApplying": {
-    "message": "Application dans le navigateur…"
-  },
-  "options_transferProgressFetching": {
-    "message": "Lecture du dépôt distant…"
-  },
-  "options_transferProgressFiles": {
-    "message": "$1 sur $2 fichiers"
-  },
-  "options_transferProgressLoading": {
-    "message": "Chargement des signets…"
-  },
-  "options_transferProgressLoadingStep": {
-    "message": "Chargement… $1 sur $2"
-  },
-  "options_transferProgressPreparing": {
-    "message": "Préparation du transfert…"
-  },
-  "options_transferPush": {
-    "message": "Pousser vers le dépôt cible"
-  },
-  "options_transferReplaceWarning": {
-    "message": "Remplacer supprimera $1 fichier(s) distant(s) non inclus dans le résultat du transfert."
-  },
-  "options_transferRun": {
-    "message": "Transférer"
-  },
-  "options_transferSource": {
-    "message": "Profil source"
-  },
-  "options_transferSourceBrowser": {
-    "message": "navigateur"
-  },
-  "options_transferSourceCache": {
-    "message": "cache"
-  },
-  "options_transferSourceRemote": {
-    "message": "distant"
-  },
-  "options_transferTarget": {
-    "message": "Profil cible"
-  },
-  "options_transferTargetWarning": {
-    "message": "Attention : la cible contient déjà des données de favoris."
-  },
-  "options_transferTitle": {
-    "message": "Transférer les favoris"
-  },
-  "options_version": {
-    "message": "Version"
-  },
-  "popup_autoSyncActive": {
-    "message": "Auto-sync actif"
-  },
-  "popup_autoSyncDisabled": {
-    "message": "Auto-sync désactivé"
-  },
-  "popup_configureFirst": {
-    "message": "Veuillez configurer l'extension d'abord."
-  },
-  "popup_conflictDescription": {
-    "message": "Les favoris locaux et distants ont été modifiés. Choisissez une résolution :"
-  },
-  "popup_conflictDetected": {
-    "message": "Conflit détecté"
-  },
-  "popup_error": {
-    "message": "Erreur : $1"
-  },
-  "popup_githubToLocal": {
-    "message": "GitHub → Local"
-  },
-  "popup_hoursAgo": {
-    "message": "il y a $1 h"
-  },
-  "popup_justNow": {
-    "message": "à l'instant"
-  },
-  "popup_lastCommit": {
-    "message": "Dernier commit :"
-  },
-  "popup_lastDataChange": {
-    "message": "Dernière modification : $1"
-  },
-  "popup_lastSync": {
-    "message": "Dernière sync : $1"
-  },
-  "popup_localToGithub": {
-    "message": "Local → GitHub"
-  },
-  "popup_localToRemote": {
-    "message": "Local → Distant"
-  },
-  "popup_minAgo": {
-    "message": "il y a $1 min"
-  },
-  "popup_mirrorStatus": {
-    "message": "Miroir : $1"
-  },
-  "popup_nextSyncIn": {
-    "message": "Prochaine sync dans $1"
-  },
-  "popup_notSyncedYet": {
-    "message": "Pas encore synchronisé"
-  },
-  "popup_openSettings": {
-    "message": "Ouvrir les paramètres"
-  },
-  "popup_profileSwitching": {
-    "message": "Changement de profil..."
-  },
-  "popup_pullDown": {
-    "message": "Pull ↓"
-  },
-  "popup_pushUp": {
-    "message": "Push ↑"
-  },
-  "popup_ready": {
-    "message": "Prêt"
-  },
-  "popup_remoteToLocal": {
-    "message": "Distant → Local"
-  },
-  "popup_reportIssue": {
-    "message": "Signaler un problème"
-  },
-  "popup_settings": {
-    "message": "Paramètres"
-  },
-  "popup_syncNow": {
-    "message": "Synchroniser maintenant"
-  },
-  "popup_synced": {
-    "message": "Synchronisé"
-  },
-  "popup_syncing": {
-    "message": "Synchronisation..."
-  },
-  "popup_website": {
-    "message": "Site web"
-  },
-  "search_clearBtn": {
-    "message": "Effacer"
-  },
-  "search_closeBtn": {
-    "message": "Fermer"
-  },
-  "search_inputPlaceholder": {
-    "message": "Tapez un titre ou une URL..."
-  },
-  "search_openBtn": {
-    "message": "Ouvrir"
-  },
-  "search_resultsLabel": {
-    "message": "Résultats de recherche"
-  },
-  "search_statusNoResults": {
-    "message": "Aucun marque-page trouvé"
-  },
-  "search_statusResultCount": {
-    "message": "$1 résultat(s)",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "search_statusSearching": {
-    "message": "Recherche en cours..."
-  },
-  "search_subtitle": {
-    "message": "Recherchez des marque-pages locaux et ouvrez les résultats dans un nouvel onglet."
-  },
-  "search_syncComplete": {
-    "message": "Synchro terminée"
-  },
-  "search_syncFailed": {
-    "message": "Échec de la synchro : $1"
-  },
-  "search_syncing": {
-    "message": "Synchronisation…"
-  },
-  "search_title": {
-    "message": "Recherche de marque-pages"
-  },
-  "search_unknownError": {
-    "message": "Erreur inconnue"
-  },
-  "search_windowTitle": {
-    "message": "GitSyncMarks – Recherche de marque-pages"
-  },
-  "serializer_device": {
-    "message": "Appareil : $1"
-  },
-  "serializer_invalidFormat": {
-    "message": "Format de données de favoris invalide."
-  },
-  "serializer_lastSynced": {
-    "message": "Dernière sync : $1"
-  },
-  "serializer_untitled": {
-    "message": "(Sans titre)"
-  },
-  "sync_allInSync": {
-    "message": "Tout est synchronisé. Aucun changement."
-  },
-  "sync_alreadyInProgress": {
-    "message": "Synchronisation déjà en cours."
-  },
-  "sync_alreadyUpToDate": {
-    "message": "Les favoris sont déjà à jour."
-  },
-  "sync_conflictBothModified": {
-    "message": "Conflit : les favoris locaux et distants ont été modifiés. Choisissez Push ou Pull."
-  },
-  "sync_conflictFileModified": {
-    "message": "Conflit : le fichier a été modifié entre-temps."
-  },
-  "sync_conflictRemoteModified": {
-    "message": "Conflit détecté : la version distante a également été modifiée."
-  },
-  "sync_loadedFromRemote": {
-    "message": "Chargé depuis le dépôt distant."
-  },
-  "sync_noBookmarksOnGithub": {
-    "message": "Aucun favori trouvé sur GitHub."
-  },
-  "sync_noBookmarksOnRemote": {
-    "message": "Aucun favori trouvé sur le dépôt distant."
-  },
-  "sync_noChanges": {
-    "message": "Aucun changement depuis la dernière sync."
-  },
-  "sync_notConfigured": {
-    "message": "Extension non configurée. Veuillez ouvrir les paramètres."
-  },
-  "sync_progressApplying": {
-    "message": "Application des signets…"
-  },
-  "sync_progressApplyingBookmarks": {
-    "message": "$1 / $2 signets"
-  },
-  "sync_progressFetching": {
-    "message": "Récupération du dépôt distant…"
-  },
-  "sync_progressFiles": {
-    "message": "$1 / $2 fichiers"
-  },
-  "sync_progressGenerating": {
-    "message": "Génération des fichiers…"
-  },
-  "sync_pullFailed": {
-    "message": "Pull échoué : $1"
-  },
-  "sync_pullSuccess": {
-    "message": "Chargé depuis GitHub."
-  },
-  "sync_pushFailed": {
-    "message": "Push échoué : $1"
-  },
-  "sync_pushSuccess": {
-    "message": "Favoris poussés avec succès vers GitHub."
-  },
-  "sync_remoteChangedRetry": {
-    "message": "Le distant est en cours de modification. Veuillez réessayer la synchro dans un instant."
-  },
-  "sync_syncFailed": {
-    "message": "Synchronisation échouée : $1"
-  },
-  "transfer_commitMessage": {
-    "message": "Transfert de favoris depuis le profil $1"
-  },
-  "transfer_connectionLost": {
-    "message": "Connexion de transfert perdue. Rechargez la page des options et réessayez."
-  },
-  "transfer_mergeConflicts": {
-    "message": "Fusion bloquée : $1 conflit(s) de chemin. Résolvez les fichiers qui se chevauchent ou utilisez le mode Remplacer."
-  },
-  "transfer_noBookmarks": {
-    "message": "Aucun fichier favori à transférer"
-  },
-  "transfer_profileNotFound": {
-    "message": "Profil introuvable"
-  },
-  "transfer_sameProfile": {
-    "message": "La source et la cible doivent être des profils différents"
-  },
-  "transfer_success": {
-    "message": "$1 fichier(s) favori(s) transféré(s)"
-  },
-  "whatsnew_close": {
-    "message": "Fermer"
-  },
-  "whatsnew_title": {
-    "message": "Nouveautés dans GitSyncMarks $1"
-  },
-  "popup_bulkDeleteWarning": {
-    "message": "Sync would delete $1 of $2 bookmark files on the remote. Your local bookmarks may be incomplete. Choose a resolution:"
-  },
-  "popup_remoteBulkDeleteWarning": {
-    "message": "Sync would apply a remote tree that is missing $1 of $2 bookmark files. The remote may be incomplete. Choose a resolution:"
-  },
-  "options_profileSwitchingStep": {
-    "message": "Switching profile — $1 of $2"
-  },
-  "options_profileSwitchingStepFiles": {
-    "message": "Switching profile — $1 of $2 — $3 of $4 files"
-  },
-  "options_ownerPlaceholder_gitea": {
-    "message": "your-gitea-username"
-  },
-  "options_none": {
-    "message": "Aucun"
-  },
-  "options_cancel": {
-    "message": "Annuler"
-  },
-  "options_parentToolbar": {
-    "message": "Barre de favoris"
-  },
-  "options_parentOther": {
-    "message": "Autres favoris"
-  },
-  "options_linkwardenSyncDesc": {
-    "message": "Synchronisez vos collections Linkwarden directement dans les dossiers de favoris de votre navigateur."
-  },
-  "options_linkwardenStatusDisabled": {
-    "message": "L'intégration Linkwarden est désactivée. Activez-la dans l'onglet Général pour l'utiliser."
-  },
-  "options_profileDeleteActive": {
-    "message": "Switch to another profile before deleting this one."
-  },
-  "options_formProfileChanged": {
-    "message": "The active profile changed. The form was reloaded."
-  },
-  "options_filePathInvalidEmpty": {
-    "message": "Folder path is empty. Enter a folder name like \"bookmarks\"."
-  },
-  "options_filePathInvalidAbsolute": {
-    "message": "Folder path must be relative to the repository root (for example: bookmarks)."
-  },
-  "options_filePathInvalidJsonFile": {
-    "message": "Folder path must be a folder (for example: bookmarks), not a .json file name."
-  },
-  "options_deleteGuardEnabled": {
-    "message": "Block risky bulk deletions during sync"
-  },
-  "options_deleteGuardEnabledHint": {
-    "message": "Raises a conflict instead of pushing or pulling many bookmark deletions when one side looks incomplete."
-  },
-  "options_deleteGuardMaxPercent": {
-    "message": "Bulk deletion threshold (%)"
-  },
-  "options_deleteGuardMaxPercentHint": {
-    "message": "Minimum share of bookmark files that would be deleted before sync is blocked (also requires at least 10 files)."
-  },
-  "options_onboardingWizardSyncWarn_structureReady": {
-    "message": "Folder structure already exists and there are no bookmarks yet. You can continue and sync later."
-  },
-  "options_onboardingWizardAutoSeedSuccess": {
-    "message": "Created initial folder structure at \"$1\". Setup can continue."
-  },
-  "sync_bulkDeleteBlocked": {
-    "message": "Sync blocked: would delete $1 of $2 bookmark files on the remote. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_remoteBulkDeleteBlocked": {
-    "message": "Sync blocked: remote is missing $1 of $2 bookmark files. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_branchNotFound": {
-    "message": "Remote branch was not found. Check the repository and branch, then try again."
-  },
-  "sync_applyPartialFailures": {
-    "message": "$1 bookmark(s) could not be created (invalid URL) and were skipped."
-  },
-  "help_deleteGuardTitle": {
-    "message": "Bulk-deletion guard"
-  },
-  "help_deleteGuardDesc": {
-    "message": "When enabled, bidirectional sync blocks both pushes and pulls that would delete a large share of bookmark files (default 15%, minimum 10 files). Use the popup conflict buttons to force Local → Remote or Remote → Local. Explicit Push and Pull are not blocked."
-  },
-  "help_gitAddTitle": {
-    "message": "Add bookmarks via Git"
-  },
-  "help_gitAddDesc": {
-    "message": "In Files -> Git Add you can add bookmarks straight to the repository — commit a JSON file with git on any host, or use the GitHub Action template. The section's _order.json (created by extension setup or the Action) lists which files belong to it; run Sync afterwards and the new bookmarks appear in your browser."
-  },
-  "options_importNoFile": {
-    "message": "Choose a file first."
-  },
-  "options_importPasswordCancelled": {
-    "message": "Import cancelled — no password entered."
-  },
-  "options_exportMissingTokens": {
-    "message": "Cannot export settings: these configured profiles have no token saved: $1. Open Git → Connection, save each profile token, then export again."
-  },
-  "options_automationPrereq": {
-    "message": "Works on any Git host: commit JSON with git from anywhere. The GitHub Action template is GitHub-only."
-  },
-  "contextMenu_addToToolbar": {
-    "message": "Bookmarks Bar"
-  },
-  "contextMenu_addToOther": {
-    "message": "Other Bookmarks"
+  "options_linkwardenInvalidUrlFormat": {
+    "message": "Format d'URL invalide"
+  },
+  "options_linkwardenHostPermissionDenied": {
+    "message": "Permission d'hôte refusée. Vérifiez la barre d'adresse ou le bloqueur de popups."
   },
   "popup_confirmPush": {
     "message": "Remplacer le dépôt distant par les favoris de ce navigateur ?"
@@ -2617,12 +2233,339 @@
     "message": "(supprimé)"
   },
   "help_previewDesc": {
-    "message": "Avant l'envoi ou la récupération, la confirmation indique combien de favoris seraient ajoutés et supprimés."
+    "message": "« Envoyer seulement » et « Recevoir seulement » écrasent entièrement l’autre côté. La question préalable indique combien de favoris seraient ajoutés et supprimés."
   },
   "help_localBackupTitle": {
     "message": "Sauvegarde locale"
   },
   "help_localBackupDesc": {
-    "message": "Avant qu'une récupération ou une fusion ne remplace vos favoris, l'état précédent est conservé sur ce navigateur (les trois dernières). <strong>Restaurer la sauvegarde locale</strong> dans le popup rétablit la plus récente ; l'état actuel est sauvegardé avant, la restauration peut donc aussi être annulée. Les sauvegardes restent sur cet appareil."
+    "message": "Avant qu’une synchronisation, une réception, un changement de profil, un import ou une restauration ne remplace vos favoris, l’état précédent est conservé dans ce navigateur (les trois derniers par profil). <strong>Restaurer la sauvegarde locale</strong>, dans la fenêtre contextuelle ou sous « Sécurité et historique », rétablit la plus récente. Cela peut aussi être annulé. Les sauvegardes restent sur cet appareil."
+  },
+  "popup_noBackup": {
+    "message": "Aucune sauvegarde locale pour ce profil."
+  },
+  "profileSwitch_targetUnavailable": {
+    "message": "Profil non changé : impossible de charger ses favoris ($1). Réessayez quand le dépôt sera accessible."
+  },
+  "profileSwitch_targetNotLoaded": {
+    "message": "Profil changé, mais impossible de charger ses favoris ($1). Vérifiez ses paramètres de connexion, puis synchronisez."
+  },
+  "profileSwitch_changesParked": {
+    "message": "Profil changé. Les modifications de « $1 » ne sont pas encore envoyées ($2). Elles sont conservées sur cet appareil et seront synchronisées quand vous y reviendrez."
+  },
+  "transfer_nothingToDo": {
+    "message": "Choisissez « Pousser vers le dépôt cible » ou « Appliquer au navigateur »."
+  },
+  "popup_setupTitle": {
+    "message": "Pas encore configuré"
+  },
+  "popup_bookmarkCount": {
+    "message": "Favoris : $1"
+  },
+  "popup_syncFailedTitle": {
+    "message": "Échec de la synchro"
+  },
+  "popup_restoreBtn": {
+    "message": "Restaurer"
+  },
+  "popup_pushOnly": {
+    "message": "Envoyer seulement"
+  },
+  "popup_pullOnly": {
+    "message": "Recevoir seulement"
+  },
+  "popup_search": {
+    "message": "Rechercher"
+  },
+  "popup_history": {
+    "message": "Historique"
+  },
+  "options_close": {
+    "message": "Fermer"
+  },
+  "options_moreHelp": {
+    "message": "Aide"
+  },
+  "options_startSetup": {
+    "message": "Configurer"
+  },
+  "options_flowBrowser": {
+    "message": "Ce navigateur"
+  },
+  "options_flowProfile": {
+    "message": "Profil $1"
+  },
+  "options_flowNoMirror": {
+    "message": "Aucun miroir"
+  },
+  "options_flowMirrors": {
+    "message": "Miroirs : $1"
+  },
+  "options_flowMirrorHint": {
+    "message": "Copies facultatives sur d’autres serveurs"
+  },
+  "options_flowEvery": {
+    "message": "$1 min"
+  },
+  "options_flowManual": {
+    "message": "Manuel"
+  },
+  "options_flowCopy": {
+    "message": "Copie"
+  },
+  "options_areaConn": {
+    "message": "Connexion"
+  },
+  "options_areaConnDesc": {
+    "message": "Où sont enregistrés vos favoris"
+  },
+  "options_areaAuto": {
+    "message": "Synchronisation automatique"
+  },
+  "options_areaAutoDesc": {
+    "message": "Quand synchroniser et quand vous prévenir"
+  },
+  "options_areaSafe": {
+    "message": "Sécurité et historique"
+  },
+  "options_areaSafeDesc": {
+    "message": "Annuler, restaurer, protection, nettoyage"
+  },
+  "options_areaProf": {
+    "message": "Profils"
+  },
+  "options_areaProfDesc": {
+    "message": "Collections séparées, par exemple travail et privé"
+  },
+  "options_areaFiles": {
+    "message": "Fichiers dans le dépôt"
+  },
+  "options_areaFilesDesc": {
+    "message": "README, HTML, RSS et Dashy"
+  },
+  "options_areaInt": {
+    "message": "Intégrations"
+  },
+  "options_areaIntDesc": {
+    "message": "Linkwarden, Bitwarden, dépôts GitHub"
+  },
+  "options_areaMenu": {
+    "message": "Menu et raccourcis"
+  },
+  "options_areaMenuDesc": {
+    "message": "Menu contextuel, dossiers, clavier"
+  },
+  "options_areaDev": {
+    "message": "Appareils et sauvegarde"
+  },
+  "options_areaDevDesc": {
+    "message": "Emporter vos paramètres, export, import"
+  },
+  "options_areaApp": {
+    "message": "Apparence et application"
+  },
+  "options_areaAppDesc": {
+    "message": "Langue, couleurs, taille, réinitialisation"
+  },
+  "options_areaHelp": {
+    "message": "Aide et à propos"
+  },
+  "options_tileEveryMinutes": {
+    "message": "Toutes les $1 minutes"
+  },
+  "options_tileAutoOff": {
+    "message": "Désactivée"
+  },
+  "options_tileGuardOn": {
+    "message": "Protection dès $1 %"
+  },
+  "options_tileGuardOff": {
+    "message": "Protection désactivée"
+  },
+  "options_tileFilesAuto": {
+    "message": "$1 sur 4 automatiques"
+  },
+  "options_tileNone": {
+    "message": "Aucune active"
+  },
+  "options_tileMenuCount": {
+    "message": "$1 entrées visibles sur $2"
+  },
+  "options_tileSettingsInRepo": {
+    "message": "Paramètres sauvegardés dans le dépôt"
+  },
+  "options_tileSettingsLocal": {
+    "message": "Paramètres sur cet appareil uniquement"
+  },
+  "options_sectionRepository": {
+    "message": "Dépôt"
+  },
+  "options_sectionSchedule": {
+    "message": "Planification"
+  },
+  "options_sectionNotifications": {
+    "message": "Notifications"
+  },
+  "options_sectionGuard": {
+    "message": "Protection contre les suppressions"
+  },
+  "options_sectionProfiles": {
+    "message": "Vos profils"
+  },
+  "options_sectionBehavior": {
+    "message": "Comportement"
+  },
+  "options_sectionAppearance": {
+    "message": "Apparence"
+  },
+  "options_sectionRestore": {
+    "message": "Restauration"
+  },
+  "options_profileActive": {
+    "message": "Actif"
+  },
+  "options_profileSwitchRow": {
+    "message": "Changer"
+  },
+  "options_profileNotSetUp": {
+    "message": "Pas encore configuré"
+  },
+  "options_enterTokenForServer": {
+    "message": "Saisissez un jeton d’accès pour ce serveur. En attendant, la connexion précédente reste utilisée."
+  },
+  "options_restoreLocalBackupHint": {
+    "message": "État de ce navigateur avant la dernière synchronisation, réception ou changement de profil."
+  },
+  "options_historyUndoConfirm": {
+    "message": "Annuler la dernière synchronisation ? Les favoris de ce navigateur reviennent à l’état précédent. L’état actuel est conservé en sauvegarde locale."
+  },
+  "options_historyRestoreConfirm": {
+    "message": "Restaurer les favoris du $1 ? Les favoris de ce navigateur seront remplacés. L’état actuel est conservé en sauvegarde locale."
+  },
+  "options_historyLoadFailed": {
+    "message": "Impossible de charger l’historique."
+  },
+  "options_mirrorRemoveConfirm": {
+    "message": "Retirer le miroir « $1 » ? Les fichiers sur ce serveur sont conservés."
+  },
+  "options_mirrorIncomplete": {
+    "message": "Saisissez le propriétaire, le dépôt et le jeton pour utiliser ce miroir."
+  },
+  "options_mirrorsTestFailed": {
+    "message": "Le test de connexion a échoué."
+  },
+  "options_moveUp": {
+    "message": "Monter « $1 »"
+  },
+  "options_moveDown": {
+    "message": "Descendre « $1 »"
+  },
+  "options_contextMenuResetConfirm": {
+    "message": "Réinitialiser l’ordre et la visibilité de toutes les entrées du menu ?"
+  },
+  "options_contextMenuConfigHint": {
+    "message": "Activez ou désactivez des entrées et changez leur ordre avec les flèches."
+  },
+  "options_importBookmarksConfirm": {
+    "message": "Remplacer les $1 favoris de ce navigateur par les $2 favoris du fichier ? L’état actuel est conservé en sauvegarde locale."
+  },
+  "options_importSettingsConfirm": {
+    "message": "Remplacer tous les paramètres et profils de cet appareil par ceux du fichier ?"
+  },
+  "options_importEmptyFile": {
+    "message": "Le fichier ne contient aucun favori."
+  },
+  "options_importInvalidSettings": {
+    "message": "Ce n’est pas un fichier de paramètres."
+  },
+  "options_importLooksLikeBookmarks": {
+    "message": "Ce fichier contient des favoris. Choisissez « Favoris (JSON) » comme type d’import."
+  },
+  "options_settingsRegistryOverwriteConfirm": {
+    "message": "Écraser les paramètres « $1 » du dépôt avec ceux de cet appareil ?"
+  },
+  "options_settingsRegistryApplyConfirm": {
+    "message": "Remplacer tous les paramètres et profils de cet appareil par « $1 » ?"
+  },
+  "options_factoryResetFailed": {
+    "message": "Échec de la réinitialisation : $1"
+  },
+  "options_transferFailed": {
+    "message": "Échec du transfert."
+  },
+  "options_transferConflicts": {
+    "message": "$1 conflits"
+  },
+  "options_removeTag": {
+    "message": "Retirer le tag $1"
+  },
+  "options_showToken": {
+    "message": "Afficher ou masquer"
+  },
+  "options_onboardingPullFailed": {
+    "message": "Échec du téléchargement."
+  },
+  "options_gitlabTokenWizardHelpHtml": {
+    "message": "Dans GitLab, ouvrez <strong>Edit profile → Access tokens → Add new token</strong>. Sélectionnez la portée <code>api</code> et copiez le jeton. Il n’est affiché qu’une fois."
+  },
+  "search_syncBtn": {
+    "message": "Synchroniser maintenant"
+  },
+  "linkwardenSave_notConfigured": {
+    "message": "Linkwarden n’est pas encore configuré. Saisissez d’abord l’adresse et la clé API dans les paramètres."
+  },
+  "linkwardenSave_openSettings": {
+    "message": "Ouvrir les paramètres"
+  },
+  "whatsnew_v320_item1": {
+    "message": "Nouveau design : une page d’accueil avec état, flux et tuiles, et une nouvelle fenêtre contextuelle avec changement de profil."
+  },
+  "whatsnew_v320_item2": {
+    "message": "Synchro plus sûre : une synchronisation interrompue ou échouée ne supprime plus de favoris, et tout ce qui écrase des données demande d’abord confirmation."
+  },
+  "whatsnew_v320_item3": {
+    "message": "Annuler au même endroit : l’historique, les sauvegardes locales et la protection contre les suppressions sont sous « Sécurité et historique »."
+  },
+  "options_connectFirst": {
+    "message": "Configurez d’abord la connexion de ce profil."
+  },
+  "popup_allSynced": {
+    "message": "Tout est synchronisé"
+  },
+  "popup_readyTitle": {
+    "message": "Prêt pour la première synchro"
+  },
+  "options_profileAddHint": {
+    "message": "Un nouveau profil a son propre dépôt et ses propres favoris. Vous le connectez après l’avoir créé."
+  },
+  "search_keysHint": {
+    "message": "↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer"
+  },
+  "search_openFailed": {
+    "message": "Impossible d’ouvrir : $1"
+  },
+  "search_statusLimited": {
+    "message": "$1 premiers résultats sur $2"
+  },
+  "linkwardenSave_createFailed": {
+    "message": "Impossible de créer la collection : $1"
+  },
+  "linkwardenSave_loadFailed": {
+    "message": "Impossible de charger les collections et les tags : $1"
+  },
+  "linkwardenSave_quickSaveHint": {
+    "message": "Enregistre sans description ni capture d’écran"
+  },
+  "linkwardenSave_savedNoScreenshot": {
+    "message": "Enregistré, mais sans capture d’écran."
+  },
+  "linkwardenSave_saveFailed": {
+    "message": "Impossible d’enregistrer : $1"
+  },
+  "linkwardenSave_deleteFailed": {
+    "message": "Impossible de supprimer : $1"
+  },
+  "options_folderUp": {
+    "message": "Dossier parent"
   }
 }

@@ -1,12 +1,1153 @@
 {
+  "extName": {
+    "message": "GitSyncMarks"
+  },
+  "extDescription": {
+    "message": "Lesezeichen-Sync zu deinem Git-Repository. Linkwarden, Smart Search, Companion App. Direkt, sicher, privat."
+  },
+  "extDescriptionFirefox": {
+    "message": "Lesezeichen-Sync zu deinem Git-Repository. Linkwarden, Smart Search, Bitwarden-Backup, Setup-Assistent. Bidirektional, sicher, privat."
+  },
+  "commands_quickSync": {
+    "message": "Lesezeichen sofort synchronisieren"
+  },
+  "commands_openOptions": {
+    "message": "Einstellungen öffnen"
+  },
+  "whatsnew_title": {
+    "message": "Neu in GitSyncMarks $1"
+  },
+  "whatsnew_close": {
+    "message": "Schließen"
+  },
+  "popup_configureFirst": {
+    "message": "Bitte konfiguriere zuerst die Erweiterung."
+  },
+  "popup_openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "popup_ready": {
+    "message": "Bereit"
+  },
+  "popup_conflictDetected": {
+    "message": "Konflikt erkannt"
+  },
+  "popup_conflictDescription": {
+    "message": "Lokale und Remote-Lesezeichen wurden gleichzeitig geändert. Wähle eine Lösung:"
+  },
+  "popup_bulkDeleteWarning": {
+    "message": "Der Sync würde $1 von $2 Lesezeichen-Dateien im Repository löschen. Vielleicht fehlen in diesem Browser Lesezeichen. Welche Seite ist richtig?"
+  },
+  "popup_remoteBulkDeleteWarning": {
+    "message": "Im Repository fehlen $1 von $2 Lesezeichen-Dateien. Vielleicht ist es unvollständig. Welche Seite ist richtig?"
+  },
+  "popup_localToRemote": {
+    "message": "Lokal → Remote"
+  },
+  "popup_remoteToLocal": {
+    "message": "Remote → Lokal"
+  },
+  "popup_syncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "popup_autoSyncActive": {
+    "message": "Auto-Sync aktiv"
+  },
+  "popup_autoSyncDisabled": {
+    "message": "Auto-Sync deaktiviert"
+  },
+  "popup_settings": {
+    "message": "Einstellungen"
+  },
+  "popup_notSyncedYet": {
+    "message": "Noch nicht synchronisiert"
+  },
+  "popup_lastSync": {
+    "message": "Letzte Sync: $1"
+  },
+  "popup_justNow": {
+    "message": "gerade eben"
+  },
+  "popup_minAgo": {
+    "message": "vor $1 Min."
+  },
+  "popup_hoursAgo": {
+    "message": "vor $1 Std."
+  },
+  "popup_syncing": {
+    "message": "Synchronisiere..."
+  },
+  "sync_progressFiles": {
+    "message": "$1 / $2 Dateien"
+  },
+  "sync_progressFetching": {
+    "message": "Remote wird abgerufen…"
+  },
+  "sync_progressApplying": {
+    "message": "Lesezeichen werden angewendet…"
+  },
+  "sync_progressApplyingBookmarks": {
+    "message": "$1 / $2 Lesezeichen"
+  },
+  "sync_progressGenerating": {
+    "message": "Dateien werden erzeugt…"
+  },
+  "popup_profileSwitching": {
+    "message": "Profil wird gewechselt..."
+  },
+  "popup_error": {
+    "message": "Fehler: $1"
+  },
+  "popup_nextSyncIn": {
+    "message": "Nächster Sync in $1"
+  },
+  "popup_lastCommit": {
+    "message": "Letzter Commit:"
+  },
+  "options_subtitle": {
+    "message": "Einstellungen"
+  },
+  "options_profile": {
+    "message": "Profil"
+  },
+  "options_profileAdd": {
+    "message": "+ Hinzufügen"
+  },
+  "options_profileAddNameLabel": {
+    "message": "Profilname"
+  },
+  "options_profileAddConfirmBtn": {
+    "message": "Hinzufügen"
+  },
+  "options_profileRenameLabel": {
+    "message": "Neuer Name"
+  },
+  "options_profileRename": {
+    "message": "Umbenennen"
+  },
+  "options_profileRenamePrompt": {
+    "message": "Neuer Name für \"$1\":"
+  },
+  "options_profileDelete": {
+    "message": "Löschen"
+  },
+  "options_profileSwitchConfirm": {
+    "message": "Zu \"$1\" wechseln? Deine Lesezeichen werden durch die Lesezeichen dieses Profils ersetzt."
+  },
+  "options_profileDeleteConfirm": {
+    "message": "Profil \"$1\" löschen? Dies kann nicht rückgängig gemacht werden."
+  },
+  "options_profileSwitchWithoutConfirm": {
+    "message": "Ohne Nachfrage wechseln"
+  },
+  "options_profileSwitchConfirmBtn": {
+    "message": "Wechseln"
+  },
+  "options_profilesLimit": {
+    "message": "$1/$2 Profile"
+  },
+  "options_gitProvider": {
+    "message": "Git-Anbieter"
+  },
+  "options_gitProvider_github": {
+    "message": "GitHub"
+  },
+  "options_gitProvider_gitea": {
+    "message": "Gitea"
+  },
+  "options_gitProvider_forgejo": {
+    "message": "Forgejo"
+  },
+  "options_gitProvider_codeberg": {
+    "message": "Codeberg"
+  },
+  "options_gitProvider_gogs": {
+    "message": "Gogs"
+  },
+  "options_gitProvider_gitlab": {
+    "message": "GitLab"
+  },
+  "options_serverUrl": {
+    "message": "Server-URL"
+  },
+  "options_serverUrlHint": {
+    "message": "Basis-URL deines Git-Servers (ohne /api/v1 oder /api/v4)."
+  },
+  "options_serverUrlPlaceholder_gitlab": {
+    "message": "https://gitlab.com (leer lassen für GitLab.com)"
+  },
+  "options_serverUrlPlaceholder_github": {
+    "message": "https://github.firma.de"
+  },
+  "options_serverUrlRequired": {
+    "message": "Server-URL ist für diesen Anbieter erforderlich."
+  },
+  "options_gheServerUrlEnabled": {
+    "message": "Eigene Server-URL verwenden (GitHub Enterprise)"
+  },
+  "options_hostPermissionDenied": {
+    "message": "Host-Berechtigung für den Git-Server wurde verweigert. Erlaube den Zugriff, wenn du dazu aufgefordert wirst, und versuche es erneut."
+  },
+  "options_tokenHintHtml_gitea": {
+    "message": "Erstelle einen Token unter <strong>Benutzereinstellungen → Anwendungen</strong> mit Lese-/Schreibzugriff auf Repositories."
+  },
+  "options_tokenHintHtml_forgejo": {
+    "message": "Erstelle einen Token auf deinem Forgejo-Server unter <strong>Benutzereinstellungen → Anwendungen</strong> mit Lese-/Schreibzugriff auf Repositories."
+  },
+  "options_tokenHintHtml_codeberg": {
+    "message": "Erstelle einen Token auf <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → Benutzereinstellungen → Anwendungen</a> mit Lese-/Schreibzugriff auf Repositories."
+  },
+  "options_tokenHintHtml_gogs": {
+    "message": "Erstelle einen Token auf deinem Gogs-Server unter <strong>Benutzereinstellungen → Anwendungen</strong> mit Lese-/Schreibzugriff auf Repositories."
+  },
+  "options_tokenHintHtml_gitlab": {
+    "message": "Erstelle einen Token auf <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → Benutzereinstellungen → Zugriffstokens</a> mit <code>api</code>-Scope (Repository lesen/schreiben)."
+  },
+  "options_tokenPlaceholder_github": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_tokenPlaceholder_gitea": {
+    "message": "dein-zugriffstoken"
+  },
+  "options_tokenPlaceholder_gitlab": {
+    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerHint_gitlab": {
+    "message": "Benutzername, Gruppe oder Gruppen-/Untergruppenpfad (z. B. meinegruppe/untergruppe)."
+  },
+  "options_ownerPlaceholder_gitlab": {
+    "message": "Benutzer oder Gruppe/Untergruppe"
+  },
+  "help_provider_forgejo": {
+    "message": "<strong>Forgejo</strong> nutzt dieselbe API wie Gitea. Gib deine Forgejo-Server-URL und einen Personal Access Token aus Benutzereinstellungen → Anwendungen ein."
+  },
+  "help_provider_codeberg": {
+    "message": "<strong>Codeberg</strong> ist ein Forgejo-Host unter <code>codeberg.org</code>. Wähle Codeberg als Anbieter; die Server-URL ist voreingestellt. Erstelle einen Token unter Benutzereinstellungen → Anwendungen."
+  },
+  "help_provider_gogs": {
+    "message": "<strong>Gogs</strong> teilt eine ähnliche API mit Gitea. Gib deine Gogs-Server-URL und einen Zugriffstoken aus Benutzereinstellungen → Anwendungen ein."
+  },
+  "help_provider_gitlab": {
+    "message": "<strong>GitLab</strong> unterstützt gitlab.com und selbst gehostete Instanzen. Für Untergruppen-Projekte nutze <code>gruppe/untergruppe</code> als Inhaber und den Projektnamen als Repository. Server-URL für GitLab.com leer lassen."
+  },
+  "options_giteaTokenWizardHelpHtml": {
+    "message": "In Gitea öffne <strong>Benutzereinstellungen → Anwendungen → Neuen Token erzeugen</strong>. Aktiviere Lese- und Schreibzugriff auf Repositories. Kopiere den Token — er wird nur einmal angezeigt. Gitea-Tokens nutzen keine GitHub-Präfixe wie <code>ghp_</code>."
+  },
+  "options_tokenPlaceholderGithub": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerPlaceholder_gitea": {
+    "message": "your-gitea-username"
+  },
+  "options_none": {
+    "message": "Keine"
+  },
+  "options_cancel": {
+    "message": "Abbrechen"
+  },
+  "options_parentToolbar": {
+    "message": "Lesezeichenleiste"
+  },
+  "options_parentOther": {
+    "message": "Weitere Lesezeichen"
+  },
+  "options_linkwardenSyncDesc": {
+    "message": "Synchronisiere deine Linkwarden-Sammlungen direkt in die Lesezeichenordner deines Browsers."
+  },
+  "options_profileDeleteActive": {
+    "message": "Wechsle zuerst zu einem anderen Profil, um dieses zu löschen."
+  },
+  "options_formProfileChanged": {
+    "message": "Das aktive Profil hat gewechselt. Das Formular wurde neu geladen."
+  },
+  "options_transferTitle": {
+    "message": "Lesezeichen übertragen"
+  },
+  "options_transferDesc": {
+    "message": "Lesezeichen von einem Profil in ein anderes kopieren (z. B. GitHub → Gitea-Migration). Ändert den Browser nicht, außer das Zielprofil ist aktiv und du wählst lokale Anwendung."
+  },
+  "options_transferSource": {
+    "message": "Quellprofil"
+  },
+  "options_transferTarget": {
+    "message": "Zielprofil"
+  },
+  "options_transferMode": {
+    "message": "Modus"
+  },
+  "options_transferModeReplace": {
+    "message": "Ziel ersetzen"
+  },
+  "options_transferModeMerge": {
+    "message": "In Ziel zusammenführen"
+  },
+  "options_transferFolder": {
+    "message": "Ordner (optional)"
+  },
+  "options_transferFolderHint": {
+    "message": "Relativer Pfad unter dem Repo-Ordner, z. B. toolbar/arbeit. Leer lassen für alle Lesezeichen."
+  },
+  "options_transferPush": {
+    "message": "Ins Ziel-Repository pushen"
+  },
+  "options_transferApplyLocal": {
+    "message": "Im Browser anwenden (nur wenn Ziel aktiv ist)"
+  },
+  "options_transferPreview": {
+    "message": "Vorschau"
+  },
+  "options_transferRun": {
+    "message": "Transfer"
+  },
+  "options_transferProgressFiles": {
+    "message": "$1 von $2 Dateien"
+  },
+  "options_transferProgressLoadingStep": {
+    "message": "Laden… $1 von $2"
+  },
+  "options_transferProgressLoading": {
+    "message": "Lesezeichen werden geladen…"
+  },
+  "options_transferProgressFetching": {
+    "message": "Remote-Repository wird gelesen…"
+  },
+  "options_transferProgressPreparing": {
+    "message": "Transfer wird vorbereitet…"
+  },
+  "options_transferProgressApplying": {
+    "message": "Wird im Browser angewendet…"
+  },
+  "options_transferPreviewResult": {
+    "message": "Quelle: $1 ($2 Dateien). Ziel hat $3 bestehende Dateien → $4 nach Transfer."
+  },
+  "options_transferSourceBrowser": {
+    "message": "Browser"
+  },
+  "options_transferSourceRemote": {
+    "message": "Remote"
+  },
+  "options_transferSourceCache": {
+    "message": "Cache"
+  },
+  "options_transferTargetWarning": {
+    "message": "Warnung: Ziel hat bereits Lesezeichen-Daten."
+  },
+  "options_transferMergeHint": {
+    "message": "Merge behält alle bestehenden Zieldateien und fügt Quell-Lesezeichen hinzu. Das kann doppelte Ordner erzeugen (z. B. buecher und buecher-2). Für eine saubere Migration Ziel ersetzen nutzen."
+  },
+  "options_transferMergeWarning": {
+    "message": "Ziel hat bereits $1 Lesezeichen-Datei(en). Merge behält alle und fügt kopierte Quelldateien hinzu — doppelte Ordner sind wahrscheinlich."
+  },
+  "options_transferMergeConfirm": {
+    "message": "In ein Ziel mit $1 bestehenden Datei(en) zusammenführen? Bestehende Remote-Lesezeichen bleiben; doppelte Ordner sind möglich. Fortfahren?"
+  },
+  "options_transferReplaceWarning": {
+    "message": "Ersetzen löscht $1 Remote-Datei(en), die nicht im Transfer-Ergebnis enthalten sind."
+  },
+  "options_transferDuplicateFoldersWarning": {
+    "message": "Doppelte Ordnernamen im Transfer-Ergebnis (Slug-Kollision): $1. Diese Ordner in den Lesezeichen des Quellprofils zusammenführen, sonst werden die Duplikate ins Ziel-Remote kopiert."
+  },
+  "options_cleanOrphansTitle": {
+    "message": "Remote-Verwaiste bereinigen"
+  },
+  "options_cleanOrphansDesc": {
+    "message": "Lesezeichen-Dateien auf dem Remote entfernen, die nicht in deinen lokalen Lesezeichen sind (aktives Profil). Nach einem unsauberen Transfer oder doppelten Ordnern auf dem Server nutzen."
+  },
+  "options_cleanOrphansPreview": {
+    "message": "Verwaiste anzeigen"
+  },
+  "options_cleanOrphansRun": {
+    "message": "Remote bereinigen"
+  },
+  "cleanOrphans_none": {
+    "message": "Keine verwaisten Lesezeichen-Dateien auf dem Remote."
+  },
+  "cleanOrphans_previewResult": {
+    "message": "$1 verwaiste Datei(en) in $2 Ordner(n) auf oberster Ebene würden entfernt."
+  },
+  "cleanOrphans_previewFailed": {
+    "message": "Vorschau der Remote-Verwaisten fehlgeschlagen."
+  },
+  "cleanOrphans_remoteFetchFailed": {
+    "message": "Remote-Repository konnte nicht gelesen werden: $1"
+  },
+  "cleanOrphans_noLocalBaseline": {
+    "message": "Keine lokale Lesezeichen-Basis für dieses Profil. Wechsle zum Profil und synchronisiere einmal, oder nutze Remote bereinigen beim aktiven Profil."
+  },
+  "cleanOrphans_confirm": {
+    "message": "$1 verwaiste Datei(en) in $2 Ordner(n) auf oberster Ebene vom Remote löschen? Lokale Lesezeichen bleiben unverändert. Dies kann in GitSyncMarks nicht rückgängig gemacht werden (Git-Verlauf zum Wiederherstellen nutzen)."
+  },
+  "cleanOrphans_commitMessage": {
+    "message": "Verwaiste Lesezeichen-Dateien entfernen, die lokal nicht vorhanden sind"
+  },
+  "cleanOrphans_success": {
+    "message": "$1 verwaiste Datei(en) aus $2 Ordner(n) auf oberster Ebene auf dem Remote entfernt."
+  },
+  "help_cleanOrphansTitle": {
+    "message": "Remote-Verwaiste bereinigen"
+  },
+  "help_cleanOrphansDesc": {
+    "message": "Unter „Sicherheit und Verlauf“ kannst du Lesezeichen-Dateien im Repository ansehen und entfernen, die es in diesem Browser nicht mehr gibt. Praktisch, wenn nach einer zusammengeführten Übertragung doppelte Ordner übrig sind."
+  },
+  "transfer_profileNotFound": {
+    "message": "Profil nicht gefunden"
+  },
+  "transfer_sameProfile": {
+    "message": "Quelle und Ziel müssen verschiedene Profile sein"
+  },
+  "transfer_noBookmarks": {
+    "message": "Keine Lesezeichen-Dateien zum Übertragen"
+  },
+  "transfer_mergeConflicts": {
+    "message": "Merge blockiert: $1 Pfadkonflikt(e). Überlappende Dateien auflösen oder Ersetzen-Modus nutzen."
+  },
+  "transfer_success": {
+    "message": "$1 Lesezeichen-Datei(en) übertragen"
+  },
+  "transfer_commitMessage": {
+    "message": "Lesezeichen-Transfer von Profil $1"
+  },
+  "transfer_connectionLost": {
+    "message": "Transfer-Verbindung verloren. Options-Seite neu laden und erneut versuchen."
+  },
+  "options_mirrorsTitle": {
+    "message": "Spiegel"
+  },
+  "options_mirrorsDesc": {
+    "message": "Kopien der Lesezeichen-Dateien auf weiteren Git-Servern, nach jedem erfolgreichen Sync. Änderungen, die du direkt auf einem Spiegel machst, werden beim nächsten Sync überschrieben."
+  },
+  "options_mirrorsAdd": {
+    "message": "+ Spiegel hinzufügen"
+  },
+  "options_mirrorsRemove": {
+    "message": "Entfernen"
+  },
+  "options_mirrorsTest": {
+    "message": "Testen"
+  },
+  "options_mirrorsLabel": {
+    "message": "Bezeichnung"
+  },
+  "options_mirrorsPaused": {
+    "message": "Pausiert"
+  },
+  "options_mirrorsPushGenerated": {
+    "message": "Generierte Dateien einschließen (README, HTML, Feed, Dashy)"
+  },
+  "options_mirrorsPushSettings": {
+    "message": "Verschlüsselte Einstellungen einschließen"
+  },
+  "popup_mirrorStatus": {
+    "message": "Gespiegelt: $1"
+  },
+  "help_transferDesc": {
+    "message": "Unter <strong>Profile</strong> kannst du Lesezeichen von einem Profil in ein anderes kopieren, ohne zu wechseln, zum Beispiel beim Umzug von GitHub zu Gitea. <strong>Ziel ersetzen</strong> macht eine genaue Kopie. <strong>In Ziel zusammenführen</strong> behält, was schon da ist, und kann doppelte Ordner erzeugen; <strong>Remote-Verwaiste bereinigen</strong> räumt Reste auf. Spiegel unter <strong>Verbindung</strong> bekommen nach jedem Sync eine Kopie auf weiteren Servern."
+  },
+  "options_onboardingWizardStepProviderTitle": {
+    "message": "Git-Anbieter wählen"
+  },
+  "options_onboardingWizardStepProviderText": {
+    "message": "Wähle GitHub, GitLab, Codeberg, Gitea, Forgejo oder Gogs. Jedes Profil speichert eigenen Anbieter und Server-URL."
+  },
+  "options_patLabel": {
+    "message": "Persönliches Zugriffstoken (PAT)"
+  },
+  "options_tokenHint": {
+    "message": "Benötigt den <code>repo</code>-Scope (klassisch) oder <code>Contents: Read/Write</code> und <code>Metadata: Read</code> (fine-grained). <a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">Token erstellen</a>"
+  },
+  "options_repoOwner": {
+    "message": "Repository-Besitzer"
+  },
+  "options_ownerPlaceholder": {
+    "message": "dein-github-nutzername"
+  },
+  "options_repoName": {
+    "message": "Repository-Name"
+  },
+  "options_branch": {
+    "message": "Branch"
+  },
+  "options_filePath": {
+    "message": "Dateipfad im Repository"
+  },
+  "options_filePathHint": {
+    "message": "Ordner, in dem die Lesezeichen-Dateien gespeichert werden."
+  },
+  "options_filePathInvalidEmpty": {
+    "message": "Der Ordner fehlt. Gib einen Ordnernamen ein, zum Beispiel „bookmarks“."
+  },
+  "options_filePathInvalidAbsolute": {
+    "message": "Der Ordner muss vom Hauptverzeichnis des Repositorys aus angegeben sein (zum Beispiel: bookmarks)."
+  },
+  "options_filePathInvalidJsonFile": {
+    "message": "Gib einen Ordner an (zum Beispiel: bookmarks), keine .json-Datei."
+  },
+  "options_browseFolder": {
+    "message": "Durchsuchen"
+  },
+  "options_browseFolderEmpty": {
+    "message": "Keine Ordner gefunden"
+  },
+  "options_browseFolderLoading": {
+    "message": "Laden…"
+  },
+  "options_browseFolderSelect": {
+    "message": "Auswählen"
+  },
+  "options_browseFolderNotConfigured": {
+    "message": "Bitte zuerst Token, Owner und Repo konfigurieren"
+  },
+  "options_filePathChangeHint": {
+    "message": "Beim nächsten Sync kann ein Konflikt entstehen. Nutze „GitHub → Lokal“, um den Remote-Stand zu übernehmen."
+  },
+  "options_testConnection": {
+    "message": "Verbindung testen"
+  },
+  "options_githubReposTitle": {
+    "message": "GitHub-Repos-Ordner"
+  },
+  "options_githubReposDesc": {
+    "message": "Ordner mit Lesezeichen zu allen deinen GitHub-Repositories (öffentlich und privat) anlegen."
+  },
+  "options_githubReposEnabled": {
+    "message": "GitHub-Repos-Ordner"
+  },
+  "options_githubReposParentLabel": {
+    "message": "Position"
+  },
+  "options_githubReposParentToolbar": {
+    "message": "Lesezeichen-Symbolleiste"
+  },
+  "options_githubReposParentOther": {
+    "message": "Weitere Lesezeichen"
+  },
+  "options_githubReposRefresh": {
+    "message": "GitHub-Repos aktualisieren"
+  },
+  "options_githubReposRefreshSuccess": {
+    "message": "$1 Repos für $2 hinzugefügt"
+  },
+  "options_autoSync": {
+    "message": "Automatische Synchronisierung"
+  },
+  "options_syncInterval": {
+    "message": "Sync-Intervall (Minuten)"
+  },
+  "options_syncIntervalHint": {
+    "message": "Wie oft auf Remote-Änderungen geprüft werden soll."
+  },
+  "options_syncProfile": {
+    "message": "Sync-Profil"
+  },
+  "options_syncProfileRealtime": {
+    "message": "Echtzeit (1 Min, 2s Verzögerung)"
+  },
+  "options_syncProfileFrequent": {
+    "message": "Häufig (5 Min, 3s Verzögerung)"
+  },
+  "options_syncProfileNormal": {
+    "message": "Normal (15 Min, 5s Verzögerung)"
+  },
+  "options_syncProfilePowersave": {
+    "message": "Energiesparmodus (60 Min, 10s Verzögerung)"
+  },
+  "options_syncProfileCustom": {
+    "message": "Benutzerdefiniert"
+  },
+  "options_debounceDelay": {
+    "message": "Verzögerung (Sekunden)"
+  },
+  "options_debounceDelayHint": {
+    "message": "Wartezeit vor dem Sync nach Lesezeichen-Änderungen."
+  },
+  "options_syncOnStartup": {
+    "message": "Sync beim Browser-Start"
+  },
+  "options_syncOnFocus": {
+    "message": "Sync bei Browser-Fokus"
+  },
+  "options_deleteGuardEnabled": {
+    "message": "Verdächtige Massenlöschungen stoppen"
+  },
+  "options_deleteGuardEnabledHint": {
+    "message": "Fragt nach, statt viele Lesezeichen zu löschen, wenn eine Seite unvollständig aussieht."
+  },
+  "options_deleteGuardMaxPercent": {
+    "message": "Schwelle für Massenlöschungen (%)"
+  },
+  "options_deleteGuardMaxPercentHint": {
+    "message": "Ab diesem Anteil gelöschter Lesezeichen-Dateien stoppt der Sync (und erst ab 10 Dateien)."
+  },
+  "options_generatedFilesTitle": {
+    "message": "Generierte Dateien"
+  },
+  "options_generatedFilesDesc": {
+    "message": "Dateien, die beim Sync im Repo erstellt werden. Pro Datei Aus, Manuell oder Auto wählen."
+  },
+  "options_generateModeOff": {
+    "message": "Aus"
+  },
+  "options_generateModeManual": {
+    "message": "Manuell"
+  },
+  "options_generateModeAuto": {
+    "message": "Auto"
+  },
+  "options_generateNowBtn": {
+    "message": "Jetzt erzeugen"
+  },
+  "options_generateReadmeMd": {
+    "message": "README.md"
+  },
+  "options_generateReadmeMdDesc": {
+    "message": "Markdown-Übersicht im Repo."
+  },
+  "options_generateBookmarksHtml": {
+    "message": "bookmarks.html erzeugen"
+  },
+  "options_generateBookmarksHtmlDesc": {
+    "message": "Netscape-Format für Browser-Import (Chrome, Firefox)."
+  },
+  "options_generateFeedXml": {
+    "message": "feed.xml erzeugen"
+  },
+  "options_generateFeedXmlDesc": {
+    "message": "RSS-2.0-Feed — in jedem RSS-Reader abonnierbar oder für Automatisierungen nutzbar."
+  },
+  "options_generateDashyYml": {
+    "message": "dashy-conf.yml erzeugen"
+  },
+  "options_generateDashyYmlDesc": {
+    "message": "Dashy-Dashboard-Konfig — als Sections in deine conf.yml importierbar."
+  },
+  "options_settingsSyncTitle": {
+    "message": "Einstellungsdatei"
+  },
+  "options_settingsSyncDesc": {
+    "message": "Verschlüsseltes Backup der Erweiterungseinstellungen im Repo. Gleiches Passwort auf jedem Gerät."
+  },
+  "options_syncSettingsToGit": {
+    "message": "Einstellungen mit Git synchronisieren (verschlüsselt)"
+  },
+  "options_settingsSyncPasswordLabel": {
+    "message": "Verschlüsselungspasswort"
+  },
+  "options_settingsSyncPasswordHint": {
+    "message": "Einmal pro Gerät festlegen. Muss auf allen Geräten gleich sein."
+  },
+  "options_settingsSyncSaveBtn": {
+    "message": "Passwort speichern"
+  },
+  "options_settingsSyncActive": {
+    "message": "Einstellungen-Sync aktiv — Einstellungen werden beim nächsten Sync übertragen."
+  },
+  "options_settingsSyncPasswordMissing": {
+    "message": "Bitte ein Passwort eingeben."
+  },
+  "options_settingsSyncClientNameLabel": {
+    "message": "Client-Name"
+  },
+  "options_settingsSyncClientNamePlaceholder": {
+    "message": "mein-laptop"
+  },
+  "options_settingsSyncClientNameHint": {
+    "message": "Erforderlich. Unter diesem Namen liegen die Einstellungen dieses Geräts im Repository."
+  },
+  "options_settingsSyncClientNameConflict": {
+    "message": "Client-Name existiert bereits im Repository: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_settingsSyncCreateOwnBtn": {
+    "message": "Eigene Client-Einstellung erstellen"
+  },
+  "options_settingsSyncImportEmpty": {
+    "message": "Keine Geräte-Configs gefunden"
+  },
+  "options_settingsRegistryTitle": {
+    "message": "Einstellungen im Repository"
+  },
+  "options_settingsRegistryRefreshBtn": {
+    "message": "Refresh"
+  },
+  "options_settingsRegistryImportApplyBtn": {
+    "message": "Importieren und anwenden"
+  },
+  "options_settingsRegistrySyncSelectedBtn": {
+    "message": "Auswahl mit aktuellen überschreiben"
+  },
+  "options_settingsRegistryActionPasswordPrompt": {
+    "message": "Passwort für diese Einstellungen eingeben"
+  },
+  "options_settingsRegistryImportSuccess": {
+    "message": "Einstellungen importiert und angewendet"
+  },
+  "options_settingsRegistrySyncSuccess": {
+    "message": "Aktuelle Einstellungen in die Auswahl geschrieben"
+  },
+  "options_settingsRegistryCreateSuccess": {
+    "message": "Neue Einstellungsdatei angelegt"
+  },
+  "options_settingsRegistryAliasNormalized": {
+    "message": "Neues Einstellungsprofil erstellt mit Alias: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_resetTitle": {
+    "message": "Extension zurücksetzen"
+  },
+  "options_resetDescription": {
+    "message": "Alle Profile, Tokens und Einstellungen löschen. Deine Browser-Lesezeichen bleiben erhalten."
+  },
+  "options_resetBtn": {
+    "message": "Alle Daten zurücksetzen"
+  },
+  "options_resetConfirmBtn": {
+    "message": "Ja, alle Daten löschen"
+  },
+  "options_resetConfirm": {
+    "message": "Bist du sicher? Das kann nicht rückgängig gemacht werden. Alle Profile und Einstellungen werden dauerhaft gelöscht."
+  },
+  "options_notifications": {
+    "message": "Sync-Benachrichtigungen"
+  },
+  "options_notificationsOff": {
+    "message": "Aus"
+  },
+  "options_notificationsAll": {
+    "message": "Alle (Erfolg und Fehler)"
+  },
+  "options_notificationsErrorsOnly": {
+    "message": "Nur Fehler"
+  },
+  "options_notificationsHint": {
+    "message": "Wähle, wann Benachrichtigungen angezeigt werden."
+  },
+  "options_menu_showAsSubmenu": {
+    "message": "Als Untermenü anzeigen"
+  },
+  "notification_titleSuccess": {
+    "message": "Sync erfolgreich"
+  },
+  "notification_titleFailure": {
+    "message": "Sync fehlgeschlagen"
+  },
+  "contextMenu_category_ADD": {
+    "message": "Lesezeichen hinzufügen"
+  },
+  "contextMenu_category_LINKWARDEN": {
+    "message": "Linkwarden"
+  },
+  "contextMenu_category_TOOLS": {
+    "message": "Werkzeuge & Sync"
+  },
+  "contextMenu_category_FAVICONS": {
+    "message": "Favicon-Tools"
+  },
+  "contextMenu_saveToLinkwarden": {
+    "message": "In Linkwarden speichern..."
+  },
+  "options_theme": {
+    "message": "Design"
+  },
+  "options_densityGroupLabel": {
+    "message": "UI-Dichte"
+  },
+  "options_themeAutoLabel": {
+    "message": "Auto"
+  },
+  "options_themeLightLabel": {
+    "message": "Hell"
+  },
+  "options_themeDarkLabel": {
+    "message": "Dunkel"
+  },
+  "options_densityCompact": {
+    "message": "Kompakt"
+  },
+  "options_densityMedium": {
+    "message": "Mittel"
+  },
+  "options_densityLarge": {
+    "message": "Groß"
+  },
+  "options_themeAuto": {
+    "message": "A Auto (System)"
+  },
+  "options_themeLight": {
+    "message": "☀ Hell"
+  },
+  "options_themeDark": {
+    "message": "☽ Dunkel"
+  },
+  "options_language": {
+    "message": "Sprache"
+  },
+  "options_langAuto": {
+    "message": "Automatisch (Browser)"
+  },
+  "options_pleaseEnterToken": {
+    "message": "Bitte gib einen Token ein."
+  },
+  "options_checking": {
+    "message": "Prüfe..."
+  },
+  "options_invalidToken": {
+    "message": "Ungültiger Token."
+  },
+  "options_tokenValidMissingScope": {
+    "message": "Token gültig ($1), aber fehlender \"repo\"-Scope."
+  },
+  "options_tokenValidRepoNotFound": {
+    "message": "Token gültig ($1), aber Repository \"$2\" nicht gefunden."
+  },
+  "options_connectionOk": {
+    "message": "Verbindung OK! Benutzer: $1, Repo: $2"
+  },
+  "options_tokenValidSpecifyRepo": {
+    "message": "Token gültig! Benutzer: $1. Bitte gib ein Repository an."
+  },
+  "options_error": {
+    "message": "Fehler: $1"
+  },
+  "options_onboardingPullBtn": {
+    "message": "Laden"
+  },
+  "options_onboardingPullNow": {
+    "message": "Lesezeichen im Repository gefunden. Jetzt in diesen Browser laden?"
+  },
+  "options_onboardingInitPathBtn": {
+    "message": "Pfad erstellen und erste Synchronisierung starten"
+  },
+  "options_onboardingInitPathHint": {
+    "message": "Pfad „$1“ fehlt oder ist leer. Hiermit wird die Ordnerstruktur erstellt und deine aktuellen Lesezeichen als Ausgangsbasis hochgeladen.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathSuccess": {
+    "message": "Pfad „$1“ erstellt und erste Synchronisierung abgeschlossen.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathAlreadyExists": {
+    "message": "Pfad „$1“ enthält bereits Lesezeichen-Daten.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingPullSuccess": {
+    "message": "Lesezeichen erfolgreich geladen."
+  },
+  "options_onboardingWizardStart": {
+    "message": "Setup-Assistent starten"
+  },
+  "options_onboardingWizardTitle": {
+    "message": "Setup-Assistent"
+  },
+  "options_onboardingWizardStepWelcomeTitle": {
+    "message": "Willkommen"
+  },
+  "options_onboardingWizardStepWelcomeText": {
+    "message": "Dieser Assistent führt durch Repository-Setup, Token-Konfiguration, Verbindungstest und ersten Sync."
+  },
+  "options_onboardingWizardStepRepoTitle": {
+    "message": "Repository-Einstellungen"
+  },
+  "options_onboardingWizardStepRepoText": {
+    "message": "Trage Owner, Repository-Name, Branch und Basispfad ein."
+  },
+  "options_onboardingWizardStepRepoText_autoCreate": {
+    "message": "Wähle einen Namen für das neue Repository, dazu Branch und Lesezeichen-Ordner. Die Erweiterung legt das Repository für dich an."
+  },
+  "options_onboardingWizardStepRepoText_manual": {
+    "message": "Gib Besitzer, Name, Branch und Lesezeichen-Ordner eines vorhandenen Repositorys ein."
+  },
+  "options_onboardingWizardStepTokenTitle": {
+    "message": "Zugriffs-Token"
+  },
+  "options_onboardingWizardStepTokenText": {
+    "message": "Füge ein GitHub-Token mit repo-Berechtigung (klassisch) oder Contents: Read/Write (fine-grained) hinzu. Halte es privat."
+  },
+  "options_onboardingWizardStepValidateTitle": {
+    "message": "Verbindung testen"
+  },
+  "options_onboardingWizardStepValidateText": {
+    "message": "Klicke auf Verbindung prüfen, um Token, Repository und Pfadzugriff zu validieren. In diesem Schritt wird nichts synchronisiert."
+  },
+  "options_onboardingWizardStepValidateTitle_autoCreate": {
+    "message": "Repository anlegen"
+  },
+  "options_onboardingWizardStepValidateText_autoCreate": {
+    "message": "Legt das Repository bei Bedarf an und bereitet den Lesezeichen-Ordner vor. Deine Lesezeichen werden noch nicht hochgeladen."
+  },
+  "options_onboardingWizardStepValidateTitle_manual": {
+    "message": "Verbindung testen"
+  },
+  "options_onboardingWizardStepValidateText_manual": {
+    "message": "Prüft Token, Repository und Zugriff auf den Ordner. In diesem Schritt wird nichts synchronisiert."
+  },
+  "options_onboardingWizardCheckConnection": {
+    "message": "Verbindung prüfen"
+  },
+  "options_onboardingWizardCheckConnection_autoCreate": {
+    "message": "Anlegen und vorbereiten"
+  },
+  "options_onboardingWizardCheckConnection_manual": {
+    "message": "Verbindung prüfen"
+  },
+  "options_onboardingWizardStartSync": {
+    "message": "Sync starten"
+  },
+  "options_onboardingWizardStepSyncChoiceText": {
+    "message": "Wähle, wie synchronisiert werden soll, lies die Warnung und klicke dann auf Sync starten. Nichts wird ins Repository geschrieben, bis du bestätigst."
+  },
+  "options_onboardingWizardStepSyncChoiceText_autoCreate": {
+    "message": "Das Repository ist bereit. Wähle, wie deine Lesezeichen hochgeladen werden, und klicke auf „Sync starten“. Vor deiner Bestätigung wird nichts geschrieben."
+  },
+  "options_onboardingWizardSyncModeLabel": {
+    "message": "Erste Sync-Aktion"
+  },
+  "options_onboardingWizardSyncMode_sync": {
+    "message": "Merge / Sync (empfohlen, wenn beide Seiten Lesezeichen haben)"
+  },
+  "options_onboardingWizardSyncMode_pull": {
+    "message": "Nur Pull (vom Remote herunterladen)"
+  },
+  "options_onboardingWizardSyncMode_push": {
+    "message": "Nur Push (lokale Lesezeichen hochladen — überschreibt Remote)"
+  },
+  "options_onboardingWizardSyncMode_initialize": {
+    "message": "Nur Ordnerstruktur anlegen"
+  },
+  "options_onboardingWizardSyncMode_skip": {
+    "message": "Vorerst überspringen"
+  },
+  "options_onboardingWizardSyncWarn_remoteOnly": {
+    "message": "Remote hat Lesezeichen; dieser Browser ist leer. Pull wird empfohlen, damit du das Repository nicht überschreibst."
+  },
+  "options_onboardingWizardSyncWarn_both": {
+    "message": "Lesezeichen existieren auf beiden Seiten. Merge/Sync kombiniert Änderungen; Pull oder Push überschreibt eine Seite."
+  },
+  "options_onboardingWizardSyncWarn_localOnly": {
+    "message": "Remote-Pfad ist leer; lokale Lesezeichen werden beim Push hochgeladen."
+  },
+  "options_onboardingWizardSyncWarn_emptyBoth": {
+    "message": "Remote-Pfad und Browser sind leer. Ordnerstruktur anlegen oder überspringen und später synchronisieren."
+  },
+  "options_onboardingWizardSyncWarn_structureReady": {
+    "message": "Die Ordnerstruktur ist schon da, Lesezeichen gibt es noch keine. Du kannst weitermachen und später synchronisieren."
+  },
+  "options_onboardingWizardSyncWarn_pushDanger": {
+    "message": "Warnung: Push löscht $1 Remote-Lesezeichen-Datei(en), die lokal nicht vorhanden sind, und ersetzt das Repository durch die Lesezeichen dieses Browsers."
+  },
+  "options_onboardingWizardSyncConfirm_pull": {
+    "message": "$2 Lesezeichen vom Remote-Repository in diesen Browser herunterladen?"
+  },
+  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
+    "message": "Pull ersetzt alle $1 lokalen Lesezeichen durch $2 vom Remote-Repository. Fortfahren?"
+  },
+  "options_onboardingWizardSyncConfirm_sync": {
+    "message": "Merge/Sync zwischen $1 lokalen und $2 Remote-Lesezeichen ausführen? Konflikte müssen ggf. später gelöst werden."
+  },
+  "options_onboardingWizardSyncConfirm_push": {
+    "message": "$1 lokale Lesezeichen ins Remote-Repository hochladen?"
+  },
+  "options_onboardingWizardSyncConfirm_pushDanger": {
+    "message": "Push überschreibt das Remote-Repository. $2 Remote-Lesezeichen können gelöscht werden; nur $1 lokale Lesezeichen bleiben. Fortfahren?"
+  },
+  "options_onboardingWizardSyncConfirm_initialize": {
+    "message": "Initiale bookmarks/-Ordnerstruktur im Remote-Repository anlegen (keine lokalen Lesezeichen hochladen)?"
+  },
+  "options_onboardingWizardSyncConfirm_skip": {
+    "message": "Ersten Sync vorerst überspringen? Du kannst später manuell im Popup synchronisieren."
+  },
+  "options_onboardingWizardSyncConfirmRunBtn": {
+    "message": "Ausführen"
+  },
+  "options_onboardingWizardSyncConfirmSkipBtn": {
+    "message": "Überspringen"
+  },
+  "options_onboardingWizardStepSyncTitle": {
+    "message": "Erste Sync-Aktion"
+  },
+  "options_onboardingWizardStepFinishTitle": {
+    "message": "Abschließen"
+  },
+  "options_onboardingWizardStepFinishText": {
+    "message": "Setup abgeschlossen. Du kannst mit den normalen Sync-Einstellungen weiterarbeiten."
+  },
+  "options_onboardingWizardNext": {
+    "message": "Weiter"
+  },
+  "options_onboardingWizardBack": {
+    "message": "Zurück"
+  },
+  "options_onboardingWizardSkip": {
+    "message": "Beenden"
+  },
+  "options_onboardingWizardFinish": {
+    "message": "Fertig"
+  },
+  "options_onboardingWizardNeedConnection": {
+    "message": "Bitte zuerst den Verbindungstest ausführen."
+  },
+  "options_onboardingWizardNeedAction": {
+    "message": "Bitte zuerst die erste Sync-Aktion abschließen."
+  },
+  "options_onboardingWizardDismissed": {
+    "message": "Assistent geschlossen. Du kannst ihn jederzeit neu starten."
+  },
+  "options_onboardingWizardCompleted": {
+    "message": "Assistent erfolgreich abgeschlossen."
+  },
+  "options_onboardingWizardStepTokenHelpTitle": {
+    "message": "Token erstellen"
+  },
+  "options_onboardingWizardStepTokenHelpText": {
+    "message": "Öffne die GitHub-Token-Einstellungen und erstelle ein Personal Access Token mit repo-Umfang."
+  },
+  "options_onboardingWizardTokenHelpIntro": {
+    "message": "Mit einem persönlichen Zugriffstoken (PAT) darf GitSyncMarks auf dein GitHub-Repository zugreifen. Du legst es in deinen GitHub-Einstellungen an."
+  },
+  "options_onboardingWizardTokenHelpScopes": {
+    "message": "Das Token braucht den Bereich <code>repo</code> (klassisch) oder <code>Contents: Read/Write</code> und <code>Metadata: Read</code> (fine-grained). Damit kann GitSyncMarks deine Repositorys lesen und schreiben, auch private, und bei Bedarf eines anlegen. Behandle das Token wie ein Passwort."
+  },
+  "options_onboardingWizardTokenStep1": {
+    "message": "Klicke auf den Link unten, um GitHubs Token-Erstellungsseite zu öffnen."
+  },
+  "options_onboardingWizardTokenStep2": {
+    "message": "Gib dem Token einen Namen (z. B. „GitSyncMarks“) und lege optional ein Ablaufdatum fest."
+  },
+  "options_onboardingWizardTokenStep3": {
+    "message": "Aktiviere unter „Scopes“ den Eintrag <code>repo</code> (volle Kontrolle über private Repositories)."
+  },
+  "options_onboardingWizardTokenStep4": {
+    "message": "Klicke auf „Generate token“, kopiere das Token und füge es unten ein."
+  },
+  "options_onboardingWizardTokenHelpLink": {
+    "message": "GitHub-Token-Seite öffnen"
+  },
+  "options_onboardingWizardStepHasTokenTitle": {
+    "message": "Hast du bereits ein Token?"
+  },
+  "options_onboardingWizardStepHasTokenText": {
+    "message": "Wenn nicht, erstelle zuerst ein Token und fahre dann fort."
+  },
+  "options_onboardingWizardHasTokenLabel": {
+    "message": "Hast du bereits ein Token?"
+  },
+  "options_onboardingWizardHasTokenYes": {
+    "message": "Ja, ich habe bereits eins"
+  },
+  "options_onboardingWizardHasTokenNo": {
+    "message": "Nein, zeig mir wie"
+  },
+  "options_onboardingWizardStepRepoDecisionTitle": {
+    "message": "Repository-Modus"
+  },
+  "options_onboardingWizardStepRepoDecisionText": {
+    "message": "Wähle zwischen automatischer Repo-Erstellung oder vorhandenem Repository."
+  },
+  "options_onboardingWizardRepoFlowLabel": {
+    "message": "Repository-Modus"
+  },
+  "options_onboardingWizardRepoFlowAuto": {
+    "message": "Repository automatisch erstellen"
+  },
+  "options_onboardingWizardRepoFlowManual": {
+    "message": "Vorhandenes Repository nutzen"
+  },
+  "options_onboardingWizardTokenValidated": {
+    "message": "Token ist gültig und hat den benötigten Umfang."
+  },
+  "options_onboardingWizardRepoRequired": {
+    "message": "Bitte Repository-Owner und Namen eingeben."
+  },
+  "options_onboardingWizardRepoCreateFailed": {
+    "message": "Repository konnte mit diesem Token bzw. diesen Rechten nicht erstellt werden."
+  },
+  "options_onboardingWizardEnvironmentChecked": {
+    "message": "Repository- und Pfadprüfung abgeschlossen."
+  },
+  "options_onboardingWizardEnvironmentChecked_autoCreate": {
+    "message": "Das Repository ist bereit. Wähle, wie deine Lesezeichen hochgeladen werden."
+  },
+  "options_onboardingWizardAutoSeedSuccess": {
+    "message": "Ordnerstruktur unter „$1“ angelegt. Es kann weitergehen."
+  },
+  "options_onboardingWizardAutoSeedFailed": {
+    "message": "Das neue Repository konnte nicht fertig vorbereitet werden. Warte kurz und versuche es noch einmal."
+  },
+  "options_onboardingWizardEmptyRepoSeedFailed": {
+    "message": "Dieses Repository hat noch keine Commits, und der Lesezeichen-Ordner konnte nicht angelegt werden. Warte kurz und versuche es noch einmal, oder lege den ersten Commit direkt beim Anbieter an."
+  },
+  "options_onboardingWizardPushFailed": {
+    "message": "Hochladen fehlgeschlagen. Prüfe das Repository und versuche es noch einmal."
+  },
+  "options_onboardingWizardPreparingBaseline": {
+    "message": "Repository wird vorbereitet"
+  },
+  "options_onboardingWizardCreatingStructure": {
+    "message": "Ordnerstruktur wird angelegt"
+  },
+  "options_onboardingWizardCheckingPath": {
+    "message": "Ordner im Repository wird geprüft"
+  },
+  "options_onboardingWizardInspectingStructure": {
+    "message": "Ordnerstruktur im Repository wird gelesen"
+  },
+  "options_onboardingWizardSyncInProgress": {
+    "message": "Arbeitet im Hintergrund, bitte warten…"
+  },
+  "options_onboardingWizardRepoOwnerMismatch": {
+    "message": "Auto-Erstellung unterstützt nur eigene Benutzer-Repositories. Setze den Owner auf $1."
+  },
+  "options_onboardingWizardRepoUserOnlyHint": {
+    "message": "Für Organisations- oder fremde Owner-Repositories bitte den manuellen Modus für bestehende Repositories verwenden."
+  },
+  "options_onboardingWizardRepoCreatePermissionDenied": {
+    "message": "Dieses Token kann keine Repositories erstellen. Prüfe den repo-Umfang und die Kontoberechtigungen."
+  },
+  "options_settingsSaved": {
+    "message": "Einstellungen gespeichert!"
+  },
+  "api_invalidToken": {
+    "message": "Ungültiger Token. Bitte überprüfe deinen Personal Access Token."
+  },
+  "api_rateLimitExceeded": {
+    "message": "GitHub-API-Ratenlimit überschritten. Bitte warte einen Moment."
+  },
   "api_accessDenied": {
     "message": "Zugriff verweigert. Bitte überprüfe deine Token-Berechtigungen."
   },
-  "api_branchNotFound": {
-    "message": "Branch '$1' nicht gefunden."
-  },
   "api_conflict": {
     "message": "Konflikt: Die Datei wurde in der Zwischenzeit geändert."
+  },
+  "api_repoEmpty": {
+    "message": "Das Repository hat noch keine Commits (keinen Branch). Lege zuerst die Ordnerstruktur an oder lade Lesezeichen hoch."
+  },
+  "api_emptyRepoInitFailed": {
+    "message": "Der erste Branch konnte trotz mehrerer Versuche nicht angelegt werden. Warte kurz und versuche es noch einmal, oder lege im Repository einen ersten Commit an."
+  },
+  "api_networkError": {
+    "message": "Netzwerkfehler. Bitte Internetverbindung prüfen und erneut versuchen."
+  },
+  "api_treeTruncated": {
+    "message": "Das Repository ist zu groß, um in einer Anfrage gelesen zu werden (GitHub hat den Dateibaum gekürzt). Sync wurde gestoppt, um Datenverlust zu vermeiden."
   },
   "api_errorReading": {
     "message": "Fehler beim Lesen der Datei: $1"
@@ -14,59 +1155,838 @@
   "api_errorWriting": {
     "message": "Fehler beim Schreiben der Datei: $1"
   },
-  "api_invalidToken": {
-    "message": "Ungültiger Token. Bitte überprüfe deinen Personal Access Token."
+  "api_branchNotFound": {
+    "message": "Branch '$1' nicht gefunden."
   },
   "api_listCommitsFailed": {
     "message": "Commits konnten nicht aufgelistet werden (HTTP $1)."
   },
-  "api_networkError": {
-    "message": "Netzwerkfehler. Bitte Internetverbindung prüfen und erneut versuchen."
+  "sync_alreadyInProgress": {
+    "message": "Synchronisierung läuft bereits."
   },
-  "api_rateLimitExceeded": {
-    "message": "GitHub-API-Ratenlimit überschritten. Bitte warte einen Moment."
+  "sync_notConfigured": {
+    "message": "Erweiterung nicht konfiguriert. Bitte öffne die Einstellungen."
   },
-  "api_treeTruncated": {
-    "message": "Das Repository ist zu groß, um in einer Anfrage gelesen zu werden (GitHub hat den Dateibaum gekürzt). Sync wurde gestoppt, um Datenverlust zu vermeiden."
+  "sync_noChanges": {
+    "message": "Keine Änderungen seit der letzten Synchronisierung."
   },
-  "cleanOrphans_commitMessage": {
-    "message": "Verwaiste Lesezeichen-Dateien entfernen, die lokal nicht vorhanden sind"
+  "sync_pushSuccess": {
+    "message": "Lesezeichen erfolgreich zu GitHub übertragen."
   },
-  "cleanOrphans_confirm": {
-    "message": "$1 verwaiste Datei(en) in $2 Ordner(n) auf oberster Ebene vom Remote löschen? Lokale Lesezeichen bleiben unverändert. Dies kann in GitSyncMarks nicht rückgängig gemacht werden (Git-Verlauf zum Wiederherstellen nutzen)."
+  "sync_pushFailed": {
+    "message": "Push fehlgeschlagen: $1"
   },
-  "cleanOrphans_noLocalBaseline": {
-    "message": "Keine lokale Lesezeichen-Basis für dieses Profil. Wechsle zum Profil und synchronisiere einmal, oder nutze Remote bereinigen beim aktiven Profil."
+  "sync_noBookmarksOnRemote": {
+    "message": "Keine Lesezeichen im Remote-Repository gefunden."
   },
-  "cleanOrphans_none": {
-    "message": "Keine verwaisten Lesezeichen-Dateien auf dem Remote."
+  "sync_loadedFromRemote": {
+    "message": "Vom Remote-Repository geladen."
   },
-  "cleanOrphans_previewFailed": {
-    "message": "Vorschau der Remote-Verwaisten fehlgeschlagen."
+  "sync_pullFailed": {
+    "message": "Pull fehlgeschlagen: $1"
   },
-  "cleanOrphans_previewResult": {
-    "message": "$1 verwaiste Datei(en) in $2 Ordner(n) auf oberster Ebene würden entfernt."
+  "sync_allInSync": {
+    "message": "Alles synchron. Keine Änderungen."
   },
-  "cleanOrphans_remoteFetchFailed": {
-    "message": "Remote-Repository konnte nicht gelesen werden: $1"
+  "sync_remoteChangedRetry": {
+    "message": "Remote ändert sich gerade. Bitte in einem Moment erneut synchronisieren."
   },
-  "cleanOrphans_success": {
-    "message": "$1 verwaiste Datei(en) aus $2 Ordner(n) auf oberster Ebene auf dem Remote entfernt."
+  "sync_conflictBothModified": {
+    "message": "Konflikt: Lokale und Remote-Lesezeichen wurden geändert. Bitte wähle Push oder Pull."
   },
-  "commands_openOptions": {
-    "message": "Einstellungen öffnen"
+  "sync_bulkDeleteBlocked": {
+    "message": "Sync gestoppt: Im Repository würden $1 von $2 Lesezeichen-Dateien gelöscht. Öffne das Popup und wähle „Lokal → Remote“ oder „Remote → Lokal“."
   },
-  "commands_quickSync": {
+  "sync_remoteBulkDeleteBlocked": {
+    "message": "Sync gestoppt: Im Repository fehlen $1 von $2 Lesezeichen-Dateien. Öffne das Popup und wähle „Lokal → Remote“ oder „Remote → Lokal“."
+  },
+  "sync_branchNotFound": {
+    "message": "Der Branch wurde nicht gefunden. Prüfe Repository und Branch und versuche es noch einmal."
+  },
+  "sync_applyPartialFailures": {
+    "message": "$1 Lesezeichen mit ungültiger Adresse wurden übersprungen."
+  },
+  "sync_syncFailed": {
+    "message": "Synchronisierung fehlgeschlagen: $1"
+  },
+  "serializer_invalidFormat": {
+    "message": "Ungültiges Lesezeichen-Datenformat."
+  },
+  "popup_reportIssue": {
+    "message": "Problem melden"
+  },
+  "options_version": {
+    "message": "Version"
+  },
+  "options_by": {
+    "message": "Von"
+  },
+  "options_specialThanks": {
+    "message": "Besonderen Dank"
+  },
+  "options_mobileAppTitle": {
+    "message": "Mobile-App"
+  },
+  "options_mobileAppAlert": {
+    "message": "<strong>Hinweis für Android-Nutzer:</strong> Firefox für Android unterstützt keine direkte Lesezeichen-Synchronisierung über Erweiterungen. Du musst die Companion-App verwenden."
+  },
+  "options_mobileAppDesc": {
+    "message": "Lesezeichen unterwegs ansehen. GitSyncMarks-App (iOS + Android) synchronisiert aus deinem GitHub-Repo — nur Lese-Zugriff."
+  },
+  "options_mobileAppLink": {
+    "message": "GitSyncMarks-App auf GitHub"
+  },
+  "options_mobileAppStores": {
+    "message": "F-Droid und Google Play bald verfügbar."
+  },
+  "options_links": {
+    "message": "Links"
+  },
+  "options_githubRepo": {
+    "message": "GitHub-Repository"
+  },
+  "options_documentation": {
+    "message": "Dokumentation"
+  },
+  "options_privacyPolicy": {
+    "message": "Datenschutzerklärung"
+  },
+  "options_license": {
+    "message": "Lizenz (MIT)"
+  },
+  "options_debugLogTitle": {
+    "message": "Debug-Log"
+  },
+  "options_debugLogDesc": {
+    "message": "Aktivieren, um Sync-Diagnosen zu speichern (Diffs, Merge-Entscheidungen, Konflikte, Commit-Hashes an wichtigen Stellen). Hilfreich bei Sync-Problemen. Log exportieren und teilen für Support."
+  },
+  "options_debugLogEnabled": {
+    "message": "Debug-Log aktivieren"
+  },
+  "options_debugLogExport": {
+    "message": "Log exportieren"
+  },
+  "options_debugLogExportEmpty": {
+    "message": "Log ist leer. Debug-Log aktivieren und Sync ausführen."
+  },
+  "options_bitwardenBackupTitle": {
+    "message": "Bitwarden-Backup"
+  },
+  "options_bitwardenBackupDesc": {
+    "message": "Legt einen passwortgeschützten Export aus Bitwarden oder Vaultwarden als Backup mit Verlauf in deinem Git-Repository ab."
+  },
+  "options_bitwardenBackupWarning": {
+    "message": "Exportiere in Bitwarden als passwortgeschütztes, verschlüsseltes JSON (nicht als Klartext-JSON/CSV und nicht kontogebunden). GitSyncMarks entschlüsselt deinen Tresor nie."
+  },
+  "options_bitwardenBackupPathLabel": {
+    "message": "Backup-Ordner im Repository"
+  },
+  "options_bitwardenBackupPathHint": {
+    "message": "Vom Hauptverzeichnis aus (Standard: backups/bitwarden)."
+  },
+  "options_bitwardenBackupReEncrypt": {
+    "message": "Zusätzlich verschlüsseln"
+  },
+  "options_bitwardenBackupPasswordLabel": {
+    "message": "Passwort für das Git-Backup"
+  },
+  "options_bitwardenBackupPasswordHint": {
+    "message": "Wird pro Profil nur auf diesem Gerät gespeichert. Damit wird der Export vor dem Hochladen verschlüsselt und beim Herunterladen entschlüsselt."
+  },
+  "options_bitwardenBackupSavePasswordBtn": {
+    "message": "Passwort speichern"
+  },
+  "options_bitwardenBackupUploadTitle": {
+    "message": "Export hochladen"
+  },
+  "options_bitwardenBackupChooseFile": {
+    "message": "Choose file"
+  },
+  "options_bitwardenBackupPushBtn": {
+    "message": "Hochladen"
+  },
+  "options_bitwardenBackupRefreshBtn": {
+    "message": "Refresh list"
+  },
+  "options_bitwardenBackupColFile": {
+    "message": "File"
+  },
+  "options_bitwardenBackupColActions": {
+    "message": "Actions"
+  },
+  "options_bitwardenBackupDownloadBtn": {
+    "message": "Download"
+  },
+  "options_bitwardenBackupDeleteBtn": {
+    "message": "Delete"
+  },
+  "options_bitwardenBackupDeleteConfirm": {
+    "message": "Dieses Backup aus dem Git-Repository entfernen?\n\n$1"
+  },
+  "options_bitwardenBackupDeleting": {
+    "message": "Backup wird gelöscht…"
+  },
+  "options_bitwardenBackupDeleteSuccess": {
+    "message": "Aus dem Repository entfernt: $1"
+  },
+  "options_bitwardenBackupDeleteError": {
+    "message": "Löschen fehlgeschlagen."
+  },
+  "options_bitwardenBackupListEmpty": {
+    "message": "Im Backup-Ordner des Repositorys liegen keine Backups."
+  },
+  "options_bitwardenBackupListReady": {
+    "message": "Backup-Dateien im Repository: $1"
+  },
+  "options_bitwardenBackupListError": {
+    "message": "Backups konnten nicht aufgelistet werden."
+  },
+  "options_bitwardenBackupLoading": {
+    "message": "Loading…"
+  },
+  "options_bitwardenBackupPushing": {
+    "message": "Backup wird hochgeladen…"
+  },
+  "options_bitwardenBackupPushSuccess": {
+    "message": "Backup hochgeladen: $1"
+  },
+  "options_bitwardenBackupPushError": {
+    "message": "Push failed."
+  },
+  "options_bitwardenBackupPlaintextBlocked": {
+    "message": "Unverschlüsselte Exporte sind nicht erlaubt. Nutze in Bitwarden das passwortgeschützte, verschlüsselte JSON."
+  },
+  "options_bitwardenBackupNotEncrypted": {
+    "message": "Das ist kein passwortgeschützter JSON-Export aus Bitwarden."
+  },
+  "options_bitwardenBackupTooLarge": {
+    "message": "Die Datei ist zu groß (höchstens 25 MB)."
+  },
+  "options_bitwardenBackupDownloading": {
+    "message": "Downloading…"
+  },
+  "options_bitwardenBackupDownloadSuccess": {
+    "message": "Download gestartet."
+  },
+  "options_bitwardenBackupDownloadError": {
+    "message": "Download fehlgeschlagen."
+  },
+  "options_bitwardenBackupDownloadNeedsPassword": {
+    "message": "Gib das Passwort für das Git-Backup ein, um diese Datei herunterzuladen."
+  },
+  "options_bitwardenBackupDownloadPasswordPrompt": {
+    "message": "Gib das Passwort für das Git-Backup ein, um diese Datei zu entschlüsseln."
+  },
+  "options_bitwardenBackupEncryptPasswordPrompt": {
+    "message": "Gib ein Passwort für die zusätzliche Verschlüsselung ein."
+  },
+  "options_bitwardenBackupPasswordRequired": {
+    "message": "Gib zuerst ein Passwort ein und speichere es."
+  },
+  "options_bitwardenBackupPasswordSaved": {
+    "message": "Passwort auf diesem Gerät gespeichert."
+  },
+  "options_bitwardenBackupCliTitle": {
+    "message": "Kommandozeile und Git"
+  },
+  "options_bitwardenBackupCliDesc": {
+    "message": "Exportiere mit der Bitwarden-Kommandozeile (geht auch mit Vaultwarden) und committe die Datei in denselben Ordner, oder lade sie hier hoch."
+  },
+  "help_bitwardenBackupTitle": {
+    "message": "Bitwarden-Backup in Git"
+  },
+  "help_bitwardenBackupDesc": {
+    "message": "Exportiere deinen Tresor aus Bitwarden oder Vaultwarden als passwortgeschütztes JSON und lade ihn unter „Integrationen“ hoch, oder committe ihn selbst nach backups/bitwarden/. Hochgeladene Backups kannst du dort herunterladen und löschen. Ein zusätzliches Passwort kann die Datei noch einmal verschlüsseln. GitSyncMarks verbindet sich nie mit Bitwarden und entschlüsselt deinen Tresor nie."
+  },
+  "help_bitwardenBackupCliTitle": {
+    "message": "CLI example"
+  },
+  "help_bitwardenBackupCliDesc": {
+    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — danach git add backups/bitwarden/ und committen. Unter „Integrationen“ gibt es die Befehle zum Kopieren."
+  },
+  "options_historyColDate": {
+    "message": "Datum"
+  },
+  "options_historyColCommit": {
+    "message": "Commit"
+  },
+  "options_historyColClient": {
+    "message": "Client"
+  },
+  "options_historyColActions": {
+    "message": "Aktionen"
+  },
+  "options_historyTitle": {
+    "message": "Sync-Verlauf"
+  },
+  "options_historyDesc": {
+    "message": "Letzte Sync-Commits durchsuchen und Lesezeichen aus einer früheren Version wiederherstellen. Wiederherstellen ändert nur lokale Lesezeichen — der Remote-Branch wird nicht überschrieben."
+  },
+  "options_historyLoadBtn": {
+    "message": "Verlauf laden"
+  },
+  "options_historyUndoBtn": {
+    "message": "Letzten Sync rückgängig"
+  },
+  "options_historyCurrent": {
+    "message": "aktuell"
+  },
+  "options_historyRestoreBtn": {
+    "message": "Wiederherstellen"
+  },
+  "options_historyRestoring": {
+    "message": "Wird wiederhergestellt…"
+  },
+  "options_historyEmpty": {
+    "message": "Keine Commits gefunden."
+  },
+  "options_historyPreviewBtn": {
+    "message": "Vorschau"
+  },
+  "options_historyDiffLoading": {
+    "message": "Vorschau wird geladen…"
+  },
+  "options_historyDiffAdded": {
+    "message": "Hinzugefügt"
+  },
+  "options_historyDiffRemoved": {
+    "message": "Entfernt"
+  },
+  "options_historyDiffChanged": {
+    "message": "Geändert"
+  },
+  "options_historyDiffNoChanges": {
+    "message": "Keine Unterschiede — dieser Commit entspricht deinen aktuellen Lesezeichen."
+  },
+  "options_historyDiffClose": {
+    "message": "Schließen"
+  },
+  "options_linkwardenTitle": {
+    "message": "Linkwarden-Integration"
+  },
+  "options_linkwardenIntro": {
+    "message": "Konfiguriere deine Linkwarden-Instanz, um Lesezeichen direkt aus dem Kontextmenü zu speichern."
+  },
+  "options_linkwardenInstanceUrl": {
+    "message": "Instanz-URL"
+  },
+  "options_linkwardenApiKey": {
+    "message": "API-Token"
+  },
+  "options_linkwardenDefaultCollection": {
+    "message": "Standard-Sammlung"
+  },
+  "options_linkwardenDefaultTags": {
+    "message": "Standard-Tags"
+  },
+  "options_linkwardenEnabled": {
+    "message": "Linkwarden aktivieren"
+  },
+  "options_linkwardenTestConnection": {
+    "message": "Verbindung testen"
+  },
+  "help_wizardRestartTitle": {
+    "message": "Setup-Assistent"
+  },
+  "help_wizardRestartDesc": {
+    "message": "Schritt-für-Schritt-Anleitung, um dein Git-Repository zu verbinden und den ersten Sync auszuführen."
+  },
+  "help_gettingStartedTitle": {
+    "message": "Erste Schritte"
+  },
+  "help_gettingStartedIntro": {
+    "message": "Lege für deine Lesezeichen ein Git-Repository bei <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong> oder <strong>Gogs</strong> an. Durch den Rest führt dich der Setup-Assistent. Von Hand geht es unter <strong>Verbindung</strong>: Gib Anbieter, Zugriffstoken, Besitzer, Name des Repositorys (Standard: <code>my-bookmarks</code>), Branch (meist <code>main</code>) und Ordner ein (Standard: <code>bookmarks</code>, keine <code>.json</code>-Datei). Bei eigenen Servern kommt die Adresse dazu. <strong>Verbindung testen</strong> prüft alles."
+  },
+  "help_onboarding": {
+    "message": "Ist der Ordner leer, kannst du die Basisstruktur (toolbar, other) anlegen. Existieren schon Lesezeichen im Repo, kannst du sie in diesen Browser holen."
+  },
+  "help_wizardSyncChoice": {
+    "message": "Im Setup-Wizard prüft <strong>Verbindung prüfen</strong> nur den Zugriff — es wird nicht synchronisiert. Danach wählst du Pull, Merge/Sync, Push, Ordnerstruktur anlegen oder Überspringen, mit einer Bestätigung, bevor etwas ins Repository geschrieben wird."
+  },
+  "help_profilesTitle": {
+    "message": "Profile"
+  },
+  "help_profilesIntro": {
+    "message": "Jedes Profil hat sein eigenes Lesezeichen-Set und eigene GitHub-Repo-Konfiguration. Nützlich für Arbeit/Privat oder verschiedene Geräte."
+  },
+  "help_profilesAdd": {
+    "message": "Hinzufügen, Umbenennen, Löschen"
+  },
+  "help_profilesAddDesc": {
+    "message": "Unter „Profile“ kannst du Profile anlegen, umbenennen, wechseln und löschen. Bis zu 10 sind möglich. Beim Löschen bleibt das Repository unberührt."
+  },
+  "help_profilesSwitch": {
+    "message": "Profilwechsel"
+  },
+  "help_profilesSwitchDesc": {
+    "message": "Wähle oben auf dieser Seite oder im Popup ein anderes Profil. Zuerst werden deine Lesezeichen in das Repository des bisherigen Profils hochgeladen, dann treten die Lesezeichen des anderen Profils an ihre Stelle. Ohne Verbindung bleiben die Änderungen auf diesem Gerät und werden später hochgeladen. „Ohne Nachfrage wechseln“ lässt die Rückfrage weg."
+  },
+  "help_profilesNote": {
+    "message": "Jeder Browser merkt sich sein eigenes aktives Profil. Ein Wechsel auf einem Gerät ändert auf den anderen nichts."
+  },
+  "help_historyTitle": {
+    "message": "Sync-Verlauf & Rückgängig"
+  },
+  "help_historyIntro": {
+    "message": "Jeder Sync erzeugt einen Git-Commit. Unter „Sicherheit und Verlauf“ siehst du die letzten Commits und kannst deine Lesezeichen aus jedem davon wiederherstellen."
+  },
+  "help_historyLoadLabel": {
+    "message": "Verlauf laden"
+  },
+  "help_historyLoadDesc": {
+    "message": "Die letzten 20 Commits, die deine Lesezeichen geändert haben, mit Datum, Commit und Gerät. Die Lupe zeigt, was sich beim Wiederherstellen ändern würde, der Pfeil stellt diesen Stand wieder her."
+  },
+  "help_historyRestoreLabel": {
+    "message": "Wiederherstellen"
+  },
+  "help_historyRestoreDesc": {
+    "message": "Ersetzt nach einer Rückfrage die Lesezeichen in diesem Browser durch den gewählten Stand. Der jetzige Stand bleibt als lokales Backup erhalten. Das Repository ändert sich erst, wenn der nächste Sync den wiederhergestellten Stand hochlädt."
+  },
+  "help_historyUndoLabel": {
+    "message": "Letzten Sync rückgängig"
+  },
+  "help_historyUndoDesc": {
+    "message": "Ein-Klick-Rollback auf den Commit vor dem letzten Sync, der lokale Lesezeichen geändert hat. Verfügbar nach jedem Pull oder Merge, der lokale Lesezeichen geändert hat."
+  },
+  "help_githubReposTitle": {
+    "message": "GitHub-Repos-Ordner"
+  },
+  "help_githubReposDesc": {
+    "message": "Optional: Ordner mit Lesezeichen zu allen deinen GitHub-Repositories (öffentlich und privat). Position wählbar (toolbar, other). Der Ordner wird wie normale Lesezeichen synchronisiert; <strong>GitHub Repos aktualisieren</strong> lädt die Liste neu."
+  },
+  "help_popupTitle": {
+    "message": "Popup (Erweiterungssymbol)"
+  },
+  "help_popupProfile": {
+    "message": "Profilauswahl"
+  },
+  "help_popupProfileDesc": {
+    "message": "Oben im Popup kannst du das Profil wechseln. Die Auswahl erscheint, sobald es mehr als ein Profil gibt."
+  },
+  "help_popupSyncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "help_popupSyncNowDesc": {
+    "message": "Vollständiger 3-Wege-Merge-Sync: lokale und remote Änderungen werden automatisch zusammengeführt, wenn möglich."
+  },
+  "help_popupPush": {
+    "message": "Nur hochladen"
+  },
+  "help_popupPushDesc": {
+    "message": "Ersetzt die Lesezeichen im Repository durch die aus diesem Browser. Fragt vorher nach und zeigt, was sich ändern würde."
+  },
+  "help_popupPull": {
+    "message": "Nur herunterladen"
+  },
+  "help_popupPullDesc": {
+    "message": "Ersetzt die Lesezeichen in diesem Browser durch die aus dem Repository. Fragt vorher nach und legt ein lokales Backup an."
+  },
+  "help_syncTitle": {
+    "message": "Sync"
+  },
+  "help_autoSyncTitle": {
+    "message": "Auto-Sync"
+  },
+  "help_autoSyncDesc": {
+    "message": "Bei Aktivierung synchronisiert die Erweiterung automatisch bei Hinzufügen, Ändern oder Löschen. Eine Verzögerung wartet auf schnell aufeinanderfolgende Änderungen, bevor synchronisiert wird."
+  },
+  "help_syncProfiles": {
+    "message": "Sync-Profile"
+  },
+  "help_syncProfilesDesc": {
+    "message": "Echtzeit (1 Min.), Häufig (5 Min.), Normal (15 Min.) oder Stromsparen (60 Min.). Bei Benutzerdefiniert Interval und Verzögerung manuell einstellbar."
+  },
+  "help_syncStartup": {
+    "message": "Sync beim Start / Fokus"
+  },
+  "help_syncStartupDesc": {
+    "message": "Optional: Sync beim Browserstart oder beim Zurückkehren ins Browserfenster (mit Pause)."
+  },
+  "help_deleteGuardTitle": {
+    "message": "Löschschutz"
+  },
+  "help_deleteGuardDesc": {
+    "message": "Stoppt einen Sync, der auf einer Seite einen großen Teil deiner Lesezeichen löschen würde (Standard: 15 %, mindestens 10 Dateien). Auf der Startseite oder im Popup entscheidest du dann, welche Seite richtig ist."
+  },
+  "help_generatedFilesTitle": {
+    "message": "Generierte Dateien"
+  },
+  "help_generatedFilesDesc": {
+    "message": "README.md, bookmarks.html, feed.xml und dashy-conf.yml können beim Sync erzeugt werden. Unter „Dateien im Repo“ wählst du für jede Datei Aus, Manuell oder Auto."
+  },
+  "help_gitAddTitle": {
+    "message": "Lesezeichen über Git hinzufügen"
+  },
+  "help_gitAddDesc": {
+    "message": "Du kannst Lesezeichen direkt im Repository hinzufügen: Committe eine JSON-Datei mit Git, oder nutze die Vorlage für GitHub Actions. Unter „Dateien im Repo“ steht, wie es geht. Welche Dateien zu einem Ordner gehören, steht in seiner _order.json. Nach dem nächsten Sync sind die Lesezeichen im Browser."
+  },
+  "help_settingsSyncTitle": {
+    "message": "Einstellungsdatei"
+  },
+  "help_settingsSyncDesc": {
+    "message": "Unter „Geräte und Sicherung“. Profile, Token und Einstellungen liegen verschlüsselt im Repository, als profiles/<alias>/settings.enc. Gib zuerst ein Passwort und einen Namen für dieses Gerät ein. Alle Geräte, die das Repository nutzen, brauchen dasselbe Passwort."
+  },
+  "help_contextMenuToolsTitle": {
+    "message": "Kontextmenü-Werkzeuge"
+  },
+  "help_contextMenuToolsDesc": {
+    "message": "Unter „Menü und Kürzel“ legst du fest, welche Einträge das Rechtsklick-Menü in welcher Reihenfolge zeigt, heftest bis zu drei Ordner zum schnellen Ablegen an und bestimmst, ab wie vielen Tabs „Alle öffnen“ nachfragt."
+  },
+  "help_notificationsTitle": {
+    "message": "Benachrichtigungen"
+  },
+  "help_notificationsDesc": {
+    "message": "Festlegen, wann Sync-Benachrichtigungen angezeigt werden: Alle (Erfolg und Fehler), Nur Fehler oder Aus."
+  },
+  "help_backupBookmarks": {
+    "message": "Lesezeichen exportieren / importieren"
+  },
+  "help_backupBookmarksDesc": {
+    "message": "Alle Browser-Lesezeichen als JSON exportieren. Import ersetzt alle Lesezeichen im aktiven Profil durch den Dateiinhalt."
+  },
+  "help_conflictTitle": {
+    "message": "Konflikte"
+  },
+  "help_conflictDesc": {
+    "message": "Wurde dasselbe Lesezeichen auf beiden Seiten geändert, zeigen es Popup und Startseite an. Wähle jeweils <strong>Version dieses Browsers behalten</strong> oder <strong>Version aus dem Repository behalten</strong>; die Wahl gilt sofort. Alles, was sich nicht in die Quere kommt, wird automatisch zusammengeführt."
+  },
+  "help_shortcuts": {
+    "message": "Tastaturkürzel"
+  },
+  "help_quickSync": {
     "message": "Lesezeichen sofort synchronisieren"
   },
-  "contextMenu_addToFolderMenu": {
-    "message": "Zu Ordner hinzufügen..."
+  "help_openOptions": {
+    "message": "Einstellungen öffnen"
+  },
+  "help_customizeShortcuts": {
+    "message": "Tastenkürzel anpassen"
+  },
+  "help_shortcutNotSet": {
+    "message": "Nicht belegt"
+  },
+  "help_debugLogTitle": {
+    "message": "Debug-Log"
+  },
+  "help_debugLogDesc": {
+    "message": "Unter „Darstellung und App“. Zeichnet jeden Sync genau auf: Unterschiede, Entscheidungen beim Zusammenführen und Commits. Exportiere das Protokoll, wenn du ein Problem meldest."
+  },
+  "help_backupBookmarksDesc2": {
+    "message": "Unter „Geräte und Sicherung“. Exportiere Lesezeichen (JSON), eine Dashy-Konfiguration (YAML) oder Einstellungen (offen oder mit Passwort). Ein Import von Lesezeichen ersetzt die in diesem Browser und legt ein lokales Backup an. Ein Import von Einstellungen ersetzt alle Profile."
+  },
+  "help_themeAutoSaveTitle": {
+    "message": "Darstellung und Speichern"
+  },
+  "help_headerLangTitle": {
+    "message": "Sprache"
+  },
+  "help_headerLangDesc": {
+    "message": "„Auto“ folgt der Sprache des Browsers."
+  },
+  "help_themeCycleTitle": {
+    "message": "Design"
+  },
+  "help_themeCycleDesc": {
+    "message": "Auto folgt der hellen oder dunklen Einstellung deines Systems. Die Wahl gilt für alle Fenster von GitSyncMarks."
+  },
+  "help_densityTitle": {
+    "message": "UI-Dichte"
+  },
+  "help_densityDesc": {
+    "message": "Kompakt, Mittel oder Groß. Die Wahl gilt für alle Fenster von GitSyncMarks und auf allen deinen Geräten."
+  },
+  "help_autoSaveTitle": {
+    "message": "Auto-Save"
+  },
+  "help_autoSaveDesc": {
+    "message": "Alle Einstellungen speichern sich automatisch bei Änderung — es gibt keine Speichern-Buttons. Änderungen wirken sofort."
+  },
+  "help_whySlowTitle": {
+    "message": "Warum dauert der Sync manchmal lange?"
+  },
+  "help_whySlowIntro": {
+    "message": "GitSyncMarks nutzt die GitHub Git Data API für atomare Commits. Jede geänderte oder neue Lesezeichen-Datei erfordert einen API-Aufruf. Bei vielen Änderungen summiert sich das."
+  },
+  "help_linkwardenTitle": {
+    "message": "Linkwarden"
+  },
+  "help_linkwardenIntegrationTitle": {
+    "message": "Integration"
+  },
+  "help_linkwardenIntegrationDesc": {
+    "message": "Verbinde deine Linkwarden-Instanz, um Lesezeichen direkt aus dem Rechtsklick-Menü zu speichern. Du kannst Standard-Tags festlegen und automatisch Screenshots aufnehmen."
+  },
+  "help_linkwardenSyncTitle": {
+    "message": "Sammlungen übernehmen"
+  },
+  "help_linkwardenSyncDesc": {
+    "message": "Holt deine Linkwarden-Sammlungen in die Lesezeichen-Ordner des Browsers und lädt sie auf Wunsch auch in dein Git-Repository hoch."
+  },
+  "help_menuTitle": {
+    "message": "Menü"
+  },
+  "help_whyAtomic": {
+    "message": "Alle Änderungen werden in einem atomaren Commit geschrieben: Entweder alles gelingt oder nichts. So wird ein teilweiser oder beschädigter Zustand bei Unterbrechung vermieden. Ein Commit statt vieler vermeidet außerdem API-Ratelimits und hält die Git-Historie überschaubar."
+  },
+  "help_reportIssue": {
+    "message": "Problem melden"
+  },
+  "help_discussions": {
+    "message": "Diskussionen"
+  },
+  "help_voteBacklogBtn": {
+    "message": "Backlog abstimmen"
+  },
+  "help_website": {
+    "message": "Webseite"
+  },
+  "options_exportBtn": {
+    "message": "Export"
+  },
+  "options_importBtn": {
+    "message": "Import"
+  },
+  "options_chooseFile": {
+    "message": "Datei wählen"
+  },
+  "options_importBookmarks": {
+    "message": "Lesezeichen importieren"
+  },
+  "options_importSettings": {
+    "message": "Einstellungen importieren"
+  },
+  "options_importBookmarksWarning": {
+    "message": "Ersetzt alle Lesezeichen in diesem Browser. Der jetzige Stand bleibt als lokales Backup erhalten."
+  },
+  "options_importSettingsWarning": {
+    "message": "Ersetzt alle Einstellungen (alle Profile). Seite lädt neu."
+  },
+  "options_importSuccess": {
+    "message": "Import erfolgreich!"
+  },
+  "options_exportSuccess": {
+    "message": "Export erfolgreich!"
+  },
+  "options_importError": {
+    "message": "Import fehlgeschlagen: $1"
+  },
+  "options_exportPasswordPrompt": {
+    "message": "Passwort zum Verschlüsseln der Einstellungsdatei eingeben."
+  },
+  "options_importPasswordPrompt": {
+    "message": "Passwort zum Entschlüsseln der Einstellungsdatei eingeben."
+  },
+  "options_decryptError": {
+    "message": "Entschlüsselung fehlgeschlagen. Falsches Passwort?"
+  },
+  "options_exportEncryptedSuccess": {
+    "message": "Verschlüsselter Export erfolgreich!"
+  },
+  "options_exportMissingTokens": {
+    "message": "Export nicht möglich: Für diese eingerichteten Profile ist kein Token gespeichert: $1. Öffne „Verbindung“, gib für jedes dieser Profile das Token ein und exportiere dann noch einmal."
+  },
+  "options_automationTitle": {
+    "message": "Lesezeichen über Git hinzufügen"
+  },
+  "options_automationIntro": {
+    "message": "Lesezeichen direkt im Repository anlegen. Die Extension erkennt sie beim nächsten Sync und normalisiert Dateinamen automatisch."
+  },
+  "options_automationPrereq": {
+    "message": "Geht mit jedem Git-Anbieter: JSON-Datei von irgendwo mit Git committen. Die Vorlage für GitHub Actions gibt es nur für GitHub."
+  },
+  "options_automationGithubActionTitle": {
+    "message": "GitHub Action"
+  },
+  "options_automationWorkflowLink": {
+    "message": "add-bookmark.yml in dein Repo kopieren"
+  },
+  "options_automationCreateFileTitle": {
+    "message": "Datei im Repo anlegen"
+  },
+  "options_automationCreateFileDesc": {
+    "message": "Neue JSON-Datei in <code>bookmarks/toolbar/</code> oder <code>bookmarks/other/</code> (oder Unterordner) anlegen. Bei abweichendem Dateipfad den Pfad der Extension verwenden."
+  },
+  "options_automationCopy": {
+    "message": "Kopieren"
+  },
+  "options_automationWorkflowRaw": {
+    "message": "Raw"
+  },
+  "options_automationSubfolderExample": {
+    "message": "Beispiel: path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
+  },
+  "options_automationParamUrl": {
+    "message": "Lesezeichen-URL (erforderlich)"
+  },
+  "options_automationParamTitle": {
+    "message": "Titel (optional; URL falls leer)"
+  },
+  "options_automationParamSection": {
+    "message": "Section: toolbar oder other"
+  },
+  "options_automationParamFolder": {
+    "message": "Ordner innerhalb der Section (z. B. dev-tools)"
+  },
+  "options_automationParamBasePath": {
+    "message": "Basisordner im Repo (Standard bookmarks; muss File Path entsprechen)"
+  },
+  "options_exportLabel": {
+    "message": "Export"
+  },
+  "options_importLabel": {
+    "message": "Import"
+  },
+  "options_exportTypeBookmarks": {
+    "message": "Lesezeichen (JSON)"
+  },
+  "options_exportTypeDashy": {
+    "message": "Dashy Config (YAML)"
+  },
+  "options_exportTypeSettingsPlain": {
+    "message": "Einstellungen (Klartext)"
+  },
+  "options_exportTypeSettingsEncrypted": {
+    "message": "Einstellungen (verschlüsselt)"
+  },
+  "options_importTypeBookmarks": {
+    "message": "Lesezeichen (JSON)"
+  },
+  "options_importTypeSettings": {
+    "message": "Einstellungen (JSON / ENC)"
+  },
+  "help_filesTitle": {
+    "message": "Dateien"
+  },
+  "options_contextMenuQuickFoldersLabel": {
+    "message": "Angepinnte Schnellordner"
+  },
+  "options_contextMenuConfigTitle": {
+    "message": "Sichtbarkeit & Reihenfolge der Menüpunkte"
+  },
+  "options_contextMenuItem_ADD_TOOLBAR": {
+    "message": "In Lesezeichenleiste hinzufügen"
+  },
+  "options_contextMenuItem_ADD_OTHER": {
+    "message": "In weitere Lesezeichen hinzufügen"
+  },
+  "options_contextMenuItem_ADD_TO_FOLDER": {
+    "message": "In Ordner hinzufügen... (Menü)"
+  },
+  "options_contextMenuItem_QUICK_FOLDERS": {
+    "message": "Angepinnte Schnell-Ordner"
+  },
+  "options_contextMenuItem_SYNC_NOW": {
+    "message": "Jetzt synchronisieren"
+  },
+  "options_contextMenuItem_SEARCH_BOOKMARKS": {
+    "message": "Lesezeichen suchen"
+  },
+  "options_contextMenuItem_OPEN_ALL_FOLDER": {
+    "message": "Alle aus Ordner öffnen"
+  },
+  "options_contextMenuItem_COPY_FAVICON": {
+    "message": "Favicon-URL kopieren"
+  },
+  "options_contextMenuItem_DOWNLOAD_FAVICON": {
+    "message": "Favicon herunterladen"
+  },
+  "options_contextMenuItem_SWITCH_PROFILE": {
+    "message": "Profil wechseln"
+  },
+  "options_contextMenuResetBtn": {
+    "message": "Auf Standard zurücksetzen"
+  },
+  "options_contextMenuQuickFoldersHint": {
+    "message": "Wähle bis zu drei Ordner, die als Ein-Klick-Einträge „Hinzufügen zu…“ im Kontextmenü erscheinen."
+  },
+  "options_contextMenuQuickFolder1": {
+    "message": "Schnellordner 1"
+  },
+  "options_contextMenuQuickFolder2": {
+    "message": "Schnellordner 2"
+  },
+  "options_contextMenuQuickFolder3": {
+    "message": "Schnellordner 3"
+  },
+  "options_contextMenuQuickFolderNone": {
+    "message": "(keiner)"
+  },
+  "options_contextMenuRefreshFolders": {
+    "message": "Ordnerliste aktualisieren"
+  },
+  "options_contextMenuFoldersRefreshed": {
+    "message": "Ordnerliste aktualisiert"
+  },
+  "options_contextMenuOpenAllThresholdLabel": {
+    "message": "Bestätigungs-Schutz für „Alle öffnen“ (Tabs)"
+  },
+  "options_contextMenuOpenAllThresholdHint": {
+    "message": "Wenn ein Ordner mehr Lesezeichen als diesen Wert hat, musst du die Aktion doppelt anklicken. Das verhindert, dass versehentlich zu viele Tabs gleichzeitig geöffnet werden."
+  },
+  "search_title": {
+    "message": "Lesezeichen-Suche"
+  },
+  "search_windowTitle": {
+    "message": "GitSyncMarks – Lesezeichen-Suche"
+  },
+  "search_inputPlaceholder": {
+    "message": "Titel oder URL eingeben…"
+  },
+  "search_closeBtn": {
+    "message": "Schließen"
+  },
+  "search_clearBtn": {
+    "message": "Leeren"
+  },
+  "search_statusNoResults": {
+    "message": "Keine Lesezeichen gefunden"
+  },
+  "search_statusResultCount": {
+    "message": "Treffer: $1",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_resultsLabel": {
+    "message": "Suchergebnisse"
+  },
+  "search_syncing": {
+    "message": "Synchronisiere…"
+  },
+  "search_syncComplete": {
+    "message": "Sync abgeschlossen"
+  },
+  "search_syncFailed": {
+    "message": "Sync fehlgeschlagen: $1"
+  },
+  "search_unknownError": {
+    "message": "Unbekannter Fehler"
+  },
+  "contextMenu_addToToolbar": {
+    "message": "Lesezeichenleiste"
+  },
+  "contextMenu_addToOther": {
+    "message": "Weitere Lesezeichen"
+  },
+  "contextMenu_addToToolbar_chrome": {
+    "message": "Zur Lesezeichenleiste hinzufügen"
+  },
+  "contextMenu_addToToolbar_firefox": {
+    "message": "Zur Lesezeichen-Symbolleiste hinzufügen"
   },
   "contextMenu_addToOther_chrome": {
     "message": "Zu Andere Lesezeichen hinzufügen"
   },
   "contextMenu_addToOther_firefox": {
     "message": "Zum Lesezeichen-Menü hinzufügen"
+  },
+  "contextMenu_addToFolderMenu": {
+    "message": "Zu Ordner hinzufügen..."
+  },
+  "contextMenu_addToThisFolder": {
+    "message": "In diesen Ordner hinzufügen"
   },
   "contextMenu_addToQuickFolder": {
     "message": "Zu $1 hinzufügen",
@@ -76,26 +1996,14 @@
       }
     }
   },
-  "contextMenu_addToThisFolder": {
-    "message": "In diesen Ordner hinzufügen"
+  "contextMenu_syncNow": {
+    "message": "Jetzt synchronisieren"
   },
-  "contextMenu_addToToolbar_chrome": {
-    "message": "Zur Lesezeichenleiste hinzufügen"
+  "contextMenu_searchBookmarks": {
+    "message": "Lesezeichen suchen"
   },
-  "contextMenu_addToToolbar_firefox": {
-    "message": "Zur Lesezeichen-Symbolleiste hinzufügen"
-  },
-  "contextMenu_category_ADD": {
-    "message": "Lesezeichen hinzufügen"
-  },
-  "contextMenu_category_FAVICONS": {
-    "message": "Favicon-Tools"
-  },
-  "contextMenu_category_LINKWARDEN": {
-    "message": "Linkwarden"
-  },
-  "contextMenu_category_TOOLS": {
-    "message": "Werkzeuge & Sync"
+  "contextMenu_openAllFromFolder": {
+    "message": "Alle aus Ordner öffnen"
   },
   "contextMenu_copyFaviconUrl": {
     "message": "Favicon-URL kopieren"
@@ -106,38 +2014,17 @@
   "contextMenu_notifAdded": {
     "message": "Lesezeichen hinzugefügt zu $1"
   },
-  "contextMenu_notifError": {
-    "message": "Aktion fehlgeschlagen — bitte erneut versuchen"
-  },
   "contextMenu_notifFaviconCopied": {
     "message": "Favicon-URL kopiert"
   },
-  "contextMenu_notifFolderMissing": {
-    "message": "Gewählter Ordner existiert nicht mehr. Bitte Einstellungen aktualisieren."
-  },
-  "contextMenu_notifLinkwardenError": {
-    "message": "Linkwarden-Fehler: $1"
-  },
-  "contextMenu_notifLinkwardenGrantPermissions": {
-    "message": "Bitte Berechtigungen über „Verbindung testen“ in den Optionen erteilen"
-  },
-  "contextMenu_notifLinkwardenNotConfigured": {
-    "message": "Linkwarden nicht konfiguriert"
-  },
-  "contextMenu_notifLinkwardenSaved": {
-    "message": "Link in Linkwarden gespeichert"
-  },
-  "contextMenu_notifLinkwardenSavedWithScreenshot": {
-    "message": "Link & Screenshot in Linkwarden gespeichert"
-  },
-  "contextMenu_notifLinkwardenUrlInvalid": {
-    "message": "Linkwarden-URL ist ungültig"
+  "contextMenu_notifNotConfigured": {
+    "message": "Bitte GitSyncMarks zuerst konfigurieren"
   },
   "contextMenu_notifNoFavicon": {
     "message": "Kein Favicon für diese Seite verfügbar"
   },
-  "contextMenu_notifNotConfigured": {
-    "message": "Bitte GitSyncMarks zuerst konfigurieren"
+  "contextMenu_notifFolderMissing": {
+    "message": "Gewählter Ordner existiert nicht mehr. Bitte Einstellungen aktualisieren."
   },
   "contextMenu_notifOpenAllEmpty": {
     "message": "Gewählter Ordner enthält keine Lesezeichen zum Öffnen."
@@ -164,6 +2051,12 @@
       }
     }
   },
+  "contextMenu_notifError": {
+    "message": "Aktion fehlgeschlagen — bitte erneut versuchen"
+  },
+  "contextMenu_switchProfile": {
+    "message": "Profil wechseln"
+  },
   "contextMenu_notifProfileSwitched": {
     "message": "Gewechselt zu $1",
     "placeholders": {
@@ -172,350 +2065,11 @@
       }
     }
   },
-  "contextMenu_openAllFromFolder": {
-    "message": "Alle aus Ordner öffnen"
-  },
-  "contextMenu_saveToLinkwarden": {
-    "message": "In Linkwarden speichern..."
-  },
-  "contextMenu_searchBookmarks": {
-    "message": "Lesezeichen suchen"
-  },
-  "contextMenu_switchProfile": {
-    "message": "Profil wechseln"
-  },
-  "contextMenu_syncNow": {
-    "message": "Jetzt synchronisieren"
-  },
-  "extDescription": {
-    "message": "Lesezeichen-Sync zu Ihrem Git-Repository. Linkwarden, Smart Search, Companion App. Direkt, sicher, privat."
-  },
-  "extDescriptionFirefox": {
-    "message": "Lesezeichen-Sync zu Ihrem Git-Repository. Linkwarden, Smart Search, Bitwarden-Backup, Setup-Assistent. Bidirektional, sicher, privat."
-  },
-  "extName": {
-    "message": "GitSyncMarks"
-  },
-  "help_autoSaveDesc": {
-    "message": "Alle Einstellungen speichern sich automatisch bei Änderung — es gibt keine Speichern-Buttons. Änderungen wirken sofort."
-  },
-  "help_autoSaveTitle": {
-    "message": "Auto-Save"
-  },
-  "help_autoSyncDesc": {
-    "message": "Bei Aktivierung synchronisiert die Erweiterung automatisch bei Hinzufügen, Ändern oder Löschen. Eine Verzögerung wartet auf schnell aufeinanderfolgende Änderungen, bevor synchronisiert wird."
-  },
-  "help_autoSyncTitle": {
-    "message": "Auto-Sync"
-  },
-  "help_backupBookmarks": {
-    "message": "Lesezeichen exportieren / importieren"
-  },
-  "help_backupBookmarksDesc": {
-    "message": "Alle Browser-Lesezeichen als JSON exportieren. Import ersetzt alle Lesezeichen im aktiven Profil durch den Dateiinhalt."
-  },
-  "help_backupBookmarksDesc2": {
-    "message": "Lesezeichen (JSON), Dashy-Konfiguration (YAML) oder Einstellungen (JSON / verschlüsselt .enc) exportieren. Import von Lesezeichen oder Einstellungen — verschlüsselte Dateien werden mit dem Passwort entschlüsselt. Lesezeichen-Import ersetzt alle lokalen Lesezeichen; Einstellungen-Import ersetzt alle Profile und lädt die Seite neu."
-  },
-  "help_backupSettings": {
-    "message": "Einstellungen exportieren / importieren"
-  },
-  "help_backupSettingsDesc": {
-    "message": "Export als .json (Klartext) oder .enc (verschlüsselt). Import ersetzt alle Einstellungen (alle Profile); die Seite lädt danach neu."
-  },
-  "help_backupTitle": {
-    "message": "Sicherung"
-  },
-  "help_bitwardenBackupCliDesc": {
-    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — then git add backups/bitwarden/ and commit. See the Bitwarden backup sub-tab for a copy-ready snippet."
-  },
-  "help_bitwardenBackupCliTitle": {
-    "message": "CLI example"
-  },
-  "help_bitwardenBackupDesc": {
-    "message": "Export your vault from Bitwarden or Vaultwarden as password-protected encrypted JSON, then upload it in Files → Bitwarden Backup or commit it under backups/bitwarden/ in your repo. List remote backups and download or delete them from the table. Optional additional Git encryption wraps the file with a local password (gitsyncmarks-enc:v1). GitSyncMarks does not connect to Bitwarden or decrypt vault contents."
-  },
-  "help_bitwardenBackupTitle": {
-    "message": "Bitwarden backup to Git"
-  },
-  "help_cleanOrphansDesc": {
-    "message": "Im Sync-Untertab kannst du Remote-Lesezeichen-Dateien anzeigen und entfernen, die nicht in deinen lokalen Lesezeichen sind (aktives Profil). Nützlich nach doppelten Ordnern durch einen Merge-Transfer."
-  },
-  "help_cleanOrphansTitle": {
-    "message": "Remote-Verwaiste bereinigen"
-  },
-  "help_conflictDesc": {
-    "message": "Wenn dasselbe Lesezeichen auf beiden Seiten geändert wurde, zeigt das Popup es an. Wähle für jedes <strong>Version dieses Browsers behalten</strong> oder <strong>Version aus dem Repository behalten</strong>; der nächste Sync übernimmt deine Wahl. <strong>Push</strong> und <strong>Pull</strong> überschreiben weiterhin alles auf der anderen Seite. Es gibt keine automatische Zusammenführung."
-  },
-  "help_conflictTitle": {
-    "message": "Konflikte"
-  },
-  "help_contextMenuToolsDesc": {
-    "message": "Unter Dateien → Einstellungen können Sie bis zu 3 Schnellzugriff-Ordner für Ein-Klick-Lesezeichen festlegen und den Schwellenwert für „Alle öffnen“ konfigurieren. Das Kontextmenü enthält auch eine Lesezeichen-Suche."
-  },
-  "help_contextMenuToolsTitle": {
-    "message": "Kontextmenü-Werkzeuge"
-  },
-  "help_customizeShortcuts": {
-    "message": "Tastenkürzel anpassen"
-  },
-  "help_debugLogDesc": {
-    "message": "Im Sync-Tab aktivierbar — zeichnet Sync-Diagnostik auf (Diffs, Merge-Entscheidungen, Commit-Hashes). Log exportieren und zur Fehlersuche teilen."
-  },
-  "help_debugLogTitle": {
-    "message": "Debug-Log"
-  },
-  "help_densityDesc": {
-    "message": "Mit den S / M / L-Schaltflächen in der Kopfzeile wechselst du zwischen Kompakt, Mittel und Groß. Die Einstellung gilt für alle Oberflächen der Erweiterung (Optionen, Popup, Suche, Linkwarden-Speichern) und synchronisiert sich geräteübergreifend."
-  },
-  "help_densityTitle": {
-    "message": "UI-Dichte"
-  },
-  "help_discussions": {
-    "message": "Diskussionen"
-  },
-  "help_filesTitle": {
-    "message": "Dateien"
-  },
-  "help_generatedFilesDesc": {
-    "message": "README.md, bookmarks.html, feed.xml und dashy-conf.yml können beim Sync erzeugt werden. Pro Datei Aus, Manuell oder Auto im Dateien-Tab wählen."
-  },
-  "help_generatedFilesTitle": {
-    "message": "Generierte Dateien"
-  },
-  "help_gettingStartedIntro": {
-    "message": "Erstelle ein Git-Repository für deine Lesezeichen auf <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong> oder <strong>Gogs</strong>. Unter <strong>Git → Verbindung</strong> wählst du den Anbieter, gibst einen Personal Access Token, Repository-Inhaber/-Name, Branch (meist <code>main</code>) und Ordnerpfad (Standard: <code>bookmarks</code>) ein. Self-hosted Anbieter benötigen eine Server-URL; erlaube Host-Zugriff, wenn du dazu aufgefordert wirst. Klicke auf <strong>Verbindung testen</strong> zur Prüfung."
-  },
-  "help_gettingStartedTitle": {
-    "message": "Erste Schritte"
-  },
-  "help_githubReposDesc": {
-    "message": "Optional: Ordner mit Lesezeichen zu allen deinen GitHub-Repositories (öffentlich und privat). Position wählbar (toolbar, other). Der Ordner wird wie normale Lesezeichen synchronisiert; <strong>GitHub Repos aktualisieren</strong> lädt die Liste neu."
-  },
-  "help_githubReposTitle": {
-    "message": "GitHub-Repos-Ordner"
-  },
-  "help_headerLangDesc": {
-    "message": "Die Sprachschaltfläche in der Kopfzeile wechselt die Anzeigesprache der Erweiterung. Die Einstellung wird gespeichert und auf allen Geräten synchronisiert."
-  },
-  "help_headerLangTitle": {
-    "message": "Sprache"
-  },
-  "help_historyIntro": {
-    "message": "Jeder Sync erzeugt einen Git-Commit. Im Verlauf-Untertab (unter Dateien) kannst du letzte Commits durchsuchen und Lesezeichen aus einer früheren Version wiederherstellen."
-  },
-  "help_historyLoadDesc": {
-    "message": "Lädt die letzten 20 Commits, die deinen Lesezeichen-Pfad betroffen haben. Die Tabellenkopfzeile beschriften die Spalten (Datum, kurzer Commit-Hash, Client-ID aus der Commit-Nachricht). Fahre über die Client-Zelle für die vollständige Nachricht. Jede Zeile hat ein Vorschau-Symbol (Lupe) für einen Diff und ein Wiederherstellen-Symbol."
-  },
-  "help_historyLoadLabel": {
-    "message": "Verlauf laden"
-  },
-  "help_historyRestoreDesc": {
-    "message": "Ersetzt alle lokalen Lesezeichen durch den Stand dieses Commits. In der Liste auf das Wiederherstellen-Symbol klicken, dann erneut klicken, wenn die kurze Bestätigung angezeigt wird (oder den vollständigen Text „Zum Bestätigen erneut klicken“ im Diff-Panel). Der Remote-Branch wird nicht überschrieben — deine aktuellen Remote-Daten bleiben unberührt. Der nächste Sync schiebt den lokalen Stand zurück."
-  },
-  "help_historyRestoreLabel": {
-    "message": "Wiederherstellen"
-  },
-  "help_historyTitle": {
-    "message": "Sync-Verlauf & Rückgängig"
-  },
-  "help_historyUndoDesc": {
-    "message": "Ein-Klick-Rollback auf den Commit vor dem letzten Sync, der lokale Lesezeichen geändert hat. Verfügbar nach jedem Pull oder Merge, der lokale Lesezeichen geändert hat."
-  },
-  "help_historyUndoLabel": {
-    "message": "Letzten Sync rückgängig"
-  },
-  "help_links": {
-    "message": "Links"
-  },
-  "help_linkwardenIntegrationDesc": {
-    "message": "Verbinde deine Linkwarden-Instanz, um Lesezeichen direkt aus dem Kontextmenü zu speichern. Du kannst Standard-Tags festlegen und automatische Screenshots aktivieren."
-  },
-  "help_linkwardenIntegrationTitle": {
-    "message": "Integration"
-  },
-  "help_linkwardenSyncDesc": {
-    "message": "Synchronisiere deine Linkwarden-Sammlungen in deine Browser-Lesezeichen-Ordner und übertrage sie optional in dein Git-Repository."
-  },
-  "help_linkwardenSyncTitle": {
-    "message": "Sammlungen synchronisieren"
-  },
-  "help_linkwardenTitle": {
-    "message": "Linkwarden"
-  },
-  "help_menuTitle": {
-    "message": "Menü"
-  },
-  "help_notificationsDesc": {
-    "message": "Festlegen, wann Sync-Benachrichtigungen angezeigt werden: Alle (Erfolg und Fehler), Nur Fehler oder Aus."
-  },
-  "help_notificationsTitle": {
-    "message": "Benachrichtigungen"
-  },
-  "help_onboarding": {
-    "message": "Ist der Ordner leer, kannst du die Basisstruktur (toolbar, other) anlegen. Existieren schon Lesezeichen im Repo, kannst du sie in diesen Browser holen."
-  },
-  "help_openOptions": {
-    "message": "Einstellungen öffnen"
-  },
-  "help_popupProfile": {
-    "message": "Profilauswahl"
-  },
-  "help_popupProfileDesc": {
-    "message": "Profile direkt im Popup-Header wechseln."
-  },
-  "help_popupPull": {
-    "message": "Pull ↓"
-  },
-  "help_popupPullDesc": {
-    "message": "Von GitHub herunterladen (überschreibt lokale Änderungen)."
-  },
-  "help_popupPush": {
-    "message": "Push ↑"
-  },
-  "help_popupPushDesc": {
-    "message": "Lokale Lesezeichen zu GitHub hochladen (überschreibt remote Änderungen)."
-  },
-  "help_popupSyncNow": {
-    "message": "Jetzt synchronisieren"
-  },
-  "help_popupSyncNowDesc": {
-    "message": "Vollständiger 3-Wege-Merge-Sync: lokale und remote Änderungen werden automatisch zusammengeführt, wenn möglich."
-  },
-  "help_popupTitle": {
-    "message": "Popup (Erweiterungssymbol)"
-  },
-  "help_profilesAdd": {
-    "message": "Hinzufügen, Umbenennen, Löschen"
-  },
-  "help_profilesAddDesc": {
-    "message": "Wähle ein Profil im Dropdown, dann Hinzufügen (neues Profil), Umbenennen oder Löschen. Maximal 10 Profile. Beim Löschen wird das ausgewählte Profil entfernt."
-  },
-  "help_profilesIntro": {
-    "message": "Jedes Profil hat sein eigenes Lesezeichen-Set und eigene GitHub-Repo-Konfiguration. Nützlich für Arbeit/Privat oder verschiedene Geräte."
-  },
-  "help_profilesNote": {
-    "message": "Profile funktionieren zuverlässig. Bei mehreren Profilen können gelegentlich Sync-Konflikte auftreten — meist helfen 2–3 Versuche mit Push oder Pull. Die Funktion wird weiter verbessert. Bei reproduzierbaren Fehlern bitte ein Issue auf GitHub erstellen."
-  },
-  "help_profilesSwitch": {
-    "message": "Profilwechsel"
-  },
-  "help_profilesSwitchDesc": {
-    "message": "Wähle ein anderes Profil zum Wechsel. Aktuelle Lesezeichen werden gespeichert und zum Repo des aktuellen Profils gepusht. Die Lesezeichen des Zielfprofils ersetzen die lokalen. „Ohne Nachfrage wechseln“ überspringt den Bestätigungsdialog."
-  },
-  "help_profilesTitle": {
-    "message": "Profile"
-  },
-  "help_provider_codeberg": {
-    "message": "<strong>Codeberg</strong> ist ein Forgejo-Host unter <code>codeberg.org</code>. Wähle Codeberg als Anbieter; die Server-URL ist voreingestellt. Erstelle einen Token unter Benutzereinstellungen → Anwendungen."
-  },
-  "help_provider_forgejo": {
-    "message": "<strong>Forgejo</strong> nutzt dieselbe API wie Gitea. Gib deine Forgejo-Server-URL und einen Personal Access Token aus Benutzereinstellungen → Anwendungen ein."
-  },
-  "help_provider_gitlab": {
-    "message": "<strong>GitLab</strong> unterstützt gitlab.com und selbst gehostete Instanzen. Für Untergruppen-Projekte nutze <code>gruppe/untergruppe</code> als Inhaber und den Projektnamen als Repository. Server-URL für GitLab.com leer lassen."
-  },
-  "help_provider_gogs": {
-    "message": "<strong>Gogs</strong> teilt eine ähnliche API mit Gitea. Gib deine Gogs-Server-URL und einen Zugriffstoken aus Benutzereinstellungen → Anwendungen ein."
-  },
-  "help_quickSync": {
-    "message": "Lesezeichen sofort synchronisieren"
-  },
-  "help_reportIssue": {
-    "message": "Problem melden"
-  },
-  "help_settingsSyncDesc": {
-    "message": "Wenn aktiviert, werden die Erweiterungseinstellungen (Profile, Tokens, Präferenzen) verschlüsselt im Repo gespeichert. Wähle Global (gemeinsame settings.enc für alle Geräte) oder Individuell (gerätespezifische settings-{id}.enc). Im individuellen Modus kannst du Einstellungen von anderen Geräten importieren. Das Passwort wird lokal pro Gerät gespeichert und muss auf allen Geräten gleich sein."
-  },
-  "help_settingsSyncTitle": {
-    "message": "Einstellungsdatei"
-  },
-  "help_shortcutNotSet": {
-    "message": "Nicht belegt"
-  },
-  "help_shortcuts": {
-    "message": "Tastaturkürzel"
-  },
-  "help_syncProfiles": {
-    "message": "Sync-Profile"
-  },
-  "help_syncProfilesDesc": {
-    "message": "Echtzeit (1 Min.), Häufig (5 Min.), Normal (15 Min.) oder Stromsparen (60 Min.). Bei Benutzerdefiniert Interval und Verzögerung manuell einstellbar."
-  },
-  "help_syncStartup": {
-    "message": "Sync beim Start / Fokus"
-  },
-  "help_syncStartupDesc": {
-    "message": "Optional: Sync beim Browserstart oder beim Zurückkehren ins Browserfenster (mit Pause)."
-  },
-  "help_syncTitle": {
-    "message": "Sync"
-  },
-  "help_themeAutoSaveTitle": {
-    "message": "Design & Auto-Save"
-  },
-  "help_themeCycleDesc": {
-    "message": "Die drei Symbole im Header: Auto (folgt System Hell/Dunkel), Dunkel oder Hell. Die aktive Wahl ist wie bei der Dichte hervorgehoben. Das Toolbar-Popup nutzt dieselbe gespeicherte Einstellung."
-  },
-  "help_themeCycleTitle": {
-    "message": "Design"
-  },
-  "help_transferDesc": {
-    "message": "Nutze <strong>Transfer…</strong> im Profil-Tab, um Lesezeichen von einem Profil in ein anderes zu kopieren, ohne zuerst zu wechseln. Typisch: Migration von GitHub zu Gitea. Wähle <strong>Ziel ersetzen</strong> für eine saubere Migration; <strong>In Ziel zusammenführen</strong> behält bestehende Zieldateien und kann doppelte Ordner erzeugen. Nach einer unsauberen Migration nutze <strong>Remote-Verwaiste bereinigen</strong> im Sync-Untertab. Mirror-Ziele im Git-Verbindungs-Tab pushen nach jedem Sync eine Kopie zu Backup-Remotes."
-  },
-  "help_transferTitle": {
-    "message": "Lesezeichen zwischen Profilen übertragen"
-  },
-  "help_voteBacklogBtn": {
-    "message": "Backlog abstimmen"
-  },
-  "help_voteBacklogDesc": {
-    "message": "Stimm ab, welches Backlog-Feature wir als Nächstes angehen. Deine Stimme prägt die Roadmap."
-  },
-  "help_voteBacklogTitle": {
-    "message": "Was kommt als Nächstes?"
-  },
-  "help_website": {
-    "message": "Webseite"
-  },
-  "help_whyAtomic": {
-    "message": "Alle Änderungen werden in einem atomaren Commit geschrieben: Entweder alles gelingt oder nichts. So wird ein teilweiser oder beschädigter Zustand bei Unterbrechung vermieden. Ein Commit statt vieler vermeidet außerdem API-Ratelimits und hält die Git-Historie überschaubar."
-  },
-  "help_whySlowIntro": {
-    "message": "GitSyncMarks nutzt die GitHub Git Data API für atomare Commits. Jede geänderte oder neue Lesezeichen-Datei erfordert einen API-Aufruf. Bei vielen Änderungen summiert sich das."
-  },
-  "help_whySlowTitle": {
-    "message": "Warum dauert der Sync manchmal lange?"
-  },
-  "help_wizardRestartDesc": {
-    "message": "Schritt-für-Schritt-Anleitung, um dein Git-Repository zu verbinden und den ersten Sync auszuführen."
-  },
-  "help_wizardRestartTitle": {
-    "message": "Setup-Assistent"
-  },
-  "help_wizardSyncChoice": {
-    "message": "Im Setup-Wizard prüft <strong>Verbindung prüfen</strong> nur den Zugriff — es wird nicht synchronisiert. Danach wählst du Pull, Merge/Sync, Push, Ordnerstruktur anlegen oder Überspringen, mit einer Bestätigung, bevor etwas ins Repository geschrieben wird."
-  },
-  "linkwardenSave_cancelBtn": {
-    "message": "Abbrechen"
-  },
-  "linkwardenSave_collectionLabel": {
-    "message": "Sammlung"
-  },
-  "linkwardenSave_collectionNew": {
-    "message": "Neue Sammlung erstellen"
-  },
-  "linkwardenSave_collectionNewPlaceholder": {
-    "message": "Name der neuen Sammlung..."
-  },
-  "linkwardenSave_collectionNone": {
-    "message": "Unsortiert"
-  },
-  "linkwardenSave_deleteBtn": {
-    "message": "Löschen"
-  },
-  "linkwardenSave_deleteConfirm": {
-    "message": "Soll dieser Link wirklich aus Linkwarden gelöscht werden?"
+  "linkwardenSave_title": {
+    "message": "In Linkwarden speichern"
+  },
+  "linkwardenSave_titleLabel": {
+    "message": "Titel"
   },
   "linkwardenSave_descriptionLabel": {
     "message": "Beschreibung"
@@ -523,29 +2077,17 @@
   "linkwardenSave_descriptionPlaceholder": {
     "message": "Optionale Beschreibung..."
   },
-  "linkwardenSave_quickSaveBtn": {
-    "message": "Schnellspeichern"
+  "linkwardenSave_collectionLabel": {
+    "message": "Sammlung"
   },
-  "linkwardenSave_saveBtn": {
-    "message": "Speichern"
+  "linkwardenSave_collectionNone": {
+    "message": "Unsortiert"
   },
-  "linkwardenSave_screenshotLabel": {
-    "message": "Screenshot anhängen"
+  "linkwardenSave_collectionNew": {
+    "message": "Neue Sammlung erstellen"
   },
-  "linkwardenSave_statusDeleted": {
-    "message": "Link erfolgreich gelöscht!"
-  },
-  "linkwardenSave_statusDuplicate": {
-    "message": "Bereits in Linkwarden gespeichert"
-  },
-  "linkwardenSave_statusError": {
-    "message": "Fehler"
-  },
-  "linkwardenSave_statusSaved": {
-    "message": "Gespeichert!"
-  },
-  "linkwardenSave_statusSaving": {
-    "message": "Wird gespeichert..."
+  "linkwardenSave_collectionNewPlaceholder": {
+    "message": "Name der neuen Sammlung..."
   },
   "linkwardenSave_tagsLabel": {
     "message": "Tags"
@@ -553,689 +2095,32 @@
   "linkwardenSave_tagsPlaceholder": {
     "message": "Tags hinzufügen..."
   },
-  "linkwardenSave_title": {
-    "message": "In Linkwarden speichern"
+  "linkwardenSave_screenshotLabel": {
+    "message": "Screenshot anhängen"
   },
-  "linkwardenSave_titleLabel": {
-    "message": "Titel"
+  "linkwardenSave_saveBtn": {
+    "message": "Speichern"
   },
-  "linkwardenSave_urlLabel": {
-    "message": "URL"
+  "linkwardenSave_cancelBtn": {
+    "message": "Abbrechen"
   },
-  "notification_titleFailure": {
-    "message": "Sync fehlgeschlagen"
+  "linkwardenSave_statusSaving": {
+    "message": "Wird gespeichert..."
   },
-  "notification_titleSuccess": {
-    "message": "Sync erfolgreich"
+  "linkwardenSave_statusSaved": {
+    "message": "Gespeichert!"
   },
-  "options_about": {
-    "message": "Über"
+  "linkwardenSave_statusDuplicate": {
+    "message": "Bereits in Linkwarden gespeichert"
   },
-  "options_autoSync": {
-    "message": "Automatische Synchronisierung"
-  },
-  "options_automationCopy": {
-    "message": "Kopieren"
-  },
-  "options_automationCreateFileDesc": {
-    "message": "Neue JSON-Datei in <code>bookmarks/toolbar/</code> oder <code>bookmarks/other/</code> (oder Unterordner) anlegen. Bei abweichendem Dateipfad den Pfad der Extension verwenden."
-  },
-  "options_automationCreateFileTitle": {
-    "message": "Datei im Repo anlegen"
-  },
-  "options_automationFoldersLabel": {
-    "message": "Sections:"
-  },
-  "options_automationFormatTitle": {
-    "message": "Dateiformat"
-  },
-  "options_automationGithubActionParams": {
-    "message": "folder = Root; path = optionaler Unterordner; base-path bei abweichendem Dateipfad"
-  },
-  "options_automationGithubActionTitle": {
-    "message": "GitHub Action"
-  },
-  "options_automationIntro": {
-    "message": "Lesezeichen direkt im Repository anlegen. Die Extension erkennt sie beim nächsten Sync und normalisiert Dateinamen automatisch."
-  },
-  "options_automationParamBasePath": {
-    "message": "Basisordner im Repo (Standard bookmarks; muss File Path entsprechen)"
-  },
-  "options_automationParamFolder": {
-    "message": "Ordner innerhalb der Section (z. B. dev-tools)"
-  },
-  "options_automationParamSection": {
-    "message": "Section: toolbar oder other"
-  },
-  "options_automationParamTitle": {
-    "message": "Titel (optional; URL falls leer)"
-  },
-  "options_automationParamUrl": {
-    "message": "Lesezeichen-URL (erforderlich)"
-  },
-  "options_automationSubfolderExample": {
-    "message": "Beispiel: path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
-  },
-  "options_automationTitle": {
-    "message": "Lesezeichen über Git hinzufügen"
-  },
-  "options_automationWorkflowLink": {
-    "message": "add-bookmark.yml in dein Repo kopieren"
-  },
-  "options_automationWorkflowRaw": {
-    "message": "Raw"
-  },
-  "options_backupIntro": {
-    "message": "Lesezeichen als JSON; Einstellungen als JSON oder verschlüsseltes .enc exportieren oder importieren."
-  },
-  "options_backupTitle": {
-    "message": "Backup"
-  },
-  "options_bitwardenBackupChooseFile": {
-    "message": "Choose file"
-  },
-  "options_bitwardenBackupCliDesc": {
-    "message": "Export with the Bitwarden CLI (Vaultwarden-compatible), then commit to the same folder or upload here."
-  },
-  "options_bitwardenBackupCliTitle": {
-    "message": "CLI / Git workflow"
-  },
-  "options_bitwardenBackupColActions": {
-    "message": "Actions"
-  },
-  "options_bitwardenBackupColFile": {
-    "message": "File"
-  },
-  "options_bitwardenBackupDeleteBtn": {
-    "message": "Delete"
-  },
-  "options_bitwardenBackupDeleteConfirm": {
-    "message": "Remove this backup from the Git repository?\n\n$1"
-  },
-  "options_bitwardenBackupDeleteError": {
-    "message": "Delete failed."
-  },
-  "options_bitwardenBackupDeleteSuccess": {
-    "message": "Removed from repository: $1"
-  },
-  "options_bitwardenBackupDeleting": {
-    "message": "Deleting backup…"
-  },
-  "options_bitwardenBackupDesc": {
-    "message": "Store a password-protected Bitwarden or Vaultwarden export in your Git repo as a versioned backup."
-  },
-  "options_bitwardenBackupDownloadBtn": {
-    "message": "Download"
-  },
-  "options_bitwardenBackupDownloadError": {
-    "message": "Download failed."
-  },
-  "options_bitwardenBackupDownloadNeedsPassword": {
-    "message": "Enter the Git backup password to download this file."
-  },
-  "options_bitwardenBackupDownloadPasswordPrompt": {
-    "message": "Enter the Git backup password to unwrap this file."
-  },
-  "options_bitwardenBackupDownloadSuccess": {
-    "message": "Download started."
-  },
-  "options_bitwardenBackupDownloading": {
-    "message": "Downloading…"
-  },
-  "options_bitwardenBackupEncryptPasswordPrompt": {
-    "message": "Enter a password for additional Git encryption."
-  },
-  "options_bitwardenBackupListEmpty": {
-    "message": "No backups found in the repository folder."
-  },
-  "options_bitwardenBackupListError": {
-    "message": "Could not list backups."
-  },
-  "options_bitwardenBackupListReady": {
-    "message": "$1 backup file(s) in repository."
-  },
-  "options_bitwardenBackupLoading": {
-    "message": "Loading…"
-  },
-  "options_bitwardenBackupNotEncrypted": {
-    "message": "Expected a Bitwarden password-protected encrypted JSON export."
-  },
-  "options_bitwardenBackupPasswordHint": {
-    "message": "Stored locally per profile on this device. Used to wrap the export before push and unwrap on download."
-  },
-  "options_bitwardenBackupPasswordLabel": {
-    "message": "Git backup password"
-  },
-  "options_bitwardenBackupPasswordRequired": {
-    "message": "Enter and save a password first."
-  },
-  "options_bitwardenBackupPasswordSaved": {
-    "message": "Password saved locally."
-  },
-  "options_bitwardenBackupPathHint": {
-    "message": "Repo-root path (default: backups/bitwarden)."
-  },
-  "options_bitwardenBackupPathLabel": {
-    "message": "Backup folder in repo"
-  },
-  "options_bitwardenBackupPlaintextBlocked": {
-    "message": "Plaintext exports are not allowed. Use password-protected encrypted JSON from Bitwarden."
-  },
-  "options_bitwardenBackupPushBtn": {
-    "message": "Upload & push"
-  },
-  "options_bitwardenBackupPushError": {
-    "message": "Push failed."
-  },
-  "options_bitwardenBackupPushSuccess": {
-    "message": "Backup pushed: $1"
-  },
-  "options_bitwardenBackupPushing": {
-    "message": "Pushing backup…"
-  },
-  "options_bitwardenBackupReEncrypt": {
-    "message": "Additional Git encryption"
-  },
-  "options_bitwardenBackupRefreshBtn": {
-    "message": "Refresh list"
-  },
-  "options_bitwardenBackupSavePasswordBtn": {
-    "message": "Save password"
-  },
-  "options_bitwardenBackupTitle": {
-    "message": "Bitwarden backup"
-  },
-  "options_bitwardenBackupTooLarge": {
-    "message": "File is too large (max 25 MB)."
-  },
-  "options_bitwardenBackupUploadTitle": {
-    "message": "Upload export"
-  },
-  "options_bitwardenBackupWarning": {
-    "message": "Export as password-protected encrypted JSON in Bitwarden (not plaintext JSON/CSV or account-restricted). GitSyncMarks never decrypts your vault."
-  },
-  "options_bookmarksCard": {
-    "message": "Lesezeichen"
-  },
-  "options_branch": {
-    "message": "Branch"
-  },
-  "options_browseFolder": {
-    "message": "Durchsuchen"
-  },
-  "options_browseFolderEmpty": {
-    "message": "Keine Ordner gefunden"
-  },
-  "options_browseFolderLoading": {
-    "message": "Laden…"
-  },
-  "options_browseFolderNotConfigured": {
-    "message": "Bitte zuerst Token, Owner und Repo konfigurieren"
-  },
-  "options_browseFolderSelect": {
-    "message": "Auswählen"
-  },
-  "options_by": {
-    "message": "Von"
-  },
-  "options_checking": {
-    "message": "Prüfe..."
-  },
-  "options_chooseFile": {
-    "message": "Datei wählen"
-  },
-  "options_cleanOrphansDesc": {
-    "message": "Lesezeichen-Dateien auf dem Remote entfernen, die nicht in deinen lokalen Lesezeichen sind (aktives Profil). Nach einem unsauberen Transfer oder doppelten Ordnern auf dem Server nutzen."
-  },
-  "options_cleanOrphansPreview": {
-    "message": "Verwaiste anzeigen"
-  },
-  "options_cleanOrphansRun": {
-    "message": "Remote bereinigen"
-  },
-  "options_cleanOrphansTitle": {
-    "message": "Remote-Verwaiste bereinigen"
-  },
-  "options_connectionOk": {
-    "message": "Verbindung OK! Benutzer: $1, Repo: $2"
-  },
-  "options_contextMenuConfigDesc": {
-    "message": "Schalte Elemente ein oder aus, um sie im Kontextmenü anzuzeigen. Verschiebe sie mit den Pfeilen, um die Reihenfolge zu ändern."
-  },
-  "options_contextMenuConfigTitle": {
-    "message": "Sichtbarkeit & Reihenfolge der Menüpunkte"
-  },
-  "options_contextMenuFoldersRefreshed": {
-    "message": "Ordnerliste aktualisiert"
-  },
-  "options_contextMenuItem_ADD_OTHER": {
-    "message": "In weitere Lesezeichen hinzufügen"
-  },
-  "options_contextMenuItem_ADD_TOOLBAR": {
-    "message": "In Lesezeichenleiste hinzufügen"
-  },
-  "options_contextMenuItem_ADD_TO_FOLDER": {
-    "message": "In Ordner hinzufügen... (Menü)"
-  },
-  "options_contextMenuItem_COPY_FAVICON": {
-    "message": "Favicon-URL kopieren"
-  },
-  "options_contextMenuItem_DOWNLOAD_FAVICON": {
-    "message": "Favicon herunterladen"
+  "linkwardenSave_quickSaveBtn": {
+    "message": "Schnellspeichern"
   },
   "options_contextMenuItem_LINKWARDEN_SAVE": {
     "message": "In Linkwarden speichern..."
   },
-  "options_contextMenuItem_OPEN_ALL_FOLDER": {
-    "message": "Alle aus Ordner öffnen"
-  },
-  "options_contextMenuItem_QUICK_FOLDERS": {
-    "message": "Angepinnte Schnell-Ordner"
-  },
-  "options_contextMenuItem_SEARCH_BOOKMARKS": {
-    "message": "Lesezeichen suchen"
-  },
-  "options_contextMenuItem_SWITCH_PROFILE": {
-    "message": "Profil wechseln"
-  },
-  "options_contextMenuItem_SYNC_NOW": {
-    "message": "Jetzt synchronisieren"
-  },
-  "options_contextMenuOpenAllThresholdHint": {
-    "message": "Wenn ein Ordner mehr Lesezeichen als diesen Wert hat, musst du die Aktion doppelt anklicken. Das verhindert, dass versehentlich zu viele Tabs gleichzeitig geöffnet werden."
-  },
-  "options_contextMenuOpenAllThresholdLabel": {
-    "message": "Bestätigungs-Schutz für „Alle öffnen“ (Tabs)"
-  },
-  "options_contextMenuQuickFolder1": {
-    "message": "Schnellordner 1"
-  },
-  "options_contextMenuQuickFolder2": {
-    "message": "Schnellordner 2"
-  },
-  "options_contextMenuQuickFolder3": {
-    "message": "Schnellordner 3"
-  },
-  "options_contextMenuQuickFolderNone": {
-    "message": "(keiner)"
-  },
-  "options_contextMenuQuickFoldersHint": {
-    "message": "Wählen Sie bis zu drei Ordner, die als Ein-Klick-Einträge „Hinzufügen zu…“ im Kontextmenü erscheinen."
-  },
-  "options_contextMenuQuickFoldersLabel": {
-    "message": "Angepinnte Schnellordner"
-  },
-  "options_contextMenuRefreshFolders": {
-    "message": "Ordnerliste aktualisieren"
-  },
-  "options_contextMenuResetBtn": {
-    "message": "Auf Standard zurücksetzen"
-  },
-  "options_contextMenuToolsDesc": {
-    "message": "Konfigurieren Sie angepinnte Ordneraktionen, Sicherheit beim Alle-Öffnen und die Sichtbarkeit von Menüeinträgen."
-  },
-  "options_contextMenuToolsTitle": {
-    "message": "Kontextmenü-Werkzeuge"
-  },
-  "options_debounceDelay": {
-    "message": "Verzögerung (Sekunden)"
-  },
-  "options_debounceDelayHint": {
-    "message": "Wartezeit vor dem Sync nach Lesezeichen-Änderungen."
-  },
-  "options_debugLogDesc": {
-    "message": "Aktivieren, um Sync-Diagnosen zu speichern (Diffs, Merge-Entscheidungen, Konflikte, Commit-Hashes an wichtigen Stellen). Hilfreich bei Sync-Problemen. Log exportieren und teilen für Support."
-  },
-  "options_debugLogEnabled": {
-    "message": "Debug-Log aktivieren"
-  },
-  "options_debugLogExport": {
-    "message": "Log exportieren"
-  },
-  "options_debugLogExportEmpty": {
-    "message": "Log ist leer. Debug-Log aktivieren und Sync ausführen."
-  },
-  "options_debugLogTitle": {
-    "message": "Debug-Log"
-  },
-  "options_decryptError": {
-    "message": "Entschlüsselung fehlgeschlagen. Falsches Passwort?"
-  },
-  "options_densityCompact": {
-    "message": "Kompakt"
-  },
-  "options_densityGroupLabel": {
-    "message": "UI-Dichte"
-  },
-  "options_densityLarge": {
-    "message": "Groß"
-  },
-  "options_densityMedium": {
-    "message": "Mittel"
-  },
-  "options_documentation": {
-    "message": "Dokumentation"
-  },
-  "options_error": {
-    "message": "Fehler: $1"
-  },
-  "options_errorSaving": {
-    "message": "Fehler beim Speichern: $1"
-  },
-  "options_exportBookmarks": {
-    "message": "Lesezeichen exportieren"
-  },
-  "options_exportBookmarksDesc": {
-    "message": "Alle Lesezeichen als JSON."
-  },
-  "options_exportBtn": {
-    "message": "Export"
-  },
-  "options_exportDashy": {
-    "message": "Dashy-Konfig exportieren"
-  },
-  "options_exportDashyDesc": {
-    "message": "Lesezeichen als Dashy-Dashboard-Sections exportieren (YAML)."
-  },
-  "options_exportEncryptedSuccess": {
-    "message": "Verschlüsselter Export erfolgreich!"
-  },
-  "options_exportImportDesc": {
-    "message": "Lesezeichen und Einstellungen exportieren oder importieren."
-  },
-  "options_exportImportTitle": {
-    "message": "Export / Import"
-  },
-  "options_exportLabel": {
-    "message": "Export"
-  },
-  "options_exportPasswordPrompt": {
-    "message": "Passwort zum Verschlüsseln der Einstellungsdatei eingeben."
-  },
-  "options_exportSettings": {
-    "message": "Einstellungen exportieren"
-  },
-  "options_exportSettingsDesc": {
-    "message": "GitHub-Verbindung und Sync (inkl. Profile)."
-  },
-  "options_exportSettingsEncrypted": {
-    "message": "Export verschlüsselt"
-  },
-  "options_exportSettingsPlain": {
-    "message": "Export (Klartext)"
-  },
-  "options_exportSuccess": {
-    "message": "Export erfolgreich!"
-  },
-  "options_exportTypeBookmarks": {
-    "message": "Lesezeichen (JSON)"
-  },
-  "options_exportTypeDashy": {
-    "message": "Dashy Config (YAML)"
-  },
-  "options_exportTypeSettingsEncrypted": {
-    "message": "Einstellungen (verschlüsselt)"
-  },
-  "options_exportTypeSettingsPlain": {
-    "message": "Einstellungen (Klartext)"
-  },
-  "options_filePath": {
-    "message": "Dateipfad im Repository"
-  },
-  "options_filePathChangeHint": {
-    "message": "Beim nächsten Sync kann ein Konflikt entstehen. Nutze „GitHub → Lokal“, um den Remote-Stand zu übernehmen."
-  },
-  "options_filePathHint": {
-    "message": "Ordner, in dem die Lesezeichen-Dateien gespeichert werden."
-  },
-  "options_generateBookmarksHtml": {
-    "message": "bookmarks.html erzeugen"
-  },
-  "options_generateBookmarksHtmlDesc": {
-    "message": "Netscape-Format für Browser-Import (Chrome, Firefox)."
-  },
-  "options_generateDashyYml": {
-    "message": "dashy-conf.yml erzeugen"
-  },
-  "options_generateDashyYmlDesc": {
-    "message": "Dashy-Dashboard-Konfig — als Sections in deine conf.yml importierbar."
-  },
-  "options_generateFeedXml": {
-    "message": "feed.xml erzeugen"
-  },
-  "options_generateFeedXmlDesc": {
-    "message": "RSS-2.0-Feed — in jedem RSS-Reader abonnierbar oder für Automatisierungen nutzbar."
-  },
-  "options_generateModeAuto": {
-    "message": "Auto"
-  },
-  "options_generateModeManual": {
-    "message": "Manuell"
-  },
-  "options_generateModeOff": {
-    "message": "Aus"
-  },
-  "options_generateNowBtn": {
-    "message": "Jetzt erzeugen"
-  },
-  "options_generateReadmeMd": {
-    "message": "README.md"
-  },
-  "options_generateReadmeMdDesc": {
-    "message": "Markdown-Übersicht im Repo."
-  },
-  "options_generatedFilesDesc": {
-    "message": "Dateien, die beim Sync im Repo erstellt werden. Pro Datei Aus, Manuell oder Auto wählen."
-  },
-  "options_generatedFilesTitle": {
-    "message": "Generierte Dateien"
-  },
-  "options_gheServerUrlEnabled": {
-    "message": "Eigene Server-URL verwenden (GitHub Enterprise)"
-  },
-  "options_gitConnection": {
-    "message": "Git-Verbindung"
-  },
-  "options_gitProvider": {
-    "message": "Git-Anbieter"
-  },
-  "options_gitProviderGitea": {
-    "message": "Gitea / Forgejo"
-  },
-  "options_gitProviderGithub": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_codeberg": {
-    "message": "Codeberg"
-  },
-  "options_gitProvider_forgejo": {
-    "message": "Forgejo"
-  },
-  "options_gitProvider_gitea": {
-    "message": "Gitea"
-  },
-  "options_gitProvider_github": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_gitlab": {
-    "message": "GitLab"
-  },
-  "options_gitProvider_gogs": {
-    "message": "Gogs"
-  },
-  "options_giteaPermissionDenied": {
-    "message": "Host-Berechtigung für den Gitea-Server wurde verweigert. Erlaube den Zugriff, wenn du dazu aufgefordert wirst, und versuche es erneut."
-  },
-  "options_giteaTokenHelpLink": {
-    "message": "Gitea-Benutzereinstellungen öffnen (Anwendungen)"
-  },
-  "options_giteaTokenHintHtml": {
-    "message": "Erstelle einen Token in Gitea unter <strong>Benutzereinstellungen → Anwendungen</strong> mit Lese-/Schreibzugriff auf Repositories. Gitea-Tokens sind <em>keine</em> GitHub-artigen <code>ghp_…</code>-Zeichenketten."
-  },
-  "options_giteaTokenWizardHelpHtml": {
-    "message": "In Gitea öffne <strong>Benutzereinstellungen → Anwendungen → Neuen Token erzeugen</strong>. Aktiviere Lese- und Schreibzugriff auf Repositories. Kopiere den Token — er wird nur einmal angezeigt. Gitea-Tokens nutzen keine GitHub-Präfixe wie <code>ghp_</code>."
-  },
-  "options_githubConnection": {
-    "message": "GitHub-Verbindung"
-  },
-  "options_githubRepo": {
-    "message": "GitHub-Repository"
-  },
-  "options_githubReposDesc": {
-    "message": "Ordner mit Lesezeichen zu allen deinen GitHub-Repositories (öffentlich und privat) anlegen."
-  },
-  "options_githubReposEnabled": {
-    "message": "GitHub-Repos-Ordner"
-  },
-  "options_githubReposParentLabel": {
-    "message": "Position"
-  },
-  "options_githubReposParentMenu": {
-    "message": "Lesezeichen-Menü"
-  },
-  "options_githubReposParentOther": {
-    "message": "Weitere Lesezeichen"
-  },
-  "options_githubReposParentToolbar": {
-    "message": "Lesezeichen-Symbolleiste"
-  },
-  "options_githubReposRefresh": {
-    "message": "GitHub-Repos aktualisieren"
-  },
-  "options_githubReposRefreshSuccess": {
-    "message": "$1 Repos für $2 hinzugefügt"
-  },
-  "options_githubReposTitle": {
-    "message": "GitHub-Repos-Ordner"
-  },
-  "options_historyColActions": {
-    "message": "Aktionen"
-  },
-  "options_historyColClient": {
-    "message": "Client"
-  },
-  "options_historyColCommit": {
-    "message": "Commit"
-  },
-  "options_historyColDate": {
-    "message": "Datum"
-  },
-  "options_historyCurrent": {
-    "message": "aktuell"
-  },
-  "options_historyDesc": {
-    "message": "Letzte Sync-Commits durchsuchen und Lesezeichen aus einer früheren Version wiederherstellen. Wiederherstellen ändert nur lokale Lesezeichen — der Remote-Branch wird nicht überschrieben."
-  },
-  "options_historyDiffAdded": {
-    "message": "Hinzugefügt"
-  },
-  "options_historyDiffChanged": {
-    "message": "Geändert"
-  },
-  "options_historyDiffClose": {
-    "message": "Schließen"
-  },
-  "options_historyDiffLoading": {
-    "message": "Vorschau wird geladen…"
-  },
-  "options_historyDiffNoChanges": {
-    "message": "Keine Unterschiede — dieser Commit entspricht deinen aktuellen Lesezeichen."
-  },
-  "options_historyDiffRemoved": {
-    "message": "Entfernt"
-  },
-  "options_historyEmpty": {
-    "message": "Keine Commits gefunden."
-  },
-  "options_historyLoadBtn": {
-    "message": "Verlauf laden"
-  },
-  "options_historyPreviewBtn": {
-    "message": "Vorschau"
-  },
-  "options_historyRestoreBtn": {
-    "message": "Wiederherstellen"
-  },
-  "options_historyRestoreConfirmBtn": {
-    "message": "Zum Bestätigen erneut klicken"
-  },
-  "options_historyRestoreConfirmShort": {
-    "message": "Erneut klicken"
-  },
-  "options_historyRestoring": {
-    "message": "Wird wiederhergestellt…"
-  },
-  "options_historyTitle": {
-    "message": "Sync-Verlauf"
-  },
-  "options_historyUndoBtn": {
-    "message": "Letzten Sync rückgängig"
-  },
-  "options_hostPermissionDenied": {
-    "message": "Host-Berechtigung für den Git-Server wurde verweigert. Erlaube den Zugriff, wenn du dazu aufgefordert wirst, und versuche es erneut."
-  },
-  "options_importBookmarks": {
-    "message": "Lesezeichen importieren"
-  },
-  "options_importBookmarksWarning": {
-    "message": "Ersetzt alle Lesezeichen im aktiven Profil. Unwiderruflich."
-  },
-  "options_importBtn": {
-    "message": "Import"
-  },
-  "options_importError": {
-    "message": "Import fehlgeschlagen: $1"
-  },
-  "options_importLabel": {
-    "message": "Import"
-  },
-  "options_importPasswordPrompt": {
-    "message": "Passwort zum Entschlüsseln der Einstellungsdatei eingeben."
-  },
-  "options_importSettings": {
-    "message": "Einstellungen importieren"
-  },
-  "options_importSettingsFormats": {
-    "message": "Akzeptiert .json (Klartext) oder .enc (verschlüsselt)."
-  },
-  "options_importSettingsWarning": {
-    "message": "Ersetzt alle Einstellungen (alle Profile). Seite lädt neu."
-  },
-  "options_importSuccess": {
-    "message": "Import erfolgreich!"
-  },
-  "options_importTypeBookmarks": {
-    "message": "Lesezeichen (JSON)"
-  },
-  "options_importTypeSettings": {
-    "message": "Einstellungen (JSON / ENC)"
-  },
-  "options_invalidToken": {
-    "message": "Ungültiger Token."
-  },
-  "options_langAuto": {
-    "message": "Automatisch (Browser)"
-  },
-  "options_language": {
-    "message": "Sprache"
-  },
-  "options_license": {
-    "message": "Lizenz (MIT)"
-  },
-  "options_links": {
-    "message": "Links"
-  },
-  "options_linkwardenApiKey": {
-    "message": "API-Token"
-  },
-  "options_linkwardenConnectionFailed": {
-    "message": "Verbindung fehlgeschlagen: $1"
-  },
-  "options_linkwardenConnectionOk": {
-    "message": "Verbindung erfolgreich!"
-  },
-  "options_linkwardenDefaultCollection": {
-    "message": "Standard-Sammlung"
+  "options_linkwardenDefaultTagsHint": {
+    "message": "Klicke auf vorhandene Tags oder tippe, um neue zu erstellen. Wird bei jedem Speichern angewendet."
   },
   "options_linkwardenDefaultScreenshot": {
     "message": "Standard-Screenshots"
@@ -1243,41 +2128,26 @@
   "options_linkwardenDefaultScreenshotHint": {
     "message": "Gibt an, ob Screenshots im Speicher-Popup standardmäßig aktiviert sein sollen."
   },
-  "options_linkwardenDefaultTags": {
-    "message": "Standard-Tags"
+  "linkwardenSave_deleteBtn": {
+    "message": "Löschen"
   },
-  "options_linkwardenDefaultTagsHint": {
-    "message": "Klicken Sie auf vorhandene Tags oder tippen Sie, um neue zu erstellen. Wird bei jedem Speichern angewendet."
+  "linkwardenSave_deleteConfirm": {
+    "message": "Soll dieser Link wirklich aus Linkwarden gelöscht werden?"
   },
-  "options_linkwardenEnabled": {
-    "message": "Linkwarden aktivieren"
-  },
-  "options_linkwardenHostPermissionDenied": {
-    "message": "Host-Berechtigung verweigert. Bitte Adressleiste/Popup-Blocker im Browser prüfen."
-  },
-  "options_linkwardenInstanceUrl": {
-    "message": "Instanz-URL"
-  },
-  "options_linkwardenIntro": {
-    "message": "Konfiguriere deine Linkwarden-Instanz, um Lesezeichen direkt aus dem Kontextmenü zu speichern."
-  },
-  "options_linkwardenInvalidUrlFormat": {
-    "message": "Ungültiges URL-Format"
+  "linkwardenSave_statusDeleted": {
+    "message": "Link erfolgreich gelöscht!"
   },
   "options_linkwardenSyncEnabled": {
-    "message": "Kollektionen mit Lesezeichen synchronisieren"
+    "message": "Sammlungen mit Lesezeichen synchronisieren"
   },
   "options_linkwardenSyncParent": {
     "message": "Übergeordneter Ordner"
-  },
-  "options_linkwardenSyncPushToGit": {
-    "message": "Linkwarden-Lesezeichen zu Git übertragen"
   },
   "options_linkwardenSyncRefresh": {
     "message": "Jetzt synchronisieren"
   },
   "options_linkwardenSyncSuccess": {
-    "message": "$1 Kollektionen und $2 Links synchronisiert.",
+    "message": "$1 Sammlungen und $2 Links synchronisiert.",
     "placeholders": {
       "1": {
         "content": "$1"
@@ -1287,1277 +2157,23 @@
       }
     }
   },
-  "options_linkwardenTestConnection": {
-    "message": "Verbindung testen"
+  "options_linkwardenSyncPushToGit": {
+    "message": "Linkwarden-Lesezeichen zu Git übertragen"
   },
-  "options_linkwardenTitle": {
-    "message": "Linkwarden-Integration"
+  "options_linkwardenConnectionOk": {
+    "message": "Verbindung erfolgreich!"
+  },
+  "options_linkwardenConnectionFailed": {
+    "message": "Verbindung fehlgeschlagen: $1"
   },
   "options_linkwardenUrlTokenRequired": {
     "message": "URL und Token sind erforderlich"
   },
-  "options_menu_showAsSubmenu": {
-    "message": "Als Untermenü anzeigen"
-  },
-  "options_mirrorsAdd": {
-    "message": "+ Mirror hinzufügen"
-  },
-  "options_mirrorsDesc": {
-    "message": "Push-only-Kopien der Lesezeichen-Dateien zu zusätzlichen Git-Remotes nach jedem erfolgreichen primären Sync. Direkte Bearbeitungen auf einem Mirror werden beim nächsten Sync überschrieben."
-  },
-  "options_mirrorsLabel": {
-    "message": "Bezeichnung"
-  },
-  "options_mirrorsPaused": {
-    "message": "Pausiert"
-  },
-  "options_mirrorsPushGenerated": {
-    "message": "Generierte Dateien einschließen (README, HTML, Feed, Dashy)"
-  },
-  "options_mirrorsPushSettings": {
-    "message": "Verschlüsselte Einstellungen einschließen"
-  },
-  "options_mirrorsRemove": {
-    "message": "Entfernen"
-  },
-  "options_mirrorsStatusError": {
-    "message": "Mirror-Fehler: $1"
-  },
-  "options_mirrorsStatusOk": {
-    "message": "Letzter Push OK"
-  },
-  "options_mirrorsTest": {
-    "message": "Testen"
-  },
-  "options_mirrorsTitle": {
-    "message": "Mirror-Ziele"
-  },
-  "options_mobileAppAlert": {
-    "message": "<strong>Hinweis für Android-Nutzer:</strong> Firefox für Android unterstützt keine direkte Lesezeichen-Synchronisierung über Erweiterungen. Du musst die Companion-App verwenden."
-  },
-  "options_mobileAppDesc": {
-    "message": "Lesezeichen unterwegs ansehen. GitSyncMarks-App (iOS + Android) synchronisiert aus deinem GitHub-Repo — nur Lese-Zugriff."
-  },
-  "options_mobileAppLink": {
-    "message": "GitSyncMarks-App auf GitHub"
-  },
-  "options_mobileAppStores": {
-    "message": "F-Droid und Google Play bald verfügbar."
-  },
-  "options_mobileAppTitle": {
-    "message": "Mobile-App"
-  },
-  "options_notifications": {
-    "message": "Sync-Benachrichtigungen"
-  },
-  "options_notificationsAll": {
-    "message": "Alle (Erfolg und Fehler)"
-  },
-  "options_notificationsErrorsOnly": {
-    "message": "Nur Fehler"
-  },
-  "options_notificationsHint": {
-    "message": "Wähle, wann Benachrichtigungen angezeigt werden."
-  },
-  "options_notificationsOff": {
-    "message": "Aus"
-  },
-  "options_onboardingCreateBtn": {
-    "message": "Anlegen"
-  },
-  "options_onboardingCreateFolder": {
-    "message": "Der Ordner $1 existiert noch nicht. Mit Basisstruktur (toolbar, other) anlegen?"
-  },
-  "options_onboardingCreateSuccess": {
-    "message": "Ordner erfolgreich erstellt."
-  },
-  "options_onboardingInitPathAlreadyExists": {
-    "message": "Pfad „$1“ enthält bereits Lesezeichen-Daten.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathBtn": {
-    "message": "Pfad erstellen und erste Synchronisierung starten"
-  },
-  "options_onboardingInitPathHint": {
-    "message": "Pfad „$1“ fehlt oder ist leer. Hiermit wird die Ordnerstruktur erstellt und Ihre aktuellen Lesezeichen als Ausgangsbasis hochgeladen.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathSuccess": {
-    "message": "Pfad „$1“ erstellt und erste Synchronisierung abgeschlossen.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingPullBtn": {
-    "message": "Laden"
-  },
-  "options_onboardingPullNow": {
-    "message": "Lesezeichen im Repository gefunden. Jetzt in diesen Browser laden?"
-  },
-  "options_onboardingPullSuccess": {
-    "message": "Lesezeichen erfolgreich geladen."
-  },
-  "options_onboardingWizardActionCheckEnvironment": {
-    "message": "Repository und Pfad prüfen"
-  },
-  "options_onboardingWizardActionCreate": {
-    "message": "Struktur erstellen"
-  },
-  "options_onboardingWizardActionPull": {
-    "message": "Jetzt ziehen"
-  },
-  "options_onboardingWizardActionTest": {
-    "message": "Test ausführen"
-  },
-  "options_onboardingWizardBack": {
-    "message": "Zurück"
-  },
-  "options_onboardingWizardCheckConnection": {
-    "message": "Verbindung prüfen"
-  },
-  "options_onboardingWizardCompleted": {
-    "message": "Assistent erfolgreich abgeschlossen."
-  },
-  "options_onboardingWizardDismissed": {
-    "message": "Assistent geschlossen. Du kannst ihn jederzeit neu starten."
-  },
-  "options_onboardingWizardEnvironmentChecked": {
-    "message": "Repository- und Pfadprüfung abgeschlossen."
-  },
-  "options_onboardingWizardFinish": {
-    "message": "Fertig"
-  },
-  "options_onboardingWizardFirstSyncHint": {
-    "message": "Die erste Synchronisierung kann etwas länger dauern, während Repository-Prüfungen, Pfad-Einrichtung und Initial-Sync laufen."
-  },
-  "options_onboardingWizardHasTokenLabel": {
-    "message": "Hast du bereits ein Token?"
-  },
-  "options_onboardingWizardHasTokenNo": {
-    "message": "Nein, zeig mir wie"
-  },
-  "options_onboardingWizardHasTokenYes": {
-    "message": "Ja, ich habe bereits eins"
-  },
-  "options_onboardingWizardNeedAction": {
-    "message": "Bitte zuerst die erste Sync-Aktion abschließen."
-  },
-  "options_onboardingWizardNeedConnection": {
-    "message": "Bitte zuerst den Verbindungstest ausführen."
-  },
-  "options_onboardingWizardNext": {
-    "message": "Weiter"
-  },
-  "options_onboardingWizardPhaseApplying": {
-    "message": "Lesezeichen werden im Browser angewendet"
-  },
-  "options_onboardingWizardPhaseCommit": {
-    "message": "Repository-Commit wird erstellt"
-  },
-  "options_onboardingWizardPhaseDownloading": {
-    "message": "Lesezeichen werden heruntergeladen"
-  },
-  "options_onboardingWizardPhasePreparing": {
-    "message": "Lesezeichen-Daten werden vorbereitet"
-  },
-  "options_onboardingWizardPhaseSaving": {
-    "message": "Sync-Status wird gespeichert"
-  },
-  "options_onboardingWizardPhaseUploading": {
-    "message": "Lesezeichen werden zum Remote hochgeladen"
-  },
-  "options_onboardingWizardRepoCreateFailed": {
-    "message": "Repository konnte mit diesem Token bzw. diesen Rechten nicht erstellt werden."
-  },
-  "options_onboardingWizardRepoCreatePermissionDenied": {
-    "message": "Dieses Token kann keine Repositories erstellen. Prüfe den repo-Umfang und die Kontoberechtigungen."
-  },
-  "options_onboardingWizardRepoFlowAuto": {
-    "message": "Repository automatisch erstellen"
-  },
-  "options_onboardingWizardRepoFlowLabel": {
-    "message": "Repository-Modus"
-  },
-  "options_onboardingWizardRepoFlowManual": {
-    "message": "Vorhandenes Repository nutzen"
-  },
-  "options_onboardingWizardRepoOwnerMismatch": {
-    "message": "Auto-Erstellung unterstützt nur eigene Benutzer-Repositories. Setze den Owner auf $1."
-  },
-  "options_onboardingWizardRepoRequired": {
-    "message": "Bitte Repository-Owner und Namen eingeben."
-  },
-  "options_onboardingWizardRepoUserOnlyHint": {
-    "message": "Für Organisations- oder fremde Owner-Repositories bitte den manuellen Modus für bestehende Repositories verwenden."
-  },
-  "options_onboardingWizardSkip": {
-    "message": "Beenden"
-  },
-  "options_onboardingWizardStart": {
-    "message": "Setup-Assistent starten"
-  },
-  "options_onboardingWizardStartSync": {
-    "message": "Sync starten"
-  },
-  "options_onboardingWizardStepFinishText": {
-    "message": "Setup abgeschlossen. Du kannst mit den normalen Sync-Einstellungen weiterarbeiten."
-  },
-  "options_onboardingWizardStepFinishTitle": {
-    "message": "Abschließen"
-  },
-  "options_onboardingWizardStepHasTokenText": {
-    "message": "Wenn nicht, erstelle zuerst ein Token und fahre dann fort."
-  },
-  "options_onboardingWizardStepHasTokenTitle": {
-    "message": "Hast du bereits ein Token?"
-  },
-  "options_onboardingWizardStepProviderText": {
-    "message": "Wähle GitHub, GitLab, Codeberg, Gitea, Forgejo oder Gogs. Jedes Profil speichert eigenen Anbieter und Server-URL."
-  },
-  "options_onboardingWizardStepProviderTitle": {
-    "message": "Git-Anbieter wählen"
-  },
-  "options_onboardingWizardStepRepoDecisionText": {
-    "message": "Wähle zwischen automatischer Repo-Erstellung oder vorhandenem Repository."
-  },
-  "options_onboardingWizardStepRepoDecisionTitle": {
-    "message": "Repository-Modus"
-  },
-  "options_onboardingWizardStepRepoText": {
-    "message": "Trage Owner, Repository-Name, Branch und Basispfad ein."
-  },
-  "options_onboardingWizardStepRepoTitle": {
-    "message": "Repository-Einstellungen"
-  },
-  "options_onboardingWizardStepSyncChoiceText": {
-    "message": "Wähle, wie synchronisiert werden soll, lies die Warnung und klicke dann auf Sync starten. Nichts wird ins Repository geschrieben, bis du bestätigst."
-  },
-  "options_onboardingWizardStepSyncTextEmpty": {
-    "message": "Der Pfad ist leer. Erstelle die Grundstruktur, um mit dem Sync zu starten."
-  },
-  "options_onboardingWizardStepSyncTextExisting": {
-    "message": "Im Repository sind bereits Lesezeichen vorhanden. Jetzt in diesen Browser ziehen."
-  },
-  "options_onboardingWizardStepSyncTitle": {
-    "message": "Erste Sync-Aktion"
-  },
-  "options_onboardingWizardStepTokenHelpText": {
-    "message": "Öffne die GitHub-Token-Einstellungen und erstelle ein Personal Access Token mit repo-Umfang."
-  },
-  "options_onboardingWizardStepTokenHelpTitle": {
-    "message": "Token erstellen"
-  },
-  "options_onboardingWizardStepTokenText": {
-    "message": "Füge ein GitHub-Token mit repo-Berechtigung (klassisch) oder Contents: Read/Write (fine-grained) hinzu. Halte es privat."
-  },
-  "options_onboardingWizardStepTokenTitle": {
-    "message": "Zugriffs-Token"
-  },
-  "options_onboardingWizardStepValidateText": {
-    "message": "Klicke auf Verbindung prüfen, um Token, Repository und Pfadzugriff zu validieren. In diesem Schritt wird nichts synchronisiert."
-  },
-  "options_onboardingWizardStepValidateTitle": {
-    "message": "Verbindung testen"
-  },
-  "options_onboardingWizardStepWelcomeText": {
-    "message": "Dieser Assistent führt durch Repository-Setup, Token-Konfiguration, Verbindungstest und ersten Sync."
-  },
-  "options_onboardingWizardStepWelcomeTitle": {
-    "message": "Willkommen"
-  },
-  "options_onboardingWizardSyncConfirmRunBtn": {
-    "message": "Ausführen"
-  },
-  "options_onboardingWizardSyncConfirmSkipBtn": {
-    "message": "Überspringen"
-  },
-  "options_onboardingWizardSyncConfirm_initialize": {
-    "message": "Initiale bookmarks/-Ordnerstruktur im Remote-Repository anlegen (keine lokalen Lesezeichen hochladen)?"
-  },
-  "options_onboardingWizardSyncConfirm_pull": {
-    "message": "$2 Lesezeichen vom Remote-Repository in diesen Browser herunterladen?"
-  },
-  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
-    "message": "Pull ersetzt alle $1 lokalen Lesezeichen durch $2 vom Remote-Repository. Fortfahren?"
-  },
-  "options_onboardingWizardSyncConfirm_push": {
-    "message": "$1 lokale Lesezeichen ins Remote-Repository hochladen?"
-  },
-  "options_onboardingWizardSyncConfirm_pushDanger": {
-    "message": "Push überschreibt das Remote-Repository. $2 Remote-Lesezeichen können gelöscht werden; nur $1 lokale Lesezeichen bleiben. Fortfahren?"
-  },
-  "options_onboardingWizardSyncConfirm_skip": {
-    "message": "Ersten Sync vorerst überspringen? Du kannst später manuell im Popup synchronisieren."
-  },
-  "options_onboardingWizardSyncConfirm_sync": {
-    "message": "Merge/Sync zwischen $1 lokalen und $2 Remote-Lesezeichen ausführen? Konflikte müssen ggf. später gelöst werden."
-  },
-  "options_onboardingWizardSyncInProgress": {
-    "message": "Arbeitet im Hintergrund, bitte warten…"
-  },
-  "options_onboardingWizardSyncModeLabel": {
-    "message": "Erste Sync-Aktion"
-  },
-  "options_onboardingWizardSyncMode_initialize": {
-    "message": "Nur Ordnerstruktur anlegen"
-  },
-  "options_onboardingWizardSyncMode_pull": {
-    "message": "Nur Pull (vom Remote herunterladen)"
-  },
-  "options_onboardingWizardSyncMode_push": {
-    "message": "Nur Push (lokale Lesezeichen hochladen — überschreibt Remote)"
-  },
-  "options_onboardingWizardSyncMode_skip": {
-    "message": "Vorerst überspringen"
-  },
-  "options_onboardingWizardSyncMode_sync": {
-    "message": "Merge / Sync (empfohlen, wenn beide Seiten Lesezeichen haben)"
-  },
-  "options_onboardingWizardSyncWarn_both": {
-    "message": "Lesezeichen existieren auf beiden Seiten. Merge/Sync kombiniert Änderungen; Pull oder Push überschreibt eine Seite."
-  },
-  "options_onboardingWizardSyncWarn_emptyBoth": {
-    "message": "Remote-Pfad und Browser sind leer. Ordnerstruktur anlegen oder überspringen und später synchronisieren."
-  },
-  "options_onboardingWizardSyncWarn_localOnly": {
-    "message": "Remote-Pfad ist leer; lokale Lesezeichen werden beim Push hochgeladen."
-  },
-  "options_onboardingWizardSyncWarn_pushDanger": {
-    "message": "Warnung: Push löscht $1 Remote-Lesezeichen-Datei(en), die lokal nicht vorhanden sind, und ersetzt das Repository durch die Lesezeichen dieses Browsers."
-  },
-  "options_onboardingWizardSyncWarn_remoteOnly": {
-    "message": "Remote hat Lesezeichen; dieser Browser ist leer. Pull wird empfohlen, damit du das Repository nicht überschreibst."
-  },
-  "options_onboardingWizardTitle": {
-    "message": "Setup-Assistent"
-  },
-  "options_onboardingWizardTokenHelpIntro": {
-    "message": "Ein Personal Access Token (PAT) ermöglicht GitSyncMarks den Zugriff auf Ihr GitHub-Repository zur Lesezeichen-Synchronisierung. Sie erstellen es in Ihren GitHub-Kontoeinstellungen."
-  },
-  "options_onboardingWizardTokenHelpLink": {
-    "message": "GitHub-Token-Seite öffnen"
-  },
-  "options_onboardingWizardTokenHelpScopes": {
-    "message": "Das Token benötigt den <code>repo</code>-Scope. Dies gewährt Lese-/Schreibzugriff auf Ihre Repositories (einschließlich privater) und erlaubt der Erweiterung, bei Bedarf ein Repository automatisch zu erstellen. Behandeln Sie das Token wie ein Passwort."
-  },
-  "options_onboardingWizardTokenHelpText": {
-    "message": "Erstelle in GitHub ein Personal Access Token mit repo-Umfang."
-  },
-  "options_onboardingWizardTokenStep1": {
-    "message": "Klicken Sie auf den Link unten, um GitHubs Token-Erstellungsseite zu öffnen."
-  },
-  "options_onboardingWizardTokenStep2": {
-    "message": "Geben Sie dem Token einen Namen (z. B. „GitSyncMarks“) und legen Sie optional ein Ablaufdatum fest."
-  },
-  "options_onboardingWizardTokenStep3": {
-    "message": "Aktivieren Sie unter „Scopes“ den Eintrag <code>repo</code> (volle Kontrolle über private Repositories)."
-  },
-  "options_onboardingWizardTokenStep4": {
-    "message": "Klicken Sie auf „Generate token“, kopieren Sie es und fügen Sie es im Feld unten ein."
-  },
-  "options_onboardingWizardTokenValidated": {
-    "message": "Token ist gültig und hat den benötigten Umfang."
-  },
-  "options_ownerHint_gitlab": {
-    "message": "Benutzername, Gruppe oder Gruppen-/Untergruppenpfad (z. B. meinegruppe/untergruppe)."
-  },
-  "options_ownerPlaceholder": {
-    "message": "dein-github-nutzername"
-  },
-  "options_ownerPlaceholderGitea": {
-    "message": "dein-gitea-benutzername"
-  },
-  "options_ownerPlaceholder_gitlab": {
-    "message": "Benutzer oder Gruppe/Untergruppe"
-  },
-  "options_passwordPlaceholder": {
-    "message": "Passwort"
-  },
-  "options_patLabel": {
-    "message": "Personal Access Token (PAT)"
-  },
-  "options_pleaseEnterLinkwardenConfig": {
-    "message": "Bitte geben Sie zuerst die Linkwarden-URL und den Token ein."
-  },
-  "options_pleaseEnterToken": {
-    "message": "Bitte gib einen Token ein."
-  },
-  "options_privacyPolicy": {
-    "message": "Datenschutzerklärung"
-  },
-  "options_profile": {
-    "message": "Profil"
-  },
-  "options_profileAdd": {
-    "message": "+ Hinzufügen"
-  },
-  "options_profileAddConfirmBtn": {
-    "message": "Hinzufügen"
-  },
-  "options_profileAddNameLabel": {
-    "message": "Profilname"
-  },
-  "options_profileAddPlaceholder": {
-    "message": "Neues Profil"
-  },
-  "options_profileDelete": {
-    "message": "Löschen"
-  },
-  "options_profileDeleteConfirm": {
-    "message": "Profil \"$1\" löschen? Dies kann nicht rückgängig gemacht werden."
-  },
-  "options_profileRename": {
-    "message": "Umbenennen"
-  },
-  "options_profileRenameLabel": {
-    "message": "Neuer Name"
-  },
-  "options_profileRenamePrompt": {
-    "message": "Neuer Name für \"$1\":"
-  },
-  "options_profileSwitchCancelBtn": {
-    "message": "Abbrechen"
-  },
-  "options_profileSwitchConfirm": {
-    "message": "Zu \"$1\" wechseln? Deine Lesezeichen werden durch die Lesezeichen dieses Profils ersetzt."
-  },
-  "options_profileSwitchConfirmBtn": {
-    "message": "Wechseln"
-  },
-  "options_profileSwitchWithoutConfirm": {
-    "message": "Ohne Nachfrage wechseln"
-  },
-  "options_profileSwitching": {
-    "message": "Profil wird gewechselt..."
-  },
-  "options_profileSwitchingStep": {
-    "message": "Profil wechseln — $1 von $2"
-  },
-  "options_profileSwitchingStepFiles": {
-    "message": "Profil wechseln — $1 von $2 — $3 von $4 Dateien"
-  },
-  "options_profilesLimit": {
-    "message": "$1/$2 Profile"
-  },
-  "options_repoName": {
-    "message": "Repository-Name"
-  },
-  "options_repoOwner": {
-    "message": "Repository-Besitzer"
-  },
-  "options_reportBug": {
-    "message": "Fehler melden / Feature vorschlagen"
-  },
-  "options_resetBtn": {
-    "message": "Alle Daten zurücksetzen"
-  },
-  "options_resetConfirm": {
-    "message": "Sind Sie sicher? Dies kann nicht rückgängig gemacht werden. Alle Profile und Einstellungen werden dauerhaft gelöscht."
-  },
-  "options_resetConfirmBtn": {
-    "message": "Ja, alle Daten löschen"
-  },
-  "options_resetDescription": {
-    "message": "Alle Profile, Tokens und Einstellungen löschen. Ihre Browser-Lesezeichen bleiben erhalten."
-  },
-  "options_resetSuccess": {
-    "message": "Extension wurde zurückgesetzt."
-  },
-  "options_resetTitle": {
-    "message": "Extension zurücksetzen"
-  },
-  "options_saveSettings": {
-    "message": "Einstellungen speichern"
-  },
-  "options_selectFile": {
-    "message": "Datei auswählen..."
-  },
-  "options_serverUrl": {
-    "message": "Server-URL"
-  },
-  "options_serverUrlHint": {
-    "message": "Basis-URL deines Git-Servers (ohne /api/v1 oder /api/v4)."
-  },
-  "options_serverUrlPlaceholder_github": {
-    "message": "https://github.firma.de"
-  },
-  "options_serverUrlPlaceholder_gitlab": {
-    "message": "https://gitlab.com (leer lassen für GitLab.com)"
-  },
-  "options_serverUrlRequired": {
-    "message": "Server-URL ist für diesen Anbieter erforderlich."
-  },
-  "options_settingsCard": {
-    "message": "Einstellungen"
-  },
-  "options_settingsRegistryActionPasswordPrompt": {
-    "message": "Enter password for this settings action"
-  },
-  "options_settingsRegistryAliasNormalized": {
-    "message": "Neues Einstellungsprofil erstellt mit Alias: $1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsRegistryCreateBtn": {
-    "message": "Create new setting"
-  },
-  "options_settingsRegistryCreateNameRequired": {
-    "message": "Please enter a name for the new setting"
-  },
-  "options_settingsRegistryCreateSuccess": {
-    "message": "New settings profile created"
-  },
-  "options_settingsRegistryImportApplyBtn": {
-    "message": "Import & Apply"
-  },
-  "options_settingsRegistryImportSuccess": {
-    "message": "Settings imported and applied"
-  },
-  "options_settingsRegistryNewNamePlaceholder": {
-    "message": "New setting name"
-  },
-  "options_settingsRegistryRefreshBtn": {
-    "message": "Refresh"
-  },
-  "options_settingsRegistrySyncSelectedBtn": {
-    "message": "Sync current to selected"
-  },
-  "options_settingsRegistrySyncSuccess": {
-    "message": "Current settings synced to selected profile"
-  },
-  "options_settingsRegistryTitle": {
-    "message": "Available settings in repository"
-  },
-  "options_settingsSaved": {
-    "message": "Einstellungen gespeichert!"
-  },
-  "options_settingsSyncActive": {
-    "message": "Einstellungen-Sync aktiv — Einstellungen werden beim nächsten Sync übertragen."
-  },
-  "options_settingsSyncClientNameConflict": {
-    "message": "Client-Name existiert bereits im Repository: $1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsSyncClientNameHint": {
-    "message": "Erforderlich. Dieser Name identifiziert Ihr Client-Einstellungsprofil im Repository."
-  },
-  "options_settingsSyncClientNameLabel": {
-    "message": "Client-Name"
-  },
-  "options_settingsSyncClientNamePlaceholder": {
-    "message": "mein-laptop"
-  },
-  "options_settingsSyncClientNameRequired": {
-    "message": "Bitte geben Sie zuerst einen Client-Namen ein."
-  },
-  "options_settingsSyncCreateOwnBtn": {
-    "message": "Eigene Client-Einstellung erstellen"
-  },
-  "options_settingsSyncDesc": {
-    "message": "Verschlüsseltes Backup der Erweiterungseinstellungen im Repo. Gleiches Passwort auf jedem Gerät."
-  },
-  "options_settingsSyncGlobalWriteEnabled": {
-    "message": "Allow writing to global settings (settings.enc)"
-  },
-  "options_settingsSyncGlobalWriteHint": {
-    "message": "Recommended OFF. If enabled, this client can overwrite global settings for all devices."
-  },
-  "options_settingsSyncImportApply": {
-    "message": "Importieren"
-  },
-  "options_settingsSyncImportBtn": {
-    "message": "Verfügbare Configs laden"
-  },
-  "options_settingsSyncImportEmpty": {
-    "message": "Keine Geräte-Configs gefunden"
-  },
-  "options_settingsSyncImportGlobalConfirm": {
-    "message": "Apply the global settings file now? This will overwrite current local settings on this device."
-  },
-  "options_settingsSyncImportGlobalConfirmBtn": {
-    "message": "Apply global config"
-  },
-  "options_settingsSyncImportReloadConfirm": {
-    "message": "Settings were imported. Reload now to apply them everywhere?"
-  },
-  "options_settingsSyncImportReloadConfirmBtn": {
-    "message": "Reload now"
-  },
-  "options_settingsSyncImportSuccess": {
-    "message": "Einstellungen erfolgreich importiert"
-  },
-  "options_settingsSyncImportTitle": {
-    "message": "Von anderem Gerät importieren"
-  },
-  "options_settingsSyncMigrationDone": {
-    "message": "Veraltete Einstellungsprofile wurden zu lesbaren Client-Namen migriert."
-  },
-  "options_settingsSyncModeGlobal": {
-    "message": "Global — auf allen Geräten gleich"
-  },
-  "options_settingsSyncModeGlobalTemporarilyDisabled": {
-    "message": "Der globale Modus ist vorübergehend nicht verfügbar. Verwenden Sie profilbasierte Client-Einstellungen."
-  },
-  "options_settingsSyncModeIndividual": {
-    "message": "Individuell — nur dieses Gerät"
-  },
-  "options_settingsSyncModeLabel": {
-    "message": "Sync-Modus"
-  },
-  "options_settingsSyncPasswordHint": {
-    "message": "Einmal pro Gerät festlegen. Muss auf allen Geräten gleich sein."
-  },
-  "options_settingsSyncPasswordLabel": {
-    "message": "Verschlüsselungspasswort"
-  },
-  "options_settingsSyncPasswordMissing": {
-    "message": "Bitte ein Passwort eingeben."
-  },
-  "options_settingsSyncSaveBtn": {
-    "message": "Passwort speichern"
-  },
-  "options_settingsSyncTitle": {
-    "message": "Einstellungsdatei"
-  },
-  "options_specialThanks": {
-    "message": "Besonderen Dank"
-  },
-  "options_subTabBitwardenBackup": {
-    "message": "Bitwarden Backup"
-  },
-  "options_subTabConnection": {
-    "message": "Verbindung"
-  },
-  "options_subTabExportImport": {
-    "message": "Export / Import"
-  },
-  "options_subTabGeneral": {
-    "message": "Allgemein"
-  },
-  "options_subTabGenerated": {
-    "message": "Generiert"
-  },
-  "options_subTabGitAdd": {
-    "message": "Git Add"
-  },
-  "options_subTabHistory": {
-    "message": "Verlauf"
-  },
-  "options_subTabMenuAdvanced": {
-    "message": "Erweitert & Sicherheit"
-  },
-  "options_subTabMenuFolders": {
-    "message": "Gepinnte Ordner"
-  },
-  "options_subTabMenuItems": {
-    "message": "Sichtbarkeit & Reihenfolge"
-  },
-  "options_subTabProfile": {
-    "message": "Profil"
-  },
-  "options_subTabRepos": {
-    "message": "GitHub-Ordner"
-  },
-  "options_subTabSettings": {
-    "message": "Einstellungs-Sync"
-  },
-  "options_subTabSync": {
-    "message": "Synchronisierung"
-  },
-  "options_subtitle": {
-    "message": "Einstellungen"
-  },
-  "options_syncInterval": {
-    "message": "Sync-Intervall (Minuten)"
-  },
-  "options_syncIntervalHint": {
-    "message": "Wie oft auf Remote-Änderungen geprüft werden soll."
-  },
-  "options_syncOnFocus": {
-    "message": "Sync bei Browser-Fokus"
-  },
-  "options_syncOnStartup": {
-    "message": "Sync beim Browser-Start"
-  },
-  "options_syncProfile": {
-    "message": "Sync-Profil"
-  },
-  "options_syncProfileCustom": {
-    "message": "Benutzerdefiniert"
-  },
-  "options_syncProfileFrequent": {
-    "message": "Häufig (5 Min, 3s Verzögerung)"
-  },
-  "options_syncProfileNormal": {
-    "message": "Normal (15 Min, 5s Verzögerung)"
-  },
-  "options_syncProfilePowersave": {
-    "message": "Energiesparmodus (60 Min, 10s Verzögerung)"
-  },
-  "options_syncProfileRealtime": {
-    "message": "Echtzeit (1 Min, 2s Verzögerung)"
-  },
-  "options_syncSettingsToGit": {
-    "message": "Einstellungen mit Git synchronisieren (verschlüsselt)"
-  },
-  "options_synchronization": {
-    "message": "Synchronisierung"
-  },
-  "options_tabAbout": {
-    "message": "Über"
-  },
-  "options_tabAutomation": {
-    "message": "Automatisierung"
-  },
-  "options_tabFiles": {
-    "message": "Dateien"
-  },
-  "options_tabGit": {
-    "message": "Git"
-  },
-  "options_tabGitHub": {
-    "message": "GitHub"
-  },
-  "options_tabHelp": {
-    "message": "Hilfe"
-  },
-  "options_tabLinkwarden": {
-    "message": "Linkwarden"
-  },
-  "options_tabMenu": {
-    "message": "Menü"
-  },
-  "options_tabSynchronization": {
-    "message": "Sync"
-  },
-  "options_testConnection": {
-    "message": "Verbindung testen"
-  },
-  "options_theme": {
-    "message": "Design"
-  },
-  "options_themeAuto": {
-    "message": "A Auto (System)"
-  },
-  "options_themeAutoLabel": {
-    "message": "Auto"
-  },
-  "options_themeDark": {
-    "message": "☽ Dunkel"
-  },
-  "options_themeDarkLabel": {
-    "message": "Dunkel"
-  },
-  "options_themeLight": {
-    "message": "☀ Hell"
-  },
-  "options_themeLightLabel": {
-    "message": "Hell"
-  },
-  "options_toggleToken": {
-    "message": "Token anzeigen/verbergen"
-  },
-  "options_tokenHint": {
-    "message": "Benötigt den <code>repo</code>-Scope (klassisch) oder <code>Contents: Read/Write</code> und <code>Metadata: Read</code> (fine-grained). <a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">Token erstellen</a>"
-  },
-  "options_tokenHintHtml_codeberg": {
-    "message": "Erstelle einen Token auf <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → Benutzereinstellungen → Anwendungen</a> mit Lese-/Schreibzugriff auf Repositories."
-  },
-  "options_tokenHintHtml_forgejo": {
-    "message": "Erstelle einen Token auf deinem Forgejo-Server unter <strong>Benutzereinstellungen → Anwendungen</strong> mit Lese-/Schreibzugriff auf Repositories."
-  },
-  "options_tokenHintHtml_gitea": {
-    "message": "Erstelle einen Token unter <strong>Benutzereinstellungen → Anwendungen</strong> mit Lese-/Schreibzugriff auf Repositories."
-  },
-  "options_tokenHintHtml_gitlab": {
-    "message": "Erstelle einen Token auf <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → Benutzereinstellungen → Zugriffstokens</a> mit <code>api</code>-Scope (Repository lesen/schreiben)."
-  },
-  "options_tokenHintHtml_gogs": {
-    "message": "Erstelle einen Token auf deinem Gogs-Server unter <strong>Benutzereinstellungen → Anwendungen</strong> mit Lese-/Schreibzugriff auf Repositories."
-  },
-  "options_tokenPlaceholderGitea": {
-    "message": "dein-gitea-zugriffstoken"
-  },
-  "options_tokenPlaceholderGithub": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitea": {
-    "message": "dein-zugriffstoken"
-  },
-  "options_tokenPlaceholder_github": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitlab": {
-    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenValidMissingScope": {
-    "message": "Token gültig ($1), aber fehlender \"repo\"-Scope."
-  },
-  "options_tokenValidRepoNotFound": {
-    "message": "Token gültig ($1), aber Repository \"$2\" nicht gefunden."
-  },
-  "options_tokenValidSpecifyRepo": {
-    "message": "Token gültig! Benutzer: $1. Bitte gib ein Repository an."
-  },
-  "options_transferApplyLocal": {
-    "message": "Im Browser anwenden (nur wenn Ziel aktiv ist)"
-  },
-  "options_transferCancel": {
-    "message": "Abbrechen"
-  },
-  "options_transferDesc": {
-    "message": "Lesezeichen von einem Profil in ein anderes kopieren (z. B. GitHub → Gitea-Migration). Ändert den Browser nicht, außer das Zielprofil ist aktiv und du wählst lokale Anwendung."
-  },
-  "options_transferDuplicateFoldersWarning": {
-    "message": "Doppelte Ordnernamen im Transfer-Ergebnis (Slug-Kollision): $1. Diese Ordner in den Lesezeichen des Quellprofils zusammenführen, sonst werden die Duplikate ins Ziel-Remote kopiert."
-  },
-  "options_transferFolder": {
-    "message": "Ordner (optional)"
-  },
-  "options_transferFolderHint": {
-    "message": "Relativer Pfad unter dem Repo-Ordner, z. B. toolbar/arbeit. Leer lassen für alle Lesezeichen."
-  },
-  "options_transferMergeConfirm": {
-    "message": "In ein Ziel mit $1 bestehenden Datei(en) zusammenführen? Bestehende Remote-Lesezeichen bleiben; doppelte Ordner sind möglich. Fortfahren?"
-  },
-  "options_transferMergeHint": {
-    "message": "Merge behält alle bestehenden Zieldateien und fügt Quell-Lesezeichen hinzu. Das kann doppelte Ordner erzeugen (z. B. buecher und buecher-2). Für eine saubere Migration Ziel ersetzen nutzen."
-  },
-  "options_transferMergeWarning": {
-    "message": "Ziel hat bereits $1 Lesezeichen-Datei(en). Merge behält alle und fügt kopierte Quelldateien hinzu — doppelte Ordner sind wahrscheinlich."
-  },
-  "options_transferMode": {
-    "message": "Modus"
-  },
-  "options_transferModeMerge": {
-    "message": "In Ziel zusammenführen"
-  },
-  "options_transferModeReplace": {
-    "message": "Ziel ersetzen"
-  },
-  "options_transferOpen": {
-    "message": "Transfer…"
-  },
-  "options_transferPreview": {
-    "message": "Vorschau"
-  },
-  "options_transferPreviewResult": {
-    "message": "Quelle: $1 ($2 Dateien). Ziel hat $3 bestehende Dateien → $4 nach Transfer."
-  },
-  "options_transferProgressApplying": {
-    "message": "Wird im Browser angewendet…"
-  },
-  "options_transferProgressFetching": {
-    "message": "Remote-Repository wird gelesen…"
-  },
-  "options_transferProgressFiles": {
-    "message": "$1 von $2 Dateien"
-  },
-  "options_transferProgressLoading": {
-    "message": "Lesezeichen werden geladen…"
-  },
-  "options_transferProgressLoadingStep": {
-    "message": "Laden… $1 von $2"
-  },
-  "options_transferProgressPreparing": {
-    "message": "Transfer wird vorbereitet…"
-  },
-  "options_transferPush": {
-    "message": "Ins Ziel-Repository pushen"
-  },
-  "options_transferReplaceWarning": {
-    "message": "Ersetzen löscht $1 Remote-Datei(en), die nicht im Transfer-Ergebnis enthalten sind."
-  },
-  "options_transferRun": {
-    "message": "Transfer"
-  },
-  "options_transferSource": {
-    "message": "Quellprofil"
-  },
-  "options_transferSourceBrowser": {
-    "message": "Browser"
-  },
-  "options_transferSourceCache": {
-    "message": "Cache"
-  },
-  "options_transferSourceRemote": {
-    "message": "Remote"
-  },
-  "options_transferTarget": {
-    "message": "Zielprofil"
-  },
-  "options_transferTargetWarning": {
-    "message": "Warnung: Ziel hat bereits Lesezeichen-Daten."
-  },
-  "options_transferTitle": {
-    "message": "Lesezeichen übertragen"
-  },
-  "options_version": {
-    "message": "Version"
-  },
-  "popup_autoSyncActive": {
-    "message": "Auto-Sync aktiv"
-  },
-  "popup_autoSyncDisabled": {
-    "message": "Auto-Sync deaktiviert"
-  },
-  "popup_configureFirst": {
-    "message": "Bitte konfiguriere zuerst die Erweiterung."
-  },
-  "popup_conflictDescription": {
-    "message": "Lokale und Remote-Lesezeichen wurden gleichzeitig geändert. Wähle eine Lösung:"
-  },
-  "popup_conflictDetected": {
-    "message": "Konflikt erkannt"
-  },
-  "popup_error": {
-    "message": "Fehler: $1"
-  },
-  "popup_githubToLocal": {
-    "message": "GitHub → Lokal"
-  },
-  "popup_hoursAgo": {
-    "message": "vor $1 Std."
-  },
-  "popup_justNow": {
-    "message": "gerade eben"
-  },
-  "popup_lastCommit": {
-    "message": "Letzter Commit:"
-  },
-  "popup_lastDataChange": {
-    "message": "Letzte Datenänderung: $1"
-  },
-  "popup_lastSync": {
-    "message": "Letzte Sync: $1"
-  },
-  "popup_localToGithub": {
-    "message": "Lokal → GitHub"
-  },
-  "popup_localToRemote": {
-    "message": "Lokal → Remote"
-  },
-  "popup_minAgo": {
-    "message": "vor $1 Min."
-  },
-  "popup_mirrorStatus": {
-    "message": "Gespiegelt: $1"
-  },
-  "popup_nextSyncIn": {
-    "message": "Nächster Sync in $1"
-  },
-  "popup_notSyncedYet": {
-    "message": "Noch nicht synchronisiert"
-  },
-  "popup_openSettings": {
-    "message": "Einstellungen öffnen"
-  },
-  "popup_profileSwitching": {
-    "message": "Profil wird gewechselt..."
-  },
-  "popup_pullDown": {
-    "message": "Pull ↓"
-  },
-  "popup_pushUp": {
-    "message": "Push ↑"
-  },
-  "popup_ready": {
-    "message": "Bereit"
-  },
-  "popup_remoteToLocal": {
-    "message": "Remote → Lokal"
-  },
-  "popup_reportIssue": {
-    "message": "Problem melden"
-  },
-  "popup_settings": {
-    "message": "Einstellungen"
-  },
-  "popup_syncNow": {
-    "message": "Jetzt synchronisieren"
-  },
-  "popup_synced": {
-    "message": "Synchronisiert"
-  },
-  "popup_syncing": {
-    "message": "Synchronisiere..."
-  },
-  "popup_website": {
-    "message": "Webseite"
-  },
-  "search_clearBtn": {
-    "message": "Leeren"
-  },
-  "search_closeBtn": {
-    "message": "Schließen"
-  },
-  "search_inputPlaceholder": {
-    "message": "Titel oder URL eingeben…"
-  },
-  "search_openBtn": {
-    "message": "Öffnen"
-  },
-  "search_resultsLabel": {
-    "message": "Suchergebnisse"
-  },
-  "search_statusNoResults": {
-    "message": "Keine Lesezeichen gefunden"
-  },
-  "search_statusResultCount": {
-    "message": "$1 Ergebnis(se)",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "search_statusSearching": {
-    "message": "Suche läuft…"
-  },
-  "search_subtitle": {
-    "message": "Lokale Lesezeichen durchsuchen und Treffer in einem neuen Tab öffnen."
-  },
-  "search_syncComplete": {
-    "message": "Sync abgeschlossen"
-  },
-  "search_syncFailed": {
-    "message": "Sync fehlgeschlagen: $1"
-  },
-  "search_syncing": {
-    "message": "Synchronisiere…"
-  },
-  "search_title": {
-    "message": "Lesezeichen-Suche"
-  },
-  "search_unknownError": {
-    "message": "Unbekannter Fehler"
-  },
-  "search_windowTitle": {
-    "message": "GitSyncMarks – Lesezeichen-Suche"
-  },
-  "serializer_device": {
-    "message": "Gerät: $1"
-  },
-  "serializer_invalidFormat": {
-    "message": "Ungültiges Lesezeichen-Datenformat."
-  },
-  "serializer_lastSynced": {
-    "message": "Zuletzt synchronisiert: $1"
-  },
-  "serializer_untitled": {
-    "message": "(Ohne Titel)"
-  },
-  "sync_allInSync": {
-    "message": "Alles synchron. Keine Änderungen."
-  },
-  "sync_alreadyInProgress": {
-    "message": "Synchronisierung läuft bereits."
-  },
-  "sync_alreadyUpToDate": {
-    "message": "Lesezeichen sind bereits aktuell."
-  },
-  "sync_conflictBothModified": {
-    "message": "Konflikt: Lokale und Remote-Lesezeichen wurden geändert. Bitte wähle Push oder Pull."
-  },
-  "sync_conflictFileModified": {
-    "message": "Konflikt: Die Datei wurde in der Zwischenzeit geändert."
-  },
-  "sync_conflictRemoteModified": {
-    "message": "Konflikt erkannt: Remote wurde ebenfalls geändert."
-  },
-  "sync_loadedFromRemote": {
-    "message": "Vom Remote-Repository geladen."
-  },
-  "sync_noBookmarksOnGithub": {
-    "message": "Keine Lesezeichen auf GitHub gefunden."
-  },
-  "sync_noBookmarksOnRemote": {
-    "message": "Keine Lesezeichen im Remote-Repository gefunden."
-  },
-  "sync_noChanges": {
-    "message": "Keine Änderungen seit der letzten Synchronisierung."
-  },
-  "sync_notConfigured": {
-    "message": "Erweiterung nicht konfiguriert. Bitte öffne die Einstellungen."
-  },
-  "sync_progressApplying": {
-    "message": "Lesezeichen werden angewendet…"
-  },
-  "sync_progressApplyingBookmarks": {
-    "message": "$1 / $2 Lesezeichen"
-  },
-  "sync_progressFetching": {
-    "message": "Remote wird abgerufen…"
-  },
-  "sync_progressFiles": {
-    "message": "$1 / $2 Dateien"
-  },
-  "sync_progressGenerating": {
-    "message": "Dateien werden erzeugt…"
-  },
-  "sync_pullFailed": {
-    "message": "Pull fehlgeschlagen: $1"
-  },
-  "sync_pullSuccess": {
-    "message": "Von GitHub geladen."
-  },
-  "sync_pushFailed": {
-    "message": "Push fehlgeschlagen: $1"
-  },
-  "sync_pushSuccess": {
-    "message": "Lesezeichen erfolgreich zu GitHub übertragen."
-  },
-  "sync_remoteChangedRetry": {
-    "message": "Remote ändert sich gerade. Bitte in einem Moment erneut synchronisieren."
-  },
-  "sync_syncFailed": {
-    "message": "Synchronisierung fehlgeschlagen: $1"
-  },
-  "transfer_commitMessage": {
-    "message": "Lesezeichen-Transfer von Profil $1"
-  },
-  "transfer_connectionLost": {
-    "message": "Transfer-Verbindung verloren. Options-Seite neu laden und erneut versuchen."
-  },
-  "transfer_mergeConflicts": {
-    "message": "Merge blockiert: $1 Pfadkonflikt(e). Überlappende Dateien auflösen oder Ersetzen-Modus nutzen."
-  },
-  "transfer_noBookmarks": {
-    "message": "Keine Lesezeichen-Dateien zum Übertragen"
-  },
-  "transfer_profileNotFound": {
-    "message": "Profil nicht gefunden"
-  },
-  "transfer_sameProfile": {
-    "message": "Quelle und Ziel müssen verschiedene Profile sein"
-  },
-  "transfer_success": {
-    "message": "$1 Lesezeichen-Datei(en) übertragen"
-  },
-  "whatsnew_close": {
-    "message": "Schließen"
-  },
-  "whatsnew_title": {
-    "message": "Neu in GitSyncMarks $1"
-  },
-  "popup_bulkDeleteWarning": {
-    "message": "Sync would delete $1 of $2 bookmark files on the remote. Your local bookmarks may be incomplete. Choose a resolution:"
-  },
-  "popup_remoteBulkDeleteWarning": {
-    "message": "Sync would apply a remote tree that is missing $1 of $2 bookmark files. The remote may be incomplete. Choose a resolution:"
-  },
-  "options_ownerPlaceholder_gitea": {
-    "message": "your-gitea-username"
-  },
-  "options_none": {
-    "message": "Keine"
-  },
-  "options_cancel": {
-    "message": "Abbrechen"
-  },
-  "options_parentToolbar": {
-    "message": "Lesezeichenleiste"
-  },
-  "options_parentOther": {
-    "message": "Weitere Lesezeichen"
-  },
-  "options_linkwardenSyncDesc": {
-    "message": "Synchronisiere deine Linkwarden-Sammlungen direkt in die Lesezeichenordner deines Browsers."
-  },
-  "options_linkwardenStatusDisabled": {
-    "message": "Die Linkwarden-Integration ist deaktiviert. Aktiviere sie im Tab „Allgemein“, um sie zu nutzen."
-  },
-  "options_profileDeleteActive": {
-    "message": "Switch to another profile before deleting this one."
-  },
-  "options_formProfileChanged": {
-    "message": "The active profile changed. The form was reloaded."
-  },
-  "options_filePathInvalidEmpty": {
-    "message": "Folder path is empty. Enter a folder name like \"bookmarks\"."
-  },
-  "options_filePathInvalidAbsolute": {
-    "message": "Folder path must be relative to the repository root (for example: bookmarks)."
-  },
-  "options_filePathInvalidJsonFile": {
-    "message": "Folder path must be a folder (for example: bookmarks), not a .json file name."
-  },
-  "options_deleteGuardEnabled": {
-    "message": "Block risky bulk deletions during sync"
-  },
-  "options_deleteGuardEnabledHint": {
-    "message": "Raises a conflict instead of pushing or pulling many bookmark deletions when one side looks incomplete."
-  },
-  "options_deleteGuardMaxPercent": {
-    "message": "Bulk deletion threshold (%)"
-  },
-  "options_deleteGuardMaxPercentHint": {
-    "message": "Minimum share of bookmark files that would be deleted before sync is blocked (also requires at least 10 files)."
-  },
-  "options_onboardingWizardSyncWarn_structureReady": {
-    "message": "Folder structure already exists and there are no bookmarks yet. You can continue and sync later."
-  },
-  "options_onboardingWizardAutoSeedSuccess": {
-    "message": "Created initial folder structure at \"$1\". Setup can continue."
-  },
-  "sync_bulkDeleteBlocked": {
-    "message": "Sync blocked: would delete $1 of $2 bookmark files on the remote. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_remoteBulkDeleteBlocked": {
-    "message": "Sync blocked: remote is missing $1 of $2 bookmark files. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_branchNotFound": {
-    "message": "Remote branch was not found. Check the repository and branch, then try again."
-  },
-  "sync_applyPartialFailures": {
-    "message": "$1 bookmark(s) could not be created (invalid URL) and were skipped."
-  },
-  "help_deleteGuardTitle": {
-    "message": "Bulk-deletion guard"
-  },
-  "help_deleteGuardDesc": {
-    "message": "When enabled, bidirectional sync blocks both pushes and pulls that would delete a large share of bookmark files (default 15%, minimum 10 files). Use the popup conflict buttons to force Local → Remote or Remote → Local. Explicit Push and Pull are not blocked."
-  },
-  "help_gitAddTitle": {
-    "message": "Add bookmarks via Git"
-  },
-  "help_gitAddDesc": {
-    "message": "In Files -> Git Add you can add bookmarks straight to the repository — commit a JSON file with git on any host, or use the GitHub Action template. The section's _order.json (created by extension setup or the Action) lists which files belong to it; run Sync afterwards and the new bookmarks appear in your browser."
-  },
-  "options_importNoFile": {
-    "message": "Choose a file first."
-  },
-  "options_importPasswordCancelled": {
-    "message": "Import cancelled — no password entered."
-  },
-  "options_exportMissingTokens": {
-    "message": "Cannot export settings: these configured profiles have no token saved: $1. Open Git → Connection, save each profile token, then export again."
-  },
-  "options_automationPrereq": {
-    "message": "Works on any Git host: commit JSON with git from anywhere. The GitHub Action template is GitHub-only."
-  },
-  "contextMenu_addToToolbar": {
-    "message": "Bookmarks Bar"
-  },
-  "contextMenu_addToOther": {
-    "message": "Other Bookmarks"
+  "options_linkwardenInvalidUrlFormat": {
+    "message": "Ungültiges URL-Format"
+  },
+  "options_linkwardenHostPermissionDenied": {
+    "message": "Host-Berechtigung verweigert. Bitte Adressleiste/Popup-Blocker im Browser prüfen."
   },
   "popup_confirmPush": {
     "message": "Remote-Repository mit den Lesezeichen dieses Browsers überschreiben?"
@@ -2617,12 +2233,339 @@
     "message": "(gelöscht)"
   },
   "help_previewDesc": {
-    "message": "Vor Push oder Pull zeigt die Bestätigung, wie viele Lesezeichen hinzukommen und wegfallen würden."
+    "message": "„Nur hochladen“ und „Nur herunterladen“ überschreiben die andere Seite komplett. Die Rückfrage zeigt, wie viele Lesezeichen dazukommen und wegfallen."
   },
   "help_localBackupTitle": {
     "message": "Lokales Backup"
   },
   "help_localBackupDesc": {
-    "message": "Bevor ein Pull oder Merge deine Lesezeichen ersetzt, wird der bisherige Stand auf diesem Browser aufbewahrt (die letzten drei). Mit <strong>Lokales Backup wiederherstellen</strong> im Popup holst du den neuesten zurück; vorher wird der aktuelle Stand gesichert, die Wiederherstellung ist also selbst rückgängig zu machen. Backups bleiben nur auf diesem Gerät."
+    "message": "Bevor ein Sync, Download, Profilwechsel, Import oder eine Wiederherstellung deine Lesezeichen ersetzt, wird der bisherige Stand in diesem Browser aufgehoben (die letzten drei pro Profil). <strong>Lokales Backup wiederherstellen</strong> im Popup oder unter „Sicherheit und Verlauf“ holt den neuesten zurück. Auch das lässt sich rückgängig machen. Backups bleiben auf diesem Gerät."
+  },
+  "popup_noBackup": {
+    "message": "Für dieses Profil gibt es kein lokales Backup."
+  },
+  "profileSwitch_targetUnavailable": {
+    "message": "Profil nicht gewechselt: Seine Lesezeichen konnten nicht geladen werden ($1). Versuche es noch einmal, wenn das Repository erreichbar ist."
+  },
+  "profileSwitch_targetNotLoaded": {
+    "message": "Gewechselt, aber die Lesezeichen dieses Profils konnten nicht geladen werden ($1). Prüfe seine Verbindung und synchronisiere dann."
+  },
+  "profileSwitch_changesParked": {
+    "message": "Gewechselt. Die Änderungen in „$1“ sind noch nicht hochgeladen ($2). Sie bleiben auf diesem Gerät und werden synchronisiert, sobald du zurückwechselst."
+  },
+  "transfer_nothingToDo": {
+    "message": "Wähle „Ins Ziel-Repository pushen“ oder „Im Browser anwenden“."
+  },
+  "popup_setupTitle": {
+    "message": "Noch nicht eingerichtet"
+  },
+  "popup_bookmarkCount": {
+    "message": "Lesezeichen: $1"
+  },
+  "popup_syncFailedTitle": {
+    "message": "Sync fehlgeschlagen"
+  },
+  "popup_restoreBtn": {
+    "message": "Wiederherstellen"
+  },
+  "popup_pushOnly": {
+    "message": "Nur hochladen"
+  },
+  "popup_pullOnly": {
+    "message": "Nur herunterladen"
+  },
+  "popup_search": {
+    "message": "Suchen"
+  },
+  "popup_history": {
+    "message": "Verlauf"
+  },
+  "options_close": {
+    "message": "Schließen"
+  },
+  "options_moreHelp": {
+    "message": "Hilfe"
+  },
+  "options_startSetup": {
+    "message": "Einrichten"
+  },
+  "options_flowBrowser": {
+    "message": "Dieser Browser"
+  },
+  "options_flowProfile": {
+    "message": "Profil $1"
+  },
+  "options_flowNoMirror": {
+    "message": "Kein Spiegel"
+  },
+  "options_flowMirrors": {
+    "message": "Spiegel: $1"
+  },
+  "options_flowMirrorHint": {
+    "message": "Zusätzliche Kopien auf anderen Servern"
+  },
+  "options_flowEvery": {
+    "message": "$1 Min."
+  },
+  "options_flowManual": {
+    "message": "Manuell"
+  },
+  "options_flowCopy": {
+    "message": "Kopie"
+  },
+  "options_areaConn": {
+    "message": "Verbindung"
+  },
+  "options_areaConnDesc": {
+    "message": "Wo deine Lesezeichen liegen"
+  },
+  "options_areaAuto": {
+    "message": "Automatischer Sync"
+  },
+  "options_areaAutoDesc": {
+    "message": "Wann synchronisiert und wann gemeldet wird"
+  },
+  "options_areaSafe": {
+    "message": "Sicherheit und Verlauf"
+  },
+  "options_areaSafeDesc": {
+    "message": "Rückgängig, Wiederherstellen, Löschschutz, Aufräumen"
+  },
+  "options_areaProf": {
+    "message": "Profile"
+  },
+  "options_areaProfDesc": {
+    "message": "Getrennte Sammlungen, etwa Arbeit und Privat"
+  },
+  "options_areaFiles": {
+    "message": "Dateien im Repo"
+  },
+  "options_areaFilesDesc": {
+    "message": "README, HTML, RSS und Dashy"
+  },
+  "options_areaInt": {
+    "message": "Integrationen"
+  },
+  "options_areaIntDesc": {
+    "message": "Linkwarden, Bitwarden, GitHub-Repos"
+  },
+  "options_areaMenu": {
+    "message": "Menü und Kürzel"
+  },
+  "options_areaMenuDesc": {
+    "message": "Rechtsklick-Menü, Ordner, Tastatur"
+  },
+  "options_areaDev": {
+    "message": "Geräte und Sicherung"
+  },
+  "options_areaDevDesc": {
+    "message": "Einstellungen mitnehmen, exportieren, importieren"
+  },
+  "options_areaApp": {
+    "message": "Darstellung und App"
+  },
+  "options_areaAppDesc": {
+    "message": "Sprache, Farben, Größe, Zurücksetzen"
+  },
+  "options_areaHelp": {
+    "message": "Hilfe und Info"
+  },
+  "options_tileEveryMinutes": {
+    "message": "Alle $1 Minuten"
+  },
+  "options_tileAutoOff": {
+    "message": "Aus"
+  },
+  "options_tileGuardOn": {
+    "message": "Löschschutz ab $1 %"
+  },
+  "options_tileGuardOff": {
+    "message": "Löschschutz aus"
+  },
+  "options_tileFilesAuto": {
+    "message": "$1 von 4 automatisch"
+  },
+  "options_tileNone": {
+    "message": "Nichts aktiv"
+  },
+  "options_tileMenuCount": {
+    "message": "$1 von $2 Einträgen sichtbar"
+  },
+  "options_tileSettingsInRepo": {
+    "message": "Einstellungen werden im Repo gesichert"
+  },
+  "options_tileSettingsLocal": {
+    "message": "Einstellungen nur auf diesem Gerät"
+  },
+  "options_sectionRepository": {
+    "message": "Repository"
+  },
+  "options_sectionSchedule": {
+    "message": "Zeitplan"
+  },
+  "options_sectionNotifications": {
+    "message": "Benachrichtigungen"
+  },
+  "options_sectionGuard": {
+    "message": "Löschschutz"
+  },
+  "options_sectionProfiles": {
+    "message": "Deine Profile"
+  },
+  "options_sectionBehavior": {
+    "message": "Verhalten"
+  },
+  "options_sectionAppearance": {
+    "message": "Darstellung"
+  },
+  "options_sectionRestore": {
+    "message": "Wiederherstellen"
+  },
+  "options_profileActive": {
+    "message": "Aktiv"
+  },
+  "options_profileSwitchRow": {
+    "message": "Wechseln"
+  },
+  "options_profileNotSetUp": {
+    "message": "Noch nicht eingerichtet"
+  },
+  "options_enterTokenForServer": {
+    "message": "Gib ein Zugriffstoken für diesen Server ein. Bis dahin gilt die bisherige Verbindung weiter."
+  },
+  "options_restoreLocalBackupHint": {
+    "message": "Stand dieses Browsers vor dem letzten Sync, Download oder Profilwechsel."
+  },
+  "options_historyUndoConfirm": {
+    "message": "Letzten Sync rückgängig machen? Die Lesezeichen in diesem Browser gehen auf den Stand davor zurück. Der jetzige Stand bleibt als lokales Backup erhalten."
+  },
+  "options_historyRestoreConfirm": {
+    "message": "Lesezeichen vom $1 wiederherstellen? Die Lesezeichen in diesem Browser werden ersetzt. Der jetzige Stand bleibt als lokales Backup erhalten."
+  },
+  "options_historyLoadFailed": {
+    "message": "Der Verlauf konnte nicht geladen werden."
+  },
+  "options_mirrorRemoveConfirm": {
+    "message": "Spiegel „$1“ entfernen? Die Dateien auf diesem Server bleiben dort."
+  },
+  "options_mirrorIncomplete": {
+    "message": "Gib Besitzer, Repository und Token ein, um diesen Spiegel zu nutzen."
+  },
+  "options_mirrorsTestFailed": {
+    "message": "Der Verbindungstest ist fehlgeschlagen."
+  },
+  "options_moveUp": {
+    "message": "„$1“ nach oben"
+  },
+  "options_moveDown": {
+    "message": "„$1“ nach unten"
+  },
+  "options_contextMenuResetConfirm": {
+    "message": "Reihenfolge und Sichtbarkeit aller Menüeinträge zurücksetzen?"
+  },
+  "options_contextMenuConfigHint": {
+    "message": "Schalte Einträge ein oder aus und ändere ihre Reihenfolge mit den Pfeilen."
+  },
+  "options_importBookmarksConfirm": {
+    "message": "Die $1 Lesezeichen in diesem Browser durch die $2 Lesezeichen aus der Datei ersetzen? Der jetzige Stand bleibt als lokales Backup erhalten."
+  },
+  "options_importSettingsConfirm": {
+    "message": "Alle Einstellungen und Profile auf diesem Gerät durch die aus der Datei ersetzen?"
+  },
+  "options_importEmptyFile": {
+    "message": "Die Datei enthält keine Lesezeichen."
+  },
+  "options_importInvalidSettings": {
+    "message": "Das ist keine Einstellungsdatei."
+  },
+  "options_importLooksLikeBookmarks": {
+    "message": "Diese Datei enthält Lesezeichen. Wähle „Lesezeichen“ als Art des Imports."
+  },
+  "options_settingsRegistryOverwriteConfirm": {
+    "message": "Die Einstellungen „$1“ im Repository mit denen dieses Geräts überschreiben?"
+  },
+  "options_settingsRegistryApplyConfirm": {
+    "message": "Alle Einstellungen und Profile auf diesem Gerät durch „$1“ ersetzen?"
+  },
+  "options_factoryResetFailed": {
+    "message": "Zurücksetzen fehlgeschlagen: $1"
+  },
+  "options_transferFailed": {
+    "message": "Übertragung fehlgeschlagen."
+  },
+  "options_transferConflicts": {
+    "message": "Konflikte: $1"
+  },
+  "options_removeTag": {
+    "message": "Tag $1 entfernen"
+  },
+  "options_showToken": {
+    "message": "Anzeigen oder verbergen"
+  },
+  "options_onboardingPullFailed": {
+    "message": "Herunterladen fehlgeschlagen."
+  },
+  "options_gitlabTokenWizardHelpHtml": {
+    "message": "Öffne in GitLab <strong>Edit profile → Access tokens → Add new token</strong>. Wähle den Bereich <code>api</code> und kopiere das Token. Es wird nur einmal angezeigt."
+  },
+  "search_syncBtn": {
+    "message": "Jetzt synchronisieren"
+  },
+  "linkwardenSave_notConfigured": {
+    "message": "Linkwarden ist noch nicht eingerichtet. Trage zuerst Adresse und API-Schlüssel in den Einstellungen ein."
+  },
+  "linkwardenSave_openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "whatsnew_v320_item1": {
+    "message": "Neues Aussehen: eine Startseite mit Status, Ablauf und Kacheln, dazu ein neues Popup mit Profilwechsel."
+  },
+  "whatsnew_v320_item2": {
+    "message": "Sicherer Sync: Ein unterbrochener oder fehlgeschlagener Sync löscht keine Lesezeichen mehr, und vor jedem Überschreiben kommt eine Rückfrage."
+  },
+  "whatsnew_v320_item3": {
+    "message": "Rückgängig an einem Ort: Verlauf, lokale Backups und Löschschutz sind unter „Sicherheit und Verlauf“."
+  },
+  "options_connectFirst": {
+    "message": "Richte zuerst die Verbindung dieses Profils ein."
+  },
+  "popup_allSynced": {
+    "message": "Alles ist synchron"
+  },
+  "popup_readyTitle": {
+    "message": "Bereit für den ersten Sync"
+  },
+  "options_profileAddHint": {
+    "message": "Ein neues Profil hat ein eigenes Repository und eigene Lesezeichen. Verbinden kannst du es, sobald es angelegt ist."
+  },
+  "search_keysHint": {
+    "message": "↑ ↓ zum Auswählen, Enter zum Öffnen, Esc zum Schließen"
+  },
+  "search_openFailed": {
+    "message": "Konnte nicht geöffnet werden: $1"
+  },
+  "search_statusLimited": {
+    "message": "Die ersten $1 von $2 Treffern"
+  },
+  "linkwardenSave_createFailed": {
+    "message": "Die Sammlung konnte nicht angelegt werden: $1"
+  },
+  "linkwardenSave_loadFailed": {
+    "message": "Sammlungen und Tags konnten nicht geladen werden: $1"
+  },
+  "linkwardenSave_quickSaveHint": {
+    "message": "Speichert ohne Beschreibung und Screenshot"
+  },
+  "linkwardenSave_savedNoScreenshot": {
+    "message": "Gespeichert, aber ohne Screenshot."
+  },
+  "linkwardenSave_saveFailed": {
+    "message": "Speichern fehlgeschlagen: $1"
+  },
+  "linkwardenSave_deleteFailed": {
+    "message": "Löschen fehlgeschlagen: $1"
+  },
+  "options_folderUp": {
+    "message": "Eine Ebene höher"
   }
 }

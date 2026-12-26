@@ -80,32 +80,40 @@ The central coordinator:
 
 ### `popup.html` / `popup.js` — Popup UI
 
-Toolbar popup with header (icon, title, profile dropdown when 2+ profiles), status area (status line, last change, commit link), conflict box, action buttons (Sync Now, Push, Pull), and compact footer (Settings, GitHub, Report Issue).
+Header with profile switch (2+ profiles), status with bookmark count, last sync and repository, **Sync Now**, **Upload only**, **Download only**, conflict list, deletion-guard question, **Restore local backup**, and links to search, history and settings. The logic is in `lib/sync-panel.js`.
 
 ### `options.html` / `options.js` — Settings Page
 
-Full-page settings (opens in tab) with five tabs. `options.js` is the entry point that imports and orchestrates focused sub-modules in `options/`.
+Full page with a start page (status, sync flow, tiles) and nine settings areas plus help. An area opens in a side drawer; the address keeps it (`options.html#safe`). `options.js` is the entry point; each area loads and saves its own settings on change.
 
-1. **Git** (sub-tabs: Profile, Connection, Repos) — Profile selector (multiple profiles with separate repos); Git provider (GitHub or Gitea), token, repository, connection test, onboarding; optional Git repos folder (GitHubRepos / GiteaRepos)
-2. **Sync** — Sync profile, auto-sync, sync on start/focus, notifications; Debug Log
-3. **Files** (sub-tabs: Generated, Settings, Export/Import, Git Add, Bitwarden Backup, History) — Generated files (README.md, bookmarks.html, feed.xml, dashy-conf.yml) with Off/Manual/Auto mode; settings sync to Git (client name + Create in one row; Refresh, profile list, Import & Apply, Sync current to selected in one row; buttons disabled until client name set; password saved after Import/Sync/Create); compact export/import (bookmarks, Dashy, settings plain/encrypted via dropdown); automation guide for adding bookmarks via git or the GitHub Action template (the Action ensures `_index.json` and `_order.json` so greenfield repos import on the next sync); **Bitwarden backup** (manual encrypted export upload, optional Git wrap, remote list/download/delete, CLI snippet)
-4. **Help** — Quick links (Vote on backlog, Documentation, Discussions, Report Issue) as pill buttons; collapsible feature sections (Getting Started with Start setup wizard button, Profiles, GitHub Repos, Popup, Sync, Files, Notifications, Conflicts, Keyboard Shortcuts)
-5. **About** — Version, links, license, mobile app
+| Area | Id | Content | Modules |
+|---|---|---|---|
+| Connection | `conn` | Provider, server, token, repository, folder; mirrors | `connection.js`, `mirrors.js` |
+| Automatic sync | `auto` | Schedule, sync on start/focus, notifications | `general.js` |
+| Safety and history | `safe` | Local backup, undo, history, deletion guard, remote clean-up | `history.js`, `general.js`, `remote-cleanup.js` |
+| Profiles | `prof` | Switch, add, rename, delete, transfer | `profiles.js`, `profile-transfer.js` |
+| Files in the repo | `files` | README, HTML, RSS, Dashy; adding bookmarks via Git | `generated-files.js` |
+| Integrations | `int` | Linkwarden, Bitwarden backup, GitHub repos folder | `linkwarden.js`, `bitwarden-backup.js`, `github-repos.js` |
+| Menu and shortcuts | `menu` | Context menu entries, quick folders, keyboard | `context-menu-config.js`, `general.js`, `help-shortcuts.js` |
+| Devices and backup | `dev` | Encrypted settings in the repo, export, import | `settings-sync.js`, `export-import.js` |
+| Appearance and app | `app` | Language, theme, density, debug log, reset | `appearance.js`, `app-tools.js` |
+| Help and about | `help` | Help texts, links, version | – |
 
-Sub-modules (`options/`):
+Further modules: `overview.js` (sync flow and tile summaries, reads what is stored), `drawer.js` (areas and address), `wizard.js` (setup wizard), `files.js` (download and copy helpers).
 
-- **`wizard.js`** — Onboarding wizard flow (token validation, repo setup, environment check, first sync)
-- **`profiles.js`** — Profile switching, add/rename/delete with confirmation dialogs (Delete disabled for the active profile)
-- **`linkwarden.js`** — Linkwarden tab: connection test, tag picker, sync, debug log export
-- **`history.js`** — Sync history listing (four-column header + rows: date, SHA, client id, actions; checkmark + “current” for `lastCommitSha`), diff preview, bookmark restore, undo
-- **`context-menu-config.js`** — Context menu item ordering, toggling, category submenu configuration
-- **`settings.js`** — Settings sync to Git, file export/import, generated files toggles, automation clipboard
-- **`bitwarden-backup.js`** — Bitwarden/Vaultwarden export upload, list, download, delete (manual Phase 1; no Bitwarden API)
-- **`mirrors.js`** — Push-mirror destination list and pause/resume
-- **`profile-transfer.js`** — Cross-profile bookmark copy UI
-- **`remote-cleanup.js`** — Preview and clean remote orphan bookmark files
-- **`help-shortcuts.js`** — Help tab: keyboard shortcut labels and “Customize shortcuts” link
-- **`factory-reset.js`** — Files tab: full extension data reset (sync + local `storage` clear)
+`connection.js` runs saves one after the other and clears the token when provider or server change, so a token is never sent to a server it was not created for.
+
+### `lib/sync-panel.js` — Status and Sync Controls
+
+`createSyncPanel({ onStatus })` drives the popup and the start page. Both pages use the same element ids; missing elements are skipped. It renders the status, asks before anything that overwrites, shows progress, resolves conflicts, switches profiles (in the background worker, so closing the page cannot interrupt it) and refreshes when the stored state changes.
+
+### `lib/dialogs.js` — Dialogs and Feedback
+
+`askConfirm()`, `askText()` and `showToast()` for all pages, built on native `<dialog>` (focus trap, Escape cancels).
+
+### `lib/tag-field.js` — Tag Entry
+
+Chips and suggestions, shared by the Linkwarden settings and the "Save to Linkwarden" window.
 
 ### `lib/sync-engine.js` — Sync Engine (barrel)
 
@@ -193,7 +201,7 @@ Light, dark, or auto (system) theme. `initTheme()` / `applyTheme()` read `chrome
 
 ### `lib/ui-density.js` — UI Density
 
-Three density levels (compact / medium / large). Stores the choice in `chrome.storage.sync` (`uiDensity` key) and sets `data-ui-density` on `<html>`. CSS tokens in `ui-density.css` respond to the attribute; `initUiDensity()` is called early in every entry point (options, popup, search, linkwarden-save). A segmented S / M / L selector in the options header controls the setting.
+Three density levels (compact / medium / large). Stores the choice in `chrome.storage.sync` (`uiDensity` key) and sets `data-ui-density` on `<html>`. CSS tokens in `ui-density.css` respond to the attribute; `initUiDensity()` is called early in every entry point (options, popup, search, linkwarden-save). The setting is under "Appearance and app".
 
 ### `ui-density.css` — Density Tokens
 
@@ -202,14 +210,6 @@ Root-level CSS custom properties for typography, spacing, padding, and control s
 ### `shared.css` — Shared Theme & Base Components
 
 Loaded after `ui-density.css` and before each page stylesheet on options, popup, search, and Linkwarden save. Defines the extension-wide `--color-*` palette for light and `html.dark`, `*` box-sizing reset, default `body` font stack and `font-size` / `line-height` from density tokens, shared `.btn` variants, `.spinner` + `@keyframes spin`, and `--focus-ring`. Page CSS may override a small subset (e.g. popup `--color-bg` and `--radius`).
-
-**UI surface hierarchy** (options and other pages):
-
-| Class | Role |
-|-------|------|
-| `.card` | Tab-level section (`h2` + form or nested units) — [`options.css`](../options.css) |
-| `.card.card-nested` | Feature unit inside a card (`h3`, description, `.card-nested-actions`) — tokens `--color-surface-nested`, `--shadow-nested` |
-| `.panel-compact` | Lightweight inset panel (wizard steps, popup alerts, Linkwarden metadata) — border + nested surface, no heavy card shadow |
 
 ### `lib/whats-new.js` / `lib/whats-new-ui.js` — Post-update release notes
 
@@ -225,13 +225,13 @@ Multiple bookmark profiles (Work/Personal) with separate GitHub repo config:
 | `addProfile()` / `deleteProfile()` / `saveProfile()` | CRUD for profiles |
 | `migrateToProfiles()` | Migrate legacy single-config to profiles format |
 
-State stored in `chrome.storage.sync` (profiles, activeProfileId, optional `mirrors[]` and delete-guard settings per profile) and `chrome.storage.local` (nested per-profile tokens `{ primary, mirrors: { id: enc } }`, `syncState` including `mirrors` push metadata and optional `conflictReason` / `pendingDelete`, `syncFlags.pendingLocalDeletes`, and `applyInProgress`). `setSyncState` / flag writes are serialized through a module-level promise chain. `deleteProfile()` refuses the active profile and removes that profile's tokens, sync state, flags, and Bitwarden wrap password.
+State stored in `chrome.storage.sync` (profiles, optional `mirrors[]` and delete-guard settings per profile) and `chrome.storage.local` (`activeProfileId`, per device; nested per-profile tokens `{ primary, mirrors: { id: enc } }`, `syncState` including `mirrors` push metadata and optional `conflictReason` / `pendingDelete`, `syncFlags.pendingLocalDeletes`, and `applyInProgress`). `setSyncState` / flag writes are serialized through a module-level promise chain. `deleteProfile()` refuses the active profile and removes that profile's tokens, sync state, flags, and Bitwarden wrap password.
 
 ### `lib/profile-switch.js` — Profile Switch
 
 | Function | Description |
 |---|---|
-| `switchProfile(targetId)` | Acquires the sync lock (returns `alreadyInProgress` if held), suppresses auto-sync, sets the active profile id, then replaces bookmarks |
+| `switchProfile(targetId)` | Runs a normal guarded sync of the current profile if it has unsynced changes, loads the target, parks what could not be uploaded, then sets the active profile and replaces the bookmarks. Returns `alreadyInProgress` if a sync runs, and a `warning` when changes were parked or the target could not be loaded |
 
 Uses static imports into `lib/commit-bookmarks.js` and `lib/sync-core.js` so profile switch works from the MV3 service worker (popup/context menu).
 
@@ -391,19 +391,28 @@ GitSyncMarks/
 ├── search.html / search.js / search.css
 ├── linkwarden-save.html / .js / .css
 ├── options.html / options.js / options.css
-├── options/                      # Options page sub-modules
-│   ├── wizard.js                 # Onboarding wizard flow
-│   ├── profiles.js               # Profile management UI
-│   ├── linkwarden.js             # Linkwarden tab UI
-│   ├── history.js                # Sync history & restore
-│   ├── context-menu-config.js    # Context menu configuration
-│   ├── settings.js               # Settings sync, export/import, file generation
-│   ├── bitwarden-backup.js       # Bitwarden export upload / list / download
+├── options/                      # Options page sub-modules, one or more per area
+│   ├── overview.js               # Start page: sync flow, tile summaries
+│   ├── drawer.js                 # Side drawer, one area at a time
+│   ├── connection.js             # Provider, server, token, repository
 │   ├── mirrors.js                # Push-mirror destinations
-│   ├── profile-transfer.js       # Cross-profile bookmark copy UI
+│   ├── general.js                # Schedule, notifications, deletion guard, menu extras
+│   ├── history.js                # Sync history, undo, restore
 │   ├── remote-cleanup.js         # Remote orphan preview / clean
-│   ├── help-shortcuts.js         # Help tab keyboard shortcuts
-│   └── factory-reset.js          # Full data reset
+│   ├── profiles.js               # Profile list
+│   ├── profile-transfer.js       # Cross-profile bookmark copy UI
+│   ├── generated-files.js        # README / HTML / RSS / Dashy
+│   ├── linkwarden.js             # Linkwarden connection, defaults, sync
+│   ├── bitwarden-backup.js       # Bitwarden export upload / list / download
+│   ├── github-repos.js           # GitHub repos folder
+│   ├── context-menu-config.js    # Context menu configuration
+│   ├── help-shortcuts.js         # Keyboard shortcuts
+│   ├── settings-sync.js          # Encrypted settings in the repository
+│   ├── export-import.js          # Export and import as files
+│   ├── appearance.js             # Language, theme, density
+│   ├── app-tools.js              # Debug log, full reset
+│   ├── wizard.js                 # Setup wizard
+│   └── files.js                  # Download and copy helpers
 ├── lib/
 │   ├── sync-engine.js            # Barrel: re-exports sync sub-modules
 │   ├── storage-keys.js           # STORAGE_KEYS / LOCAL_STORAGE_KEYS (source of truth)
@@ -458,7 +467,12 @@ GitSyncMarks/
 │   ├── linkwarden-api.js         # Linkwarden REST API wrapper
 │   ├── keep-alive.js             # Keeps MV3 worker alive during long ops (#143)
 │   ├── debug-log.js              # Debug log for sync diagnostics
-│   ├── i18n.js                   # Internationalization
+│   ├── sync-panel.js             # Status and sync controls (popup + start page)
+│   ├── dialogs.js                # Confirm / text dialogs, toasts
+│   ├── tag-field.js              # Tag chips and suggestions
+│   ├── sync-base.js              # Merge base per target, marks for unrepresentable files
+│   ├── root-folder-guard.js      # Drops merge bases when other root folders take part
+│   ├── i18n.js                   # Internationalization, date format
 │   ├── theme.js                  # Light/dark/auto theme
 │   ├── ui-density.js             # Compact/medium/large density
 │   ├── whats-new.js              # Per-version bullets, storage helpers

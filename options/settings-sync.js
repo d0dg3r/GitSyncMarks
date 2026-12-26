@@ -2,7 +2,7 @@
  * Options Page – encrypted copies of the settings in the repository, one per device.
  */
 
-import { getMessage } from '../lib/i18n.js';
+import { formatDateTime, getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
 import { LOCAL_STORAGE_KEYS } from '../lib/storage-keys.js';
 import { askConfirm, askText } from '../lib/dialogs.js';
@@ -53,7 +53,7 @@ function renderCopies(next) {
   for (const copy of copies) {
     const option = document.createElement('option');
     option.value = refOf(copy);
-    option.textContent = nameOf(copy) + (copy.updatedAt ? ` · ${new Date(copy.updatedAt).toLocaleString()}` : '');
+    option.textContent = nameOf(copy) + (copy.updatedAt ? ` · ${formatDateTime(copy.updatedAt)}` : '');
     deviceList.append(option);
   }
   if (!copies.length) {

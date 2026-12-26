@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.0] - Unreleased
+
+### Upgrade note
+- **Chrome with two bookmark bars** (one in the account, one on the device): only the bar that Chrome itself syncs takes part. If both were synced before, the first sync asks once which side to keep.
+- **Push mirrors** now also receive deletions. The next upload removes bookmark files on a mirror that no longer exist in the main repository.
+- The active profile is stored per device. Switching on one device no longer switches the others.
+
+### Added
+- **New start page in the settings**: status, the way from this browser to the repository and its mirrors, and nine areas as tiles. Each area opens in a side drawer and has its own address (`options.html#safe`). Every setting saves on change.
+- **Profile switch in the popup**, visible as soon as there are two profiles. The popup also has direct links to search, history and settings.
+- **Search window**: the first result is preselected, Enter opens it, matches are highlighted, and failures are shown.
+- **Linkwarden window**: says when Linkwarden is not set up and links to the settings, asks before saving a link twice, and can add a collection.
+- **Changes that cannot be uploaded before a profile switch** (offline, conflict, deletion guard) are kept on the device and synced when you switch back. Before, the switch was aborted or the changes were lost.
+- **Restore local backup** is also in the settings under "Safety and history". Backups belong to a profile and are also made before a profile switch, an import and a restore from the history.
+- Offline end-to-end tests of whole flows (connect, upload, conflict, profile switch, import) against an in-memory Git host: `npm run test:e2e:flows`.
+
+### Changed
+- Everything that overwrites bookmarks or settings asks first: importing bookmarks or settings, restoring from the history, undo, overwriting settings in the repository, removing a mirror.
+- "Push" and "Pull" are now called "Upload only" and "Download only".
+- Profiles are listed by name everywhere.
+- Dates follow the language of the extension.
+- All texts are translated in all 12 languages; the German texts use one form of address. Unused texts were removed.
+- Store screenshots show the real pages with real data and are rendered with one browser per language.
+
+### Fixed
+- **Sync no longer loses bookmarks in these cases**: a commit that failed or was slow, a sync interrupted while bookmarks were being replaced, a bookmark the browser rejects, a remote without one of the root folders, and a base recorded for another server, repository, branch or folder.
+- **Importing a file without node types no longer empties the bookmarks.**
+- **Renaming a bookmark on one side and changing it on the other** is one conflict instead of two bookmarks.
+- **A branch that moved during a sync** is retried instead of being overwritten file by file.
+- **A token is never sent to another server**: changing the provider or server clears it, also while the previous change is still being saved.
+- **Chrome with several bookmark bars**: account and device bars are no longer mixed; managed bookmarks are ignored.
+- **Firefox separators** stay where they are and no longer become broken bookmarks.
+- **Gitea, Forgejo, Codeberg and Gogs**: repositories with more than 1000 files are read completely; an old commit that cannot be read is an error instead of showing the latest state.
+- **Mirrors**: optional generated files and settings arrive, "Test" really checks token and repository, and an empty source never empties a mirror.
+- **Linkwarden**: two addresses that differ only in the query are different links; screenshots are taken of the saved tab; the Linkwarden folder stays local when pushing it to Git is off.
+- Saving other settings no longer fails when the connection is incomplete.
+
 ## [3.1.1] - 2026-11-03
 
 ### Fixed

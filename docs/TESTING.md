@@ -105,7 +105,7 @@ Use this checklist before a release, or after changes to sync, conflicts or `rep
 
 ### 1. Setup
 
-1. **Build with a visible pre-release version.** The browser's extensions page shows the manifest version. The About tab shows the display version.
+1. **Build with a visible pre-release version.** The browser's extensions page shows the manifest version. "Help and about" shows the display version.
    ```bash
    VERSION_FOR_DISPLAY=3.1.0-beta.1 npm run build   # build/chrome/ and build/firefox/
    ```
@@ -122,7 +122,7 @@ Use this checklist before a release, or after changes to sync, conflicts or `rep
    npm run test:settings-file -- --password <pw>   # encrypted .enc instead
    ```
    The profile "Test repo" points at the test repository, with auto-sync off, the debug log on and the wizard skipped. The plain file contains the token: it is written to the git-ignored `build/` folder with mode 600, but delete it after importing. Import it in A and B via Options → Files → Import, type **Settings**. Importing replaces that browser's profiles.
-5. In both browsers, check that the About tab shows the pre-release version. Keep **Options → Sync → Debug log** open: every apply logs `replaceLocalBookmarks() created=… removed=… updated=… moved=… skipped=…`.
+5. In both browsers, check that "Help and about" shows the pre-release version. Keep the **debug log** (Settings → Appearance and app) on: every apply logs `replaceLocalBookmarks() created=… removed=… updated=… moved=… skipped=…`.
 
 ### 2. Checklist
 
@@ -147,10 +147,10 @@ Blocks 1–3 cover the sync core. Do them first.
 | 3.3 | A: rename a bookmark to "Alpha", sync. B: rename the same one to "Beta", sync | Exactly **one** conflict, not two bookmarks |
 | 3.4 | B: "Keep repository version" | B shows "Alpha" once; the repository has one file for it |
 | **4 Preview and confirmations** | | |
-| 4.1 | A: add 2 bookmarks, Push ↑ | "Checking changes…", then "2 added, 0 removed" |
+| 4.1 | A: add 2 bookmarks, Upload only | "Checking changes…", then "2 added, 0 removed" |
 | 4.2 | Cancel | Nothing changes in the repository |
-| 4.3 | B: Pull ↓ | Confirmation with counts; nothing changes before Confirm |
-| 4.4 | Double-click Push | Only one confirmation |
+| 4.3 | B: Download only | Confirmation with counts; nothing changes before Confirm |
+| 4.4 | Double-click Upload only | Only one confirmation |
 | 4.5 | With 2+ profiles: switch the profile in the popup | Confirmation, unless "Switch without confirmation" is on |
 | **5 Local backups** | | |
 | 5.1 | After a pull in B: Restore local backup | The question names date and time; the state before the pull returns |
@@ -167,7 +167,7 @@ Blocks 1–3 cover the sync core. Do them first.
 
 ### 3. Reporting a failure
 
-Note the block and step, what you expected and what you saw. Attach the debug log lines around the step (Options → Sync → Debug log → Export) and, if useful, the copied diagnostics.
+Note the block and step, what you expected and what you saw. Attach the debug log lines around the step (Settings → Appearance and app → debug log export) and, if useful, the copied diagnostics.
 
 ---
 
@@ -178,7 +178,7 @@ Automated E2E tests run only on Chrome. **Test Firefox manually** before each re
 1. Build: `npm run build:firefox`
 2. Load: `about:debugging` → Load Temporary Add-on → select `build/GitSyncMarks-vX.X.X-firefox.zip`
 3. Run the same flows as Chrome: configure GitHub, Test Connection, Push, Pull, Sync
-4. Verify: popup, options tabs, sync status, conflict handling
+4. Verify: popup, start page, settings areas, sync status, conflict handling
 
 The extension code is shared; Chrome E2E validates core logic. Firefox-specific checks: manifest differences, storage, background script (non–service-worker).
 
@@ -206,7 +206,7 @@ Or use the combined command:
 npm run screenshots
 ```
 
-Output: `store-assets/{en,de,fr,es,pt_BR,it,ja,zh_CN,ko,ru,tr,pl}/` — each with `chrome-*.png` (GitHub-Profile, Connection, Sync, Files-Generated, Export-Import, Popup, Wizard-Welcome, Wizard-Token, Wizard-Repo) and `firefox-*.png` (copied from Chrome; UI is identical). Each screenshot shows light and dark mode side by side (1280x800 total). 12 languages, 9 screenshots each = 108 Chrome + 108 Firefox = 216 images.
+Output: `store-assets/<language>/chrome-*.png` and identical `firefox-*.png`: start page, connection, menu, Linkwarden, history, search, popup, Linkwarden window, three wizard steps. 11 pictures in 12 languages, light and dark side by side (1280x800). The real pages run against the in-memory Git host of the tests, so no account is needed. A single language: `node scripts/generate-screenshots.js de`.
 
 **Prerequisites:** Playwright with Chromium (`npx playwright install chromium` — run once).
 
@@ -389,7 +389,7 @@ If you do not have an Android phone:
 
 ## Sync Troubleshooting
 
-- **Debug Log**: Options → Sync tab — enable the debug log, reproduce the sync issue, then export and share the log for support or analysis
+- **Debug Log**: Settings → Appearance and app — enable the debug log, reproduce the sync issue, then export and share the log for support or analysis
 
 ---
 
