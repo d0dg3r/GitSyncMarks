@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deeper saturation gradient for strong contrast on both light and dark toolbars -->
+    <linearGradient id="ribbon-grad" gradientUnits="userSpaceOnUse" x1="84" y1="24" x2="428" y2="486">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="48%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Negative-space 3-node Git branch graph cutout -->
+    <mask id="git-cutout">
+      <rect width="512" height="512" fill="white"/>
+      <!-- Vertical trunk -->
+      <path d="M 204 126 V 310" stroke="black" stroke-width="26" stroke-linecap="round"/>
+      <!-- Curved side branch -->
+      <path d="M 204 274 C 204 214, 320 228, 320 156" stroke="black" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <!-- Three outer node cutouts -->
+      <circle cx="204" cy="126" r="42" fill="black"/>
+      <circle cx="204" cy="310" r="42" fill="black"/>
+      <circle cx="320" cy="156" r="42" fill="black"/>
+      <!-- Inner white circles keep hollow ring centers showing the ribbon gradient -->
+      <circle cx="204" cy="126" r="17" fill="white"/>
+      <circle cx="204" cy="310" r="17" fill="white"/>
+      <circle cx="320" cy="156" r="17" fill="white"/>
+    </mask>
+  </defs>
+
+  <!-- Frameless bookmark ribbon scaled to fill toolbar icon canvas -->
+  <path
+    d="M 122 24 H 390 Q 428 24 428 62 V 468 Q 428 492 405 478 L 270 398 Q 256 390 242 398 L 107 478 Q 84 492 84 468 V 62 Q 84 24 122 24 Z"
+    fill="url(#ribbon-grad)"
+    mask="url(#git-cutout)"
+  />
+</svg>

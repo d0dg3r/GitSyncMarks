@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- High-contrast gradient for 16x16 toolbar and favicon legibility -->
+    <linearGradient id="ribbon-grad" gradientUnits="userSpaceOnUse" x1="64" y1="32" x2="448" y2="480">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="48%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Optically bolded Git branch cutout snapped to 16x16 pixel grid (1px = 32 units) -->
+    <mask id="git-cutout">
+      <rect width="512" height="512" fill="white"/>
+      <!-- Vertical trunk -->
+      <path d="M 192 128 V 288" stroke="black" stroke-width="44" stroke-linecap="round"/>
+      <!-- Curved side branch -->
+      <path d="M 192 256 C 192 208, 320 216, 320 160" stroke="black" stroke-width="44" fill="none" stroke-linecap="round"/>
+      <!-- Three solid node cutouts -->
+      <circle cx="192" cy="128" r="46" fill="black"/>
+      <circle cx="192" cy="288" r="46" fill="black"/>
+      <circle cx="320" cy="160" r="46" fill="black"/>
+    </mask>
+  </defs>
+
+  <!-- Frameless bookmark ribbon aligned to exact integer pixels at 16x16 (x=2..14, y=1..15) -->
+  <path
+    d="M 96 32 H 416 Q 448 32 448 64 V 466 Q 448 486 426 474 L 270 390 Q 256 382 242 390 L 86 474 Q 64 486 64 466 V 64 Q 64 32 96 32 Z"
+    fill="url(#ribbon-grad)"
+    mask="url(#git-cutout)"
+  />
+</svg>
