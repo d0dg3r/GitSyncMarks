@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "Dossier parent"
+  },
+  "popup_chooseProfile": {
+    "message": "Choisir un profil…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "Ce profil n'existe plus"
+  },
+  "popup_profileMissingText": {
+    "message": "Il a été supprimé sur un autre appareil ou par une importation de paramètres. Vos favoris sont toujours là. Choisissez un profil pour continuer ; une sauvegarde est créée avant."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "Le profil \"$1\" contient $2 modifications de favoris jamais envoyées, présentes uniquement sur cet appareil. Supprimer le profil les supprime aussi. Pour les conserver, passez d'abord à ce profil et synchronisez."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "Cette page est déjà dans Linkwarden. L'enregistrer à nouveau ?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Saisissez d'abord le jeton d'accès de ce serveur."
   }
 }

@@ -35,13 +35,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Sync no longer loses bookmarks in these cases**: a commit that failed or was slow, a sync interrupted while bookmarks were being replaced, a bookmark the browser rejects, a remote without one of the root folders, and a base recorded for another server, repository, branch or folder.
 - **Importing a file without node types no longer empties the bookmarks.**
 - **Renaming a bookmark on one side and changing it on the other** is one conflict instead of two bookmarks.
-- **A branch that moved during a sync** is retried instead of being overwritten file by file.
-- **A token is never sent to another server**: changing the provider or server clears it, also while the previous change is still being saved.
+- **A branch that moved during a sync** is retried instead of being overwritten file by file, on GitHub, GitLab and the Gitea family.
+- **Deleting a bookmark that another device's change overlaps with** no longer hides that change, and an old deletion no longer removes a bookmark another device adds again later.
+- **A profile deleted on another device or missing from an imported settings file**: the popup and the settings ask for another profile and back up the bookmarks, instead of failing or writing them to another profile's repository.
+- **Deleting a profile** names the bookmark changes that were never uploaded.
+- **A token is never sent to another server**: changing the provider or server clears it, also while the previous change is still being saved, in the setup wizard, when testing a mirror and when importing settings.
 - **Chrome with several bookmark bars**: account and device bars are no longer mixed; managed bookmarks are ignored.
 - **Firefox separators** stay where they are and no longer become broken bookmarks.
 - **Gitea, Forgejo, Codeberg and Gogs**: repositories with more than 1000 files are read completely; an old commit that cannot be read is an error instead of showing the latest state.
 - **Mirrors**: optional generated files and settings arrive, "Test" really checks token and repository, and an empty source never empties a mirror.
 - **Linkwarden**: two addresses that differ only in the query are different links; screenshots are taken of the saved tab; the Linkwarden folder stays local when pushing it to Git is off.
+- **Linkwarden key**: changing another Linkwarden setting on a second device no longer erases it.
+- The number of links that open without asking is shown as saved.
 - Saving other settings no longer fails when the connection is incomplete.
 
 ## [3.1.1] - 2026-11-03

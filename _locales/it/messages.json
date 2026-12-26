@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "Cartella superiore"
+  },
+  "popup_chooseProfile": {
+    "message": "Scegli un profilo…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "Questo profilo non esiste più"
+  },
+  "popup_profileMissingText": {
+    "message": "È stato eliminato su un altro dispositivo o da un'importazione delle impostazioni. I tuoi segnalibri sono ancora qui. Scegli un profilo per continuare; prima viene creato un backup."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "Il profilo \"$1\" ha $2 modifiche ai segnalibri mai caricate, presenti solo su questo dispositivo. Eliminando il profilo vengono eliminate anche queste. Per conservarle, passa prima al profilo e sincronizza."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "Questa pagina è già in Linkwarden. Salvarla di nuovo?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Inserisci prima il token di accesso per questo server."
   }
 }

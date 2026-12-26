@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "상위 폴더로"
+  },
+  "popup_chooseProfile": {
+    "message": "프로필 선택…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "이 프로필은 더 이상 없습니다"
+  },
+  "popup_profileMissingText": {
+    "message": "다른 기기에서 또는 설정 가져오기로 삭제되었습니다. 북마크는 그대로 있습니다. 계속하려면 프로필을 선택하세요. 먼저 백업이 만들어집니다."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "프로필 \"$1\"에는 업로드된 적이 없고 이 기기에만 있는 북마크 변경 사항이 $2개 있습니다. 프로필을 삭제하면 함께 삭제됩니다. 보존하려면 먼저 해당 프로필로 전환하여 동기화하세요."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "이 페이지는 이미 Linkwarden에 있습니다. 다시 저장할까요?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "먼저 이 서버의 액세스 토큰을 입력하세요."
   }
 }

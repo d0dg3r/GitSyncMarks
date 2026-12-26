@@ -12,7 +12,7 @@ import {
   normalizeGitProvider,
   DEFAULT_REPO_NAME,
 } from '../lib/connection-settings.js';
-import { getProviderCaps, normalizeServerUrl } from '../lib/git-provider-common.js';
+import { getProviderCaps, tokenServerKey } from '../lib/git-provider-common.js';
 import { applyProviderFormUi, providerNeedsHostPermission, renderProviderOptions } from '../lib/provider-ui.js';
 import { getActiveProfileId, saveProfile } from '../lib/profile-manager.js';
 import { showToast } from '../lib/dialogs.js';
@@ -110,10 +110,6 @@ function setHint(message, type = 'error') {
   hint.className = `validation-result ${type}`;
 }
 
-function serverOf(gitProvider, serverUrl) {
-  return `${gitProvider}|${normalizeServerUrl(serverUrl || getProviderCaps(gitProvider).defaultServerUrl || '') || ''}`;
-}
-
 /** Ask for access to the server's origin. Has to be the first await of a click or change handler. */
 export async function requestConnectionPermission(fields = getConnectionFields()) {
   const serverUrl = fields.serverUrl || getProviderCaps(fields.gitProvider).defaultServerUrl || '';
@@ -124,7 +120,7 @@ export async function requestConnectionPermission(fields = getConnectionFields()
 
 /** A token must never be sent to a server it was not created for. */
 function refuseForeignToken(fields) {
-  const serverChanged = serverOf(fields.gitProvider, fields.serverUrl) !== serverOf(stored.gitProvider, stored.serverUrl);
+  const serverChanged = tokenServerKey(fields) !== tokenServerKey(stored);
   if (!serverChanged || !stored.token || (fields.token && fields.token !== stored.token)) return false;
   tokenInput.value = '';
   setHint(getMessage('options_enterTokenForServer'), 'info');
@@ -140,6 +136,7 @@ function refuseForeignToken(fields) {
  */
 export async function saveConnection({ tokenChecked = false, quiet = false } = {}) {
   const fields = getConnectionFields();
+  const { profileId } = stored;
   const filePath = (filepathInput.value.trim() || 'bookmarks').replace(/\/+$/, '');
   const caps = getProviderCaps(fields.gitProvider);
 
@@ -156,6 +153,11 @@ export async function saveConnection({ tokenChecked = false, quiet = false } = {
   try {
     const granted = await permission;
     await previousSave;
+    // The form may show another profile by now; these values belong to the one they were typed for.
+    if (stored.profileId !== profileId || profileId !== await getActiveProfileId()) {
+      showToast(getMessage('options_formProfileChanged'), 'error');
+      return false;
+    }
     // The save before may have stored the token of the previous server in the meantime.
     if (!tokenChecked && refuseForeignToken(fields)) return false;
     return await storeConnection(fields, filePath, granted, quiet);
@@ -165,20 +167,19 @@ export async function saveConnection({ tokenChecked = false, quiet = false } = {
 }
 
 async function storeConnection(fields, filePath, granted, quiet) {
-  if (stored.profileId !== await getActiveProfileId()) {
-    showToast(getMessage('options_formProfileChanged'), 'error');
-    return false;
-  }
+  const { profileId } = stored;
   try {
     const pathChanged = filePath !== stored.filePath.replace(/\/+$/, '');
-    await saveProfile(stored.profileId, { ...fields, filePath });
-    stored = {
-      ...stored,
-      gitProvider: fields.gitProvider,
-      serverUrl: fields.serverUrl,
-      token: fields.token || stored.token,
-      filePath,
-    };
+    await saveProfile(profileId, { ...fields, filePath });
+    if (stored.profileId === profileId) {
+      stored = {
+        ...stored,
+        gitProvider: fields.gitProvider,
+        serverUrl: fields.serverUrl,
+        token: fields.token || stored.token,
+        filePath,
+      };
+    }
     setHint(granted ? '' : getMessage('options_hostPermissionDenied'));
     if (pathChanged) showToast(`${getMessage('options_settingsSaved')} ${getMessage('options_filePathChangeHint')}`);
     else if (!quiet) showToast(getMessage('options_settingsSaved'));

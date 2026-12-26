@@ -227,6 +227,10 @@ Multiple bookmark profiles (Work/Personal) with separate GitHub repo config:
 
 State stored in `chrome.storage.sync` (profiles, optional `mirrors[]` and delete-guard settings per profile) and `chrome.storage.local` (`activeProfileId`, per device; nested per-profile tokens `{ primary, mirrors: { id: enc } }`, `syncState` including `mirrors` push metadata and optional `conflictReason` / `pendingDelete`, `syncFlags.pendingLocalDeletes`, and `applyInProgress`). `setSyncState` / flag writes are serialized through a module-level promise chain. `deleteProfile()` refuses the active profile and removes that profile's tokens, sync state, flags, and Bitwarden wrap password.
 
+**Missing active profile:** the active profile can disappear from `profiles` (deleted on another device, or not part of an imported settings file). The bookmarks in the browser then belong to no profile, so nothing is synced: `getSyncStatus()` reports `profileMissing`, the popup and the settings ask for another profile, and `switchProfile()` backs the bookmarks up first. Only a device that never synced takes over another profile by itself.
+
+**Tokens and servers:** `dropForeignTokens()` removes the token of a profile or mirror whenever `tokenServerKey()` (provider and server) changes, in `saveProfile()` and in a settings import.
+
 ### `lib/profile-switch.js` — Profile Switch
 
 | Function | Description |

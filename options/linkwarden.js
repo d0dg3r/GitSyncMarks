@@ -47,13 +47,17 @@ function updateVisibility() {
   document.getElementById('linkwarden-sync-options').style.display = syncEnabledInput.checked ? '' : 'none';
 }
 
-async function save() {
+/**
+ * @param {{ withToken?: boolean }} [options] - withToken: only when the key itself was edited. It is
+ *   encrypted per device, so this device may not be able to read it and would store an empty one.
+ */
+async function save({ withToken = false } = {}) {
   const token = tokenInput.value.trim();
   try {
     await chrome.storage.sync.set({
       [STORAGE_KEYS.LINKWARDEN_ENABLED]: enabledInput.checked,
       [STORAGE_KEYS.LINKWARDEN_URL]: urlInput.value.trim(),
-      [STORAGE_KEYS.LINKWARDEN_TOKEN]: token ? await encryptToken(token) : '',
+      ...(withToken && { [STORAGE_KEYS.LINKWARDEN_TOKEN]: token ? await encryptToken(token) : '' }),
       [STORAGE_KEYS.LINKWARDEN_DEFAULT_COLLECTION]: collectionSelect.value,
       [STORAGE_KEYS.LINKWARDEN_DEFAULT_TAGS]: tagField.getTags().join(', '),
       [STORAGE_KEYS.LINKWARDEN_DEFAULT_SCREENSHOT]: screenshotInput.checked,
@@ -159,7 +163,7 @@ export function initLinkwarden() {
   for (const el of [enabledInput, urlInput, tokenInput, collectionSelect, screenshotInput, syncEnabledInput, syncParentSelect, syncPushInput]) {
     el.addEventListener('change', () => {
       updateVisibility();
-      void save();
+      void save({ withToken: el === tokenInput });
     });
   }
 

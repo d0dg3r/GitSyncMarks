@@ -9,11 +9,13 @@ import {
   getProfiles,
   sortedProfileEntries,
   getActiveProfileId,
+  getSyncState,
   saveProfile,
   addProfile,
   deleteProfile,
   MAX_PROFILES,
 } from '../lib/profile-manager.js';
+import { countParkedChanges } from '../lib/profile-switch-logic.js';
 import { providerLabelKey } from '../lib/provider-ui.js';
 import { askConfirm, askText, showToast } from '../lib/dialogs.js';
 
@@ -51,7 +53,11 @@ async function renameProfile(id, name) {
 }
 
 async function removeProfile(id, name) {
-  const confirmed = await askConfirm(getMessage('options_profileDeleteConfirm', [name]), {
+  const unsynced = countParkedChanges((await getSyncState(id)).parkedBookmarks);
+  const question = unsynced > 0
+    ? getMessage('options_profileDeleteUnsynced', [name, String(unsynced)])
+    : getMessage('options_profileDeleteConfirm', [name]);
+  const confirmed = await askConfirm(question, {
     confirmLabel: getMessage('options_profileDelete'),
     danger: true,
   });

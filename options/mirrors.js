@@ -6,7 +6,7 @@
 import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
 import { normalizeGitProvider, requestProviderHostPermission } from '../lib/connection-settings.js';
-import { getProviderCaps, normalizeServerUrl, SUPPORTED_PROVIDER_IDS } from '../lib/git-provider-common.js';
+import { getProviderCaps, SUPPORTED_PROVIDER_IDS, tokenServerKey } from '../lib/git-provider-common.js';
 import { mirrorShowsServerUrl, providerLabelKey } from '../lib/provider-ui.js';
 import { encryptToken } from '../lib/crypto.js';
 import {
@@ -63,15 +63,10 @@ function toggle(className, checked) {
   return input;
 }
 
-function serverOf(mirror) {
-  const url = mirror.serverUrl || getProviderCaps(mirror.gitProvider).defaultServerUrl || '';
-  return `${mirror.gitProvider}|${normalizeServerUrl(url) || ''}`;
-}
-
 /** A stored token only counts for the server it was entered for. */
 function isComplete(mirror, token, hasStoredToken) {
   const before = stored.get(mirror.id);
-  const tokenReady = !!token || (hasStoredToken && !!before && serverOf(before) === serverOf(mirror));
+  const tokenReady = !!token || (hasStoredToken && !!before && tokenServerKey(before) === tokenServerKey(mirror));
   const serverReady = !getProviderCaps(mirror.gitProvider).requireServerUrl || !!mirror.serverUrl;
   return !!(mirror.owner && mirror.repo && tokenReady && serverReady);
 }
@@ -170,14 +165,15 @@ function buildRow(mirror, hasStoredToken) {
     result.textContent = '';
     try {
       const { granted } = await requestProviderHostPermission(now.gitProvider, now.serverUrl);
+      stored.set(mirror.id, now);
+      await persist();
+      // After the server: saving another server drops the token of the previous one.
       if (newToken) {
         await setEncryptedProfileToken(profileId, await encryptToken(newToken), mirror.id);
         row.hasStoredToken = true;
         token.value = '';
         token.placeholder = '••••••••';
       }
-      stored.set(mirror.id, now);
-      await persist();
       if (granted) showToast(getMessage('options_settingsSaved'));
       else showToast(getMessage('options_hostPermissionDenied'), 'error');
     } catch (err) {

@@ -125,7 +125,7 @@ export async function loadGeneral(profile) {
     notificationsEnabled: true,
     profileSwitchWithoutConfirm: false,
     syncSettingsToGit: false,
-    contextMenuOpenAllThreshold: 15,
+    [STORAGE_KEYS.CONTEXT_OPEN_ALL_THRESHOLD]: 15,
   });
   autoSync.checked = stored.autoSync !== false;
   interval.value = String(stored.syncInterval);
@@ -138,7 +138,7 @@ export async function loadGeneral(profile) {
   notifications.value = stored.notificationsMode || (stored.notificationsEnabled ? 'all' : 'off');
   switchWithoutConfirm.checked = stored.profileSwitchWithoutConfirm === true;
   settingsToGit.checked = stored.syncSettingsToGit === true;
-  threshold.value = String(stored.contextMenuOpenAllThreshold);
+  threshold.value = String(stored[STORAGE_KEYS.CONTEXT_OPEN_ALL_THRESHOLD]);
   guardEnabled.checked = profile?.deleteGuardEnabled !== false;
   guardPercent.value = String(Math.round((profile?.deleteGuardMaxFraction ?? 0.15) * 100));
   await renderQuickFolders(profile?.contextQuickFolderIds || []);

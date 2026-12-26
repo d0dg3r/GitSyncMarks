@@ -199,7 +199,7 @@ async function showNotificationIfEnabled(result) {
   if (!result || result.alreadyInProgress) return;
   try {
     const settings = await getSettings();
-    const mode = settings[STORAGE_KEYS.NOTIFICATIONS_MODE] ?? 'all';
+    const mode = settings?.[STORAGE_KEYS.NOTIFICATIONS_MODE] ?? 'all';
     if (mode === 'off') return;
     if (mode === 'errorsOnly' && result.success) return;
     const title = result.success ? getMessage('notification_titleSuccess') : getMessage('notification_titleFailure');
@@ -341,7 +341,7 @@ async function triggerAutoSync() {
   if (bookmarkImportRunning) return;
 
   const settings = await getSettings();
-  if (settings[STORAGE_KEYS.AUTO_SYNC] && isConfigured(settings)) {
+  if (isConfigured(settings) && settings[STORAGE_KEYS.AUTO_SYNC]) {
     await debugLog('background: auto-sync triggered (bookmark event)');
     const delayMs = settings[STORAGE_KEYS.DEBOUNCE_DELAY] ?? 5000;
     debouncedSync(delayMs, async (result) => {
@@ -376,7 +376,7 @@ chrome.windows?.onFocusChanged?.addListener(async (windowId) => {
   if (windowId === chrome.windows.WINDOW_ID_NONE || windowId < 0) return;
 
   const settings = await getSettings();
-  if (!settings[STORAGE_KEYS.SYNC_ON_FOCUS] || !isConfigured(settings)) return;
+  if (!isConfigured(settings) || !settings[STORAGE_KEYS.SYNC_ON_FOCUS]) return;
 
   const profileId = settings.profileId || await getActiveProfileId();
   const syncState = await getSyncState(profileId);
@@ -397,8 +397,8 @@ chrome.windows?.onFocusChanged?.addListener(async (windowId) => {
 
 async function setupAlarm() {
   const settings = await getSettings();
-  const interval = settings[STORAGE_KEYS.SYNC_INTERVAL] || 15;
-  const enabled = !!(settings[STORAGE_KEYS.AUTO_SYNC] && isConfigured(settings));
+  const interval = settings?.[STORAGE_KEYS.SYNC_INTERVAL] || 15;
+  const enabled = isConfigured(settings) && !!settings[STORAGE_KEYS.AUTO_SYNC];
 
   // Re-creating the alarm restarts its period. This runs on every service-worker start,
   // so keep an existing alarm with the same period instead of resetting it.
@@ -507,7 +507,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           profileName: profile?.name || null,
           profiles: profileList,
           activeProfileId: activeProfileId || null,
-          profileSwitchWithoutConfirm: !!settings.profileSwitchWithoutConfirm,
+          profileSwitchWithoutConfirm: !!settings?.profileSwitchWithoutConfirm,
           localBackup,
         });
       })
@@ -889,7 +889,7 @@ chrome.runtime.onStartup.addListener(async () => {
   }
 
   const settings = await getSettings();
-  if (settings[STORAGE_KEYS.SYNC_ON_STARTUP] && isConfigured(settings)) {
+  if (isConfigured(settings) && settings[STORAGE_KEYS.SYNC_ON_STARTUP]) {
     setTimeout(() => {
       sync().then(async (result) => {
         await updateSyncStatusBadge(result);

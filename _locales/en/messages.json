@@ -2548,5 +2548,23 @@
   },
   "options_folderUp": {
     "message": "Up one folder"
+  },
+  "popup_chooseProfile": {
+    "message": "Choose a profile…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "This profile no longer exists"
+  },
+  "popup_profileMissingText": {
+    "message": "It was deleted on another device or by a settings import. Your bookmarks are still here. Choose a profile to continue; a backup is made first."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "Profile \"$1\" has $2 bookmark changes that were never uploaded and exist only on this device. Deleting the profile deletes them too. To keep them, switch to the profile and sync first."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "This page is already in Linkwarden. Save it again?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Enter the access token for this server first."
   }
 }

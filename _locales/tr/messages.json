@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "Üst klasör"
+  },
+  "popup_chooseProfile": {
+    "message": "Profil seçin…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "Bu profil artık yok"
+  },
+  "popup_profileMissingText": {
+    "message": "Başka bir cihazda veya bir ayar içe aktarımıyla silindi. Yer imleriniz hâlâ burada. Devam etmek için bir profil seçin; önce bir yedek oluşturulur."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "\"$1\" profilinde hiç yüklenmemiş ve yalnızca bu cihazda bulunan $2 yer imi değişikliği var. Profili silmek bunları da siler. Korumak için önce bu profile geçip eşitleyin."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "Bu sayfa zaten Linkwarden'da. Yeniden kaydedilsin mi?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Önce bu sunucunun erişim belirtecini girin."
   }
 }

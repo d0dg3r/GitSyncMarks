@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "上级文件夹"
+  },
+  "popup_chooseProfile": {
+    "message": "选择配置文件…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "此配置文件已不存在"
+  },
+  "popup_profileMissingText": {
+    "message": "它已在其他设备上或通过导入设置被删除。你的书签仍在这里。请选择一个配置文件以继续；系统会先创建备份。"
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "配置文件“$1”有 $2 项书签更改从未上传，仅存在于此设备上。删除该配置文件也会删除这些更改。若要保留，请先切换到该配置文件并同步。"
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "此页面已在 Linkwarden 中。要再次保存吗？"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "请先输入此服务器的访问令牌。"
   }
 }

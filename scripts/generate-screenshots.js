@@ -45,7 +45,7 @@ const SHOTS = [
     center: 480,
   },
   { file: '9-wizard-welcome', page: 'options.html?screenshot=wizard&step=0', size: { width: 560, height: 700 } },
-  { file: '10-wizard-token', page: 'options.html?screenshot=wizard&step=1', size: { width: 560, height: 700 } },
+  { file: '10-wizard-token', page: 'options.html?screenshot=wizard&step=2', size: { width: 560, height: 700 } },
   { file: '11-wizard-repo', page: 'options.html?screenshot=wizard&step=5', size: { width: 560, height: 700 } },
 ];
 

@@ -132,6 +132,32 @@ test.describe('Flows', () => {
     expect(git.titles('work')).toEqual(['Office']);
   });
 
+  test('a profile deleted on another device leaves a choice in the popup', async ({ page, extensionId, git }) => {
+    await openOptionsPage(page, extensionId);
+    await addBookmark(page, 'Alpha');
+    await connect(page, 'home');
+    await pushAll(page);
+    // What arrives through the browser's own sync when another device replaced the profile.
+    await page.evaluate(async () => {
+      const { profiles } = await chrome.storage.sync.get('profiles');
+      const [profile] = Object.values(profiles);
+      await chrome.storage.sync.set({ profiles: { other: { ...profile, id: 'other', name: 'Other', repo: 'work' } } });
+    });
+    await expect(page.locator('#hero-setup-btn')).toBeHidden();
+    await expect(page.locator('#status-area')).toHaveAttribute('data-state', 'warning');
+
+    await page.goto(`chrome-extension://${extensionId}/popup.html`);
+    await expect(page.locator('#status-area')).toHaveAttribute('data-state', 'warning');
+    await page.locator('#profile-select').selectOption({ label: 'Other' });
+    await page.locator('#app-dialog-confirm').click();
+    await expect(page.locator('#status-area')).toHaveAttribute('data-state', 'setup');
+    expect(await localTitles(page)).toEqual([]);
+    const backups = await page.evaluate(async () => (await chrome.storage.local.get('localBackups')).localBackups);
+    expect(JSON.stringify(backups[0].files)).toContain('Alpha');
+    expect(git.titles('home')).toEqual(['Alpha']);
+    expect(git.titles('work')).toEqual([]);
+  });
+
   test('importing bookmarks asks first and can be undone from the local backup', async ({ page, extensionId, git }) => {
     await openOptionsPage(page, extensionId);
     await addBookmark(page, 'Alpha');

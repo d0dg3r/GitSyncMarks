@@ -468,7 +468,7 @@
     "message": "Branch"
   },
   "options_filePath": {
-    "message": "Dateipfad im Repository"
+    "message": "Ordner im Repository"
   },
   "options_filePathHint": {
     "message": "Ordner, in dem die Lesezeichen-Dateien gespeichert werden."
@@ -1420,7 +1420,7 @@
     "message": "Sync-Verlauf"
   },
   "options_historyDesc": {
-    "message": "Letzte Sync-Commits durchsuchen und Lesezeichen aus einer früheren Version wiederherstellen. Wiederherstellen ändert nur lokale Lesezeichen — der Remote-Branch wird nicht überschrieben."
+    "message": "Hier stehen die letzten Syncs. Du kannst deine Lesezeichen auf einen früheren Stand zurückholen. Das ändert nur diesen Browser, das Repository bleibt, wie es ist."
   },
   "options_historyLoadBtn": {
     "message": "Verlauf laden"
@@ -1546,7 +1546,7 @@
     "message": "Letzten Sync rückgängig"
   },
   "help_historyUndoDesc": {
-    "message": "Ein-Klick-Rollback auf den Commit vor dem letzten Sync, der lokale Lesezeichen geändert hat. Verfügbar nach jedem Pull oder Merge, der lokale Lesezeichen geändert hat."
+    "message": "Holt den Stand zurück, der vor dem letzten Sync galt. Das geht, sobald ein Sync oder Download Lesezeichen in diesem Browser geändert hat."
   },
   "help_githubReposTitle": {
     "message": "GitHub-Repos-Ordner"
@@ -1861,7 +1861,7 @@
     "message": "Angepinnte Schnellordner"
   },
   "options_contextMenuConfigTitle": {
-    "message": "Sichtbarkeit & Reihenfolge der Menüpunkte"
+    "message": "Menüpunkte und Reihenfolge"
   },
   "options_contextMenuItem_ADD_TOOLBAR": {
     "message": "In Lesezeichenleiste hinzufügen"
@@ -2126,7 +2126,7 @@
     "message": "Standard-Screenshots"
   },
   "options_linkwardenDefaultScreenshotHint": {
-    "message": "Gibt an, ob Screenshots im Speicher-Popup standardmäßig aktiviert sein sollen."
+    "message": "Im Fenster „In Linkwarden speichern“ ist der Screenshot dann schon eingeschaltet."
   },
   "linkwardenSave_deleteBtn": {
     "message": "Löschen"
@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "Eine Ebene höher"
+  },
+  "popup_chooseProfile": {
+    "message": "Profil wählen …"
+  },
+  "popup_profileMissingTitle": {
+    "message": "Dieses Profil gibt es nicht mehr"
+  },
+  "popup_profileMissingText": {
+    "message": "Es wurde auf einem anderen Gerät oder durch einen Einstellungs-Import gelöscht. Deine Lesezeichen sind noch da. Wähle ein Profil, um weiterzumachen; vorher wird eine Sicherung angelegt."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "Das Profil \"$1\" hat $2 Lesezeichen-Änderungen, die nie hochgeladen wurden und nur auf diesem Gerät existieren. Beim Löschen des Profils gehen sie verloren. Um sie zu behalten, wechsle zuerst zu dem Profil und synchronisiere."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "Diese Seite ist schon in Linkwarden. Noch einmal speichern?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Gib zuerst das Zugriffstoken für diesen Server ein."
   }
 }

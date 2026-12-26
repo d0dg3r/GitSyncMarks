@@ -88,6 +88,12 @@ async function uploadScreenshot(linkId) {
 
 /** @param {{ quick: boolean }} options quick: without description and screenshot */
 async function save({ quick }) {
+  if (existingLinkId !== null) {
+    const confirmed = await askConfirm(getMessage('linkwardenSave_duplicateConfirm'), {
+      confirmLabel: getMessage('linkwardenSave_saveBtn'),
+    });
+    if (!confirmed) return;
+  }
   for (const button of saveButtons) button.disabled = true;
   setStatus(getMessage('linkwardenSave_statusSaving'));
   try {

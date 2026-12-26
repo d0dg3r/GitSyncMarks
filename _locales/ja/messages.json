@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "上のフォルダーへ"
+  },
+  "popup_chooseProfile": {
+    "message": "プロファイルを選択…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "このプロファイルは存在しません"
+  },
+  "popup_profileMissingText": {
+    "message": "別のデバイスまたは設定のインポートによって削除されました。ブックマークはそのまま残っています。続けるにはプロファイルを選択してください。先にバックアップが作成されます。"
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "プロファイル「$1」には、アップロードされておらずこのデバイスにしかないブックマークの変更が $2 件あります。プロファイルを削除すると、これらも削除されます。残すには、先にそのプロファイルに切り替えて同期してください。"
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "このページはすでに Linkwarden にあります。もう一度保存しますか？"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "先にこのサーバーのアクセストークンを入力してください。"
   }
 }

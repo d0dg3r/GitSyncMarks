@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "Folder nadrzędny"
+  },
+  "popup_chooseProfile": {
+    "message": "Wybierz profil…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "Ten profil już nie istnieje"
+  },
+  "popup_profileMissingText": {
+    "message": "Został usunięty na innym urządzeniu lub przez import ustawień. Twoje zakładki nadal tu są. Wybierz profil, aby kontynuować; najpierw powstanie kopia zapasowa."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "Profil \"$1\" ma zmiany w zakładkach (liczba: $2), które nigdy nie zostały przesłane i istnieją tylko na tym urządzeniu. Usunięcie profilu usunie także je. Aby je zachować, najpierw przełącz się na ten profil i zsynchronizuj."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "Ta strona jest już w Linkwarden. Zapisać ją ponownie?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Najpierw wpisz token dostępu do tego serwera."
   }
 }

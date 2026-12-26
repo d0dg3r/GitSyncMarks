@@ -2567,5 +2567,23 @@
   },
   "options_folderUp": {
     "message": "Subir una carpeta"
+  },
+  "popup_chooseProfile": {
+    "message": "Elige un perfil…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "Este perfil ya no existe"
+  },
+  "popup_profileMissingText": {
+    "message": "Se eliminó en otro dispositivo o al importar una configuración. Tus marcadores siguen aquí. Elige un perfil para continuar; antes se crea una copia de seguridad."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "El perfil \"$1\" tiene $2 cambios de marcadores que nunca se subieron y solo existen en este dispositivo. Al eliminar el perfil también se eliminan. Para conservarlos, cambia primero a ese perfil y sincroniza."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "Esta página ya está en Linkwarden. ¿Guardarla de nuevo?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Introduce primero el token de acceso de este servidor."
   }
 }

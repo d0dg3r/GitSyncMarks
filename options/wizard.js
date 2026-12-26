@@ -6,7 +6,7 @@
 import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
 import { createConnectionApi, requestProviderHostPermission, normalizeGitProvider, DEFAULT_REPO_NAME } from '../lib/connection-settings.js';
-import { getProviderCaps } from '../lib/git-provider-common.js';
+import { getProviderCaps, tokenServerKey } from '../lib/git-provider-common.js';
 import {
   applyProviderFormUi,
   providerNeedsHostPermission,
@@ -122,10 +122,22 @@ async function persistWizardState(completed, dismissed) {
   });
 }
 
+/** Server the token in the wizard was entered for. */
+let wizardTokenServer = '';
+
+/** A token must never be sent to a server it was not created for. */
+function dropForeignWizardToken() {
+  const server = tokenServerKey(getWizardConnectionFields());
+  if (server === wizardTokenServer) return;
+  wizardTokenServer = server;
+  onboardingWizardTokenInput.value = '';
+}
+
 export async function startOnboardingWizard({ manual = false } = {}) {
   resetWizardState();
   const current = getConnectionFields();
   onboardingWizardTokenInput.value = current.token;
+  wizardTokenServer = tokenServerKey(current);
   renderProviderOptions(onboardingWizardGitProviderSelect, current.gitProvider);
   onboardingWizardServerUrlInput.value = current.serverUrl;
   onboardingWizardGheEnabled.checked = current.gitProvider === 'github' && !!current.serverUrl;
@@ -908,9 +920,14 @@ export function initWizard() {
     onboardingWizardServerUrlInput.value = getProviderCaps(onboardingWizardGitProviderSelect.value).defaultServerUrl || '';
     onboardingWizardGheEnabled.checked = false;
     onboardingWizardTokenInput.value = '';
+    wizardTokenServer = tokenServerKey(getWizardConnectionFields());
     updateWizardProviderUi();
   });
-  onboardingWizardGheEnabled?.addEventListener('change', updateWizardProviderUi);
+  onboardingWizardGheEnabled.addEventListener('change', () => {
+    dropForeignWizardToken();
+    updateWizardProviderUi();
+  });
+  onboardingWizardServerUrlInput.addEventListener('change', dropForeignWizardToken);
 
   validateBtn.addEventListener('click', async () => {
     await validateAndInspectRepo({ offerInteractiveActions: true });
