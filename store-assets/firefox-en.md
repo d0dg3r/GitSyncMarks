@@ -16,7 +16,7 @@ Highlights
 - Profile Transfer & Push Mirrors: Copy bookmarks between profiles (replace or merge); optional push-only backup remotes after each sync.
 - Live Sync Progress: Step text during push, pull, and profile switch (e.g. `3 / 12 files` or `1 of 3` steps).
 - Bitwarden-Compatible Vault Backup to Git: Store password-protected vault exports in your repo with optional extra encryption; list, download, or delete remote backups.
-- Nested-Card UI: Clearer grouped sections across Options, setup wizard, popup, and search.
+- New Start Page: Status, data flow and all settings as tiles, plus a popup with profile switch.
 - Sync History & Restore: Browse past commits, preview changes with a diff view, and restore any previous bookmark state in one click.
 - Local Backups & Previews: Before a pull or merge replaces your bookmarks, the previous state is kept on the device (last three) and can be restored. Push and pull show how many bookmarks would change first.
 - Clean Remote Orphans: Preview and delete remote bookmark files that no longer exist locally.

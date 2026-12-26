@@ -62,6 +62,14 @@ export function createFakeGitHub({ owner = 'alice', repo = 'marks', branch = 'ma
       const commit = commits.get(path.slice(`${base}/git/commits/`.length));
       return commit ? json(200, { sha: commit.sha, tree: { sha: commit.treeSha } }) : json(404, { message: 'Not Found' });
     }
+    if (method === 'GET' && path.startsWith(`${base}/commits?`)) {
+      const list = [];
+      for (let c = commits.get(head); c; c = commits.get(c.parents?.[0])) {
+        const author = { name: owner, date: c.date || new Date(0).toISOString() };
+        list.push({ sha: c.sha, commit: { message: c.message || 'initial', author, committer: author } });
+      }
+      return json(200, list);
+    }
     if (method === 'GET' && path.startsWith(`${base}/git/trees/`)) {
       const treeSha = path.slice(`${base}/git/trees/`.length).split('?')[0];
       const entries = [...treeOf(treeSha)].map(([p, e]) => ({ path: p, mode: '100644', type: 'blob', sha: e.sha }));
@@ -83,7 +91,7 @@ export function createFakeGitHub({ owner = 'alice', repo = 'marks', branch = 'ma
     }
     if (method === 'POST' && path === `${base}/git/commits`) {
       const sha = sha1(`commit-${++counter}-${body.message}`);
-      commits.set(sha, { sha, treeSha: body.tree, parents: body.parents });
+      commits.set(sha, { sha, treeSha: body.tree, parents: body.parents, message: body.message, date: new Date().toISOString() });
       return json(201, { sha });
     }
     if (method === 'POST' && path === `${base}/git/refs`) {

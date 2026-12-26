@@ -5,6 +5,7 @@
  */
 
 const { test } = require('./fixtures/extension.js');
+const { openArea } = require('./helpers/options-page.js');
 const { deleteE2eRepoIfSafe } = require('./helpers/e2e-repo-cleanup.js');
 const { ephemeralRepoName } = require('./helpers/e2e-repo-names.js');
 const {
@@ -36,12 +37,12 @@ async function configureExtension(page, extensionId) {
   page.on('dialog', (d) => d.dismiss());
   await openOptions(page, extensionId);
   await skipWizardIfVisible(page);
-  await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+  await openArea(page, 'conn');
   await page.locator('#token').fill(process.env.GITSYNCMARKS_GITHUB_PAT);
   await page.locator('#owner').fill(process.env.GITSYNCMARKS_GITHUB_OWNER);
   await page.locator('#repo').fill(process.env.GITSYNCMARKS_GITHUB_REPO);
   await page.locator('#repo').dispatchEvent('change');
-  await test.expect(page.locator('#save-github-result')).toHaveClass(/success/, { timeout: 5000 });
+  await test.expect(page.locator('.toast.visible')).toHaveClass(/success/, { timeout: 5000 });
 }
 
 async function seedLocalBookmarksForToolbarAndOther(page, suffix) {
@@ -99,7 +100,7 @@ async function clearLocalBookmarks(page) {
 async function openWizardAndAdvanceToRepoDetails(page) {
   const wizard = page.locator('#onboarding-wizard-screen');
   if (!(await wizard.isVisible())) {
-    await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+    await openArea(page, 'app');
     await page.locator('#onboarding-wizard-start-btn').click();
   }
   await test.expect(wizard).toBeVisible();
@@ -122,8 +123,8 @@ async function runWizardBootstrapFlow({ page, owner, repo, path, repoFlow }) {
   await page.locator('#onboarding-wizard-branch').fill('main');
   await page.locator('#onboarding-wizard-path').fill(path);
   await page.locator('#onboarding-wizard-next-btn').click(); // repoDetails -> environment
-  await page.locator('#onboarding-wizard-next-btn').click(); // environment -> check + bootstrap + finish
-  await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/all set|fertig|ready|finish/i, { timeout: 60000 });
+  await page.locator('#onboarding-wizard-next-btn').click(); // environment -> check + bootstrap
+  await advanceWizardUntilFinish(page);
 }
 
 /** Advance past sync choice / confirm Push until the wizard finish step. */
@@ -140,7 +141,7 @@ async function advanceWizardUntilFinish(page, { timeoutMs = 60000 } = {}) {
         throw new Error(`Wizard failed before finish: ${text || '(no status text)'}`);
       }
     }
-    const confirmYes = page.locator('#onboarding-confirm-yes-btn');
+    const confirmYes = page.locator('#app-dialog-confirm');
     if (await confirmYes.isVisible().catch(() => false)) {
       await confirmYes.click();
       continue;
@@ -229,7 +230,7 @@ test.describe('Connection', () => {
 
     const wizard = page.locator('#onboarding-wizard-screen');
     if (!(await wizard.isVisible())) {
-      await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+      await openArea(page, 'app');
       await page.locator('#onboarding-wizard-start-btn').click();
     }
     await test.expect(wizard).toBeVisible();
@@ -259,7 +260,7 @@ test.describe('Connection', () => {
 
     await page.locator('#onboarding-wizard-next-btn').click();
 
-    await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/Repository details|Repository setup/i);
+    await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/Repository settings/i);
     await test.expect(page.locator('#onboarding-wizard-hint')).toContainText(/folder path must be a folder/i);
   });
 
@@ -268,8 +269,7 @@ test.describe('Connection', () => {
       await page.goto(`chrome-extension://${extensionId}/options.html`);
       await page.waitForLoadState('networkidle');
       await skipWizardIfVisible(page);
-      await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
-      await test.expect(page.locator('#subtab-github-connection')).toHaveClass(/active/);
+      await openArea(page, 'conn');
 
       await page.locator('#token').fill('ghp_invalid_token_12345');
       await page.locator('#owner').fill('test');
@@ -347,20 +347,8 @@ test.describe('Connection', () => {
         await page.locator('#onboarding-wizard-path').fill(basePath);
         await page.locator('#onboarding-wizard-next-btn').click(); // repoDetails -> environment
         await page.locator('#onboarding-wizard-next-btn').click(); // environment -> auto-seed structure
-        // Local bookmarks remain: wizard still offers Push after seed. Confirm + advance to finish.
-        for (let i = 0; i < 4; i += 1) {
-          const title = await page.locator('#onboarding-wizard-step-title').textContent();
-          if (/all set|fertig|ready|finish/i.test(String(title || ''))) break;
-          const confirmYes = page.locator('#onboarding-confirm-yes-btn');
-          if (await confirmYes.isVisible().catch(() => false)) {
-            await confirmYes.click();
-            continue;
-          }
-          const next = page.locator('#onboarding-wizard-next-btn');
-          if (await next.isEnabled()) await next.click();
-          else break;
-        }
-        await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/all set|fertig|ready|finish/i, { timeout: 60000 });
+        // Local bookmarks remain: wizard still offers Push after seed.
+        await advanceWizardUntilFinish(page);
         const repoTarget = { owner, repo: createdRepo };
         const toolbarCount = await countBookmarkFilesInFolder(basePath, 'toolbar', repoTarget);
         const otherCount = await countBookmarkFilesInFolder(basePath, 'other', repoTarget);
@@ -492,7 +480,7 @@ test.describe('Connection', () => {
     await page.goto(`chrome-extension://${extensionId}/options.html`);
     await page.waitForLoadState('networkidle');
     await skipWizardIfVisible(page);
-    await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+    await openArea(page, 'conn');
 
     await page.locator('#token').fill(process.env.GITSYNCMARKS_GITHUB_PAT);
     await page.locator('#owner').fill(process.env.GITSYNCMARKS_GITHUB_OWNER);
@@ -502,8 +490,8 @@ test.describe('Connection', () => {
 
     // If onboarding dialog appears (empty folder or pull), click Yes
     try {
-      await page.locator('#onboarding-confirm-yes-btn').waitFor({ state: 'visible', timeout: 8000 });
-      await page.locator('#onboarding-confirm-yes-btn').click();
+      await page.locator('#app-dialog-confirm').waitFor({ state: 'visible', timeout: 8000 });
+      await page.locator('#app-dialog-confirm').click();
     } catch {
       // No dialog - folder may already exist with content
     }
@@ -517,15 +505,14 @@ test.describe('Connection', () => {
   });
 
     test.skip(!hasTestCredentials(), 'Missing test credentials');
-    test('Sync tab auto-saves on change', async ({ page, extensionId }) => {
+    test('Automatic sync area saves on change', async ({ page, extensionId }) => {
       await configureExtension(page, extensionId);
 
-      await page.locator('.sub-tab-btn[data-subtab="github-sync"]').click();
-      await test.expect(page.locator('#subtab-github-sync')).toHaveClass(/active/);
+      await openArea(page, 'auto');
 
       await page.locator('#notifications-mode').selectOption('errorsOnly');
 
-      const result = page.locator('#save-sync-result').first();
+      const result = page.locator('.toast.visible');
       await test.expect(result).toHaveClass(/success/, { timeout: 5000 });
       await test.expect(result).toContainText(/saved|Settings saved/i);
     });
@@ -535,7 +522,7 @@ test.describe('Connection', () => {
       await page.goto(`chrome-extension://${extensionId}/options.html`);
       await page.waitForLoadState('networkidle');
       await skipWizardIfVisible(page);
-      await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+      await openArea(page, 'conn');
 
       await page.locator('#token').fill(process.env.GITSYNCMARKS_GITHUB_PAT);
       await page.locator('#owner').fill(process.env.GITSYNCMARKS_GITHUB_OWNER);
@@ -557,15 +544,15 @@ test.describe('Connection', () => {
 
       const token = process.env.GITSYNCMARKS_GITHUB_PAT;
       const mismatchedOwner = `${process.env.GITSYNCMARKS_GITHUB_OWNER}-mismatch`;
-      const response = await page.evaluate(async ({ token: tokenArg, ownerArg }) => {
+      const response = await page.evaluate(async ({ token: tokenArg, ownerArg, repoArg }) => {
         return chrome.runtime.sendMessage({
           action: 'createRepository',
           token: tokenArg,
           owner: ownerArg,
-          repo: ephemeralRepoName('mismatch'),
+          repo: repoArg,
           branch: 'main',
         });
-      }, { token, ownerArg: mismatchedOwner });
+      }, { token, ownerArg: mismatchedOwner, repoArg: ephemeralRepoName('mismatch') });
 
       test.expect(response?.success).toBeFalsy();
       test.expect(response?.code).toBe('OWNER_MISMATCH');

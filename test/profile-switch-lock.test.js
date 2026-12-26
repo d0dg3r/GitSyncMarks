@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 
 function resolveGet(store, query) {
   if (query == null) return { ...store };
+  if (typeof query === 'string' || Array.isArray(query)) {
+    return Object.fromEntries([].concat(query).filter((k) => k in store).map((k) => [k, store[k]]));
+  }
   if (typeof query === 'object' && !Array.isArray(query)) {
     const out = {};
     for (const [k, def] of Object.entries(query)) out[k] = k in store ? store[k] : def;
@@ -48,7 +51,7 @@ function installChromeMock() {
       removeTree: async () => {},
     },
   };
-  return { sync };
+  return { sync, local };
 }
 
 const stores = installChromeMock();
@@ -69,12 +72,12 @@ describe('switchProfile lock', () => {
   });
 
   it('sets the active profile id before replacing bookmarks', async () => {
-    stores.sync.activeProfileId = 'a';
+    stores.local.activeProfileId = 'a';
     let activeAtReplace = null;
     const origSet = chrome.storage.local.set;
     chrome.storage.local.set = async (obj) => {
       if (obj && obj.applyInProgress) {
-        activeAtReplace = stores.sync.activeProfileId;
+        activeAtReplace = stores.local.activeProfileId;
       }
       return origSet(obj);
     };
@@ -82,7 +85,8 @@ describe('switchProfile lock', () => {
       const result = await switchProfile('b');
       assert.equal(result.success, true);
       assert.equal(activeAtReplace, 'b');
-      assert.equal(stores.sync.activeProfileId, 'b');
+      assert.equal(stores.local.activeProfileId, 'b');
+      assert.equal(stores.sync.activeProfileId, 'a', 'a switch must not reach other devices');
     } finally {
       chrome.storage.local.set = origSet;
       _releaseSyncLock();

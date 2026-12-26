@@ -1,12 +1,1153 @@
 {
+  "extName": {
+    "message": "GitSyncMarks"
+  },
+  "extDescription": {
+    "message": "Синхронизация закладок в ваш Git-репозиторий. Linkwarden, умный поиск, companion-приложение. Напрямую, безопасно, приватно."
+  },
+  "extDescriptionFirefox": {
+    "message": "Синхр. закладок в ваш Git-репозиторий. Linkwarden, Smart Search, резерв Bitwarden, мастер настройки. Двусторонняя, безопасная, приватная."
+  },
+  "commands_quickSync": {
+    "message": "Быстрая синхронизация закладок"
+  },
+  "commands_openOptions": {
+    "message": "Открыть настройки расширения"
+  },
+  "whatsnew_title": {
+    "message": "Что нового в GitSyncMarks $1"
+  },
+  "whatsnew_close": {
+    "message": "Закрыть"
+  },
+  "popup_configureFirst": {
+    "message": "Сначала настройте расширение."
+  },
+  "popup_openSettings": {
+    "message": "Открыть настройки"
+  },
+  "popup_ready": {
+    "message": "Готово"
+  },
+  "popup_conflictDetected": {
+    "message": "Обнаружен конфликт"
+  },
+  "popup_conflictDescription": {
+    "message": "Локальные и удалённые закладки были изменены. Выберите способ разрешения:"
+  },
+  "popup_bulkDeleteWarning": {
+    "message": "Синхронизация удалит $1 из $2 файлов закладок в удалённом репозитории. Локальные закладки могут быть неполными. Выберите, как поступить:"
+  },
+  "popup_remoteBulkDeleteWarning": {
+    "message": "Синхронизация применит удалённое дерево, в котором не хватает $1 из $2 файлов закладок. Удалённые данные могут быть неполными. Выберите, как поступить:"
+  },
+  "popup_localToRemote": {
+    "message": "Локально → Удалённо"
+  },
+  "popup_remoteToLocal": {
+    "message": "Удалённо → Локально"
+  },
+  "popup_syncNow": {
+    "message": "Синхронизировать"
+  },
+  "popup_autoSyncActive": {
+    "message": "Автосинхронизация активна"
+  },
+  "popup_autoSyncDisabled": {
+    "message": "Автосинхронизация отключена"
+  },
+  "popup_settings": {
+    "message": "Настройки"
+  },
+  "popup_notSyncedYet": {
+    "message": "Ещё не синхронизировано"
+  },
+  "popup_lastSync": {
+    "message": "Последняя синхронизация: $1"
+  },
+  "popup_justNow": {
+    "message": "только что"
+  },
+  "popup_minAgo": {
+    "message": "$1 мин назад"
+  },
+  "popup_hoursAgo": {
+    "message": "$1ч назад"
+  },
+  "popup_syncing": {
+    "message": "Синхронизация..."
+  },
+  "sync_progressFiles": {
+    "message": "$1 / $2 файлов"
+  },
+  "sync_progressFetching": {
+    "message": "Загрузка удалённого репозитория…"
+  },
+  "sync_progressApplying": {
+    "message": "Применение закладок…"
+  },
+  "sync_progressApplyingBookmarks": {
+    "message": "$1 / $2 закладок"
+  },
+  "sync_progressGenerating": {
+    "message": "Создание файлов…"
+  },
+  "popup_profileSwitching": {
+    "message": "Переключение профиля..."
+  },
+  "popup_error": {
+    "message": "Ошибка: $1"
+  },
+  "popup_nextSyncIn": {
+    "message": "Следующая синхронизация через $1"
+  },
+  "popup_lastCommit": {
+    "message": "Последний коммит:"
+  },
+  "options_subtitle": {
+    "message": "Настройки"
+  },
+  "options_profile": {
+    "message": "Профиль"
+  },
+  "options_profileAdd": {
+    "message": "+ Добавить"
+  },
+  "options_profileAddNameLabel": {
+    "message": "Имя профиля"
+  },
+  "options_profileAddConfirmBtn": {
+    "message": "Добавить"
+  },
+  "options_profileRenameLabel": {
+    "message": "Новое имя"
+  },
+  "options_profileRename": {
+    "message": "Переименовать"
+  },
+  "options_profileRenamePrompt": {
+    "message": "Новое имя для «$1»:"
+  },
+  "options_profileDelete": {
+    "message": "Удалить"
+  },
+  "options_profileSwitchConfirm": {
+    "message": "Переключиться на «$1»? Ваши закладки будут заменены закладками этого профиля."
+  },
+  "options_profileDeleteConfirm": {
+    "message": "Удалить профиль «$1»? Это действие нельзя отменить."
+  },
+  "options_profileSwitchWithoutConfirm": {
+    "message": "Переключать без подтверждения"
+  },
+  "options_profileSwitchConfirmBtn": {
+    "message": "Переключить"
+  },
+  "options_profilesLimit": {
+    "message": "$1/$2 профилей"
+  },
+  "options_gitProvider": {
+    "message": "Git-провайдер"
+  },
+  "options_gitProvider_github": {
+    "message": "GitHub"
+  },
+  "options_gitProvider_gitea": {
+    "message": "Gitea"
+  },
+  "options_gitProvider_forgejo": {
+    "message": "Forgejo"
+  },
+  "options_gitProvider_codeberg": {
+    "message": "Codeberg"
+  },
+  "options_gitProvider_gogs": {
+    "message": "Gogs"
+  },
+  "options_gitProvider_gitlab": {
+    "message": "GitLab"
+  },
+  "options_serverUrl": {
+    "message": "URL сервера"
+  },
+  "options_serverUrlHint": {
+    "message": "Базовый URL Git-сервера (без суффикса /api/v1 или /api/v4)."
+  },
+  "options_serverUrlPlaceholder_gitlab": {
+    "message": "https://gitlab.com (оставьте пустым для GitLab.com)"
+  },
+  "options_serverUrlPlaceholder_github": {
+    "message": "https://github.company.com"
+  },
+  "options_serverUrlRequired": {
+    "message": "URL сервера обязателен для этого провайдера."
+  },
+  "options_gheServerUrlEnabled": {
+    "message": "Использовать пользовательский URL сервера (GitHub Enterprise)"
+  },
+  "options_hostPermissionDenied": {
+    "message": "Разрешение хоста для Git-сервера отклонено. Разрешите доступ при запросе и повторите попытку."
+  },
+  "options_tokenHintHtml_gitea": {
+    "message": "Создайте токен в <strong>Настройках пользователя → Приложения</strong> с доступом на чтение/запись репозитория."
+  },
+  "options_tokenHintHtml_forgejo": {
+    "message": "Создайте токен на сервере Forgejo в <strong>Настройках пользователя → Приложения</strong> с доступом на чтение/запись репозитория."
+  },
+  "options_tokenHintHtml_codeberg": {
+    "message": "Создайте токен на <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → Настройки пользователя → Приложения</a> с доступом на чтение/запись репозитория."
+  },
+  "options_tokenHintHtml_gogs": {
+    "message": "Создайте токен на сервере Gogs в <strong>Настройках пользователя → Приложения</strong> с доступом на чтение/запись репозитория."
+  },
+  "options_tokenHintHtml_gitlab": {
+    "message": "Создайте токен на <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → Настройки пользователя → Токены доступа</a> с областью <code>api</code> (чтение/запись репозитория)."
+  },
+  "options_tokenPlaceholder_github": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_tokenPlaceholder_gitea": {
+    "message": "ваш-токен-доступа"
+  },
+  "options_tokenPlaceholder_gitlab": {
+    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerHint_gitlab": {
+    "message": "Имя пользователя, группа или путь группа/подгруппа (напр. моягруппа/подгруппа)."
+  },
+  "options_ownerPlaceholder_gitlab": {
+    "message": "пользователь или группа/подгруппа"
+  },
+  "help_provider_forgejo": {
+    "message": "<strong>Forgejo</strong> использует тот же API, что и Gitea. Введите URL сервера Forgejo и персональный токен доступа из Настроек пользователя → Приложения."
+  },
+  "help_provider_codeberg": {
+    "message": "<strong>Codeberg</strong> — хост Forgejo на <code>codeberg.org</code>. Выберите Codeberg как провайдера; URL сервера задан заранее. Создайте токен в Настройках пользователя → Приложения."
+  },
+  "help_provider_gogs": {
+    "message": "<strong>Gogs</strong> использует похожий API с Gitea. Введите URL сервера Gogs и токен доступа из Настроек пользователя → Приложения."
+  },
+  "help_provider_gitlab": {
+    "message": "<strong>GitLab</strong> поддерживает gitlab.com и self-managed. Для проектов подгрупп используйте <code>группа/подгруппа</code> как владельца и имя проекта как репозиторий. Оставьте URL сервера пустым для GitLab.com."
+  },
+  "options_giteaTokenWizardHelpHtml": {
+    "message": "В Gitea откройте <strong>Настройки пользователя → Приложения → Создать новый токен</strong>. Включите чтение и запись репозитория. Скопируйте токен — он показывается только один раз. Токены Gitea не используют префиксы GitHub вроде <code>ghp_</code>."
+  },
+  "options_tokenPlaceholderGithub": {
+    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
+  },
+  "options_ownerPlaceholder_gitea": {
+    "message": "your-gitea-username"
+  },
+  "options_none": {
+    "message": "Нет"
+  },
+  "options_cancel": {
+    "message": "Отмена"
+  },
+  "options_parentToolbar": {
+    "message": "Панель закладок"
+  },
+  "options_parentOther": {
+    "message": "Прочие закладки"
+  },
+  "options_linkwardenSyncDesc": {
+    "message": "Синхронизируйте коллекции Linkwarden непосредственно с папками закладок браузера."
+  },
+  "options_profileDeleteActive": {
+    "message": "Прежде чем удалить этот профиль, переключитесь на другой."
+  },
+  "options_formProfileChanged": {
+    "message": "Активный профиль изменился. Форма перезагружена."
+  },
+  "options_transferTitle": {
+    "message": "Перенос закладок"
+  },
+  "options_transferDesc": {
+    "message": "Копировать закладки из одного профиля в другой (напр. миграция GitHub → Gitea). Не меняет браузер, если целевой профиль не активен и вы не выберете локальное применение."
+  },
+  "options_transferSource": {
+    "message": "Исходный профиль"
+  },
+  "options_transferTarget": {
+    "message": "Целевой профиль"
+  },
+  "options_transferMode": {
+    "message": "Режим"
+  },
+  "options_transferModeReplace": {
+    "message": "Заменить цель"
+  },
+  "options_transferModeMerge": {
+    "message": "Слить в цель"
+  },
+  "options_transferFolder": {
+    "message": "Папка (необязательно)"
+  },
+  "options_transferFolderHint": {
+    "message": "Относительный путь под папкой репозитория, напр. toolbar/work. Оставьте пустым для всех закладок."
+  },
+  "options_transferPush": {
+    "message": "Push в целевой репозиторий"
+  },
+  "options_transferApplyLocal": {
+    "message": "Применить в браузере (только если цель активна)"
+  },
+  "options_transferPreview": {
+    "message": "Предпросмотр"
+  },
+  "options_transferRun": {
+    "message": "Перенести"
+  },
+  "options_transferProgressFiles": {
+    "message": "$1 из $2 файлов"
+  },
+  "options_transferProgressLoadingStep": {
+    "message": "Загрузка… $1 из $2"
+  },
+  "options_transferProgressLoading": {
+    "message": "Загрузка закладок…"
+  },
+  "options_transferProgressFetching": {
+    "message": "Чтение удалённого репозитория…"
+  },
+  "options_transferProgressPreparing": {
+    "message": "Подготовка переноса…"
+  },
+  "options_transferProgressApplying": {
+    "message": "Применение в браузере…"
+  },
+  "options_transferPreviewResult": {
+    "message": "Источник: $1 ($2 файлов). В цели $3 существующих файлов → $4 после переноса."
+  },
+  "options_transferSourceBrowser": {
+    "message": "браузер"
+  },
+  "options_transferSourceRemote": {
+    "message": "удалённый"
+  },
+  "options_transferSourceCache": {
+    "message": "кэш"
+  },
+  "options_transferTargetWarning": {
+    "message": "Внимание: в цели уже есть данные закладок."
+  },
+  "options_transferMergeHint": {
+    "message": "Слияние сохраняет все существующие файлы цели и добавляет исходные закладки. Может создать дублирующиеся папки (напр. knigi и knigi-2). Для чистой миграции используйте Заменить цель."
+  },
+  "options_transferMergeWarning": {
+    "message": "В цели уже $1 файл(ов) закладок. Слияние сохраняет их все плюс скопированные исходные файлы — дублирующиеся папки вероятны."
+  },
+  "options_transferMergeConfirm": {
+    "message": "Слить в цель с $1 существующим(и) файлом(ами)? Существующие удалённые закладки сохраняются; возможны дублирующиеся папки. Продолжить?"
+  },
+  "options_transferReplaceWarning": {
+    "message": "Замена удалит $1 удалённых файл(ов), не включённых в результат переноса."
+  },
+  "options_transferDuplicateFoldersWarning": {
+    "message": "Дублирующиеся имена папок в результате переноса (коллизия slug): $1. Объедините эти папки в закладках исходного профиля перед переносом, иначе дубликаты будут скопированы в целевой удалённый."
+  },
+  "options_cleanOrphansTitle": {
+    "message": "Очистить осиротевшие на удалённом"
+  },
+  "options_cleanOrphansDesc": {
+    "message": "Удалите файлы закладок на удалённом, которых нет в локальных закладках (активный профиль). Используйте после неаккуратного переноса или дублирующихся папок на сервере."
+  },
+  "options_cleanOrphansPreview": {
+    "message": "Предпросмотр осиротевших"
+  },
+  "options_cleanOrphansRun": {
+    "message": "Очистить удалённый"
+  },
+  "cleanOrphans_none": {
+    "message": "На удалённом нет осиротевших файлов закладок."
+  },
+  "cleanOrphans_previewResult": {
+    "message": "Будет удалено $1 осиротевших файл(ов) в $2 папках верхнего уровня."
+  },
+  "cleanOrphans_previewFailed": {
+    "message": "Не удалось показать предпросмотр осиротевших на удалённом."
+  },
+  "cleanOrphans_remoteFetchFailed": {
+    "message": "Не удалось прочитать удалённый репозиторий: $1"
+  },
+  "cleanOrphans_noLocalBaseline": {
+    "message": "Нет локальной базы закладок для этого профиля. Переключитесь на профиль и синхронизируйте один раз или используйте Очистить удалённый на активном профиле."
+  },
+  "cleanOrphans_confirm": {
+    "message": "Удалить $1 осиротевших файл(ов) в $2 папках верхнего уровня с удалённого? Локальные закладки не изменятся. Нельзя отменить в GitSyncMarks (используйте историю Git для восстановления)."
+  },
+  "cleanOrphans_commitMessage": {
+    "message": "Удалить осиротевшие файлы закладок, отсутствующие локально"
+  },
+  "cleanOrphans_success": {
+    "message": "Удалено $1 осиротевших файл(ов) из $2 папок верхнего уровня на удалённом."
+  },
+  "help_cleanOrphansTitle": {
+    "message": "Очистить осиротевшие на удалённом"
+  },
+  "help_cleanOrphansDesc": {
+    "message": "В разделе «Безопасность и история» можно посмотреть и удалить файлы закладок в репозитории, которых больше нет в этом браузере. Полезно после переноса со слиянием, оставившего дубликаты папок."
+  },
+  "transfer_profileNotFound": {
+    "message": "Профиль не найден"
+  },
+  "transfer_sameProfile": {
+    "message": "Источник и цель должны быть разными профилями"
+  },
+  "transfer_noBookmarks": {
+    "message": "Нет файлов закладок для переноса"
+  },
+  "transfer_mergeConflicts": {
+    "message": "Слияние заблокировано: $1 конфликт(ов) путей. Разрешите пересекающиеся файлы или используйте режим Заменить."
+  },
+  "transfer_success": {
+    "message": "Перенесено $1 файл(ов) закладок"
+  },
+  "transfer_commitMessage": {
+    "message": "Перенос закладок из профиля $1"
+  },
+  "transfer_connectionLost": {
+    "message": "Соединение переноса потеряно. Перезагрузите страницу настроек и повторите попытку."
+  },
+  "options_mirrorsTitle": {
+    "message": "Зеркальные назначения"
+  },
+  "options_mirrorsDesc": {
+    "message": "Копии только push файлов закладок на дополнительные Git-удалённые после каждой успешной основной синхронизации. Прямые правки на зеркале перезаписываются при следующей синхронизации."
+  },
+  "options_mirrorsAdd": {
+    "message": "+ Добавить зеркало"
+  },
+  "options_mirrorsRemove": {
+    "message": "Удалить"
+  },
+  "options_mirrorsTest": {
+    "message": "Тест"
+  },
+  "options_mirrorsLabel": {
+    "message": "Метка"
+  },
+  "options_mirrorsPaused": {
+    "message": "Приостановлено"
+  },
+  "options_mirrorsPushGenerated": {
+    "message": "Включить сгенерированные файлы (README, HTML, feed, Dashy)"
+  },
+  "options_mirrorsPushSettings": {
+    "message": "Включить зашифрованные настройки"
+  },
+  "popup_mirrorStatus": {
+    "message": "Зеркало: $1"
+  },
+  "help_transferDesc": {
+    "message": "В разделе <strong>Профили</strong> можно копировать закладки из одного профиля в другой без переключения, например при переходе с GitHub на Gitea. <strong>Заменить цель</strong> создаёт точную копию. <strong>Слить в цель</strong> сохраняет то, что уже есть, и может создать дубликаты папок; <strong>Очистить осиротевшие на удалённом</strong> убирает остатки. Зеркала в разделе <strong>Подключение</strong> отправляют копию на другие серверы после каждой синхронизации."
+  },
+  "options_onboardingWizardStepProviderTitle": {
+    "message": "Выберите Git-провайдера"
+  },
+  "options_onboardingWizardStepProviderText": {
+    "message": "Выберите GitHub, GitLab, Codeberg, Gitea, Forgejo или Gogs. Каждый профиль хранит своего провайдера и URL сервера."
+  },
+  "options_patLabel": {
+    "message": "Персональный токен доступа (PAT)"
+  },
+  "options_tokenHint": {
+    "message": "Требуется область <code>repo</code> (classic) или <code>Contents: Read/Write</code> и <code>Metadata: Read</code> (fine-grained). <a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">Создать токен</a>"
+  },
+  "options_repoOwner": {
+    "message": "Владелец репозитория"
+  },
+  "options_ownerPlaceholder": {
+    "message": "ваше-имя-на-github"
+  },
+  "options_repoName": {
+    "message": "Имя репозитория"
+  },
+  "options_branch": {
+    "message": "Ветка"
+  },
+  "options_filePath": {
+    "message": "Путь к файлам в репозитории"
+  },
+  "options_filePathHint": {
+    "message": "Папка для хранения файлов закладок."
+  },
+  "options_filePathInvalidEmpty": {
+    "message": "Путь к папке пуст. Введите имя папки, например «bookmarks»."
+  },
+  "options_filePathInvalidAbsolute": {
+    "message": "Путь к папке должен быть указан относительно корня репозитория (например: bookmarks)."
+  },
+  "options_filePathInvalidJsonFile": {
+    "message": "Путь должен указывать на папку (например: bookmarks), а не на имя файла .json."
+  },
+  "options_browseFolder": {
+    "message": "Обзор"
+  },
+  "options_browseFolderEmpty": {
+    "message": "Папки не найдены"
+  },
+  "options_browseFolderLoading": {
+    "message": "Загрузка…"
+  },
+  "options_browseFolderSelect": {
+    "message": "Выбрать"
+  },
+  "options_browseFolderNotConfigured": {
+    "message": "Сначала настройте токен, владельца и репозиторий"
+  },
+  "options_filePathChangeHint": {
+    "message": "При следующей синхронизации может возникнуть конфликт. Используйте «GitHub → Локальные», чтобы принять удалённое состояние."
+  },
+  "options_testConnection": {
+    "message": "Проверить соединение"
+  },
+  "options_githubReposTitle": {
+    "message": "Папка GitHub Repos"
+  },
+  "options_githubReposDesc": {
+    "message": "Создать папку с закладками на все ваши GitHub-репозитории (публичные и приватные)."
+  },
+  "options_githubReposEnabled": {
+    "message": "Папка GitHub Repos"
+  },
+  "options_githubReposParentLabel": {
+    "message": "Расположение"
+  },
+  "options_githubReposParentToolbar": {
+    "message": "Панель закладок"
+  },
+  "options_githubReposParentOther": {
+    "message": "Другие закладки"
+  },
+  "options_githubReposRefresh": {
+    "message": "Обновить GitHub Repos"
+  },
+  "options_githubReposRefreshSuccess": {
+    "message": "Добавлено $1 репозиториев для $2"
+  },
+  "options_autoSync": {
+    "message": "Автоматическая синхронизация"
+  },
+  "options_syncInterval": {
+    "message": "Интервал синхронизации (минуты)"
+  },
+  "options_syncIntervalHint": {
+    "message": "Как часто проверять удалённые изменения."
+  },
+  "options_syncProfile": {
+    "message": "Профиль синхронизации"
+  },
+  "options_syncProfileRealtime": {
+    "message": "Реальное время (1 мин, задержка 2с)"
+  },
+  "options_syncProfileFrequent": {
+    "message": "Частый (5 мин, задержка 3с)"
+  },
+  "options_syncProfileNormal": {
+    "message": "Обычный (15 мин, задержка 5с)"
+  },
+  "options_syncProfilePowersave": {
+    "message": "Энергосбережение (60 мин, задержка 10с)"
+  },
+  "options_syncProfileCustom": {
+    "message": "Пользовательский"
+  },
+  "options_debounceDelay": {
+    "message": "Задержка перед синхронизацией (секунды)"
+  },
+  "options_debounceDelayHint": {
+    "message": "Время ожидания перед синхронизацией после изменения закладок."
+  },
+  "options_syncOnStartup": {
+    "message": "Синхронизация при запуске браузера"
+  },
+  "options_syncOnFocus": {
+    "message": "Синхронизация при возврате в браузер"
+  },
+  "options_deleteGuardEnabled": {
+    "message": "Блокировать опасное массовое удаление при синхронизации"
+  },
+  "options_deleteGuardEnabledHint": {
+    "message": "Создаёт конфликт вместо отправки или получения множества удалений закладок, если одна из сторон выглядит неполной."
+  },
+  "options_deleteGuardMaxPercent": {
+    "message": "Порог массового удаления (%)"
+  },
+  "options_deleteGuardMaxPercentHint": {
+    "message": "Минимальная доля файлов закладок к удалению, при которой синхронизация блокируется (и не менее 10 файлов)."
+  },
+  "options_generatedFilesTitle": {
+    "message": "Генерируемые файлы"
+  },
+  "options_generatedFilesDesc": {
+    "message": "Файлы, создаваемые в репозитории при синхронизации. Выберите «Выкл.», «Вручную» или «Авто» для каждого файла."
+  },
+  "options_generateModeOff": {
+    "message": "Выкл."
+  },
+  "options_generateModeManual": {
+    "message": "Вручную"
+  },
+  "options_generateModeAuto": {
+    "message": "Авто"
+  },
+  "options_generateNowBtn": {
+    "message": "Сгенерировать сейчас"
+  },
+  "options_generateReadmeMd": {
+    "message": "README.md"
+  },
+  "options_generateReadmeMdDesc": {
+    "message": "Обзор в формате Markdown в репозитории."
+  },
+  "options_generateBookmarksHtml": {
+    "message": "Генерировать bookmarks.html"
+  },
+  "options_generateBookmarksHtmlDesc": {
+    "message": "Формат Netscape для импорта в браузер (Chrome, Firefox)."
+  },
+  "options_generateFeedXml": {
+    "message": "Генерировать feed.xml"
+  },
+  "options_generateFeedXmlDesc": {
+    "message": "RSS 2.0-лента — подпишитесь в любом RSS-ридере или используйте для автоматизации."
+  },
+  "options_generateDashyYml": {
+    "message": "Генерировать dashy-conf.yml"
+  },
+  "options_generateDashyYmlDesc": {
+    "message": "Конфигурация дашборда Dashy — импортируйте как секции в ваш conf.yml."
+  },
+  "options_settingsSyncTitle": {
+    "message": "Файл настроек"
+  },
+  "options_settingsSyncDesc": {
+    "message": "Зашифрованная резервная копия настроек расширения в репозитории. Используйте один пароль на всех устройствах."
+  },
+  "options_syncSettingsToGit": {
+    "message": "Синхронизировать настройки в Git (зашифрованно)"
+  },
+  "options_settingsSyncPasswordLabel": {
+    "message": "Пароль шифрования"
+  },
+  "options_settingsSyncPasswordHint": {
+    "message": "Устанавливается один раз на каждом устройстве. Должен совпадать на всех устройствах."
+  },
+  "options_settingsSyncSaveBtn": {
+    "message": "Сохранить пароль"
+  },
+  "options_settingsSyncActive": {
+    "message": "Синхронизация настроек активна — настройки будут отправлены при следующей синхронизации."
+  },
+  "options_settingsSyncPasswordMissing": {
+    "message": "Пожалуйста, введите пароль."
+  },
+  "options_settingsSyncClientNameLabel": {
+    "message": "Имя клиента"
+  },
+  "options_settingsSyncClientNamePlaceholder": {
+    "message": "my-laptop"
+  },
+  "options_settingsSyncClientNameHint": {
+    "message": "Обязательно. Это имя идентифицирует ваш профиль настроек клиента в репозитории."
+  },
+  "options_settingsSyncClientNameConflict": {
+    "message": "Имя клиента уже существует в репозитории: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_settingsSyncCreateOwnBtn": {
+    "message": "Создать мою настройку клиента"
+  },
+  "options_settingsSyncImportEmpty": {
+    "message": "Конфигурации устройств не найдены"
+  },
+  "options_settingsRegistryTitle": {
+    "message": "Настройки, доступные в репозитории"
+  },
+  "options_settingsRegistryRefreshBtn": {
+    "message": "Refresh"
+  },
+  "options_settingsRegistryImportApplyBtn": {
+    "message": "Импортировать и применить"
+  },
+  "options_settingsRegistrySyncSelectedBtn": {
+    "message": "Записать текущие в выбранный"
+  },
+  "options_settingsRegistryActionPasswordPrompt": {
+    "message": "Введите пароль для этого действия с настройками"
+  },
+  "options_settingsRegistryImportSuccess": {
+    "message": "Настройки импортированы и применены"
+  },
+  "options_settingsRegistrySyncSuccess": {
+    "message": "Текущие настройки записаны в выбранный профиль"
+  },
+  "options_settingsRegistryCreateSuccess": {
+    "message": "Создан новый профиль настроек"
+  },
+  "options_settingsRegistryAliasNormalized": {
+    "message": "Создан новый профиль настроек с псевдонимом: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_resetTitle": {
+    "message": "Сбросить расширение"
+  },
+  "options_resetDescription": {
+    "message": "Удалить все профили, токены и настройки. Закладки браузера останутся без изменений."
+  },
+  "options_resetBtn": {
+    "message": "Сбросить все данные"
+  },
+  "options_resetConfirmBtn": {
+    "message": "Да, удалить все данные"
+  },
+  "options_resetConfirm": {
+    "message": "Вы уверены? Это действие нельзя отменить. Все профили и настройки будут удалены безвозвратно."
+  },
+  "options_notifications": {
+    "message": "Уведомления о синхронизации"
+  },
+  "options_notificationsOff": {
+    "message": "Выкл."
+  },
+  "options_notificationsAll": {
+    "message": "Все (успех и ошибки)"
+  },
+  "options_notificationsErrorsOnly": {
+    "message": "Только ошибки"
+  },
+  "options_notificationsHint": {
+    "message": "Выберите, когда показывать уведомления."
+  },
+  "options_menu_showAsSubmenu": {
+    "message": "Показать как подменю"
+  },
+  "notification_titleSuccess": {
+    "message": "Синхронизация выполнена"
+  },
+  "notification_titleFailure": {
+    "message": "Синхронизация не удалась"
+  },
+  "contextMenu_category_ADD": {
+    "message": "Добавить закладку"
+  },
+  "contextMenu_category_LINKWARDEN": {
+    "message": "Linkwarden"
+  },
+  "contextMenu_category_TOOLS": {
+    "message": "Инструменты и Синхронизация"
+  },
+  "contextMenu_category_FAVICONS": {
+    "message": "Инструменты Favicon"
+  },
+  "contextMenu_saveToLinkwarden": {
+    "message": "Сохранить в Linkwarden..."
+  },
+  "options_theme": {
+    "message": "Тема"
+  },
+  "options_densityGroupLabel": {
+    "message": "Плотность интерфейса"
+  },
+  "options_themeAutoLabel": {
+    "message": "Авто"
+  },
+  "options_themeLightLabel": {
+    "message": "Светлая"
+  },
+  "options_themeDarkLabel": {
+    "message": "Тёмная"
+  },
+  "options_densityCompact": {
+    "message": "Компактный"
+  },
+  "options_densityMedium": {
+    "message": "Средний"
+  },
+  "options_densityLarge": {
+    "message": "Крупный"
+  },
+  "options_themeAuto": {
+    "message": "A Авто (системная)"
+  },
+  "options_themeLight": {
+    "message": "☀ Светлая"
+  },
+  "options_themeDark": {
+    "message": "☽ Тёмная"
+  },
+  "options_language": {
+    "message": "Язык"
+  },
+  "options_langAuto": {
+    "message": "Авто (браузер)"
+  },
+  "options_pleaseEnterToken": {
+    "message": "Пожалуйста, введите токен."
+  },
+  "options_checking": {
+    "message": "Проверка..."
+  },
+  "options_invalidToken": {
+    "message": "Недействительный токен."
+  },
+  "options_tokenValidMissingScope": {
+    "message": "Токен действителен ($1), но отсутствует область «repo»."
+  },
+  "options_tokenValidRepoNotFound": {
+    "message": "Токен действителен ($1), но репозиторий «$2» не найден."
+  },
+  "options_connectionOk": {
+    "message": "Соединение установлено! Пользователь: $1, Репозиторий: $2"
+  },
+  "options_tokenValidSpecifyRepo": {
+    "message": "Токен действителен! Пользователь: $1. Пожалуйста, укажите репозиторий."
+  },
+  "options_error": {
+    "message": "Ошибка: $1"
+  },
+  "options_onboardingPullBtn": {
+    "message": "Загрузить"
+  },
+  "options_onboardingPullNow": {
+    "message": "В репозитории найдены закладки. Загрузить их в этот браузер сейчас?"
+  },
+  "options_onboardingInitPathBtn": {
+    "message": "Создать путь и запустить первую синхронизацию"
+  },
+  "options_onboardingInitPathHint": {
+    "message": "Путь \"$1\" отсутствует или пуст. Будет создана структура папок и загружены текущие закладки как база.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathSuccess": {
+    "message": "Путь \"$1\" создан и первая синхронизация завершена.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingInitPathAlreadyExists": {
+    "message": "Путь \"$1\" уже содержит данные закладок.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_onboardingPullSuccess": {
+    "message": "Закладки успешно загружены."
+  },
+  "options_onboardingWizardStart": {
+    "message": "Запустить мастер настройки"
+  },
+  "options_onboardingWizardTitle": {
+    "message": "Мастер настройки"
+  },
+  "options_onboardingWizardStepWelcomeTitle": {
+    "message": "Добро пожаловать"
+  },
+  "options_onboardingWizardStepWelcomeText": {
+    "message": "Мастер проведет вас через настройку репозитория, токена, проверку подключения и первый sync."
+  },
+  "options_onboardingWizardStepRepoTitle": {
+    "message": "Настройки репозитория"
+  },
+  "options_onboardingWizardStepRepoText": {
+    "message": "Укажите владельца, имя репозитория, ветку и базовый путь."
+  },
+  "options_onboardingWizardStepRepoText_autoCreate": {
+    "message": "Укажите имя нового репозитория, ветку и путь к папке закладок. Расширение само создаст репозиторий."
+  },
+  "options_onboardingWizardStepRepoText_manual": {
+    "message": "Введите владельца, имя, ветку и путь к папке закладок существующего репозитория."
+  },
+  "options_onboardingWizardStepTokenTitle": {
+    "message": "Токен доступа"
+  },
+  "options_onboardingWizardStepTokenText": {
+    "message": "Добавьте GitHub-токен со scope repo и храните его в секрете."
+  },
+  "options_onboardingWizardStepValidateTitle": {
+    "message": "Проверка подключения"
+  },
+  "options_onboardingWizardStepValidateText": {
+    "message": "Нажмите Проверить подключение, чтобы проверить токен, репозиторий и доступ к пути. На этом шаге синхронизация не выполняется."
+  },
+  "options_onboardingWizardStepValidateTitle_autoCreate": {
+    "message": "Создание репозитория"
+  },
+  "options_onboardingWizardStepValidateText_autoCreate": {
+    "message": "При необходимости создаёт репозиторий и готовит папку закладок. Ваши закладки пока не отправляются."
+  },
+  "options_onboardingWizardStepValidateTitle_manual": {
+    "message": "Проверка подключения"
+  },
+  "options_onboardingWizardStepValidateText_manual": {
+    "message": "Проверяет токен, существующий репозиторий и доступ к пути. Синхронизация на этом шаге не выполняется."
+  },
+  "options_onboardingWizardCheckConnection": {
+    "message": "Проверить подключение"
+  },
+  "options_onboardingWizardCheckConnection_autoCreate": {
+    "message": "Создать и подготовить"
+  },
+  "options_onboardingWizardCheckConnection_manual": {
+    "message": "Проверить подключение"
+  },
+  "options_onboardingWizardStartSync": {
+    "message": "Начать синхронизацию"
+  },
+  "options_onboardingWizardStepSyncChoiceText": {
+    "message": "Выберите способ синхронизации, прочитайте предупреждение и нажмите Начать синхронизацию. В репозиторий ничего не записывается, пока вы не подтвердите."
+  },
+  "options_onboardingWizardStepSyncChoiceText_autoCreate": {
+    "message": "Репозиторий готов. Выберите, как отправить закладки, и нажмите «Начать синхронизацию». Без подтверждения ничего не записывается."
+  },
+  "options_onboardingWizardSyncModeLabel": {
+    "message": "Первое действие синхронизации"
+  },
+  "options_onboardingWizardSyncMode_sync": {
+    "message": "Слияние / синхронизация (рекомендуется, когда закладки есть с обеих сторон)"
+  },
+  "options_onboardingWizardSyncMode_pull": {
+    "message": "Только pull (скачать с удалённого)"
+  },
+  "options_onboardingWizardSyncMode_push": {
+    "message": "Только push (загрузить локальные закладки — перезаписывает удалённый)"
+  },
+  "options_onboardingWizardSyncMode_initialize": {
+    "message": "Только создать структуру папок"
+  },
+  "options_onboardingWizardSyncMode_skip": {
+    "message": "Пропустить сейчас"
+  },
+  "options_onboardingWizardSyncWarn_remoteOnly": {
+    "message": "На удалённом есть закладки; этот браузер пуст. Рекомендуется pull, чтобы не перезаписать репозиторий."
+  },
+  "options_onboardingWizardSyncWarn_both": {
+    "message": "Закладки есть с обеих сторон. Слияние/синхронизация объединяет изменения; pull или push перезаписывает одну сторону."
+  },
+  "options_onboardingWizardSyncWarn_localOnly": {
+    "message": "Удалённый путь пуст; локальные закладки будут загружены при push."
+  },
+  "options_onboardingWizardSyncWarn_emptyBoth": {
+    "message": "Удалённый путь и браузер пусты. Создайте структуру папок или пропустите и синхронизируйте позже."
+  },
+  "options_onboardingWizardSyncWarn_structureReady": {
+    "message": "Структура папок уже есть, а закладок пока нет. Можно продолжить и синхронизировать позже."
+  },
+  "options_onboardingWizardSyncWarn_pushDanger": {
+    "message": "Внимание: push удалит $1 удалённых файлов закладок, отсутствующих локально, и заменит репозиторий закладками этого браузера."
+  },
+  "options_onboardingWizardSyncConfirm_pull": {
+    "message": "Скачать $2 закладок из удалённого репозитория в этот браузер?"
+  },
+  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
+    "message": "Pull заменит все $1 локальных закладок на $2 из удалённого репозитория. Продолжить?"
+  },
+  "options_onboardingWizardSyncConfirm_sync": {
+    "message": "Выполнить слияние/синхронизацию между $1 локальными и $2 удалёнными закладками? Возможно, позже потребуется разрешить конфликты."
+  },
+  "options_onboardingWizardSyncConfirm_push": {
+    "message": "Загрузить $1 локальных закладок в удалённый репозиторий?"
+  },
+  "options_onboardingWizardSyncConfirm_pushDanger": {
+    "message": "Push перезапишет удалённый репозиторий. $2 удалённых закладок могут быть удалены; останется только $1 локальных. Продолжить?"
+  },
+  "options_onboardingWizardSyncConfirm_initialize": {
+    "message": "Создать начальную структуру папки bookmarks/ в удалённом репозитории (без загрузки локальных закладок)?"
+  },
+  "options_onboardingWizardSyncConfirm_skip": {
+    "message": "Пропустить первую синхронизацию сейчас? Позже можно синхронизировать вручную из popup."
+  },
+  "options_onboardingWizardSyncConfirmRunBtn": {
+    "message": "Выполнить"
+  },
+  "options_onboardingWizardSyncConfirmSkipBtn": {
+    "message": "Пропустить"
+  },
+  "options_onboardingWizardStepSyncTitle": {
+    "message": "Первое действие sync"
+  },
+  "options_onboardingWizardStepFinishTitle": {
+    "message": "Завершение"
+  },
+  "options_onboardingWizardStepFinishText": {
+    "message": "Настройка завершена. Можно продолжать с обычными параметрами sync."
+  },
+  "options_onboardingWizardNext": {
+    "message": "Далее"
+  },
+  "options_onboardingWizardBack": {
+    "message": "Назад"
+  },
+  "options_onboardingWizardSkip": {
+    "message": "Выход"
+  },
+  "options_onboardingWizardFinish": {
+    "message": "Завершить"
+  },
+  "options_onboardingWizardNeedConnection": {
+    "message": "Сначала выполните проверку подключения."
+  },
+  "options_onboardingWizardNeedAction": {
+    "message": "Сначала завершите первое действие sync."
+  },
+  "options_onboardingWizardDismissed": {
+    "message": "Мастер закрыт. Вы можете запустить его снова в любое время."
+  },
+  "options_onboardingWizardCompleted": {
+    "message": "Мастер успешно завершен."
+  },
+  "options_onboardingWizardStepTokenHelpTitle": {
+    "message": "Создать токен"
+  },
+  "options_onboardingWizardStepTokenHelpText": {
+    "message": "Откройте настройки токенов GitHub и создайте Personal Access Token со scope repo."
+  },
+  "options_onboardingWizardTokenHelpIntro": {
+    "message": "Персональный токен доступа (PAT) позволяет GitSyncMarks получить доступ к вашему репозиторию GitHub для синхронизации закладок. Создайте его в настройках аккаунта GitHub."
+  },
+  "options_onboardingWizardTokenHelpScopes": {
+    "message": "Токену нужна область <code>repo</code> (classic) или <code>Contents: Read/Write</code> и <code>Metadata: Read</code> (fine-grained). Это даёт доступ на чтение/запись к репозиториям (включая приватные). Обращайтесь с токеном как с паролем."
+  },
+  "options_onboardingWizardTokenStep1": {
+    "message": "Нажмите на ссылку ниже, чтобы открыть страницу создания токенов GitHub."
+  },
+  "options_onboardingWizardTokenStep2": {
+    "message": "Дайте токену имя (напр. \"GitSyncMarks\") и установите срок действия по желанию."
+  },
+  "options_onboardingWizardTokenStep3": {
+    "message": "В \"Scopes\" отметьте <code>repo</code> (полный контроль над приватными репозиториями)."
+  },
+  "options_onboardingWizardTokenStep4": {
+    "message": "Нажмите \"Generate token\", скопируйте и вставьте в поле ниже."
+  },
+  "options_onboardingWizardTokenHelpLink": {
+    "message": "Открыть страницу токенов GitHub"
+  },
+  "options_onboardingWizardStepHasTokenTitle": {
+    "message": "У вас уже есть токен?"
+  },
+  "options_onboardingWizardStepHasTokenText": {
+    "message": "Если нет, сначала создайте его, затем продолжайте ввод токена."
+  },
+  "options_onboardingWizardHasTokenLabel": {
+    "message": "У вас уже есть токен?"
+  },
+  "options_onboardingWizardHasTokenYes": {
+    "message": "Да, у меня уже есть"
+  },
+  "options_onboardingWizardHasTokenNo": {
+    "message": "Нет, покажите как"
+  },
+  "options_onboardingWizardStepRepoDecisionTitle": {
+    "message": "Режим репозитория"
+  },
+  "options_onboardingWizardStepRepoDecisionText": {
+    "message": "Выберите: создать репозиторий автоматически или использовать существующий."
+  },
+  "options_onboardingWizardRepoFlowLabel": {
+    "message": "Режим репозитория"
+  },
+  "options_onboardingWizardRepoFlowAuto": {
+    "message": "Создать репозиторий автоматически"
+  },
+  "options_onboardingWizardRepoFlowManual": {
+    "message": "Использовать существующий репозиторий"
+  },
+  "options_onboardingWizardTokenValidated": {
+    "message": "Токен корректен и имеет нужный scope."
+  },
+  "options_onboardingWizardRepoRequired": {
+    "message": "Укажите владельца и имя репозитория."
+  },
+  "options_onboardingWizardRepoCreateFailed": {
+    "message": "Не удалось создать репозиторий с текущим токеном/правами."
+  },
+  "options_onboardingWizardEnvironmentChecked": {
+    "message": "Проверка репозитория и пути завершена."
+  },
+  "options_onboardingWizardEnvironmentChecked_autoCreate": {
+    "message": "Репозиторий готов. Выберите, как отправить закладки."
+  },
+  "options_onboardingWizardAutoSeedSuccess": {
+    "message": "Начальная структура папок создана в «$1». Настройку можно продолжить."
+  },
+  "options_onboardingWizardAutoSeedFailed": {
+    "message": "Не удалось завершить подготовку нового репозитория. Подождите немного и повторите попытку."
+  },
+  "options_onboardingWizardEmptyRepoSeedFailed": {
+    "message": "В этом репозитории ещё нет коммитов. Не удалось подготовить папку закладок. Подождите и повторите попытку или создайте первый коммит на сервере."
+  },
+  "options_onboardingWizardPushFailed": {
+    "message": "Не удалось отправить. Проверьте репозиторий и повторите попытку."
+  },
+  "options_onboardingWizardPreparingBaseline": {
+    "message": "Подготовка репозитория"
+  },
+  "options_onboardingWizardCreatingStructure": {
+    "message": "Создание начальной структуры папок"
+  },
+  "options_onboardingWizardCheckingPath": {
+    "message": "Проверка пути в репозитории"
+  },
+  "options_onboardingWizardInspectingStructure": {
+    "message": "Проверка структуры удалённых папок"
+  },
+  "options_onboardingWizardSyncInProgress": {
+    "message": "Работа в фоновом режиме, подождите..."
+  },
+  "options_onboardingWizardRepoOwnerMismatch": {
+    "message": "Автосоздание поддерживает только репозитории вашего пользователя. Укажите владельца: $1."
+  },
+  "options_onboardingWizardRepoUserOnlyHint": {
+    "message": "Для репозиториев организации или другого владельца используйте ручной режим существующего репозитория."
+  },
+  "options_onboardingWizardRepoCreatePermissionDenied": {
+    "message": "Этот токен не может создавать репозитории. Проверьте область repo и права аккаунта."
+  },
+  "options_settingsSaved": {
+    "message": "Настройки сохранены!"
+  },
+  "api_invalidToken": {
+    "message": "Недействительный токен. Проверьте ваш Personal Access Token."
+  },
+  "api_rateLimitExceeded": {
+    "message": "Превышен лимит запросов к GitHub API. Подождите немного."
+  },
   "api_accessDenied": {
     "message": "Доступ запрещён. Проверьте права токена."
   },
-  "api_branchNotFound": {
-    "message": "Ветка «$1» не найдена."
-  },
   "api_conflict": {
     "message": "Конфликт: файл был изменён за это время."
+  },
+  "api_repoEmpty": {
+    "message": "В репозитории ещё нет коммитов (нет ветки). Сначала создайте начальную структуру папок или отправьте закладки."
+  },
+  "api_emptyRepoInitFailed": {
+    "message": "Не удалось создать начальную ветку после нескольких попыток. Подождите и повторите или создайте первый коммит в репозитории."
+  },
+  "api_networkError": {
+    "message": "Сетевая ошибка. Проверьте подключение к интернету и повторите попытку."
+  },
+  "api_treeTruncated": {
+    "message": "Репозиторий слишком велик для чтения за один запрос (GitHub обрезал дерево файлов). Синхронизация остановлена, чтобы избежать потери данных."
   },
   "api_errorReading": {
     "message": "Ошибка чтения файла: $1"
@@ -14,59 +1155,838 @@
   "api_errorWriting": {
     "message": "Ошибка записи файла: $1"
   },
-  "api_invalidToken": {
-    "message": "Недействительный токен. Проверьте ваш Personal Access Token."
+  "api_branchNotFound": {
+    "message": "Ветка «$1» не найдена."
   },
   "api_listCommitsFailed": {
     "message": "Не удалось получить список коммитов (HTTP $1)."
   },
-  "api_networkError": {
-    "message": "Сетевая ошибка. Проверьте подключение к интернету и повторите попытку."
+  "sync_alreadyInProgress": {
+    "message": "Синхронизация уже выполняется."
   },
-  "api_rateLimitExceeded": {
-    "message": "Превышен лимит запросов к GitHub API. Подождите немного."
+  "sync_notConfigured": {
+    "message": "Расширение не настроено. Откройте настройки."
   },
-  "api_treeTruncated": {
-    "message": "Репозиторий слишком велик для чтения за один запрос (GitHub обрезал дерево файлов). Синхронизация остановлена, чтобы избежать потери данных."
+  "sync_noChanges": {
+    "message": "Нет изменений с последней синхронизации."
   },
-  "cleanOrphans_commitMessage": {
-    "message": "Удалить осиротевшие файлы закладок, отсутствующие локально"
+  "sync_pushSuccess": {
+    "message": "Закладки успешно отправлены на GitHub."
   },
-  "cleanOrphans_confirm": {
-    "message": "Удалить $1 осиротевших файл(ов) в $2 папках верхнего уровня с удалённого? Локальные закладки не изменятся. Нельзя отменить в GitSyncMarks (используйте историю Git для восстановления)."
+  "sync_pushFailed": {
+    "message": "Ошибка отправки: $1"
   },
-  "cleanOrphans_noLocalBaseline": {
-    "message": "Нет локальной базы закладок для этого профиля. Переключитесь на профиль и синхронизируйте один раз или используйте Очистить удалённый на активном профиле."
+  "sync_noBookmarksOnRemote": {
+    "message": "В удалённом репозитории закладки не найдены."
   },
-  "cleanOrphans_none": {
-    "message": "На удалённом нет осиротевших файлов закладок."
+  "sync_loadedFromRemote": {
+    "message": "Загружено из удалённого репозитория."
   },
-  "cleanOrphans_previewFailed": {
-    "message": "Не удалось показать предпросмотр осиротевших на удалённом."
+  "sync_pullFailed": {
+    "message": "Ошибка загрузки: $1"
   },
-  "cleanOrphans_previewResult": {
-    "message": "Будет удалено $1 осиротевших файл(ов) в $2 папках верхнего уровня."
+  "sync_allInSync": {
+    "message": "Всё синхронизировано. Изменений нет."
   },
-  "cleanOrphans_remoteFetchFailed": {
-    "message": "Не удалось прочитать удалённый репозиторий: $1"
+  "sync_remoteChangedRetry": {
+    "message": "Удалённый сейчас меняется. Повторите синхронизацию через мгновение."
   },
-  "cleanOrphans_success": {
-    "message": "Удалено $1 осиротевших файл(ов) из $2 папок верхнего уровня на удалённом."
+  "sync_conflictBothModified": {
+    "message": "Конфликт: локальные и удалённые закладки были изменены. Выберите Push или Pull."
   },
-  "commands_openOptions": {
-    "message": "Открыть настройки расширения"
+  "sync_bulkDeleteBlocked": {
+    "message": "Синхронизация заблокирована: в удалённом репозитории будет удалено $1 из $2 файлов закладок. Откройте всплывающее окно и выберите «Локально → Удалённо» или «Удалённо → Локально»."
   },
-  "commands_quickSync": {
+  "sync_remoteBulkDeleteBlocked": {
+    "message": "Синхронизация заблокирована: в удалённом репозитории не хватает $1 из $2 файлов закладок. Откройте всплывающее окно и выберите «Локально → Удалённо» или «Удалённо → Локально»."
+  },
+  "sync_branchNotFound": {
+    "message": "Удалённая ветка не найдена. Проверьте репозиторий и ветку и повторите попытку."
+  },
+  "sync_applyPartialFailures": {
+    "message": "Пропущено закладок: $1 (не удалось создать из-за неверного URL)."
+  },
+  "sync_syncFailed": {
+    "message": "Ошибка синхронизации: $1"
+  },
+  "serializer_invalidFormat": {
+    "message": "Неверный формат данных закладок."
+  },
+  "popup_reportIssue": {
+    "message": "Сообщить о проблеме"
+  },
+  "options_version": {
+    "message": "Версия"
+  },
+  "options_by": {
+    "message": "Автор"
+  },
+  "options_specialThanks": {
+    "message": "Особая благодарность"
+  },
+  "options_mobileAppTitle": {
+    "message": "Мобильное приложение"
+  },
+  "options_mobileAppAlert": {
+    "message": "<strong>Примечание для пользователей Android:</strong> Firefox для Android не поддерживает прямую синхронизацию закладок через расширения. Используйте приложение-компаньон."
+  },
+  "options_mobileAppDesc": {
+    "message": "Просматривайте закладки на ходу. GitSyncMarks-App (iOS + Android) синхронизируется с вашим GitHub-репозиторием — приложение-компаньон только для чтения."
+  },
+  "options_mobileAppLink": {
+    "message": "GitSyncMarks-App на GitHub"
+  },
+  "options_mobileAppStores": {
+    "message": "F-Droid и Google Play скоро."
+  },
+  "options_links": {
+    "message": "Ссылки"
+  },
+  "options_githubRepo": {
+    "message": "GitHub-репозиторий"
+  },
+  "options_documentation": {
+    "message": "Документация"
+  },
+  "options_privacyPolicy": {
+    "message": "Политика конфиденциальности"
+  },
+  "options_license": {
+    "message": "Лицензия (MIT)"
+  },
+  "options_debugLogTitle": {
+    "message": "Журнал отладки"
+  },
+  "options_debugLogDesc": {
+    "message": "Включите для записи диагностики синхронизации (различия, решения при слиянии, конфликты, хеши коммитов в ключевых точках). Используйте при устранении проблем с синхронизацией. Экспортируйте журнал для поддержки."
+  },
+  "options_debugLogEnabled": {
+    "message": "Включить журнал отладки"
+  },
+  "options_debugLogExport": {
+    "message": "Экспортировать журнал"
+  },
+  "options_debugLogExportEmpty": {
+    "message": "Журнал пуст. Включите журнал отладки и выполните синхронизацию."
+  },
+  "options_bitwardenBackupTitle": {
+    "message": "Резервная копия Bitwarden"
+  },
+  "options_bitwardenBackupDesc": {
+    "message": "Храните защищённый паролем экспорт Bitwarden или Vaultwarden в Git-репозитории как версионируемую копию."
+  },
+  "options_bitwardenBackupWarning": {
+    "message": "Экспортируйте из Bitwarden зашифрованный JSON с защитой паролем (не открытый JSON/CSV и не с привязкой к учётной записи). GitSyncMarks никогда не расшифровывает ваше хранилище."
+  },
+  "options_bitwardenBackupPathLabel": {
+    "message": "Папка для копий в репозитории"
+  },
+  "options_bitwardenBackupPathHint": {
+    "message": "Путь от корня репозитория (по умолчанию: backups/bitwarden)."
+  },
+  "options_bitwardenBackupReEncrypt": {
+    "message": "Дополнительное шифрование для Git"
+  },
+  "options_bitwardenBackupPasswordLabel": {
+    "message": "Пароль копии в Git"
+  },
+  "options_bitwardenBackupPasswordHint": {
+    "message": "Хранится локально на этом устройстве для каждого профиля. Экспорт шифруется им перед отправкой и расшифровывается при скачивании."
+  },
+  "options_bitwardenBackupSavePasswordBtn": {
+    "message": "Сохранить пароль"
+  },
+  "options_bitwardenBackupUploadTitle": {
+    "message": "Загрузка экспорта"
+  },
+  "options_bitwardenBackupChooseFile": {
+    "message": "Choose file"
+  },
+  "options_bitwardenBackupPushBtn": {
+    "message": "Загрузить и отправить"
+  },
+  "options_bitwardenBackupRefreshBtn": {
+    "message": "Refresh list"
+  },
+  "options_bitwardenBackupColFile": {
+    "message": "File"
+  },
+  "options_bitwardenBackupColActions": {
+    "message": "Actions"
+  },
+  "options_bitwardenBackupDownloadBtn": {
+    "message": "Download"
+  },
+  "options_bitwardenBackupDeleteBtn": {
+    "message": "Delete"
+  },
+  "options_bitwardenBackupDeleteConfirm": {
+    "message": "Удалить эту копию из Git-репозитория?\n\n$1"
+  },
+  "options_bitwardenBackupDeleting": {
+    "message": "Удаление копии…"
+  },
+  "options_bitwardenBackupDeleteSuccess": {
+    "message": "Удалено из репозитория: $1"
+  },
+  "options_bitwardenBackupDeleteError": {
+    "message": "Не удалось удалить."
+  },
+  "options_bitwardenBackupListEmpty": {
+    "message": "В папке репозитория копий не найдено."
+  },
+  "options_bitwardenBackupListReady": {
+    "message": "Файлов копий в репозитории: $1"
+  },
+  "options_bitwardenBackupListError": {
+    "message": "Не удалось получить список копий."
+  },
+  "options_bitwardenBackupLoading": {
+    "message": "Loading…"
+  },
+  "options_bitwardenBackupPushing": {
+    "message": "Отправка копии…"
+  },
+  "options_bitwardenBackupPushSuccess": {
+    "message": "Копия отправлена: $1"
+  },
+  "options_bitwardenBackupPushError": {
+    "message": "Push failed."
+  },
+  "options_bitwardenBackupPlaintextBlocked": {
+    "message": "Незашифрованный экспорт не допускается. Используйте зашифрованный JSON с паролем из Bitwarden."
+  },
+  "options_bitwardenBackupNotEncrypted": {
+    "message": "Ожидается зашифрованный паролем JSON-экспорт Bitwarden."
+  },
+  "options_bitwardenBackupTooLarge": {
+    "message": "Файл слишком большой (макс. 25 МБ)."
+  },
+  "options_bitwardenBackupDownloading": {
+    "message": "Downloading…"
+  },
+  "options_bitwardenBackupDownloadSuccess": {
+    "message": "Скачивание началось."
+  },
+  "options_bitwardenBackupDownloadError": {
+    "message": "Не удалось скачать."
+  },
+  "options_bitwardenBackupDownloadNeedsPassword": {
+    "message": "Чтобы скачать этот файл, введите пароль копии в Git."
+  },
+  "options_bitwardenBackupDownloadPasswordPrompt": {
+    "message": "Введите пароль копии в Git, чтобы расшифровать этот файл."
+  },
+  "options_bitwardenBackupEncryptPasswordPrompt": {
+    "message": "Введите пароль для дополнительного шифрования в Git."
+  },
+  "options_bitwardenBackupPasswordRequired": {
+    "message": "Сначала введите и сохраните пароль."
+  },
+  "options_bitwardenBackupPasswordSaved": {
+    "message": "Пароль сохранён локально."
+  },
+  "options_bitwardenBackupCliTitle": {
+    "message": "Работа через CLI / Git"
+  },
+  "options_bitwardenBackupCliDesc": {
+    "message": "Сделайте экспорт через Bitwarden CLI (совместим с Vaultwarden), затем закоммитьте в ту же папку или загрузите здесь."
+  },
+  "help_bitwardenBackupTitle": {
+    "message": "Резервная копия Bitwarden в Git"
+  },
+  "help_bitwardenBackupDesc": {
+    "message": "Экспортируйте хранилище из Bitwarden или Vaultwarden в защищённый паролем JSON и загрузите его в разделе «Интеграции» или сами закоммитьте в backups/bitwarden/. Загруженные копии там же можно скачать и удалить. Дополнительный пароль позволяет зашифровать файл ещё раз. GitSyncMarks никогда не подключается к Bitwarden и не расшифровывает ваше хранилище."
+  },
+  "help_bitwardenBackupCliTitle": {
+    "message": "CLI example"
+  },
+  "help_bitwardenBackupCliDesc": {
+    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — затем git add backups/bitwarden/ и коммит. В разделе «Интеграции» есть готовый фрагмент для копирования."
+  },
+  "options_historyColDate": {
+    "message": "Дата"
+  },
+  "options_historyColCommit": {
+    "message": "Коммит"
+  },
+  "options_historyColClient": {
+    "message": "Клиент"
+  },
+  "options_historyColActions": {
+    "message": "Действия"
+  },
+  "options_historyTitle": {
+    "message": "История синхронизации"
+  },
+  "options_historyDesc": {
+    "message": "Просматривайте последние коммиты синхронизации и восстанавливайте закладки из предыдущей версии. Восстановление меняет только локальные закладки — удалённая ветка не перезаписывается."
+  },
+  "options_historyLoadBtn": {
+    "message": "Загрузить историю"
+  },
+  "options_historyUndoBtn": {
+    "message": "Отменить последнюю синхронизацию"
+  },
+  "options_historyCurrent": {
+    "message": "текущий"
+  },
+  "options_historyRestoreBtn": {
+    "message": "Восстановить"
+  },
+  "options_historyRestoring": {
+    "message": "Восстановление…"
+  },
+  "options_historyEmpty": {
+    "message": "Коммиты не найдены."
+  },
+  "options_historyPreviewBtn": {
+    "message": "Предпросмотр"
+  },
+  "options_historyDiffLoading": {
+    "message": "Загрузка предпросмотра…"
+  },
+  "options_historyDiffAdded": {
+    "message": "Добавлено"
+  },
+  "options_historyDiffRemoved": {
+    "message": "Удалено"
+  },
+  "options_historyDiffChanged": {
+    "message": "Изменено"
+  },
+  "options_historyDiffNoChanges": {
+    "message": "Нет различий — этот коммит соответствует текущим закладкам."
+  },
+  "options_historyDiffClose": {
+    "message": "Закрыть"
+  },
+  "options_linkwardenTitle": {
+    "message": "Интеграция Linkwarden"
+  },
+  "options_linkwardenIntro": {
+    "message": "Настройте экземпляр Linkwarden для сохранения закладок напрямую из контекстного меню."
+  },
+  "options_linkwardenInstanceUrl": {
+    "message": "URL экземпляра"
+  },
+  "options_linkwardenApiKey": {
+    "message": "API-ключ"
+  },
+  "options_linkwardenDefaultCollection": {
+    "message": "Коллекция по умолчанию"
+  },
+  "options_linkwardenDefaultTags": {
+    "message": "Теги по умолчанию"
+  },
+  "options_linkwardenEnabled": {
+    "message": "Включить Linkwarden"
+  },
+  "options_linkwardenTestConnection": {
+    "message": "Проверить соединение"
+  },
+  "help_wizardRestartTitle": {
+    "message": "Мастер настройки"
+  },
+  "help_wizardRestartDesc": {
+    "message": "Пошаговое руководство по подключению Git-репозитория и первой синхронизации."
+  },
+  "help_gettingStartedTitle": {
+    "message": "Начало работы"
+  },
+  "help_gettingStartedIntro": {
+    "message": "Создайте Git-репозиторий для закладок на <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong> или <strong>Gogs</strong>. Остальное подскажет мастер настройки. Для ручной настройки откройте <strong>Подключение</strong> и укажите провайдера, токен доступа, владельца, имя репозитория (по умолчанию: <code>my-bookmarks</code>), ветку (обычно <code>main</code>) и папку (по умолчанию: <code>bookmarks</code>, не файл <code>.json</code>). Для собственных серверов нужен также их адрес. <strong>Проверить соединение</strong> проверит всё."
+  },
+  "help_onboarding": {
+    "message": "Если папка пуста, вы можете создать базовую структуру (toolbar, other). Если закладки уже есть в репозитории, вы можете загрузить их в этот браузер."
+  },
+  "help_wizardSyncChoice": {
+    "message": "В мастере настройки <strong>Проверить подключение</strong> только проверяет доступ — не синхронизирует. Затем вы выбираете pull, слияние/синхронизацию, push, создать структуру папок или пропустить, с подтверждением перед записью в репозиторий."
+  },
+  "help_profilesTitle": {
+    "message": "Профили"
+  },
+  "help_profilesIntro": {
+    "message": "Каждый профиль имеет свой набор закладок и настройки GitHub-репозитория. Используйте профили для работы/личных целей или разных устройств."
+  },
+  "help_profilesAdd": {
+    "message": "Добавить, Переименовать, Удалить"
+  },
+  "help_profilesAddDesc": {
+    "message": "В разделе «Профили» можно добавлять, переименовывать, переключать и удалять профили. Их может быть до 10. Удаление профиля не затрагивает его репозиторий."
+  },
+  "help_profilesSwitch": {
+    "message": "Переключение профиля"
+  },
+  "help_profilesSwitchDesc": {
+    "message": "Выберите другой профиль вверху этой страницы или во всплывающем окне. Сначала текущие закладки отправляются в репозиторий текущего профиля, затем их заменяют закладки другого профиля. Без соединения изменения сохраняются на этом устройстве и отправляются позже. «Переключать без подтверждения» отключает вопрос."
+  },
+  "help_profilesNote": {
+    "message": "Каждый браузер запоминает свой активный профиль, поэтому переключение на одном устройстве не влияет на другие."
+  },
+  "help_historyTitle": {
+    "message": "История синхронизации и отмена"
+  },
+  "help_historyIntro": {
+    "message": "Каждая синхронизация создаёт Git-коммит. В разделе «Безопасность и история» видны последние коммиты, и из любого можно восстановить закладки."
+  },
+  "help_historyLoadLabel": {
+    "message": "Загрузить историю"
+  },
+  "help_historyLoadDesc": {
+    "message": "Последние 20 коммитов, изменивших ваши закладки, с датой, коммитом и устройством. Лупа показывает, что изменит восстановление, стрелка восстанавливает эту версию."
+  },
+  "help_historyRestoreLabel": {
+    "message": "Восстановить"
+  },
+  "help_historyRestoreDesc": {
+    "message": "Заменяет закладки в этом браузере выбранной версией после подтверждения. Текущее состояние сохраняется как локальная копия. Репозиторий не меняется, пока следующая синхронизация не отправит восстановленное состояние."
+  },
+  "help_historyUndoLabel": {
+    "message": "Отменить последнюю синхронизацию"
+  },
+  "help_historyUndoDesc": {
+    "message": "Откат одним кликом к коммиту до последней синхронизации, изменившей локальные закладки. Доступно после любого pull или слияния, изменившего локальные закладки."
+  },
+  "help_githubReposTitle": {
+    "message": "Папка GitHub Repos"
+  },
+  "help_githubReposDesc": {
+    "message": "Необязательно: создайте папку с закладками на все ваши GitHub-репозитории (публичные и приватные). Выберите расположение (панель закладок, другие). Папка синхронизируется как обычные закладки; используйте <strong>Обновить GitHub Repos</strong> для обновления списка."
+  },
+  "help_popupTitle": {
+    "message": "Всплывающее окно (значок расширения)"
+  },
+  "help_popupProfile": {
+    "message": "Выбор профиля"
+  },
+  "help_popupProfileDesc": {
+    "message": "Переключайте профили вверху всплывающего окна. Переключатель появляется, когда профилей больше одного."
+  },
+  "help_popupSyncNow": {
+    "message": "Синхронизировать"
+  },
+  "help_popupSyncNowDesc": {
+    "message": "Полная трёхсторонняя синхронизация с объединением: локальные и удалённые изменения объединяются автоматически, когда это возможно."
+  },
+  "help_popupPush": {
+    "message": "Только отправить"
+  },
+  "help_popupPushDesc": {
+    "message": "Заменяет закладки в репозитории закладками из этого браузера. Сначала спрашивает подтверждение и показывает, что изменится."
+  },
+  "help_popupPull": {
+    "message": "Только получить"
+  },
+  "help_popupPullDesc": {
+    "message": "Заменяет закладки в этом браузере закладками из репозитория. Сначала спрашивает подтверждение и сохраняет локальную копию."
+  },
+  "help_syncTitle": {
+    "message": "Синхронизация"
+  },
+  "help_autoSyncTitle": {
+    "message": "Автосинхронизация"
+  },
+  "help_autoSyncDesc": {
+    "message": "Когда включена, синхронизация происходит автоматически при добавлении, изменении или удалении закладок. Задержка ожидает завершения быстрых изменений перед синхронизацией."
+  },
+  "help_syncProfiles": {
+    "message": "Профили синхронизации"
+  },
+  "help_syncProfilesDesc": {
+    "message": "Реальное время (1 мин), Частый (5 мин), Обычный (15 мин) или Энергосбережение (60 мин). Пользовательский позволяет задать интервал и задержку вручную."
+  },
+  "help_syncStartup": {
+    "message": "Синхронизация при запуске / фокусе"
+  },
+  "help_syncStartupDesc": {
+    "message": "Необязательно: синхронизация при запуске браузера или при возврате в окно браузера (с задержкой повтора)."
+  },
+  "help_deleteGuardTitle": {
+    "message": "Защита от массового удаления"
+  },
+  "help_deleteGuardDesc": {
+    "message": "Останавливает синхронизацию, которая удалила бы большую часть закладок на любой из сторон (по умолчанию: 15 %, не менее 10 файлов). Затем на стартовой странице или во всплывающем окне вы решаете, какая сторона верна."
+  },
+  "help_generatedFilesTitle": {
+    "message": "Генерируемые файлы"
+  },
+  "help_generatedFilesDesc": {
+    "message": "README.md, bookmarks.html, feed.xml и dashy-conf.yml могут создаваться при синхронизации. В разделе «Файлы в репозитории» для каждого файла выбирается «Выкл.», «Вручную» или «Авто»."
+  },
+  "help_gitAddTitle": {
+    "message": "Добавление закладок через Git"
+  },
+  "help_gitAddDesc": {
+    "message": "Закладки можно добавлять прямо в репозитории: закоммитьте JSON-файл через git или используйте шаблон GitHub Action. Как это сделать, показано в разделе «Файлы в репозитории». В _order.json папки перечислены входящие в неё файлы. После следующей синхронизации закладки появятся в браузере."
+  },
+  "help_settingsSyncTitle": {
+    "message": "Файл настроек"
+  },
+  "help_settingsSyncDesc": {
+    "message": "В разделе «Устройства и копии». Профили, токены и предпочтения хранятся в репозитории в зашифрованном виде: profiles/<alias>/settings.enc. Сначала введите пароль и имя этого устройства. Всем устройствам с общим репозиторием нужен один и тот же пароль."
+  },
+  "help_contextMenuToolsTitle": {
+    "message": "Инструменты контекстного меню"
+  },
+  "help_contextMenuToolsDesc": {
+    "message": "В разделе «Меню и клавиши» выбирается, какие пункты и в каком порядке показывает контекстное меню, закрепляются до трёх папок для добавления в один клик и задаётся, начиная с какого числа вкладок «Открыть все» спрашивает подтверждение."
+  },
+  "help_notificationsTitle": {
+    "message": "Уведомления"
+  },
+  "help_notificationsDesc": {
+    "message": "Выберите, когда показывать уведомления о синхронизации: Все (успех и ошибки), Только ошибки или Выкл."
+  },
+  "help_backupBookmarks": {
+    "message": "Экспорт / Импорт закладок"
+  },
+  "help_backupBookmarksDesc": {
+    "message": "Экспортируйте все закладки браузера в JSON. Импорт заменяет все закладки активного профиля содержимым файла."
+  },
+  "help_conflictTitle": {
+    "message": "Конфликты"
+  },
+  "help_conflictDesc": {
+    "message": "Если одна и та же закладка изменена с обеих сторон, она показывается во всплывающем окне и на стартовой странице. Для каждой выберите <strong>Оставить версию этого браузера</strong> или <strong>Оставить версию из репозитория</strong>; выбор применяется сразу. Всё, что не конфликтует, объединяется автоматически."
+  },
+  "help_shortcuts": {
+    "message": "Горячие клавиши"
+  },
+  "help_quickSync": {
     "message": "Быстрая синхронизация закладок"
   },
-  "contextMenu_addToFolderMenu": {
-    "message": "Добавить в папку..."
+  "help_openOptions": {
+    "message": "Открыть настройки расширения"
+  },
+  "help_customizeShortcuts": {
+    "message": "Настроить горячие клавиши"
+  },
+  "help_shortcutNotSet": {
+    "message": "Не назначено"
+  },
+  "help_debugLogTitle": {
+    "message": "Журнал отладки"
+  },
+  "help_debugLogDesc": {
+    "message": "В разделе «Вид и приложение». Записывает подробности каждой синхронизации: различия, решения при слиянии и коммиты. Экспортируйте журнал, когда сообщаете о проблеме."
+  },
+  "help_backupBookmarksDesc2": {
+    "message": "В разделе «Устройства и копии». Экспорт закладок (JSON), конфигурации Dashy (YAML) или настроек (открыто или с паролем). Импорт закладок заменяет закладки в этом браузере и сохраняет локальную копию. Импорт настроек заменяет все профили."
+  },
+  "help_themeAutoSaveTitle": {
+    "message": "Вид и сохранение"
+  },
+  "help_headerLangTitle": {
+    "message": "Язык"
+  },
+  "help_headerLangDesc": {
+    "message": "«Авто» следует языку браузера."
+  },
+  "help_themeCycleTitle": {
+    "message": "Тема"
+  },
+  "help_themeCycleDesc": {
+    "message": "«Авто» следует светлой или тёмной теме системы. Выбор действует во всех окнах GitSyncMarks."
+  },
+  "help_densityTitle": {
+    "message": "Плотность интерфейса"
+  },
+  "help_densityDesc": {
+    "message": "Компактный, средний или крупный. Выбор действует во всех окнах GitSyncMarks и на всех ваших устройствах."
+  },
+  "help_autoSaveTitle": {
+    "message": "Автосохранение"
+  },
+  "help_autoSaveDesc": {
+    "message": "Все настройки сохраняются автоматически при изменении — кнопок сохранения нет. Изменения вступают в силу немедленно."
+  },
+  "help_whySlowTitle": {
+    "message": "Почему синхронизация иногда длится долго?"
+  },
+  "help_whySlowIntro": {
+    "message": "GitSyncMarks использует GitHub Git Data API для атомарных коммитов. Каждый изменённый или новый файл закладок требует API-запрос. При большом количестве изменений это суммируется."
+  },
+  "help_linkwardenTitle": {
+    "message": "Linkwarden"
+  },
+  "help_linkwardenIntegrationTitle": {
+    "message": "Integration"
+  },
+  "help_linkwardenIntegrationDesc": {
+    "message": "Подключите свой экземпляр Linkwarden, чтобы сохранять закладки прямо из контекстного меню. Можно задать теги по умолчанию и автоматические снимки страниц."
+  },
+  "help_linkwardenSyncTitle": {
+    "message": "Синхронизация коллекций"
+  },
+  "help_linkwardenSyncDesc": {
+    "message": "Синхронизируйте коллекции Linkwarden с папками закладок браузера и при желании отправляйте их в Git-репозиторий."
+  },
+  "help_menuTitle": {
+    "message": "Меню"
+  },
+  "help_whyAtomic": {
+    "message": "Все изменения записываются в один атомарный коммит: либо всё успешно, либо ничего. Это предотвращает частичное или повреждённое состояние при прерывании синхронизации. Один коммит вместо многих также помогает избежать лимитов API и сохраняет чистую историю Git."
+  },
+  "help_reportIssue": {
+    "message": "Сообщить о проблеме"
+  },
+  "help_discussions": {
+    "message": "Обсуждения"
+  },
+  "help_voteBacklogBtn": {
+    "message": "Голосовать за бэклог"
+  },
+  "help_website": {
+    "message": "Веб-сайт"
+  },
+  "options_exportBtn": {
+    "message": "Экспорт"
+  },
+  "options_importBtn": {
+    "message": "Импорт"
+  },
+  "options_chooseFile": {
+    "message": "Выбрать файл"
+  },
+  "options_importBookmarks": {
+    "message": "Импорт закладок"
+  },
+  "options_importSettings": {
+    "message": "Импорт настроек"
+  },
+  "options_importBookmarksWarning": {
+    "message": "Заменяет все закладки в этом браузере. Текущее состояние сохраняется как локальная копия."
+  },
+  "options_importSettingsWarning": {
+    "message": "Заменяет все настройки (все профили). Страница перезагрузится."
+  },
+  "options_importSuccess": {
+    "message": "Импорт выполнен!"
+  },
+  "options_exportSuccess": {
+    "message": "Экспорт выполнен!"
+  },
+  "options_importError": {
+    "message": "Ошибка импорта: $1"
+  },
+  "options_exportPasswordPrompt": {
+    "message": "Введите пароль для шифрования файла настроек."
+  },
+  "options_importPasswordPrompt": {
+    "message": "Введите пароль для расшифровки файла настроек."
+  },
+  "options_decryptError": {
+    "message": "Ошибка расшифровки. Неверный пароль?"
+  },
+  "options_exportEncryptedSuccess": {
+    "message": "Зашифрованный экспорт выполнен!"
+  },
+  "options_exportMissingTokens": {
+    "message": "Экспорт настроек невозможен: у этих настроенных профилей нет сохранённого токена: $1. Откройте «Подключение», введите токен каждого профиля и повторите экспорт."
+  },
+  "options_automationTitle": {
+    "message": "Добавление закладок через Git"
+  },
+  "options_automationIntro": {
+    "message": "Добавляйте закладки прямо в репозитории. Расширение подхватит их при следующей синхронизации и автоматически нормализует имена файлов."
+  },
+  "options_automationPrereq": {
+    "message": "Работает с любым Git-хостингом: коммитьте JSON через git откуда угодно. Шаблон GitHub Action — только для GitHub."
+  },
+  "options_automationGithubActionTitle": {
+    "message": "GitHub Action"
+  },
+  "options_automationWorkflowLink": {
+    "message": "Скопируйте add-bookmark.yml в ваш репозиторий"
+  },
+  "options_automationCreateFileTitle": {
+    "message": "Создание файла в репозитории"
+  },
+  "options_automationCreateFileDesc": {
+    "message": "Добавьте новый JSON-файл в <code>bookmarks/toolbar/</code> или <code>bookmarks/other/</code> (или в подпапку). Используйте путь к файлам вашего расширения, если он отличается."
+  },
+  "options_automationCopy": {
+    "message": "Копировать"
+  },
+  "options_automationWorkflowRaw": {
+    "message": "Raw"
+  },
+  "options_automationSubfolderExample": {
+    "message": "Пример: path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
+  },
+  "options_automationParamUrl": {
+    "message": "URL закладки (обязательно)"
+  },
+  "options_automationParamTitle": {
+    "message": "Заголовок (необязательно; URL используется, если пусто)"
+  },
+  "options_automationParamSection": {
+    "message": "Раздел: toolbar или other"
+  },
+  "options_automationParamFolder": {
+    "message": "Папка в разделе (например, dev-tools)"
+  },
+  "options_automationParamBasePath": {
+    "message": "Базовая папка в репозитории (по умолчанию bookmarks; должна совпадать с настройкой пути к файлам)"
+  },
+  "options_exportLabel": {
+    "message": "Экспорт"
+  },
+  "options_importLabel": {
+    "message": "Импорт"
+  },
+  "options_exportTypeBookmarks": {
+    "message": "Закладки (JSON)"
+  },
+  "options_exportTypeDashy": {
+    "message": "Конфигурация Dashy (YAML)"
+  },
+  "options_exportTypeSettingsPlain": {
+    "message": "Настройки (обычный JSON)"
+  },
+  "options_exportTypeSettingsEncrypted": {
+    "message": "Настройки (зашифрованные)"
+  },
+  "options_importTypeBookmarks": {
+    "message": "Закладки (JSON)"
+  },
+  "options_importTypeSettings": {
+    "message": "Настройки (JSON / ENC)"
+  },
+  "help_filesTitle": {
+    "message": "Файлы"
+  },
+  "options_contextMenuQuickFoldersLabel": {
+    "message": "Закрепленные быстрые папки"
+  },
+  "options_contextMenuConfigTitle": {
+    "message": "Видимость и порядок элементов"
+  },
+  "options_contextMenuItem_ADD_TOOLBAR": {
+    "message": "Добавить на панель закладок"
+  },
+  "options_contextMenuItem_ADD_OTHER": {
+    "message": "Добавить в Другие закладки"
+  },
+  "options_contextMenuItem_ADD_TO_FOLDER": {
+    "message": "Добавить в папку... (Меню)"
+  },
+  "options_contextMenuItem_QUICK_FOLDERS": {
+    "message": "Закрепленные быстрые папки"
+  },
+  "options_contextMenuItem_SYNC_NOW": {
+    "message": "Синхронизировать сейчас"
+  },
+  "options_contextMenuItem_SEARCH_BOOKMARKS": {
+    "message": "Поиск закладок"
+  },
+  "options_contextMenuItem_OPEN_ALL_FOLDER": {
+    "message": "Открыть все из папки"
+  },
+  "options_contextMenuItem_COPY_FAVICON": {
+    "message": "Копировать URL Favicon"
+  },
+  "options_contextMenuItem_DOWNLOAD_FAVICON": {
+    "message": "Скачать Favicon"
+  },
+  "options_contextMenuItem_SWITCH_PROFILE": {
+    "message": "Сменить профиль"
+  },
+  "options_contextMenuResetBtn": {
+    "message": "Сбросить по умолчанию"
+  },
+  "options_contextMenuQuickFoldersHint": {
+    "message": "Выберите до трёх папок, отображаемых как пункты быстрого доступа в контекстном меню."
+  },
+  "options_contextMenuQuickFolder1": {
+    "message": "Быстрая папка 1"
+  },
+  "options_contextMenuQuickFolder2": {
+    "message": "Быстрая папка 2"
+  },
+  "options_contextMenuQuickFolder3": {
+    "message": "Быстрая папка 3"
+  },
+  "options_contextMenuQuickFolderNone": {
+    "message": "(нет)"
+  },
+  "options_contextMenuRefreshFolders": {
+    "message": "Обновить список папок"
+  },
+  "options_contextMenuFoldersRefreshed": {
+    "message": "Список папок обновлён"
+  },
+  "options_contextMenuOpenAllThresholdLabel": {
+    "message": "Защита подтверждения для \"Открыть все\" (вкладки)"
+  },
+  "options_contextMenuOpenAllThresholdHint": {
+    "message": "Если в папке больше закладок, чем этот лимит, потребуется подтверждение (двойной клик) перед открытием."
+  },
+  "search_title": {
+    "message": "Поиск закладок"
+  },
+  "search_windowTitle": {
+    "message": "GitSyncMarks – Поиск закладок"
+  },
+  "search_inputPlaceholder": {
+    "message": "Введите заголовок или URL..."
+  },
+  "search_closeBtn": {
+    "message": "Закрыть"
+  },
+  "search_clearBtn": {
+    "message": "Очистить"
+  },
+  "search_statusNoResults": {
+    "message": "Закладки не найдены"
+  },
+  "search_statusResultCount": {
+    "message": "Результатов: $1",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_resultsLabel": {
+    "message": "Результаты поиска"
+  },
+  "search_syncing": {
+    "message": "Синхронизация…"
+  },
+  "search_syncComplete": {
+    "message": "Синхронизация завершена"
+  },
+  "search_syncFailed": {
+    "message": "Синхронизация не удалась: $1"
+  },
+  "search_unknownError": {
+    "message": "Неизвестная ошибка"
+  },
+  "contextMenu_addToToolbar": {
+    "message": "Панель закладок"
+  },
+  "contextMenu_addToOther": {
+    "message": "Прочие закладки"
+  },
+  "contextMenu_addToToolbar_chrome": {
+    "message": "Добавить на панель закладок"
+  },
+  "contextMenu_addToToolbar_firefox": {
+    "message": "Добавить на панель закладок"
   },
   "contextMenu_addToOther_chrome": {
     "message": "Добавить в другие закладки"
   },
   "contextMenu_addToOther_firefox": {
     "message": "Добавить в меню закладок"
+  },
+  "contextMenu_addToFolderMenu": {
+    "message": "Добавить в папку..."
+  },
+  "contextMenu_addToThisFolder": {
+    "message": "Добавить в эту папку"
   },
   "contextMenu_addToQuickFolder": {
     "message": "Добавить в $1",
@@ -76,26 +1996,14 @@
       }
     }
   },
-  "contextMenu_addToThisFolder": {
-    "message": "Добавить в эту папку"
+  "contextMenu_syncNow": {
+    "message": "Синхронизировать сейчас"
   },
-  "contextMenu_addToToolbar_chrome": {
-    "message": "Добавить на панель закладок"
+  "contextMenu_searchBookmarks": {
+    "message": "Поиск закладок"
   },
-  "contextMenu_addToToolbar_firefox": {
-    "message": "Добавить на панель закладок"
-  },
-  "contextMenu_category_ADD": {
-    "message": "Добавить закладку"
-  },
-  "contextMenu_category_FAVICONS": {
-    "message": "Инструменты Favicon"
-  },
-  "contextMenu_category_LINKWARDEN": {
-    "message": "Linkwarden"
-  },
-  "contextMenu_category_TOOLS": {
-    "message": "Инструменты и Синхронизация"
+  "contextMenu_openAllFromFolder": {
+    "message": "Открыть все из папки"
   },
   "contextMenu_copyFaviconUrl": {
     "message": "Копировать URL фавикона"
@@ -106,38 +2014,17 @@
   "contextMenu_notifAdded": {
     "message": "Закладка добавлена в $1"
   },
-  "contextMenu_notifError": {
-    "message": "Действие не выполнено — попробуйте ещё раз"
-  },
   "contextMenu_notifFaviconCopied": {
     "message": "URL фавикона скопирован"
   },
-  "contextMenu_notifFolderMissing": {
-    "message": "Выбранная папка больше не существует. Обновите настройки быстрых папок."
-  },
-  "contextMenu_notifLinkwardenError": {
-    "message": "Ошибка Linkwarden: $1"
-  },
-  "contextMenu_notifLinkwardenGrantPermissions": {
-    "message": "Предоставьте разрешения через «Проверить подключение» в настройках"
-  },
-  "contextMenu_notifLinkwardenNotConfigured": {
-    "message": "Linkwarden не настроен"
-  },
-  "contextMenu_notifLinkwardenSaved": {
-    "message": "Ссылка сохранена в Linkwarden"
-  },
-  "contextMenu_notifLinkwardenSavedWithScreenshot": {
-    "message": "Ссылка и скриншот сохранены в Linkwarden"
-  },
-  "contextMenu_notifLinkwardenUrlInvalid": {
-    "message": "Недопустимый URL Linkwarden"
+  "contextMenu_notifNotConfigured": {
+    "message": "Сначала настройте GitSyncMarks"
   },
   "contextMenu_notifNoFavicon": {
     "message": "Фавикон для этой страницы недоступен"
   },
-  "contextMenu_notifNotConfigured": {
-    "message": "Сначала настройте GitSyncMarks"
+  "contextMenu_notifFolderMissing": {
+    "message": "Выбранная папка больше не существует. Обновите настройки быстрых папок."
   },
   "contextMenu_notifOpenAllEmpty": {
     "message": "В выбранной папке нет закладок для открытия."
@@ -164,6 +2051,12 @@
       }
     }
   },
+  "contextMenu_notifError": {
+    "message": "Действие не выполнено — попробуйте ещё раз"
+  },
+  "contextMenu_switchProfile": {
+    "message": "Сменить профиль"
+  },
   "contextMenu_notifProfileSwitched": {
     "message": "Переключено на $1",
     "placeholders": {
@@ -172,350 +2065,11 @@
       }
     }
   },
-  "contextMenu_openAllFromFolder": {
-    "message": "Открыть все из папки"
-  },
-  "contextMenu_saveToLinkwarden": {
-    "message": "Сохранить в Linkwarden..."
-  },
-  "contextMenu_searchBookmarks": {
-    "message": "Поиск закладок"
-  },
-  "contextMenu_switchProfile": {
-    "message": "Сменить профиль"
-  },
-  "contextMenu_syncNow": {
-    "message": "Синхронизировать сейчас"
-  },
-  "extDescription": {
-    "message": "Синхронизация закладок в ваш Git-репозиторий. Linkwarden, умный поиск, companion-приложение. Напрямую, безопасно, приватно."
-  },
-  "extDescriptionFirefox": {
-    "message": "Синхр. закладок в ваш Git-репозиторий. Linkwarden, Smart Search, резерв Bitwarden, мастер настройки. Двусторонняя, безопасная, приватная."
-  },
-  "extName": {
-    "message": "GitSyncMarks"
-  },
-  "help_autoSaveDesc": {
-    "message": "Все настройки сохраняются автоматически при изменении — кнопок сохранения нет. Изменения вступают в силу немедленно."
-  },
-  "help_autoSaveTitle": {
-    "message": "Автосохранение"
-  },
-  "help_autoSyncDesc": {
-    "message": "Когда включена, синхронизация происходит автоматически при добавлении, изменении или удалении закладок. Задержка ожидает завершения быстрых изменений перед синхронизацией."
-  },
-  "help_autoSyncTitle": {
-    "message": "Автосинхронизация"
-  },
-  "help_backupBookmarks": {
-    "message": "Экспорт / Импорт закладок"
-  },
-  "help_backupBookmarksDesc": {
-    "message": "Экспортируйте все закладки браузера в JSON. Импорт заменяет все закладки активного профиля содержимым файла."
-  },
-  "help_backupBookmarksDesc2": {
-    "message": "Экспорт закладок (JSON), конфигурации Dashy (YAML) или настроек (обычный JSON / зашифрованный .enc). Импорт закладок или настроек — зашифрованные файлы расшифровываются с вашим паролем. Импорт закладок заменяет все локальные закладки; импорт настроек заменяет все профили и перезагружает страницу."
-  },
-  "help_backupSettings": {
-    "message": "Экспорт / Импорт настроек"
-  },
-  "help_backupSettingsDesc": {
-    "message": "Экспорт в виде обычного .json или зашифрованного .enc. Импорт заменяет все настройки (все профили); страница перезагружается после этого."
-  },
-  "help_backupTitle": {
-    "message": "Резервное копирование"
-  },
-  "help_bitwardenBackupCliDesc": {
-    "message": "bw login && bw export --format encrypted_json --password '…' --output vault.enc.json — then git add backups/bitwarden/ and commit. See the Bitwarden backup sub-tab for a copy-ready snippet."
-  },
-  "help_bitwardenBackupCliTitle": {
-    "message": "CLI example"
-  },
-  "help_bitwardenBackupDesc": {
-    "message": "Export your vault from Bitwarden or Vaultwarden as password-protected encrypted JSON, then upload it in Files → Bitwarden Backup or commit it under backups/bitwarden/ in your repo. List remote backups and download or delete them from the table. Optional additional Git encryption wraps the file with a local password (gitsyncmarks-enc:v1). GitSyncMarks does not connect to Bitwarden or decrypt vault contents."
-  },
-  "help_bitwardenBackupTitle": {
-    "message": "Bitwarden backup to Git"
-  },
-  "help_cleanOrphansDesc": {
-    "message": "На подвкладке Синхронизация просматривайте и удаляйте удалённые файлы закладок, которых нет в локальных закладках (активный профиль). Полезно после дублирующихся папок при слиянии при переносе."
-  },
-  "help_cleanOrphansTitle": {
-    "message": "Очистить осиротевшие на удалённом"
-  },
-  "help_conflictDesc": {
-    "message": "Если одна и та же закладка изменилась с обеих сторон, popup её покажет. Для каждой выберите <strong>Оставить версию этого браузера</strong> или <strong>Оставить версию из репозитория</strong>; следующая синхронизация применит выбор. <strong>Отправить</strong> и <strong>Загрузить</strong> по-прежнему перезаписывают всё на другой стороне. Автоматического слияния нет."
-  },
-  "help_conflictTitle": {
-    "message": "Конфликты"
-  },
-  "help_contextMenuToolsDesc": {
-    "message": "В Файлы → Настройки можно закрепить до 3 папок быстрого доступа и настроить порог подтверждения для Открыть все. Контекстное меню также включает Поиск закладок."
-  },
-  "help_contextMenuToolsTitle": {
-    "message": "Инструменты контекстного меню"
-  },
-  "help_customizeShortcuts": {
-    "message": "Настроить горячие клавиши"
-  },
-  "help_debugLogDesc": {
-    "message": "Включите во вкладке «Синхр.» для записи подробной диагностики синхронизации — различия, решения при слиянии и хеши коммитов. Экспортируйте журнал для устранения неполадок."
-  },
-  "help_debugLogTitle": {
-    "message": "Журнал отладки"
-  },
-  "help_densityDesc": {
-    "message": "Кнопки S / M / L в заголовке переключают Компактный, Средний и Крупный режим. Настройка применяется ко всем поверхностям расширения (настройки, popup, поиск, сохранение в Linkwarden) и синхронизируется между устройствами."
-  },
-  "help_densityTitle": {
-    "message": "Плотность интерфейса"
-  },
-  "help_discussions": {
-    "message": "Обсуждения"
-  },
-  "help_filesTitle": {
-    "message": "Файлы"
-  },
-  "help_generatedFilesDesc": {
-    "message": "README.md, bookmarks.html, feed.xml и dashy-conf.yml могут создаваться при синхронизации. Выберите «Выкл.», «Вручную» или «Авто» для каждого файла во вкладке «Файлы»."
-  },
-  "help_generatedFilesTitle": {
-    "message": "Генерируемые файлы"
-  },
-  "help_gettingStartedIntro": {
-    "message": "Создайте Git-репозиторий для закладок на <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong> или <strong>Gogs</strong>. В <strong>Git → Подключение</strong> выберите провайдера, введите персональный токен доступа, владельца/имя репозитория, ветку (обычно <code>main</code>) и путь к папке (по умолчанию: <code>bookmarks</code>). Для self-hosted нужен URL сервера; разрешите доступ к хосту при запросе. Нажмите <strong>Проверить подключение</strong> для проверки."
-  },
-  "help_gettingStartedTitle": {
-    "message": "Начало работы"
-  },
-  "help_githubReposDesc": {
-    "message": "Необязательно: создайте папку с закладками на все ваши GitHub-репозитории (публичные и приватные). Выберите расположение (панель закладок, другие). Папка синхронизируется как обычные закладки; используйте <strong>Обновить GitHub Repos</strong> для обновления списка."
-  },
-  "help_githubReposTitle": {
-    "message": "Папка GitHub Repos"
-  },
-  "help_headerLangDesc": {
-    "message": "Кнопка языка в заголовке меняет язык отображения расширения. Настройка сохраняется и синхронизируется на всех устройствах."
-  },
-  "help_headerLangTitle": {
-    "message": "Язык"
-  },
-  "help_historyIntro": {
-    "message": "Каждая синхронизация создаёт Git-коммит. Просматривайте последние коммиты на подвкладке История (в разделе Файлы) и восстанавливайте закладки из предыдущей версии."
-  },
-  "help_historyLoadDesc": {
-    "message": "Загружает последние 20 коммитов, затронувших путь закладок. Заголовок таблицы обозначает столбцы (дата, короткий хеш коммита, id клиента из сообщения коммита). Наведите на ячейку клиента для полного сообщения. В каждой строке есть иконка предпросмотра (лупа) и восстановления."
-  },
-  "help_historyLoadLabel": {
-    "message": "Загрузить историю"
-  },
-  "help_historyRestoreDesc": {
-    "message": "Заменяет все локальные закладки состоянием этого коммита. В списке нажмите иконку восстановления, затем снова при коротком подтверждении (или полный текст в панели diff). Удалённая ветка не перезаписывается — текущие удалённые данные остаются нетронутыми. Следующая синхронизация отправит локальное состояние обратно."
-  },
-  "help_historyRestoreLabel": {
-    "message": "Восстановить"
-  },
-  "help_historyTitle": {
-    "message": "История синхронизации и отмена"
-  },
-  "help_historyUndoDesc": {
-    "message": "Откат одним кликом к коммиту до последней синхронизации, изменившей локальные закладки. Доступно после любого pull или слияния, изменившего локальные закладки."
-  },
-  "help_historyUndoLabel": {
-    "message": "Отменить последнюю синхронизацию"
-  },
-  "help_links": {
-    "message": "Ссылки"
-  },
-  "help_linkwardenIntegrationDesc": {
-    "message": "Connect to your Linkwarden instance to save bookmarks directly from the context menu. You can specify default tags and auto-capture screenshots."
-  },
-  "help_linkwardenIntegrationTitle": {
-    "message": "Integration"
-  },
-  "help_linkwardenSyncDesc": {
-    "message": "Sync your Linkwarden collections into your browser bookmark folders and optionally push them to your Git repository."
-  },
-  "help_linkwardenSyncTitle": {
-    "message": "Sync Collections"
-  },
-  "help_linkwardenTitle": {
-    "message": "Linkwarden"
-  },
-  "help_menuTitle": {
-    "message": "Меню"
-  },
-  "help_notificationsDesc": {
-    "message": "Выберите, когда показывать уведомления о синхронизации: Все (успех и ошибки), Только ошибки или Выкл."
-  },
-  "help_notificationsTitle": {
-    "message": "Уведомления"
-  },
-  "help_onboarding": {
-    "message": "Если папка пуста, вы можете создать базовую структуру (toolbar, other). Если закладки уже есть в репозитории, вы можете загрузить их в этот браузер."
-  },
-  "help_openOptions": {
-    "message": "Открыть настройки расширения"
-  },
-  "help_popupProfile": {
-    "message": "Выбор профиля"
-  },
-  "help_popupProfileDesc": {
-    "message": "Переключайте профили прямо из заголовка всплывающего окна."
-  },
-  "help_popupPull": {
-    "message": "Pull ↓"
-  },
-  "help_popupPullDesc": {
-    "message": "Загрузить с GitHub (перезаписывает локальные изменения)."
-  },
-  "help_popupPush": {
-    "message": "Push ↑"
-  },
-  "help_popupPushDesc": {
-    "message": "Отправить локальные закладки на GitHub (перезаписывает удалённые изменения)."
-  },
-  "help_popupSyncNow": {
-    "message": "Синхронизировать"
-  },
-  "help_popupSyncNowDesc": {
-    "message": "Полная трёхсторонняя синхронизация с объединением: локальные и удалённые изменения объединяются автоматически, когда это возможно."
-  },
-  "help_popupTitle": {
-    "message": "Всплывающее окно (значок расширения)"
-  },
-  "help_profilesAdd": {
-    "message": "Добавить, Переименовать, Удалить"
-  },
-  "help_profilesAddDesc": {
-    "message": "Выберите профиль в раскрывающемся списке, затем «Добавить» (новый профиль), «Переименовать» или «Удалить». До 10 профилей. Удаление убирает выбранный профиль."
-  },
-  "help_profilesIntro": {
-    "message": "Каждый профиль имеет свой набор закладок и настройки GitHub-репозитория. Используйте профили для работы/личных целей или разных устройств."
-  },
-  "help_profilesNote": {
-    "message": "Профили работают надёжно. При использовании нескольких профилей иногда могут возникать конфликты синхронизации — обычно 2–3 попытки Push или Pull решают проблему. Эта функция продолжает развиваться. Если вы обнаружите воспроизводимые ошибки, откройте issue на GitHub."
-  },
-  "help_profilesSwitch": {
-    "message": "Переключение профиля"
-  },
-  "help_profilesSwitchDesc": {
-    "message": "Выберите другой профиль для переключения. Ваши текущие закладки сохраняются и отправляются в репозиторий текущего профиля перед переключением. Закладки целевого профиля заменяют локальные. Используйте «Переключать без подтверждения», чтобы пропустить диалог подтверждения."
-  },
-  "help_profilesTitle": {
-    "message": "Профили"
-  },
-  "help_provider_codeberg": {
-    "message": "<strong>Codeberg</strong> — хост Forgejo на <code>codeberg.org</code>. Выберите Codeberg как провайдера; URL сервера задан заранее. Создайте токен в Настройках пользователя → Приложения."
-  },
-  "help_provider_forgejo": {
-    "message": "<strong>Forgejo</strong> использует тот же API, что и Gitea. Введите URL сервера Forgejo и персональный токен доступа из Настроек пользователя → Приложения."
-  },
-  "help_provider_gitlab": {
-    "message": "<strong>GitLab</strong> поддерживает gitlab.com и self-managed. Для проектов подгрупп используйте <code>группа/подгруппа</code> как владельца и имя проекта как репозиторий. Оставьте URL сервера пустым для GitLab.com."
-  },
-  "help_provider_gogs": {
-    "message": "<strong>Gogs</strong> использует похожий API с Gitea. Введите URL сервера Gogs и токен доступа из Настроек пользователя → Приложения."
-  },
-  "help_quickSync": {
-    "message": "Быстрая синхронизация закладок"
-  },
-  "help_reportIssue": {
-    "message": "Сообщить о проблеме"
-  },
-  "help_settingsSyncDesc": {
-    "message": "Когда включено, настройки расширения (профили, токены, предпочтения) шифруются и сохраняются в репозитории. Выберите «Глобальный» (общий settings.enc для всех устройств) или «Индивидуальный» (settings-{id}.enc для конкретного устройства). В индивидуальном режиме можно импортировать настройки с других устройств. Пароль хранится локально на каждом устройстве и должен совпадать на всех устройствах, использующих репозиторий."
-  },
-  "help_settingsSyncTitle": {
-    "message": "Файл настроек"
-  },
-  "help_shortcutNotSet": {
-    "message": "Не назначено"
-  },
-  "help_shortcuts": {
-    "message": "Горячие клавиши"
-  },
-  "help_syncProfiles": {
-    "message": "Профили синхронизации"
-  },
-  "help_syncProfilesDesc": {
-    "message": "Реальное время (1 мин), Частый (5 мин), Обычный (15 мин) или Энергосбережение (60 мин). Пользовательский позволяет задать интервал и задержку вручную."
-  },
-  "help_syncStartup": {
-    "message": "Синхронизация при запуске / фокусе"
-  },
-  "help_syncStartupDesc": {
-    "message": "Необязательно: синхронизация при запуске браузера или при возврате в окно браузера (с задержкой повтора)."
-  },
-  "help_syncTitle": {
-    "message": "Синхронизация"
-  },
-  "help_themeAutoSaveTitle": {
-    "message": "Тема и автосохранение"
-  },
-  "help_themeCycleDesc": {
-    "message": "Нажмите кнопку в заголовке для переключения: Авто (системная) → Тёмная → Светлая → Авто. Значок показывает текущий режим. Работает в настройках и всплывающем окне."
-  },
-  "help_themeCycleTitle": {
-    "message": "Тема"
-  },
-  "help_transferDesc": {
-    "message": "Используйте <strong>Перенос…</strong> на вкладке Профиль, чтобы копировать закладки из одного профиля в другой без предварительного переключения. Типично: миграция с GitHub на Gitea. Выберите <strong>Заменить цель</strong> для чистой миграции; <strong>Слить в цель</strong> сохраняет существующие файлы и может создать дублирующиеся папки. После неаккуратной миграции используйте <strong>Очистить осиротевшие на удалённом</strong> на подвкладке Синхронизация. Зеркала на вкладке Git-подключение отправляют копию на резервные удалённые после каждой синхронизации."
-  },
-  "help_transferTitle": {
-    "message": "Перенос закладок между профилями"
-  },
-  "help_voteBacklogBtn": {
-    "message": "Голосовать за бэклог"
-  },
-  "help_voteBacklogDesc": {
-    "message": "Голосуйте за функцию из бэклога, которую мы реализуем следующей. Ваш голос определяет план развития."
-  },
-  "help_voteBacklogTitle": {
-    "message": "Что дальше?"
-  },
-  "help_website": {
-    "message": "Веб-сайт"
-  },
-  "help_whyAtomic": {
-    "message": "Все изменения записываются в один атомарный коммит: либо всё успешно, либо ничего. Это предотвращает частичное или повреждённое состояние при прерывании синхронизации. Один коммит вместо многих также помогает избежать лимитов API и сохраняет чистую историю Git."
-  },
-  "help_whySlowIntro": {
-    "message": "GitSyncMarks использует GitHub Git Data API для атомарных коммитов. Каждый изменённый или новый файл закладок требует API-запрос. При большом количестве изменений это суммируется."
-  },
-  "help_whySlowTitle": {
-    "message": "Почему синхронизация иногда длится долго?"
-  },
-  "help_wizardRestartDesc": {
-    "message": "Пошаговое руководство по подключению Git-репозитория и первой синхронизации."
-  },
-  "help_wizardRestartTitle": {
-    "message": "Мастер настройки"
-  },
-  "help_wizardSyncChoice": {
-    "message": "В мастере настройки <strong>Проверить подключение</strong> только проверяет доступ — не синхронизирует. Затем вы выбираете pull, слияние/синхронизацию, push, создать структуру папок или пропустить, с подтверждением перед записью в репозиторий."
-  },
-  "linkwardenSave_cancelBtn": {
-    "message": "Отмена"
-  },
-  "linkwardenSave_collectionLabel": {
-    "message": "Коллекция"
-  },
-  "linkwardenSave_collectionNew": {
-    "message": "Создать коллекцию"
-  },
-  "linkwardenSave_collectionNewPlaceholder": {
-    "message": "Название коллекции..."
-  },
-  "linkwardenSave_collectionNone": {
-    "message": "Без категории"
-  },
-  "linkwardenSave_deleteBtn": {
-    "message": "Удалить"
-  },
-  "linkwardenSave_deleteConfirm": {
-    "message": "Вы уверены, что хотите удалить эту ссылку из Linkwarden?"
+  "linkwardenSave_title": {
+    "message": "Сохранить в Linkwarden"
+  },
+  "linkwardenSave_titleLabel": {
+    "message": "Заголовок"
   },
   "linkwardenSave_descriptionLabel": {
     "message": "Описание"
@@ -523,29 +2077,17 @@
   "linkwardenSave_descriptionPlaceholder": {
     "message": "Необязательное описание..."
   },
-  "linkwardenSave_quickSaveBtn": {
-    "message": "Быстрое сохранение"
+  "linkwardenSave_collectionLabel": {
+    "message": "Коллекция"
   },
-  "linkwardenSave_saveBtn": {
-    "message": "Сохранить"
+  "linkwardenSave_collectionNone": {
+    "message": "Без категории"
   },
-  "linkwardenSave_screenshotLabel": {
-    "message": "Прикрепить снимок экрана"
+  "linkwardenSave_collectionNew": {
+    "message": "Создать коллекцию"
   },
-  "linkwardenSave_statusDeleted": {
-    "message": "Ссылка успешно удалена!"
-  },
-  "linkwardenSave_statusDuplicate": {
-    "message": "Уже сохранено в Linkwarden"
-  },
-  "linkwardenSave_statusError": {
-    "message": "Ошибка"
-  },
-  "linkwardenSave_statusSaved": {
-    "message": "Сохранено!"
-  },
-  "linkwardenSave_statusSaving": {
-    "message": "Сохранение..."
+  "linkwardenSave_collectionNewPlaceholder": {
+    "message": "Название коллекции..."
   },
   "linkwardenSave_tagsLabel": {
     "message": "Теги"
@@ -553,689 +2095,32 @@
   "linkwardenSave_tagsPlaceholder": {
     "message": "Добавить теги..."
   },
-  "linkwardenSave_title": {
-    "message": "Сохранить в Linkwarden"
+  "linkwardenSave_screenshotLabel": {
+    "message": "Прикрепить снимок экрана"
   },
-  "linkwardenSave_titleLabel": {
-    "message": "Заголовок"
+  "linkwardenSave_saveBtn": {
+    "message": "Сохранить"
   },
-  "linkwardenSave_urlLabel": {
-    "message": "URL"
+  "linkwardenSave_cancelBtn": {
+    "message": "Отмена"
   },
-  "notification_titleFailure": {
-    "message": "Синхронизация не удалась"
+  "linkwardenSave_statusSaving": {
+    "message": "Сохранение..."
   },
-  "notification_titleSuccess": {
-    "message": "Синхронизация выполнена"
+  "linkwardenSave_statusSaved": {
+    "message": "Сохранено!"
   },
-  "options_about": {
-    "message": "О расширении"
+  "linkwardenSave_statusDuplicate": {
+    "message": "Уже сохранено в Linkwarden"
   },
-  "options_autoSync": {
-    "message": "Автоматическая синхронизация"
-  },
-  "options_automationCopy": {
-    "message": "Копировать"
-  },
-  "options_automationCreateFileDesc": {
-    "message": "Добавьте новый JSON-файл в <code>bookmarks/toolbar/</code> или <code>bookmarks/other/</code> (или в подпапку). Используйте путь к файлам вашего расширения, если он отличается."
-  },
-  "options_automationCreateFileTitle": {
-    "message": "Создание файла в репозитории"
-  },
-  "options_automationFoldersLabel": {
-    "message": "Разделы:"
-  },
-  "options_automationFormatTitle": {
-    "message": "Формат файла"
-  },
-  "options_automationGithubActionParams": {
-    "message": "folder = корневой; path = необязательная подпапка; base-path, если путь к файлам ≠ bookmarks"
-  },
-  "options_automationGithubActionTitle": {
-    "message": "GitHub Action"
-  },
-  "options_automationIntro": {
-    "message": "Добавляйте закладки прямо в репозитории. Расширение подхватит их при следующей синхронизации и автоматически нормализует имена файлов."
-  },
-  "options_automationParamBasePath": {
-    "message": "Базовая папка в репозитории (по умолчанию bookmarks; должна совпадать с настройкой пути к файлам)"
-  },
-  "options_automationParamFolder": {
-    "message": "Папка в разделе (например, dev-tools)"
-  },
-  "options_automationParamSection": {
-    "message": "Раздел: toolbar или other"
-  },
-  "options_automationParamTitle": {
-    "message": "Заголовок (необязательно; URL используется, если пусто)"
-  },
-  "options_automationParamUrl": {
-    "message": "URL закладки (обязательно)"
-  },
-  "options_automationSubfolderExample": {
-    "message": "Пример: path=\"dev-tools\" → bookmarks/toolbar/dev-tools/"
-  },
-  "options_automationTitle": {
-    "message": "Добавление закладок через Git"
-  },
-  "options_automationWorkflowLink": {
-    "message": "Скопируйте add-bookmark.yml в ваш репозиторий"
-  },
-  "options_automationWorkflowRaw": {
-    "message": "Raw"
-  },
-  "options_backupIntro": {
-    "message": "Экспорт или импорт закладок в формате JSON; настроек в формате JSON или зашифрованном .enc."
-  },
-  "options_backupTitle": {
-    "message": "Резервное копирование"
-  },
-  "options_bitwardenBackupChooseFile": {
-    "message": "Choose file"
-  },
-  "options_bitwardenBackupCliDesc": {
-    "message": "Export with the Bitwarden CLI (Vaultwarden-compatible), then commit to the same folder or upload here."
-  },
-  "options_bitwardenBackupCliTitle": {
-    "message": "CLI / Git workflow"
-  },
-  "options_bitwardenBackupColActions": {
-    "message": "Actions"
-  },
-  "options_bitwardenBackupColFile": {
-    "message": "File"
-  },
-  "options_bitwardenBackupDeleteBtn": {
-    "message": "Delete"
-  },
-  "options_bitwardenBackupDeleteConfirm": {
-    "message": "Remove this backup from the Git repository?\n\n$1"
-  },
-  "options_bitwardenBackupDeleteError": {
-    "message": "Delete failed."
-  },
-  "options_bitwardenBackupDeleteSuccess": {
-    "message": "Removed from repository: $1"
-  },
-  "options_bitwardenBackupDeleting": {
-    "message": "Deleting backup…"
-  },
-  "options_bitwardenBackupDesc": {
-    "message": "Store a password-protected Bitwarden or Vaultwarden export in your Git repo as a versioned backup."
-  },
-  "options_bitwardenBackupDownloadBtn": {
-    "message": "Download"
-  },
-  "options_bitwardenBackupDownloadError": {
-    "message": "Download failed."
-  },
-  "options_bitwardenBackupDownloadNeedsPassword": {
-    "message": "Enter the Git backup password to download this file."
-  },
-  "options_bitwardenBackupDownloadPasswordPrompt": {
-    "message": "Enter the Git backup password to unwrap this file."
-  },
-  "options_bitwardenBackupDownloadSuccess": {
-    "message": "Download started."
-  },
-  "options_bitwardenBackupDownloading": {
-    "message": "Downloading…"
-  },
-  "options_bitwardenBackupEncryptPasswordPrompt": {
-    "message": "Enter a password for additional Git encryption."
-  },
-  "options_bitwardenBackupListEmpty": {
-    "message": "No backups found in the repository folder."
-  },
-  "options_bitwardenBackupListError": {
-    "message": "Could not list backups."
-  },
-  "options_bitwardenBackupListReady": {
-    "message": "$1 backup file(s) in repository."
-  },
-  "options_bitwardenBackupLoading": {
-    "message": "Loading…"
-  },
-  "options_bitwardenBackupNotEncrypted": {
-    "message": "Expected a Bitwarden password-protected encrypted JSON export."
-  },
-  "options_bitwardenBackupPasswordHint": {
-    "message": "Stored locally per profile on this device. Used to wrap the export before push and unwrap on download."
-  },
-  "options_bitwardenBackupPasswordLabel": {
-    "message": "Git backup password"
-  },
-  "options_bitwardenBackupPasswordRequired": {
-    "message": "Enter and save a password first."
-  },
-  "options_bitwardenBackupPasswordSaved": {
-    "message": "Password saved locally."
-  },
-  "options_bitwardenBackupPathHint": {
-    "message": "Repo-root path (default: backups/bitwarden)."
-  },
-  "options_bitwardenBackupPathLabel": {
-    "message": "Backup folder in repo"
-  },
-  "options_bitwardenBackupPlaintextBlocked": {
-    "message": "Plaintext exports are not allowed. Use password-protected encrypted JSON from Bitwarden."
-  },
-  "options_bitwardenBackupPushBtn": {
-    "message": "Upload & push"
-  },
-  "options_bitwardenBackupPushError": {
-    "message": "Push failed."
-  },
-  "options_bitwardenBackupPushSuccess": {
-    "message": "Backup pushed: $1"
-  },
-  "options_bitwardenBackupPushing": {
-    "message": "Pushing backup…"
-  },
-  "options_bitwardenBackupReEncrypt": {
-    "message": "Additional Git encryption"
-  },
-  "options_bitwardenBackupRefreshBtn": {
-    "message": "Refresh list"
-  },
-  "options_bitwardenBackupSavePasswordBtn": {
-    "message": "Save password"
-  },
-  "options_bitwardenBackupTitle": {
-    "message": "Bitwarden backup"
-  },
-  "options_bitwardenBackupTooLarge": {
-    "message": "File is too large (max 25 MB)."
-  },
-  "options_bitwardenBackupUploadTitle": {
-    "message": "Upload export"
-  },
-  "options_bitwardenBackupWarning": {
-    "message": "Export as password-protected encrypted JSON in Bitwarden (not plaintext JSON/CSV or account-restricted). GitSyncMarks never decrypts your vault."
-  },
-  "options_bookmarksCard": {
-    "message": "Закладки"
-  },
-  "options_branch": {
-    "message": "Ветка"
-  },
-  "options_browseFolder": {
-    "message": "Обзор"
-  },
-  "options_browseFolderEmpty": {
-    "message": "Папки не найдены"
-  },
-  "options_browseFolderLoading": {
-    "message": "Загрузка…"
-  },
-  "options_browseFolderNotConfigured": {
-    "message": "Сначала настройте токен, владельца и репозиторий"
-  },
-  "options_browseFolderSelect": {
-    "message": "Выбрать"
-  },
-  "options_by": {
-    "message": "Автор"
-  },
-  "options_checking": {
-    "message": "Проверка..."
-  },
-  "options_chooseFile": {
-    "message": "Выбрать файл"
-  },
-  "options_cleanOrphansDesc": {
-    "message": "Удалите файлы закладок на удалённом, которых нет в локальных закладках (активный профиль). Используйте после неаккуратного переноса или дублирующихся папок на сервере."
-  },
-  "options_cleanOrphansPreview": {
-    "message": "Предпросмотр осиротевших"
-  },
-  "options_cleanOrphansRun": {
-    "message": "Очистить удалённый"
-  },
-  "options_cleanOrphansTitle": {
-    "message": "Очистить осиротевшие на удалённом"
-  },
-  "options_connectionOk": {
-    "message": "Соединение установлено! Пользователь: $1, Репозиторий: $2"
-  },
-  "options_contextMenuConfigDesc": {
-    "message": "Включайте или отключайте элементы контекстного меню. Перетаскивайте или используйте стрелки для изменения порядка."
-  },
-  "options_contextMenuConfigTitle": {
-    "message": "Видимость и порядок элементов"
-  },
-  "options_contextMenuFoldersRefreshed": {
-    "message": "Список папок обновлён"
-  },
-  "options_contextMenuItem_ADD_OTHER": {
-    "message": "Добавить в Другие закладки"
-  },
-  "options_contextMenuItem_ADD_TOOLBAR": {
-    "message": "Добавить на панель закладок"
-  },
-  "options_contextMenuItem_ADD_TO_FOLDER": {
-    "message": "Добавить в папку... (Меню)"
-  },
-  "options_contextMenuItem_COPY_FAVICON": {
-    "message": "Копировать URL Favicon"
-  },
-  "options_contextMenuItem_DOWNLOAD_FAVICON": {
-    "message": "Скачать Favicon"
+  "linkwardenSave_quickSaveBtn": {
+    "message": "Быстрое сохранение"
   },
   "options_contextMenuItem_LINKWARDEN_SAVE": {
     "message": "Сохранить в Linkwarden..."
   },
-  "options_contextMenuItem_OPEN_ALL_FOLDER": {
-    "message": "Открыть все из папки"
-  },
-  "options_contextMenuItem_QUICK_FOLDERS": {
-    "message": "Закрепленные быстрые папки"
-  },
-  "options_contextMenuItem_SEARCH_BOOKMARKS": {
-    "message": "Поиск закладок"
-  },
-  "options_contextMenuItem_SWITCH_PROFILE": {
-    "message": "Сменить профиль"
-  },
-  "options_contextMenuItem_SYNC_NOW": {
-    "message": "Синхронизировать сейчас"
-  },
-  "options_contextMenuOpenAllThresholdHint": {
-    "message": "Если в папке больше закладок, чем этот лимит, потребуется подтверждение (двойной клик) перед открытием."
-  },
-  "options_contextMenuOpenAllThresholdLabel": {
-    "message": "Защита подтверждения для \"Открыть все\" (вкладки)"
-  },
-  "options_contextMenuQuickFolder1": {
-    "message": "Быстрая папка 1"
-  },
-  "options_contextMenuQuickFolder2": {
-    "message": "Быстрая папка 2"
-  },
-  "options_contextMenuQuickFolder3": {
-    "message": "Быстрая папка 3"
-  },
-  "options_contextMenuQuickFolderNone": {
-    "message": "(нет)"
-  },
-  "options_contextMenuQuickFoldersHint": {
-    "message": "Выберите до трёх папок, отображаемых как пункты быстрого доступа в контекстном меню."
-  },
-  "options_contextMenuQuickFoldersLabel": {
-    "message": "Закрепленные быстрые папки"
-  },
-  "options_contextMenuRefreshFolders": {
-    "message": "Обновить список папок"
-  },
-  "options_contextMenuResetBtn": {
-    "message": "Сбросить по умолчанию"
-  },
-  "options_contextMenuToolsDesc": {
-    "message": "Настройте действия закрепленных папок, безопасность открытия всех и видимость элементов меню."
-  },
-  "options_contextMenuToolsTitle": {
-    "message": "Инструменты контекстного меню"
-  },
-  "options_debounceDelay": {
-    "message": "Задержка перед синхронизацией (секунды)"
-  },
-  "options_debounceDelayHint": {
-    "message": "Время ожидания перед синхронизацией после изменения закладок."
-  },
-  "options_debugLogDesc": {
-    "message": "Включите для записи диагностики синхронизации (различия, решения при слиянии, конфликты, хеши коммитов в ключевых точках). Используйте при устранении проблем с синхронизацией. Экспортируйте журнал для поддержки."
-  },
-  "options_debugLogEnabled": {
-    "message": "Включить журнал отладки"
-  },
-  "options_debugLogExport": {
-    "message": "Экспортировать журнал"
-  },
-  "options_debugLogExportEmpty": {
-    "message": "Журнал пуст. Включите журнал отладки и выполните синхронизацию."
-  },
-  "options_debugLogTitle": {
-    "message": "Журнал отладки"
-  },
-  "options_decryptError": {
-    "message": "Ошибка расшифровки. Неверный пароль?"
-  },
-  "options_densityCompact": {
-    "message": "Компактный"
-  },
-  "options_densityGroupLabel": {
-    "message": "Плотность интерфейса"
-  },
-  "options_densityLarge": {
-    "message": "Крупный"
-  },
-  "options_densityMedium": {
-    "message": "Средний"
-  },
-  "options_documentation": {
-    "message": "Документация"
-  },
-  "options_error": {
-    "message": "Ошибка: $1"
-  },
-  "options_errorSaving": {
-    "message": "Ошибка сохранения настроек: $1"
-  },
-  "options_exportBookmarks": {
-    "message": "Экспорт закладок"
-  },
-  "options_exportBookmarksDesc": {
-    "message": "Сохранить все закладки в формате JSON."
-  },
-  "options_exportBtn": {
-    "message": "Экспорт"
-  },
-  "options_exportDashy": {
-    "message": "Экспорт конфигурации Dashy"
-  },
-  "options_exportDashyDesc": {
-    "message": "Экспорт закладок как секций дашборда Dashy (YAML)."
-  },
-  "options_exportEncryptedSuccess": {
-    "message": "Зашифрованный экспорт выполнен!"
-  },
-  "options_exportImportDesc": {
-    "message": "Экспорт или импорт закладок и настроек расширения."
-  },
-  "options_exportImportTitle": {
-    "message": "Экспорт / Импорт"
-  },
-  "options_exportLabel": {
-    "message": "Экспорт"
-  },
-  "options_exportPasswordPrompt": {
-    "message": "Введите пароль для шифрования файла настроек."
-  },
-  "options_exportSettings": {
-    "message": "Экспорт настроек"
-  },
-  "options_exportSettingsDesc": {
-    "message": "Подключение к GitHub и настройки синхронизации (включая профили)."
-  },
-  "options_exportSettingsEncrypted": {
-    "message": "Экспорт (зашифрованный)"
-  },
-  "options_exportSettingsPlain": {
-    "message": "Экспорт (обычный)"
-  },
-  "options_exportSuccess": {
-    "message": "Экспорт выполнен!"
-  },
-  "options_exportTypeBookmarks": {
-    "message": "Закладки (JSON)"
-  },
-  "options_exportTypeDashy": {
-    "message": "Конфигурация Dashy (YAML)"
-  },
-  "options_exportTypeSettingsEncrypted": {
-    "message": "Настройки (зашифрованные)"
-  },
-  "options_exportTypeSettingsPlain": {
-    "message": "Настройки (обычный JSON)"
-  },
-  "options_filePath": {
-    "message": "Путь к файлам в репозитории"
-  },
-  "options_filePathChangeHint": {
-    "message": "При следующей синхронизации может возникнуть конфликт. Используйте «GitHub → Локальные», чтобы принять удалённое состояние."
-  },
-  "options_filePathHint": {
-    "message": "Папка для хранения файлов закладок."
-  },
-  "options_generateBookmarksHtml": {
-    "message": "Генерировать bookmarks.html"
-  },
-  "options_generateBookmarksHtmlDesc": {
-    "message": "Формат Netscape для импорта в браузер (Chrome, Firefox)."
-  },
-  "options_generateDashyYml": {
-    "message": "Генерировать dashy-conf.yml"
-  },
-  "options_generateDashyYmlDesc": {
-    "message": "Конфигурация дашборда Dashy — импортируйте как секции в ваш conf.yml."
-  },
-  "options_generateFeedXml": {
-    "message": "Генерировать feed.xml"
-  },
-  "options_generateFeedXmlDesc": {
-    "message": "RSS 2.0-лента — подпишитесь в любом RSS-ридере или используйте для автоматизации."
-  },
-  "options_generateModeAuto": {
-    "message": "Авто"
-  },
-  "options_generateModeManual": {
-    "message": "Вручную"
-  },
-  "options_generateModeOff": {
-    "message": "Выкл."
-  },
-  "options_generateNowBtn": {
-    "message": "Сгенерировать сейчас"
-  },
-  "options_generateReadmeMd": {
-    "message": "README.md"
-  },
-  "options_generateReadmeMdDesc": {
-    "message": "Обзор в формате Markdown в репозитории."
-  },
-  "options_generatedFilesDesc": {
-    "message": "Файлы, создаваемые в репозитории при синхронизации. Выберите «Выкл.», «Вручную» или «Авто» для каждого файла."
-  },
-  "options_generatedFilesTitle": {
-    "message": "Генерируемые файлы"
-  },
-  "options_gheServerUrlEnabled": {
-    "message": "Использовать пользовательский URL сервера (GitHub Enterprise)"
-  },
-  "options_gitConnection": {
-    "message": "Git-подключение"
-  },
-  "options_gitProvider": {
-    "message": "Git-провайдер"
-  },
-  "options_gitProviderGitea": {
-    "message": "Gitea / Forgejo"
-  },
-  "options_gitProviderGithub": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_codeberg": {
-    "message": "Codeberg"
-  },
-  "options_gitProvider_forgejo": {
-    "message": "Forgejo"
-  },
-  "options_gitProvider_gitea": {
-    "message": "Gitea"
-  },
-  "options_gitProvider_github": {
-    "message": "GitHub"
-  },
-  "options_gitProvider_gitlab": {
-    "message": "GitLab"
-  },
-  "options_gitProvider_gogs": {
-    "message": "Gogs"
-  },
-  "options_giteaPermissionDenied": {
-    "message": "Разрешение хоста для сервера Gitea отклонено. Разрешите доступ при запросе и повторите попытку."
-  },
-  "options_giteaTokenHelpLink": {
-    "message": "Открыть настройки пользователя Gitea (Приложения)"
-  },
-  "options_giteaTokenHintHtml": {
-    "message": "Создайте токен в Gitea в <strong>Настройках пользователя → Приложения</strong> с доступом на чтение/запись репозитория. Токены Gitea <em>не</em> являются строками в стиле GitHub <code>ghp_…</code>."
-  },
-  "options_giteaTokenWizardHelpHtml": {
-    "message": "В Gitea откройте <strong>Настройки пользователя → Приложения → Создать новый токен</strong>. Включите чтение и запись репозитория. Скопируйте токен — он показывается только один раз. Токены Gitea не используют префиксы GitHub вроде <code>ghp_</code>."
-  },
-  "options_githubConnection": {
-    "message": "Подключение к GitHub"
-  },
-  "options_githubRepo": {
-    "message": "GitHub-репозиторий"
-  },
-  "options_githubReposDesc": {
-    "message": "Создать папку с закладками на все ваши GitHub-репозитории (публичные и приватные)."
-  },
-  "options_githubReposEnabled": {
-    "message": "Папка GitHub Repos"
-  },
-  "options_githubReposParentLabel": {
-    "message": "Расположение"
-  },
-  "options_githubReposParentMenu": {
-    "message": "Меню закладок"
-  },
-  "options_githubReposParentOther": {
-    "message": "Другие закладки"
-  },
-  "options_githubReposParentToolbar": {
-    "message": "Панель закладок"
-  },
-  "options_githubReposRefresh": {
-    "message": "Обновить GitHub Repos"
-  },
-  "options_githubReposRefreshSuccess": {
-    "message": "Добавлено $1 репозиториев для $2"
-  },
-  "options_githubReposTitle": {
-    "message": "Папка GitHub Repos"
-  },
-  "options_historyColActions": {
-    "message": "Действия"
-  },
-  "options_historyColClient": {
-    "message": "Клиент"
-  },
-  "options_historyColCommit": {
-    "message": "Коммит"
-  },
-  "options_historyColDate": {
-    "message": "Дата"
-  },
-  "options_historyCurrent": {
-    "message": "текущий"
-  },
-  "options_historyDesc": {
-    "message": "Просматривайте последние коммиты синхронизации и восстанавливайте закладки из предыдущей версии. Восстановление меняет только локальные закладки — удалённая ветка не перезаписывается."
-  },
-  "options_historyDiffAdded": {
-    "message": "Добавлено"
-  },
-  "options_historyDiffChanged": {
-    "message": "Изменено"
-  },
-  "options_historyDiffClose": {
-    "message": "Закрыть"
-  },
-  "options_historyDiffLoading": {
-    "message": "Загрузка предпросмотра…"
-  },
-  "options_historyDiffNoChanges": {
-    "message": "Нет различий — этот коммит соответствует текущим закладкам."
-  },
-  "options_historyDiffRemoved": {
-    "message": "Удалено"
-  },
-  "options_historyEmpty": {
-    "message": "Коммиты не найдены."
-  },
-  "options_historyLoadBtn": {
-    "message": "Загрузить историю"
-  },
-  "options_historyPreviewBtn": {
-    "message": "Предпросмотр"
-  },
-  "options_historyRestoreBtn": {
-    "message": "Восстановить"
-  },
-  "options_historyRestoreConfirmBtn": {
-    "message": "Нажмите снова для подтверждения"
-  },
-  "options_historyRestoreConfirmShort": {
-    "message": "Нажмите снова"
-  },
-  "options_historyRestoring": {
-    "message": "Восстановление…"
-  },
-  "options_historyTitle": {
-    "message": "История синхронизации"
-  },
-  "options_historyUndoBtn": {
-    "message": "Отменить последнюю синхронизацию"
-  },
-  "options_hostPermissionDenied": {
-    "message": "Разрешение хоста для Git-сервера отклонено. Разрешите доступ при запросе и повторите попытку."
-  },
-  "options_importBookmarks": {
-    "message": "Импорт закладок"
-  },
-  "options_importBookmarksWarning": {
-    "message": "Заменяет все закладки активного профиля. Отменить нельзя."
-  },
-  "options_importBtn": {
-    "message": "Импорт"
-  },
-  "options_importError": {
-    "message": "Ошибка импорта: $1"
-  },
-  "options_importLabel": {
-    "message": "Импорт"
-  },
-  "options_importPasswordPrompt": {
-    "message": "Введите пароль для расшифровки файла настроек."
-  },
-  "options_importSettings": {
-    "message": "Импорт настроек"
-  },
-  "options_importSettingsFormats": {
-    "message": "Принимает файлы .json (обычные) или .enc (зашифрованные)."
-  },
-  "options_importSettingsWarning": {
-    "message": "Заменяет все настройки (все профили). Страница перезагрузится."
-  },
-  "options_importSuccess": {
-    "message": "Импорт выполнен!"
-  },
-  "options_importTypeBookmarks": {
-    "message": "Закладки (JSON)"
-  },
-  "options_importTypeSettings": {
-    "message": "Настройки (JSON / ENC)"
-  },
-  "options_invalidToken": {
-    "message": "Недействительный токен."
-  },
-  "options_langAuto": {
-    "message": "Авто (браузер)"
-  },
-  "options_language": {
-    "message": "Язык"
-  },
-  "options_license": {
-    "message": "Лицензия (MIT)"
-  },
-  "options_links": {
-    "message": "Ссылки"
-  },
-  "options_linkwardenApiKey": {
-    "message": "API-ключ"
-  },
-  "options_linkwardenConnectionFailed": {
-    "message": "Подключение не удалось: $1"
-  },
-  "options_linkwardenConnectionOk": {
-    "message": "Подключение успешно!"
-  },
-  "options_linkwardenDefaultCollection": {
-    "message": "Коллекция по умолчанию"
+  "options_linkwardenDefaultTagsHint": {
+    "message": "Нажмите, чтобы добавить существующие теги, или введите текст для создания новых. Применяется к каждому сохранению."
   },
   "options_linkwardenDefaultScreenshot": {
     "message": "Скриншоты по умолчанию"
@@ -1243,35 +2128,20 @@
   "options_linkwardenDefaultScreenshotHint": {
     "message": "Должны ли скриншоты быть включены по умолчанию в окне сохранения."
   },
-  "options_linkwardenDefaultTags": {
-    "message": "Теги по умолчанию"
+  "linkwardenSave_deleteBtn": {
+    "message": "Удалить"
   },
-  "options_linkwardenDefaultTagsHint": {
-    "message": "Нажмите, чтобы добавить существующие теги, или введите текст для создания новых. Применяется к каждому сохранению."
+  "linkwardenSave_deleteConfirm": {
+    "message": "Вы уверены, что хотите удалить эту ссылку из Linkwarden?"
   },
-  "options_linkwardenEnabled": {
-    "message": "Включить Linkwarden"
-  },
-  "options_linkwardenHostPermissionDenied": {
-    "message": "Разрешение хоста отклонено. Проверьте адресную строку или блокировщик всплывающих окон."
-  },
-  "options_linkwardenInstanceUrl": {
-    "message": "URL экземпляра"
-  },
-  "options_linkwardenIntro": {
-    "message": "Настройте экземпляр Linkwarden для сохранения закладок напрямую из контекстного меню."
-  },
-  "options_linkwardenInvalidUrlFormat": {
-    "message": "Недопустимый формат URL"
+  "linkwardenSave_statusDeleted": {
+    "message": "Ссылка успешно удалена!"
   },
   "options_linkwardenSyncEnabled": {
     "message": "Синхронизировать коллекции с закладками"
   },
   "options_linkwardenSyncParent": {
     "message": "Родительская папка"
-  },
-  "options_linkwardenSyncPushToGit": {
-    "message": "Отправлять закладки Linkwarden в Git"
   },
   "options_linkwardenSyncRefresh": {
     "message": "Синхронизировать сейчас"
@@ -1287,1277 +2157,23 @@
       }
     }
   },
-  "options_linkwardenTestConnection": {
-    "message": "Проверить соединение"
+  "options_linkwardenSyncPushToGit": {
+    "message": "Отправлять закладки Linkwarden в Git"
   },
-  "options_linkwardenTitle": {
-    "message": "Интеграция Linkwarden"
+  "options_linkwardenConnectionOk": {
+    "message": "Подключение успешно!"
+  },
+  "options_linkwardenConnectionFailed": {
+    "message": "Подключение не удалось: $1"
   },
   "options_linkwardenUrlTokenRequired": {
     "message": "Требуются URL и токен"
   },
-  "options_menu_showAsSubmenu": {
-    "message": "Показать как подменю"
-  },
-  "options_mirrorsAdd": {
-    "message": "+ Добавить зеркало"
-  },
-  "options_mirrorsDesc": {
-    "message": "Копии только push файлов закладок на дополнительные Git-удалённые после каждой успешной основной синхронизации. Прямые правки на зеркале перезаписываются при следующей синхронизации."
-  },
-  "options_mirrorsLabel": {
-    "message": "Метка"
-  },
-  "options_mirrorsPaused": {
-    "message": "Приостановлено"
-  },
-  "options_mirrorsPushGenerated": {
-    "message": "Включить сгенерированные файлы (README, HTML, feed, Dashy)"
-  },
-  "options_mirrorsPushSettings": {
-    "message": "Включить зашифрованные настройки"
-  },
-  "options_mirrorsRemove": {
-    "message": "Удалить"
-  },
-  "options_mirrorsStatusError": {
-    "message": "Ошибка зеркала: $1"
-  },
-  "options_mirrorsStatusOk": {
-    "message": "Последний push OK"
-  },
-  "options_mirrorsTest": {
-    "message": "Тест"
-  },
-  "options_mirrorsTitle": {
-    "message": "Зеркальные назначения"
-  },
-  "options_mobileAppAlert": {
-    "message": "<strong>Примечание для пользователей Android:</strong> Firefox для Android не поддерживает прямую синхронизацию закладок через расширения. Используйте приложение-компаньон."
-  },
-  "options_mobileAppDesc": {
-    "message": "Просматривайте закладки на ходу. GitSyncMarks-App (iOS + Android) синхронизируется с вашим GitHub-репозиторием — приложение-компаньон только для чтения."
-  },
-  "options_mobileAppLink": {
-    "message": "GitSyncMarks-App на GitHub"
-  },
-  "options_mobileAppStores": {
-    "message": "F-Droid и Google Play скоро."
-  },
-  "options_mobileAppTitle": {
-    "message": "Мобильное приложение"
-  },
-  "options_notifications": {
-    "message": "Уведомления о синхронизации"
-  },
-  "options_notificationsAll": {
-    "message": "Все (успех и ошибки)"
-  },
-  "options_notificationsErrorsOnly": {
-    "message": "Только ошибки"
-  },
-  "options_notificationsHint": {
-    "message": "Выберите, когда показывать уведомления."
-  },
-  "options_notificationsOff": {
-    "message": "Выкл."
-  },
-  "options_onboardingCreateBtn": {
-    "message": "Создать"
-  },
-  "options_onboardingCreateFolder": {
-    "message": "Папка $1 ещё не существует. Создать её с базовой структурой (toolbar, other)?"
-  },
-  "options_onboardingCreateSuccess": {
-    "message": "Папка успешно создана."
-  },
-  "options_onboardingInitPathAlreadyExists": {
-    "message": "Путь \"$1\" уже содержит данные закладок.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathBtn": {
-    "message": "Создать путь и запустить первую синхронизацию"
-  },
-  "options_onboardingInitPathHint": {
-    "message": "Путь \"$1\" отсутствует или пуст. Будет создана структура папок и загружены текущие закладки как база.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingInitPathSuccess": {
-    "message": "Путь \"$1\" создан и первая синхронизация завершена.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_onboardingPullBtn": {
-    "message": "Загрузить"
-  },
-  "options_onboardingPullNow": {
-    "message": "В репозитории найдены закладки. Загрузить их в этот браузер сейчас?"
-  },
-  "options_onboardingPullSuccess": {
-    "message": "Закладки успешно загружены."
-  },
-  "options_onboardingWizardActionCheckEnvironment": {
-    "message": "Проверить репозиторий и путь"
-  },
-  "options_onboardingWizardActionCreate": {
-    "message": "Создать структуру"
-  },
-  "options_onboardingWizardActionPull": {
-    "message": "Загрузить сейчас"
-  },
-  "options_onboardingWizardActionTest": {
-    "message": "Запустить тест"
-  },
-  "options_onboardingWizardBack": {
-    "message": "Назад"
-  },
-  "options_onboardingWizardCheckConnection": {
-    "message": "Проверить подключение"
-  },
-  "options_onboardingWizardCompleted": {
-    "message": "Мастер успешно завершен."
-  },
-  "options_onboardingWizardDismissed": {
-    "message": "Мастер закрыт. Вы можете запустить его снова в любое время."
-  },
-  "options_onboardingWizardEnvironmentChecked": {
-    "message": "Проверка репозитория и пути завершена."
-  },
-  "options_onboardingWizardFinish": {
-    "message": "Завершить"
-  },
-  "options_onboardingWizardFirstSyncHint": {
-    "message": "Первая синхронизация может занять больше времени из-за проверки репозитория и начальной настройки."
-  },
-  "options_onboardingWizardHasTokenLabel": {
-    "message": "У вас уже есть токен?"
-  },
-  "options_onboardingWizardHasTokenNo": {
-    "message": "Нет, покажите как"
-  },
-  "options_onboardingWizardHasTokenYes": {
-    "message": "Да, у меня уже есть"
-  },
-  "options_onboardingWizardNeedAction": {
-    "message": "Сначала завершите первое действие sync."
-  },
-  "options_onboardingWizardNeedConnection": {
-    "message": "Сначала выполните проверку подключения."
-  },
-  "options_onboardingWizardNext": {
-    "message": "Далее"
-  },
-  "options_onboardingWizardPhaseApplying": {
-    "message": "Применение закладок в браузере"
-  },
-  "options_onboardingWizardPhaseCommit": {
-    "message": "Создание коммита в репозитории"
-  },
-  "options_onboardingWizardPhaseDownloading": {
-    "message": "Скачивание закладок"
-  },
-  "options_onboardingWizardPhasePreparing": {
-    "message": "Подготовка данных закладок"
-  },
-  "options_onboardingWizardPhaseSaving": {
-    "message": "Сохранение состояния синхронизации"
-  },
-  "options_onboardingWizardPhaseUploading": {
-    "message": "Загрузка закладок на удалённый сервер"
-  },
-  "options_onboardingWizardRepoCreateFailed": {
-    "message": "Не удалось создать репозиторий с текущим токеном/правами."
-  },
-  "options_onboardingWizardRepoCreatePermissionDenied": {
-    "message": "Этот токен не может создавать репозитории. Проверьте область repo и права аккаунта."
-  },
-  "options_onboardingWizardRepoFlowAuto": {
-    "message": "Создать репозиторий автоматически"
-  },
-  "options_onboardingWizardRepoFlowLabel": {
-    "message": "Режим репозитория"
-  },
-  "options_onboardingWizardRepoFlowManual": {
-    "message": "Использовать существующий репозиторий"
-  },
-  "options_onboardingWizardRepoOwnerMismatch": {
-    "message": "Автосоздание поддерживает только репозитории вашего пользователя. Укажите владельца: $1."
-  },
-  "options_onboardingWizardRepoRequired": {
-    "message": "Укажите владельца и имя репозитория."
-  },
-  "options_onboardingWizardRepoUserOnlyHint": {
-    "message": "Для репозиториев организации или другого владельца используйте ручной режим существующего репозитория."
-  },
-  "options_onboardingWizardSkip": {
-    "message": "Выход"
-  },
-  "options_onboardingWizardStart": {
-    "message": "Запустить мастер настройки"
-  },
-  "options_onboardingWizardStartSync": {
-    "message": "Начать синхронизацию"
-  },
-  "options_onboardingWizardStepFinishText": {
-    "message": "Настройка завершена. Можно продолжать с обычными параметрами sync."
-  },
-  "options_onboardingWizardStepFinishTitle": {
-    "message": "Завершение"
-  },
-  "options_onboardingWizardStepHasTokenText": {
-    "message": "Если нет, сначала создайте его, затем продолжайте ввод токена."
-  },
-  "options_onboardingWizardStepHasTokenTitle": {
-    "message": "У вас уже есть токен?"
-  },
-  "options_onboardingWizardStepProviderText": {
-    "message": "Выберите GitHub, GitLab, Codeberg, Gitea, Forgejo или Gogs. Каждый профиль хранит своего провайдера и URL сервера."
-  },
-  "options_onboardingWizardStepProviderTitle": {
-    "message": "Выберите Git-провайдера"
-  },
-  "options_onboardingWizardStepRepoDecisionText": {
-    "message": "Выберите: создать репозиторий автоматически или использовать существующий."
-  },
-  "options_onboardingWizardStepRepoDecisionTitle": {
-    "message": "Режим репозитория"
-  },
-  "options_onboardingWizardStepRepoText": {
-    "message": "Укажите владельца, имя репозитория, ветку и базовый путь."
-  },
-  "options_onboardingWizardStepRepoTitle": {
-    "message": "Настройки репозитория"
-  },
-  "options_onboardingWizardStepSyncChoiceText": {
-    "message": "Выберите способ синхронизации, прочитайте предупреждение и нажмите Начать синхронизацию. В репозиторий ничего не записывается, пока вы не подтвердите."
-  },
-  "options_onboardingWizardStepSyncTextEmpty": {
-    "message": "Путь пустой. Создайте начальную структуру, чтобы начать."
-  },
-  "options_onboardingWizardStepSyncTextExisting": {
-    "message": "В репозитории уже есть закладки. Загрузить их в этот браузер сейчас."
-  },
-  "options_onboardingWizardStepSyncTitle": {
-    "message": "Первое действие sync"
-  },
-  "options_onboardingWizardStepTokenHelpText": {
-    "message": "Откройте настройки токенов GitHub и создайте Personal Access Token со scope repo."
-  },
-  "options_onboardingWizardStepTokenHelpTitle": {
-    "message": "Создать токен"
-  },
-  "options_onboardingWizardStepTokenText": {
-    "message": "Добавьте GitHub-токен со scope repo и храните его в секрете."
-  },
-  "options_onboardingWizardStepTokenTitle": {
-    "message": "Токен доступа"
-  },
-  "options_onboardingWizardStepValidateText": {
-    "message": "Нажмите Проверить подключение, чтобы проверить токен, репозиторий и доступ к пути. На этом шаге синхронизация не выполняется."
-  },
-  "options_onboardingWizardStepValidateTitle": {
-    "message": "Проверка подключения"
-  },
-  "options_onboardingWizardStepWelcomeText": {
-    "message": "Мастер проведет вас через настройку репозитория, токена, проверку подключения и первый sync."
-  },
-  "options_onboardingWizardStepWelcomeTitle": {
-    "message": "Добро пожаловать"
-  },
-  "options_onboardingWizardSyncConfirmRunBtn": {
-    "message": "Выполнить"
-  },
-  "options_onboardingWizardSyncConfirmSkipBtn": {
-    "message": "Пропустить"
-  },
-  "options_onboardingWizardSyncConfirm_initialize": {
-    "message": "Создать начальную структуру папки bookmarks/ в удалённом репозитории (без загрузки локальных закладок)?"
-  },
-  "options_onboardingWizardSyncConfirm_pull": {
-    "message": "Скачать $2 закладок из удалённого репозитория в этот браузер?"
-  },
-  "options_onboardingWizardSyncConfirm_pullOverwriteLocal": {
-    "message": "Pull заменит все $1 локальных закладок на $2 из удалённого репозитория. Продолжить?"
-  },
-  "options_onboardingWizardSyncConfirm_push": {
-    "message": "Загрузить $1 локальных закладок в удалённый репозиторий?"
-  },
-  "options_onboardingWizardSyncConfirm_pushDanger": {
-    "message": "Push перезапишет удалённый репозиторий. $2 удалённых закладок могут быть удалены; останется только $1 локальных. Продолжить?"
-  },
-  "options_onboardingWizardSyncConfirm_skip": {
-    "message": "Пропустить первую синхронизацию сейчас? Позже можно синхронизировать вручную из popup."
-  },
-  "options_onboardingWizardSyncConfirm_sync": {
-    "message": "Выполнить слияние/синхронизацию между $1 локальными и $2 удалёнными закладками? Возможно, позже потребуется разрешить конфликты."
-  },
-  "options_onboardingWizardSyncInProgress": {
-    "message": "Работа в фоновом режиме, подождите..."
-  },
-  "options_onboardingWizardSyncModeLabel": {
-    "message": "Первое действие синхронизации"
-  },
-  "options_onboardingWizardSyncMode_initialize": {
-    "message": "Только создать структуру папок"
-  },
-  "options_onboardingWizardSyncMode_pull": {
-    "message": "Только pull (скачать с удалённого)"
-  },
-  "options_onboardingWizardSyncMode_push": {
-    "message": "Только push (загрузить локальные закладки — перезаписывает удалённый)"
-  },
-  "options_onboardingWizardSyncMode_skip": {
-    "message": "Пропустить сейчас"
-  },
-  "options_onboardingWizardSyncMode_sync": {
-    "message": "Слияние / синхронизация (рекомендуется, когда закладки есть с обеих сторон)"
-  },
-  "options_onboardingWizardSyncWarn_both": {
-    "message": "Закладки есть с обеих сторон. Слияние/синхронизация объединяет изменения; pull или push перезаписывает одну сторону."
-  },
-  "options_onboardingWizardSyncWarn_emptyBoth": {
-    "message": "Удалённый путь и браузер пусты. Создайте структуру папок или пропустите и синхронизируйте позже."
-  },
-  "options_onboardingWizardSyncWarn_localOnly": {
-    "message": "Удалённый путь пуст; локальные закладки будут загружены при push."
-  },
-  "options_onboardingWizardSyncWarn_pushDanger": {
-    "message": "Внимание: push удалит $1 удалённых файлов закладок, отсутствующих локально, и заменит репозиторий закладками этого браузера."
-  },
-  "options_onboardingWizardSyncWarn_remoteOnly": {
-    "message": "На удалённом есть закладки; этот браузер пуст. Рекомендуется pull, чтобы не перезаписать репозиторий."
-  },
-  "options_onboardingWizardTitle": {
-    "message": "Мастер настройки"
-  },
-  "options_onboardingWizardTokenHelpIntro": {
-    "message": "Персональный токен доступа (PAT) позволяет GitSyncMarks получить доступ к вашему репозиторию GitHub для синхронизации закладок. Создайте его в настройках аккаунта GitHub."
-  },
-  "options_onboardingWizardTokenHelpLink": {
-    "message": "Открыть страницу токенов GitHub"
-  },
-  "options_onboardingWizardTokenHelpScopes": {
-    "message": "Токену нужна область <code>repo</code> (classic) или <code>Contents: Read/Write</code> и <code>Metadata: Read</code> (fine-grained). Это даёт доступ на чтение/запись к репозиториям (включая приватные). Обращайтесь с токеном как с паролем."
-  },
-  "options_onboardingWizardTokenHelpText": {
-    "message": "Создайте Personal Access Token GitHub со scope repo в настройках GitHub."
-  },
-  "options_onboardingWizardTokenStep1": {
-    "message": "Нажмите на ссылку ниже, чтобы открыть страницу создания токенов GitHub."
-  },
-  "options_onboardingWizardTokenStep2": {
-    "message": "Дайте токену имя (напр. \"GitSyncMarks\") и установите срок действия по желанию."
-  },
-  "options_onboardingWizardTokenStep3": {
-    "message": "В \"Scopes\" отметьте <code>repo</code> (полный контроль над приватными репозиториями)."
-  },
-  "options_onboardingWizardTokenStep4": {
-    "message": "Нажмите \"Generate token\", скопируйте и вставьте в поле ниже."
-  },
-  "options_onboardingWizardTokenValidated": {
-    "message": "Токен корректен и имеет нужный scope."
-  },
-  "options_ownerHint_gitlab": {
-    "message": "Имя пользователя, группа или путь группа/подгруппа (напр. моягруппа/подгруппа)."
-  },
-  "options_ownerPlaceholder": {
-    "message": "ваше-имя-на-github"
-  },
-  "options_ownerPlaceholderGitea": {
-    "message": "ваше-имя-gitea"
-  },
-  "options_ownerPlaceholder_gitlab": {
-    "message": "пользователь или группа/подгруппа"
-  },
-  "options_passwordPlaceholder": {
-    "message": "Пароль"
-  },
-  "options_patLabel": {
-    "message": "Персональный токен доступа (PAT)"
-  },
-  "options_pleaseEnterLinkwardenConfig": {
-    "message": "Сначала введите URL и токен Linkwarden."
-  },
-  "options_pleaseEnterToken": {
-    "message": "Пожалуйста, введите токен."
-  },
-  "options_privacyPolicy": {
-    "message": "Политика конфиденциальности"
-  },
-  "options_profile": {
-    "message": "Профиль"
-  },
-  "options_profileAdd": {
-    "message": "+ Добавить"
-  },
-  "options_profileAddConfirmBtn": {
-    "message": "Добавить"
-  },
-  "options_profileAddNameLabel": {
-    "message": "Имя профиля"
-  },
-  "options_profileAddPlaceholder": {
-    "message": "Новый профиль"
-  },
-  "options_profileDelete": {
-    "message": "Удалить"
-  },
-  "options_profileDeleteConfirm": {
-    "message": "Удалить профиль «$1»? Это действие нельзя отменить."
-  },
-  "options_profileRename": {
-    "message": "Переименовать"
-  },
-  "options_profileRenameLabel": {
-    "message": "Новое имя"
-  },
-  "options_profileRenamePrompt": {
-    "message": "Новое имя для «$1»:"
-  },
-  "options_profileSwitchCancelBtn": {
-    "message": "Отмена"
-  },
-  "options_profileSwitchConfirm": {
-    "message": "Переключиться на «$1»? Ваши закладки будут заменены закладками этого профиля."
-  },
-  "options_profileSwitchConfirmBtn": {
-    "message": "Переключить"
-  },
-  "options_profileSwitchWithoutConfirm": {
-    "message": "Переключать без подтверждения"
-  },
-  "options_profileSwitching": {
-    "message": "Переключение профиля..."
-  },
-  "options_profilesLimit": {
-    "message": "$1/$2 профилей"
-  },
-  "options_repoName": {
-    "message": "Имя репозитория"
-  },
-  "options_repoOwner": {
-    "message": "Владелец репозитория"
-  },
-  "options_reportBug": {
-    "message": "Сообщить об ошибке / Запросить функцию"
-  },
-  "options_resetBtn": {
-    "message": "Сбросить все данные"
-  },
-  "options_resetConfirm": {
-    "message": "Вы уверены? Это действие нельзя отменить. Все профили и настройки будут удалены безвозвратно."
-  },
-  "options_resetConfirmBtn": {
-    "message": "Да, удалить все данные"
-  },
-  "options_resetDescription": {
-    "message": "Удалить все профили, токены и настройки. Закладки браузера останутся без изменений."
-  },
-  "options_resetSuccess": {
-    "message": "Расширение сброшено."
-  },
-  "options_resetTitle": {
-    "message": "Сбросить расширение"
-  },
-  "options_saveSettings": {
-    "message": "Сохранить настройки"
-  },
-  "options_selectFile": {
-    "message": "Выберите файл..."
-  },
-  "options_serverUrl": {
-    "message": "URL сервера"
-  },
-  "options_serverUrlHint": {
-    "message": "Базовый URL Git-сервера (без суффикса /api/v1 или /api/v4)."
-  },
-  "options_serverUrlPlaceholder_github": {
-    "message": "https://github.company.com"
-  },
-  "options_serverUrlPlaceholder_gitlab": {
-    "message": "https://gitlab.com (оставьте пустым для GitLab.com)"
-  },
-  "options_serverUrlRequired": {
-    "message": "URL сервера обязателен для этого провайдера."
-  },
-  "options_settingsCard": {
-    "message": "Настройки"
-  },
-  "options_settingsRegistryActionPasswordPrompt": {
-    "message": "Enter password for this settings action"
-  },
-  "options_settingsRegistryAliasNormalized": {
-    "message": "Создан новый профиль настроек с псевдонимом: $1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsRegistryCreateBtn": {
-    "message": "Create new setting"
-  },
-  "options_settingsRegistryCreateNameRequired": {
-    "message": "Please enter a name for the new setting"
-  },
-  "options_settingsRegistryCreateSuccess": {
-    "message": "New settings profile created"
-  },
-  "options_settingsRegistryImportApplyBtn": {
-    "message": "Import & Apply"
-  },
-  "options_settingsRegistryImportSuccess": {
-    "message": "Settings imported and applied"
-  },
-  "options_settingsRegistryNewNamePlaceholder": {
-    "message": "New setting name"
-  },
-  "options_settingsRegistryRefreshBtn": {
-    "message": "Refresh"
-  },
-  "options_settingsRegistrySyncSelectedBtn": {
-    "message": "Sync current to selected"
-  },
-  "options_settingsRegistrySyncSuccess": {
-    "message": "Current settings synced to selected profile"
-  },
-  "options_settingsRegistryTitle": {
-    "message": "Available settings in repository"
-  },
-  "options_settingsSaved": {
-    "message": "Настройки сохранены!"
-  },
-  "options_settingsSyncActive": {
-    "message": "Синхронизация настроек активна — настройки будут отправлены при следующей синхронизации."
-  },
-  "options_settingsSyncClientNameConflict": {
-    "message": "Имя клиента уже существует в репозитории: $1",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "options_settingsSyncClientNameHint": {
-    "message": "Обязательно. Это имя идентифицирует ваш профиль настроек клиента в репозитории."
-  },
-  "options_settingsSyncClientNameLabel": {
-    "message": "Имя клиента"
-  },
-  "options_settingsSyncClientNamePlaceholder": {
-    "message": "my-laptop"
-  },
-  "options_settingsSyncClientNameRequired": {
-    "message": "Сначала введите имя клиента."
-  },
-  "options_settingsSyncCreateOwnBtn": {
-    "message": "Создать мою настройку клиента"
-  },
-  "options_settingsSyncDesc": {
-    "message": "Зашифрованная резервная копия настроек расширения в репозитории. Используйте один пароль на всех устройствах."
-  },
-  "options_settingsSyncGlobalWriteEnabled": {
-    "message": "Allow writing to global settings (settings.enc)"
-  },
-  "options_settingsSyncGlobalWriteHint": {
-    "message": "Recommended OFF. If enabled, this client can overwrite global settings for all devices."
-  },
-  "options_settingsSyncImportApply": {
-    "message": "Импортировать"
-  },
-  "options_settingsSyncImportBtn": {
-    "message": "Загрузить доступные конфигурации"
-  },
-  "options_settingsSyncImportEmpty": {
-    "message": "Конфигурации устройств не найдены"
-  },
-  "options_settingsSyncImportGlobalConfirm": {
-    "message": "Apply the global settings file now? This will overwrite current local settings on this device."
-  },
-  "options_settingsSyncImportGlobalConfirmBtn": {
-    "message": "Apply global config"
-  },
-  "options_settingsSyncImportReloadConfirm": {
-    "message": "Settings were imported. Reload now to apply them everywhere?"
-  },
-  "options_settingsSyncImportReloadConfirmBtn": {
-    "message": "Reload now"
-  },
-  "options_settingsSyncImportSuccess": {
-    "message": "Настройки успешно импортированы"
-  },
-  "options_settingsSyncImportTitle": {
-    "message": "Импорт с другого устройства"
-  },
-  "options_settingsSyncMigrationDone": {
-    "message": "Устаревшие профили настроек перенесены на читаемые имена клиентов."
-  },
-  "options_settingsSyncModeGlobal": {
-    "message": "Глобальный — общий для всех устройств"
-  },
-  "options_settingsSyncModeGlobalTemporarilyDisabled": {
-    "message": "Глобальный режим временно недоступен. Используйте настройки клиента на основе профилей."
-  },
-  "options_settingsSyncModeIndividual": {
-    "message": "Индивидуальный — только для этого устройства"
-  },
-  "options_settingsSyncModeLabel": {
-    "message": "Режим синхронизации"
-  },
-  "options_settingsSyncPasswordHint": {
-    "message": "Устанавливается один раз на каждом устройстве. Должен совпадать на всех устройствах."
-  },
-  "options_settingsSyncPasswordLabel": {
-    "message": "Пароль шифрования"
-  },
-  "options_settingsSyncPasswordMissing": {
-    "message": "Пожалуйста, введите пароль."
-  },
-  "options_settingsSyncSaveBtn": {
-    "message": "Сохранить пароль"
-  },
-  "options_settingsSyncTitle": {
-    "message": "Файл настроек"
-  },
-  "options_specialThanks": {
-    "message": "Особая благодарность"
-  },
-  "options_subTabBitwardenBackup": {
-    "message": "Bitwarden Backup"
-  },
-  "options_subTabConnection": {
-    "message": "Подключение"
-  },
-  "options_subTabExportImport": {
-    "message": "Экспорт / Импорт"
-  },
-  "options_subTabGeneral": {
-    "message": "Общие"
-  },
-  "options_subTabGenerated": {
-    "message": "Генерация"
-  },
-  "options_subTabGitAdd": {
-    "message": "Git Add"
-  },
-  "options_subTabHistory": {
-    "message": "История"
-  },
-  "options_subTabMenuAdvanced": {
-    "message": "Дополнительно и Безопасность"
-  },
-  "options_subTabMenuFolders": {
-    "message": "Закрепленные папки"
-  },
-  "options_subTabMenuItems": {
-    "message": "Видимость и порядок"
-  },
-  "options_subTabProfile": {
-    "message": "Профиль"
-  },
-  "options_subTabRepos": {
-    "message": "Папка GitHub"
-  },
-  "options_subTabSettings": {
-    "message": "Настройки"
-  },
-  "options_subTabSync": {
-    "message": "Синхронизация"
-  },
-  "options_subtitle": {
-    "message": "Настройки"
-  },
-  "options_syncInterval": {
-    "message": "Интервал синхронизации (минуты)"
-  },
-  "options_syncIntervalHint": {
-    "message": "Как часто проверять удалённые изменения."
-  },
-  "options_syncOnFocus": {
-    "message": "Синхронизация при возврате в браузер"
-  },
-  "options_syncOnStartup": {
-    "message": "Синхронизация при запуске браузера"
-  },
-  "options_syncProfile": {
-    "message": "Профиль синхронизации"
-  },
-  "options_syncProfileCustom": {
-    "message": "Пользовательский"
-  },
-  "options_syncProfileFrequent": {
-    "message": "Частый (5 мин, задержка 3с)"
-  },
-  "options_syncProfileNormal": {
-    "message": "Обычный (15 мин, задержка 5с)"
-  },
-  "options_syncProfilePowersave": {
-    "message": "Энергосбережение (60 мин, задержка 10с)"
-  },
-  "options_syncProfileRealtime": {
-    "message": "Реальное время (1 мин, задержка 2с)"
-  },
-  "options_syncSettingsToGit": {
-    "message": "Синхронизировать настройки в Git (зашифрованно)"
-  },
-  "options_synchronization": {
-    "message": "Синхронизация"
-  },
-  "options_tabAbout": {
-    "message": "О расширении"
-  },
-  "options_tabAutomation": {
-    "message": "Автоматизация"
-  },
-  "options_tabFiles": {
-    "message": "Файлы"
-  },
-  "options_tabGit": {
-    "message": "Git"
-  },
-  "options_tabGitHub": {
-    "message": "GitHub"
-  },
-  "options_tabHelp": {
-    "message": "Справка"
-  },
-  "options_tabLinkwarden": {
-    "message": "Linkwarden"
-  },
-  "options_tabMenu": {
-    "message": "Меню"
-  },
-  "options_tabSynchronization": {
-    "message": "Синхр."
-  },
-  "options_testConnection": {
-    "message": "Проверить соединение"
-  },
-  "options_theme": {
-    "message": "Тема"
-  },
-  "options_themeAuto": {
-    "message": "A Авто (системная)"
-  },
-  "options_themeAutoLabel": {
-    "message": "Авто"
-  },
-  "options_themeDark": {
-    "message": "☽ Тёмная"
-  },
-  "options_themeDarkLabel": {
-    "message": "Тёмная"
-  },
-  "options_themeLight": {
-    "message": "☀ Светлая"
-  },
-  "options_themeLightLabel": {
-    "message": "Светлая"
-  },
-  "options_toggleToken": {
-    "message": "Показать/скрыть токен"
-  },
-  "options_tokenHint": {
-    "message": "Требуется область <code>repo</code> (classic) или <code>Contents: Read/Write</code> и <code>Metadata: Read</code> (fine-grained). <a href=\"https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks\" target=\"_blank\" rel=\"noopener\">Создать токен</a>"
-  },
-  "options_tokenHintHtml_codeberg": {
-    "message": "Создайте токен на <a href=\"https://codeberg.org/user/settings/applications\" target=\"_blank\" rel=\"noopener\">Codeberg → Настройки пользователя → Приложения</a> с доступом на чтение/запись репозитория."
-  },
-  "options_tokenHintHtml_forgejo": {
-    "message": "Создайте токен на сервере Forgejo в <strong>Настройках пользователя → Приложения</strong> с доступом на чтение/запись репозитория."
-  },
-  "options_tokenHintHtml_gitea": {
-    "message": "Создайте токен в <strong>Настройках пользователя → Приложения</strong> с доступом на чтение/запись репозитория."
-  },
-  "options_tokenHintHtml_gitlab": {
-    "message": "Создайте токен на <a href=\"https://gitlab.com/-/user_settings/personal_access_tokens\" target=\"_blank\" rel=\"noopener\">GitLab → Настройки пользователя → Токены доступа</a> с областью <code>api</code> (чтение/запись репозитория)."
-  },
-  "options_tokenHintHtml_gogs": {
-    "message": "Создайте токен на сервере Gogs в <strong>Настройках пользователя → Приложения</strong> с доступом на чтение/запись репозитория."
-  },
-  "options_tokenPlaceholderGitea": {
-    "message": "ваш-токен-доступа-gitea"
-  },
-  "options_tokenPlaceholderGithub": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitea": {
-    "message": "ваш-токен-доступа"
-  },
-  "options_tokenPlaceholder_github": {
-    "message": "ghp_xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenPlaceholder_gitlab": {
-    "message": "glpat-xxxxxxxxxxxxxxxxxxxx"
-  },
-  "options_tokenValidMissingScope": {
-    "message": "Токен действителен ($1), но отсутствует область «repo»."
-  },
-  "options_tokenValidRepoNotFound": {
-    "message": "Токен действителен ($1), но репозиторий «$2» не найден."
-  },
-  "options_tokenValidSpecifyRepo": {
-    "message": "Токен действителен! Пользователь: $1. Пожалуйста, укажите репозиторий."
-  },
-  "options_transferApplyLocal": {
-    "message": "Применить в браузере (только если цель активна)"
-  },
-  "options_transferCancel": {
-    "message": "Отмена"
-  },
-  "options_transferDesc": {
-    "message": "Копировать закладки из одного профиля в другой (напр. миграция GitHub → Gitea). Не меняет браузер, если целевой профиль не активен и вы не выберете локальное применение."
-  },
-  "options_transferDuplicateFoldersWarning": {
-    "message": "Дублирующиеся имена папок в результате переноса (коллизия slug): $1. Объедините эти папки в закладках исходного профиля перед переносом, иначе дубликаты будут скопированы в целевой удалённый."
-  },
-  "options_transferFolder": {
-    "message": "Папка (необязательно)"
-  },
-  "options_transferFolderHint": {
-    "message": "Относительный путь под папкой репозитория, напр. toolbar/work. Оставьте пустым для всех закладок."
-  },
-  "options_transferMergeConfirm": {
-    "message": "Слить в цель с $1 существующим(и) файлом(ами)? Существующие удалённые закладки сохраняются; возможны дублирующиеся папки. Продолжить?"
-  },
-  "options_transferMergeHint": {
-    "message": "Слияние сохраняет все существующие файлы цели и добавляет исходные закладки. Может создать дублирующиеся папки (напр. knigi и knigi-2). Для чистой миграции используйте Заменить цель."
-  },
-  "options_transferMergeWarning": {
-    "message": "В цели уже $1 файл(ов) закладок. Слияние сохраняет их все плюс скопированные исходные файлы — дублирующиеся папки вероятны."
-  },
-  "options_transferMode": {
-    "message": "Режим"
-  },
-  "options_transferModeMerge": {
-    "message": "Слить в цель"
-  },
-  "options_transferModeReplace": {
-    "message": "Заменить цель"
-  },
-  "options_transferOpen": {
-    "message": "Перенос…"
-  },
-  "options_transferPreview": {
-    "message": "Предпросмотр"
-  },
-  "options_transferPreviewResult": {
-    "message": "Источник: $1 ($2 файлов). В цели $3 существующих файлов → $4 после переноса."
-  },
-  "options_transferProgressApplying": {
-    "message": "Применение в браузере…"
-  },
-  "options_transferProgressFetching": {
-    "message": "Чтение удалённого репозитория…"
-  },
-  "options_transferProgressFiles": {
-    "message": "$1 из $2 файлов"
-  },
-  "options_transferProgressLoading": {
-    "message": "Загрузка закладок…"
-  },
-  "options_transferProgressLoadingStep": {
-    "message": "Загрузка… $1 из $2"
-  },
-  "options_transferProgressPreparing": {
-    "message": "Подготовка переноса…"
-  },
-  "options_transferPush": {
-    "message": "Push в целевой репозиторий"
-  },
-  "options_transferReplaceWarning": {
-    "message": "Замена удалит $1 удалённых файл(ов), не включённых в результат переноса."
-  },
-  "options_transferRun": {
-    "message": "Перенести"
-  },
-  "options_transferSource": {
-    "message": "Исходный профиль"
-  },
-  "options_transferSourceBrowser": {
-    "message": "браузер"
-  },
-  "options_transferSourceCache": {
-    "message": "кэш"
-  },
-  "options_transferSourceRemote": {
-    "message": "удалённый"
-  },
-  "options_transferTarget": {
-    "message": "Целевой профиль"
-  },
-  "options_transferTargetWarning": {
-    "message": "Внимание: в цели уже есть данные закладок."
-  },
-  "options_transferTitle": {
-    "message": "Перенос закладок"
-  },
-  "options_version": {
-    "message": "Версия"
-  },
-  "popup_autoSyncActive": {
-    "message": "Автосинхронизация активна"
-  },
-  "popup_autoSyncDisabled": {
-    "message": "Автосинхронизация отключена"
-  },
-  "popup_configureFirst": {
-    "message": "Сначала настройте расширение."
-  },
-  "popup_conflictDescription": {
-    "message": "Локальные и удалённые закладки были изменены. Выберите способ разрешения:"
-  },
-  "popup_conflictDetected": {
-    "message": "Обнаружен конфликт"
-  },
-  "popup_error": {
-    "message": "Ошибка: $1"
-  },
-  "popup_githubToLocal": {
-    "message": "GitHub → Локальные"
-  },
-  "popup_hoursAgo": {
-    "message": "$1ч назад"
-  },
-  "popup_justNow": {
-    "message": "только что"
-  },
-  "popup_lastCommit": {
-    "message": "Последний коммит:"
-  },
-  "popup_lastDataChange": {
-    "message": "Последнее изменение данных: $1"
-  },
-  "popup_lastSync": {
-    "message": "Последняя синхронизация: $1"
-  },
-  "popup_localToGithub": {
-    "message": "Локальные → GitHub"
-  },
-  "popup_localToRemote": {
-    "message": "Локально → Удалённо"
-  },
-  "popup_minAgo": {
-    "message": "$1 мин назад"
-  },
-  "popup_mirrorStatus": {
-    "message": "Зеркало: $1"
-  },
-  "popup_nextSyncIn": {
-    "message": "Следующая синхронизация через $1"
-  },
-  "popup_notSyncedYet": {
-    "message": "Ещё не синхронизировано"
-  },
-  "popup_openSettings": {
-    "message": "Открыть настройки"
-  },
-  "popup_profileSwitching": {
-    "message": "Переключение профиля..."
-  },
-  "popup_pullDown": {
-    "message": "Pull ↓"
-  },
-  "popup_pushUp": {
-    "message": "Push ↑"
-  },
-  "popup_ready": {
-    "message": "Готово"
-  },
-  "popup_remoteToLocal": {
-    "message": "Удалённо → Локально"
-  },
-  "popup_reportIssue": {
-    "message": "Сообщить о проблеме"
-  },
-  "popup_settings": {
-    "message": "Настройки"
-  },
-  "popup_syncNow": {
-    "message": "Синхронизировать"
-  },
-  "popup_synced": {
-    "message": "Синхронизировано"
-  },
-  "popup_syncing": {
-    "message": "Синхронизация..."
-  },
-  "popup_website": {
-    "message": "Веб-сайт"
-  },
-  "search_clearBtn": {
-    "message": "Очистить"
-  },
-  "search_closeBtn": {
-    "message": "Закрыть"
-  },
-  "search_inputPlaceholder": {
-    "message": "Введите заголовок или URL..."
-  },
-  "search_openBtn": {
-    "message": "Открыть"
-  },
-  "search_resultsLabel": {
-    "message": "Результаты поиска"
-  },
-  "search_statusNoResults": {
-    "message": "Закладки не найдены"
-  },
-  "search_statusResultCount": {
-    "message": "$1 результат(ов)",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "search_statusSearching": {
-    "message": "Поиск..."
-  },
-  "search_subtitle": {
-    "message": "Ищите локальные закладки и открывайте совпадения в новой вкладке."
-  },
-  "search_syncComplete": {
-    "message": "Синхронизация завершена"
-  },
-  "search_syncFailed": {
-    "message": "Синхронизация не удалась: $1"
-  },
-  "search_syncing": {
-    "message": "Синхронизация…"
-  },
-  "search_title": {
-    "message": "Поиск закладок"
-  },
-  "search_unknownError": {
-    "message": "Неизвестная ошибка"
-  },
-  "search_windowTitle": {
-    "message": "GitSyncMarks – Поиск закладок"
-  },
-  "serializer_device": {
-    "message": "Устройство: $1"
-  },
-  "serializer_invalidFormat": {
-    "message": "Неверный формат данных закладок."
-  },
-  "serializer_lastSynced": {
-    "message": "Последняя синхронизация: $1"
-  },
-  "serializer_untitled": {
-    "message": "(Без названия)"
-  },
-  "sync_allInSync": {
-    "message": "Всё синхронизировано. Изменений нет."
-  },
-  "sync_alreadyInProgress": {
-    "message": "Синхронизация уже выполняется."
-  },
-  "sync_alreadyUpToDate": {
-    "message": "Закладки уже актуальны."
-  },
-  "sync_conflictBothModified": {
-    "message": "Конфликт: локальные и удалённые закладки были изменены. Выберите Push или Pull."
-  },
-  "sync_conflictFileModified": {
-    "message": "Конфликт: файл был изменён за это время."
-  },
-  "sync_conflictRemoteModified": {
-    "message": "Обнаружен конфликт: удалённая версия тоже была изменена."
-  },
-  "sync_loadedFromRemote": {
-    "message": "Загружено из удалённого репозитория."
-  },
-  "sync_noBookmarksOnGithub": {
-    "message": "На GitHub закладки не найдены."
-  },
-  "sync_noBookmarksOnRemote": {
-    "message": "В удалённом репозитории закладки не найдены."
-  },
-  "sync_noChanges": {
-    "message": "Нет изменений с последней синхронизации."
-  },
-  "sync_notConfigured": {
-    "message": "Расширение не настроено. Откройте настройки."
-  },
-  "sync_progressApplying": {
-    "message": "Применение закладок…"
-  },
-  "sync_progressApplyingBookmarks": {
-    "message": "$1 / $2 закладок"
-  },
-  "sync_progressFetching": {
-    "message": "Загрузка удалённого репозитория…"
-  },
-  "sync_progressFiles": {
-    "message": "$1 / $2 файлов"
-  },
-  "sync_progressGenerating": {
-    "message": "Создание файлов…"
-  },
-  "sync_pullFailed": {
-    "message": "Ошибка загрузки: $1"
-  },
-  "sync_pullSuccess": {
-    "message": "Загружено с GitHub."
-  },
-  "sync_pushFailed": {
-    "message": "Ошибка отправки: $1"
-  },
-  "sync_pushSuccess": {
-    "message": "Закладки успешно отправлены на GitHub."
-  },
-  "sync_remoteChangedRetry": {
-    "message": "Удалённый сейчас меняется. Повторите синхронизацию через мгновение."
-  },
-  "sync_syncFailed": {
-    "message": "Ошибка синхронизации: $1"
-  },
-  "transfer_commitMessage": {
-    "message": "Перенос закладок из профиля $1"
-  },
-  "transfer_connectionLost": {
-    "message": "Соединение переноса потеряно. Перезагрузите страницу настроек и повторите попытку."
-  },
-  "transfer_mergeConflicts": {
-    "message": "Слияние заблокировано: $1 конфликт(ов) путей. Разрешите пересекающиеся файлы или используйте режим Заменить."
-  },
-  "transfer_noBookmarks": {
-    "message": "Нет файлов закладок для переноса"
-  },
-  "transfer_profileNotFound": {
-    "message": "Профиль не найден"
-  },
-  "transfer_sameProfile": {
-    "message": "Источник и цель должны быть разными профилями"
-  },
-  "transfer_success": {
-    "message": "Перенесено $1 файл(ов) закладок"
-  },
-  "whatsnew_close": {
-    "message": "Закрыть"
-  },
-  "whatsnew_title": {
-    "message": "Что нового в GitSyncMarks $1"
-  },
-  "popup_bulkDeleteWarning": {
-    "message": "Sync would delete $1 of $2 bookmark files on the remote. Your local bookmarks may be incomplete. Choose a resolution:"
-  },
-  "popup_remoteBulkDeleteWarning": {
-    "message": "Sync would apply a remote tree that is missing $1 of $2 bookmark files. The remote may be incomplete. Choose a resolution:"
-  },
-  "options_profileSwitchingStep": {
-    "message": "Switching profile — $1 of $2"
-  },
-  "options_profileSwitchingStepFiles": {
-    "message": "Switching profile — $1 of $2 — $3 of $4 files"
-  },
-  "options_ownerPlaceholder_gitea": {
-    "message": "your-gitea-username"
-  },
-  "options_none": {
-    "message": "Нет"
-  },
-  "options_cancel": {
-    "message": "Отмена"
-  },
-  "options_parentToolbar": {
-    "message": "Панель закладок"
-  },
-  "options_parentOther": {
-    "message": "Прочие закладки"
-  },
-  "options_linkwardenSyncDesc": {
-    "message": "Синхронизируйте коллекции Linkwarden непосредственно с папками закладок браузера."
-  },
-  "options_linkwardenStatusDisabled": {
-    "message": "Интеграция с Linkwarden отключена. Включите её на вкладке «Общие», чтобы использовать синхронизацию."
-  },
-  "options_profileDeleteActive": {
-    "message": "Switch to another profile before deleting this one."
-  },
-  "options_formProfileChanged": {
-    "message": "The active profile changed. The form was reloaded."
-  },
-  "options_filePathInvalidEmpty": {
-    "message": "Folder path is empty. Enter a folder name like \"bookmarks\"."
-  },
-  "options_filePathInvalidAbsolute": {
-    "message": "Folder path must be relative to the repository root (for example: bookmarks)."
-  },
-  "options_filePathInvalidJsonFile": {
-    "message": "Folder path must be a folder (for example: bookmarks), not a .json file name."
-  },
-  "options_deleteGuardEnabled": {
-    "message": "Block risky bulk deletions during sync"
-  },
-  "options_deleteGuardEnabledHint": {
-    "message": "Raises a conflict instead of pushing or pulling many bookmark deletions when one side looks incomplete."
-  },
-  "options_deleteGuardMaxPercent": {
-    "message": "Bulk deletion threshold (%)"
-  },
-  "options_deleteGuardMaxPercentHint": {
-    "message": "Minimum share of bookmark files that would be deleted before sync is blocked (also requires at least 10 files)."
-  },
-  "options_onboardingWizardSyncWarn_structureReady": {
-    "message": "Folder structure already exists and there are no bookmarks yet. You can continue and sync later."
-  },
-  "options_onboardingWizardAutoSeedSuccess": {
-    "message": "Created initial folder structure at \"$1\". Setup can continue."
-  },
-  "sync_bulkDeleteBlocked": {
-    "message": "Sync blocked: would delete $1 of $2 bookmark files on the remote. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_remoteBulkDeleteBlocked": {
-    "message": "Sync blocked: remote is missing $1 of $2 bookmark files. Open the popup and choose Local → Remote or Remote → Local."
-  },
-  "sync_branchNotFound": {
-    "message": "Remote branch was not found. Check the repository and branch, then try again."
-  },
-  "sync_applyPartialFailures": {
-    "message": "$1 bookmark(s) could not be created (invalid URL) and were skipped."
-  },
-  "help_deleteGuardTitle": {
-    "message": "Bulk-deletion guard"
-  },
-  "help_deleteGuardDesc": {
-    "message": "When enabled, bidirectional sync blocks both pushes and pulls that would delete a large share of bookmark files (default 15%, minimum 10 files). Use the popup conflict buttons to force Local → Remote or Remote → Local. Explicit Push and Pull are not blocked."
-  },
-  "help_gitAddTitle": {
-    "message": "Add bookmarks via Git"
-  },
-  "help_gitAddDesc": {
-    "message": "In Files -> Git Add you can add bookmarks straight to the repository — commit a JSON file with git on any host, or use the GitHub Action template. The section's _order.json (created by extension setup or the Action) lists which files belong to it; run Sync afterwards and the new bookmarks appear in your browser."
-  },
-  "options_importNoFile": {
-    "message": "Choose a file first."
-  },
-  "options_importPasswordCancelled": {
-    "message": "Import cancelled — no password entered."
-  },
-  "options_exportMissingTokens": {
-    "message": "Cannot export settings: these configured profiles have no token saved: $1. Open Git → Connection, save each profile token, then export again."
-  },
-  "options_automationPrereq": {
-    "message": "Works on any Git host: commit JSON with git from anywhere. The GitHub Action template is GitHub-only."
-  },
-  "contextMenu_addToToolbar": {
-    "message": "Bookmarks Bar"
-  },
-  "contextMenu_addToOther": {
-    "message": "Other Bookmarks"
+  "options_linkwardenInvalidUrlFormat": {
+    "message": "Недопустимый формат URL"
+  },
+  "options_linkwardenHostPermissionDenied": {
+    "message": "Разрешение хоста отклонено. Проверьте адресную строку или блокировщик всплывающих окон."
   },
   "popup_confirmPush": {
     "message": "Перезаписать удалённый репозиторий закладками этого браузера?"
@@ -2617,12 +2233,357 @@
     "message": "(удалено)"
   },
   "help_previewDesc": {
-    "message": "Перед отправкой или загрузкой подтверждение показывает, сколько закладок будет добавлено и удалено."
+    "message": "«Только отправить» и «Только получить» полностью перезаписывают другую сторону. В вопросе перед этим указано, сколько закладок будет добавлено и удалено."
   },
   "help_localBackupTitle": {
     "message": "Локальная копия"
   },
   "help_localBackupDesc": {
-    "message": "Перед тем как загрузка или слияние заменят закладки, прежнее состояние сохраняется в этом браузере (последние три). <strong>Восстановить локальную копию</strong> в popup вернёт самую новую; текущее состояние сохраняется перед этим, так что восстановление тоже можно отменить. Копии хранятся только на этом устройстве."
+    "message": "Прежде чем синхронизация, получение, смена профиля, импорт или восстановление заменят закладки, прежнее состояние сохраняется в этом браузере (последние три для каждого профиля). <strong>Восстановить локальную копию</strong> во всплывающем окне или в разделе «Безопасность и история» возвращает самую новую. Это тоже можно отменить. Копии остаются на этом устройстве."
+  },
+  "popup_noBackup": {
+    "message": "Для этого профиля нет локальной копии."
+  },
+  "profileSwitch_targetUnavailable": {
+    "message": "Профиль не переключён: не удалось загрузить его закладки ($1). Повторите, когда репозиторий будет доступен."
+  },
+  "profileSwitch_targetNotLoaded": {
+    "message": "Профиль переключён, но его закладки загрузить не удалось ($1). Проверьте настройки подключения и выполните синхронизацию."
+  },
+  "profileSwitch_changesParked": {
+    "message": "Профиль переключён. Изменения в «$1» ещё не отправлены ($2). Они сохранены на этом устройстве и синхронизируются, когда вы вернётесь."
+  },
+  "transfer_nothingToDo": {
+    "message": "Выберите «Отправить в целевой репозиторий» или «Применить к браузеру»."
+  },
+  "popup_setupTitle": {
+    "message": "Ещё не настроено"
+  },
+  "popup_bookmarkCount": {
+    "message": "Закладок: $1"
+  },
+  "popup_syncFailedTitle": {
+    "message": "Ошибка синхронизации"
+  },
+  "popup_restoreBtn": {
+    "message": "Восстановить"
+  },
+  "popup_pushOnly": {
+    "message": "Только отправить"
+  },
+  "popup_pullOnly": {
+    "message": "Только получить"
+  },
+  "popup_search": {
+    "message": "Поиск"
+  },
+  "popup_history": {
+    "message": "История"
+  },
+  "options_close": {
+    "message": "Закрыть"
+  },
+  "options_moreHelp": {
+    "message": "Справка"
+  },
+  "options_startSetup": {
+    "message": "Начать настройку"
+  },
+  "options_flowBrowser": {
+    "message": "Этот браузер"
+  },
+  "options_flowProfile": {
+    "message": "Профиль $1"
+  },
+  "options_flowNoMirror": {
+    "message": "Нет зеркала"
+  },
+  "options_flowMirrors": {
+    "message": "Зеркала: $1"
+  },
+  "options_flowMirrorHint": {
+    "message": "Необязательные копии на других серверах"
+  },
+  "options_flowEvery": {
+    "message": "$1 мин"
+  },
+  "options_flowManual": {
+    "message": "Вручную"
+  },
+  "options_flowCopy": {
+    "message": "Копия"
+  },
+  "options_areaConn": {
+    "message": "Подключение"
+  },
+  "options_areaConnDesc": {
+    "message": "Где хранятся ваши закладки"
+  },
+  "options_areaAuto": {
+    "message": "Автосинхронизация"
+  },
+  "options_areaAutoDesc": {
+    "message": "Когда синхронизировать и уведомлять"
+  },
+  "options_areaSafe": {
+    "message": "Безопасность и история"
+  },
+  "options_areaSafeDesc": {
+    "message": "Отмена, восстановление, защита, очистка"
+  },
+  "options_areaProf": {
+    "message": "Профили"
+  },
+  "options_areaProfDesc": {
+    "message": "Отдельные наборы, например рабочий и личный"
+  },
+  "options_areaFiles": {
+    "message": "Файлы в репозитории"
+  },
+  "options_areaFilesDesc": {
+    "message": "README, HTML, RSS и Dashy"
+  },
+  "options_areaInt": {
+    "message": "Интеграции"
+  },
+  "options_areaIntDesc": {
+    "message": "Linkwarden, Bitwarden, репозитории GitHub"
+  },
+  "options_areaMenu": {
+    "message": "Меню и клавиши"
+  },
+  "options_areaMenuDesc": {
+    "message": "Контекстное меню, папки, клавиатура"
+  },
+  "options_areaDev": {
+    "message": "Устройства и копии"
+  },
+  "options_areaDevDesc": {
+    "message": "Перенос настроек, экспорт, импорт"
+  },
+  "options_areaApp": {
+    "message": "Вид и приложение"
+  },
+  "options_areaAppDesc": {
+    "message": "Язык, цвета, размер, сброс"
+  },
+  "options_areaHelp": {
+    "message": "Справка и о программе"
+  },
+  "options_tileEveryMinutes": {
+    "message": "Каждые $1 мин"
+  },
+  "options_tileAutoOff": {
+    "message": "Выкл."
+  },
+  "options_tileGuardOn": {
+    "message": "Защита от удаления с $1 %"
+  },
+  "options_tileGuardOff": {
+    "message": "Защита от удаления выкл."
+  },
+  "options_tileFilesAuto": {
+    "message": "Автоматически: $1 из 4"
+  },
+  "options_tileNone": {
+    "message": "Ничего не активно"
+  },
+  "options_tileMenuCount": {
+    "message": "Видимых пунктов: $1 из $2"
+  },
+  "options_tileSettingsInRepo": {
+    "message": "Настройки сохранены в репозитории"
+  },
+  "options_tileSettingsLocal": {
+    "message": "Настройки только на этом устройстве"
+  },
+  "options_sectionRepository": {
+    "message": "Репозиторий"
+  },
+  "options_sectionSchedule": {
+    "message": "Расписание"
+  },
+  "options_sectionNotifications": {
+    "message": "Уведомления"
+  },
+  "options_sectionGuard": {
+    "message": "Защита от удаления"
+  },
+  "options_sectionProfiles": {
+    "message": "Ваши профили"
+  },
+  "options_sectionBehavior": {
+    "message": "Поведение"
+  },
+  "options_sectionAppearance": {
+    "message": "Внешний вид"
+  },
+  "options_sectionRestore": {
+    "message": "Восстановление"
+  },
+  "options_profileActive": {
+    "message": "Активен"
+  },
+  "options_profileSwitchRow": {
+    "message": "Переключить"
+  },
+  "options_profileNotSetUp": {
+    "message": "Ещё не настроен"
+  },
+  "options_enterTokenForServer": {
+    "message": "Введите токен доступа для этого сервера. До этого используется прежнее подключение."
+  },
+  "options_restoreLocalBackupHint": {
+    "message": "Состояние этого браузера до последней синхронизации, получения или смены профиля."
+  },
+  "options_historyUndoConfirm": {
+    "message": "Отменить последнюю синхронизацию? Закладки в этом браузере вернутся к состоянию до неё. Текущее состояние сохранится как локальная копия."
+  },
+  "options_historyRestoreConfirm": {
+    "message": "Восстановить закладки из $1? Закладки в этом браузере будут заменены. Текущее состояние сохранится как локальная копия."
+  },
+  "options_historyLoadFailed": {
+    "message": "Не удалось загрузить историю."
+  },
+  "options_mirrorRemoveConfirm": {
+    "message": "Удалить зеркало «$1»? Файлы на том сервере останутся."
+  },
+  "options_mirrorIncomplete": {
+    "message": "Чтобы использовать это зеркало, укажите владельца, репозиторий и токен."
+  },
+  "options_mirrorsTestFailed": {
+    "message": "Проверка соединения не пройдена."
+  },
+  "options_moveUp": {
+    "message": "Переместить «$1» вверх"
+  },
+  "options_moveDown": {
+    "message": "Переместить «$1» вниз"
+  },
+  "options_contextMenuResetConfirm": {
+    "message": "Сбросить порядок и видимость всех пунктов меню?"
+  },
+  "options_contextMenuConfigHint": {
+    "message": "Включайте и отключайте пункты и меняйте их порядок стрелками."
+  },
+  "options_importBookmarksConfirm": {
+    "message": "Заменить закладки в этом браузере ($1) закладками из файла ($2)? Текущее состояние сохранится как локальная копия."
+  },
+  "options_importSettingsConfirm": {
+    "message": "Заменить все настройки и профили на этом устройстве настройками из файла?"
+  },
+  "options_importEmptyFile": {
+    "message": "В файле нет закладок."
+  },
+  "options_importInvalidSettings": {
+    "message": "Это не файл настроек."
+  },
+  "options_importLooksLikeBookmarks": {
+    "message": "В этом файле закладки. Выберите тип импорта «Закладки»."
+  },
+  "options_settingsRegistryOverwriteConfirm": {
+    "message": "Перезаписать настройки «$1» в репозитории настройками этого устройства?"
+  },
+  "options_settingsRegistryApplyConfirm": {
+    "message": "Заменить все настройки и профили на этом устройстве на «$1»?"
+  },
+  "options_factoryResetFailed": {
+    "message": "Не удалось выполнить сброс: $1"
+  },
+  "options_transferFailed": {
+    "message": "Не удалось выполнить перенос."
+  },
+  "options_transferConflicts": {
+    "message": "Конфликтов: $1"
+  },
+  "options_removeTag": {
+    "message": "Удалить тег $1"
+  },
+  "options_showToken": {
+    "message": "Показать или скрыть"
+  },
+  "options_onboardingPullFailed": {
+    "message": "Не удалось получить данные."
+  },
+  "options_gitlabTokenWizardHelpHtml": {
+    "message": "В GitLab откройте <strong>Edit profile → Access tokens → Add new token</strong>. Отметьте область <code>api</code> и скопируйте токен. Он показывается только один раз."
+  },
+  "search_syncBtn": {
+    "message": "Синхронизировать"
+  },
+  "linkwardenSave_notConfigured": {
+    "message": "Linkwarden ещё не настроен. Сначала укажите адрес и API-ключ в настройках."
+  },
+  "linkwardenSave_openSettings": {
+    "message": "Открыть настройки"
+  },
+  "whatsnew_v320_item1": {
+    "message": "Новый вид: одна стартовая страница со статусом, схемой и плитками и новое всплывающее окно с выбором профиля."
+  },
+  "whatsnew_v320_item2": {
+    "message": "Безопаснее: прерванная или неудачная синхронизация больше не удаляет закладки, а всё, что перезаписывает, сначала спрашивает."
+  },
+  "whatsnew_v320_item3": {
+    "message": "Отмена в одном месте: история, локальные копии и защита от удаления — в разделе «Безопасность и история»."
+  },
+  "options_connectFirst": {
+    "message": "Сначала настройте подключение этого профиля."
+  },
+  "popup_allSynced": {
+    "message": "Всё синхронизировано"
+  },
+  "popup_readyTitle": {
+    "message": "Готово к первой синхронизации"
+  },
+  "options_profileAddHint": {
+    "message": "У нового профиля свой репозиторий и свои закладки. Подключить его можно после создания."
+  },
+  "search_keysHint": {
+    "message": "↑ ↓ — выбор, Enter — открыть, Esc — закрыть"
+  },
+  "search_openFailed": {
+    "message": "Не удалось открыть: $1"
+  },
+  "search_statusLimited": {
+    "message": "Первые $1 из $2 результатов"
+  },
+  "linkwardenSave_createFailed": {
+    "message": "Не удалось создать коллекцию: $1"
+  },
+  "linkwardenSave_loadFailed": {
+    "message": "Не удалось загрузить коллекции и теги: $1"
+  },
+  "linkwardenSave_quickSaveHint": {
+    "message": "Сохраняет без описания и снимка"
+  },
+  "linkwardenSave_savedNoScreenshot": {
+    "message": "Сохранено, но без снимка."
+  },
+  "linkwardenSave_saveFailed": {
+    "message": "Не удалось сохранить: $1"
+  },
+  "linkwardenSave_deleteFailed": {
+    "message": "Не удалось удалить: $1"
+  },
+  "options_folderUp": {
+    "message": "На уровень выше"
+  },
+  "popup_chooseProfile": {
+    "message": "Выберите профиль…"
+  },
+  "popup_profileMissingTitle": {
+    "message": "Этого профиля больше нет"
+  },
+  "popup_profileMissingText": {
+    "message": "Он был удалён на другом устройстве или при импорте настроек. Ваши закладки на месте. Выберите профиль, чтобы продолжить; сначала будет создана резервная копия."
+  },
+  "options_profileDeleteUnsynced": {
+    "message": "В профиле \"$1\" есть изменения закладок (количество: $2), которые не были загружены и существуют только на этом устройстве. При удалении профиля они тоже будут удалены. Чтобы сохранить их, сначала переключитесь на этот профиль и синхронизируйте."
+  },
+  "linkwardenSave_duplicateConfirm": {
+    "message": "Эта страница уже есть в Linkwarden. Сохранить ещё раз?"
+  },
+  "options_mirrorTokenForServer": {
+    "message": "Сначала введите токен доступа для этого сервера."
   }
 }

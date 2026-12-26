@@ -16,7 +16,7 @@ GitSyncMarks yer imlerinizi kendi Git deponuzla çift yönlü senkronize eder �
 - Profil Aktarımı ve Push Aynaları: Profiller arası yer imi kopyalama (değiştir veya birleştir); her senkron sonrası isteğe bağlı push-only yedek remote'lar.
 - Canlı Senkron İlerlemesi: Push, pull ve profil değişiminde adım metni (örn. `3 / 12 dosya` veya `1 / 3` adım).
 - Bitwarden Uyumlu Git Yedekleme: Parola korumalı vault dışa aktarmalarını depoda saklama, isteğe bağlı ek şifreleme; uzak yedekleri listeleme, indirme veya silme.
-- Nested-card UI: Seçenekler, kurulum sihirbazı, popup ve aramada daha net gruplandırılmış bölümler.
+- Yeni başlangıç sayfası: durum, akış ve tüm ayarlar kutucuklar halinde, profil değiştirmeli bir popup ile.
 - Senkron Geçmişi ve Geri Yükleme: Geçmiş commit'leri inceleme, diff önizlemesi ve tek tıkla önceki duruma dönme.
 - Uzak Yetim Temizliği: Yerelde artık bulunmayan uzak yer imi dosyalarını önizleme ve silme.
 - Linkwarden Sinerjisi: Sayfa veya bağlantıları Linkwarden örneğinize doğrudan kaydetme — viewport ekran görüntüleri, koleksiyon senkronu ve önceden tanımlı etiketler.

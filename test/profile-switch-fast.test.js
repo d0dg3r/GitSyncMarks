@@ -2,7 +2,6 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildSwitchPushChanges,
-  mergeLocalIntoSyncFiles,
   loadTargetFileMapForSwitch,
   buildStaleBasePushChanges,
 } from '../lib/profile-switch-logic.js';
@@ -50,26 +49,6 @@ describe('buildSwitchPushChanges', () => {
     const { fileChanges, hasChanges } = buildSwitchPushChanges(local, base);
     assert.equal(hasChanges, true);
     assert.equal(fileChanges['bookmarks/toolbar/old.json'], null);
-  });
-});
-
-describe('mergeLocalIntoSyncFiles', () => {
-  it('preserves blob SHAs from previous sync state', () => {
-    const merged = mergeLocalIntoSyncFiles(
-      { 'bookmarks/a.json': 'c' },
-      { 'bookmarks/a.json': { sha: 'blob123', content: 'old' } }
-    );
-    assert.equal(merged['bookmarks/a.json'].sha, 'blob123');
-    assert.equal(merged['bookmarks/a.json'].content, 'c');
-  });
-
-  it('keeps removed paths in base until remote push', () => {
-    const merged = mergeLocalIntoSyncFiles(
-      {},
-      { 'bookmarks/toolbar/old.json': { sha: 's1', content: '{"title":"x"}' } }
-    );
-    assert.equal(merged['bookmarks/toolbar/old.json'].content, '{"title":"x"}');
-    assert.equal(merged['bookmarks/toolbar/old.json'].sha, 's1');
   });
 });
 
@@ -157,7 +136,7 @@ describe('loadTargetFileMapForSwitch', () => {
     });
     assert.equal(fetchCalled, false);
     assert.equal(result.fileMap['bookmarks/toolbar/x.json'], '{"t":"x"}');
-    assert.equal(result.syncStateUpdate, undefined);
+    assert.equal(result.remote, undefined);
   });
 
   it('delta-pulls when HEAD differs from cached commit', async () => {
@@ -182,7 +161,7 @@ describe('loadTargetFileMapForSwitch', () => {
     });
     assert.strictEqual(fetchBase, cached);
     assert.equal(result.fileMap['bookmarks/toolbar/x.json'], '{"t":"x2"}');
-    assert.equal(result.syncStateUpdate.lastCommitSha, 'newsha');
+    assert.equal(result.remote.commitSha, 'newsha');
   });
 
   it('uses cache without HEAD check when lastCommitSha is missing', async () => {
@@ -226,6 +205,6 @@ describe('loadTargetFileMapForSwitch', () => {
       },
     });
     assert.equal(fullPull, true);
-    assert.equal(result.syncStateUpdate.lastCommitSha, 'c1');
+    assert.equal(result.remote.commitSha, 'c1');
   });
 });

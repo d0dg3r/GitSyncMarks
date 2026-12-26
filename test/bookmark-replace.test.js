@@ -91,15 +91,20 @@ describe('createBookmarkTree', () => {
 });
 
 describe('replaceLocalBookmarks apply marker', () => {
-  it('sets the apply-in-progress marker before replacing and leaves it until cleared', async () => {
+  it('holds the apply-in-progress marker only while the tree is rewritten', async () => {
+    let marker = null;
+    const getTree = chrome.bookmarks.getTree;
+    chrome.bookmarks.getTree = async () => {
+      marker = await getApplyInProgress();
+      return getTree();
+    };
     await replaceLocalBookmarks(
       { toolbar: { title: 'toolbar', children: [] }, other: { title: 'other', children: [] } },
       { profileId: 'p1', commitSha: 'abc' }
     );
-    const marker = await getApplyInProgress();
+    chrome.bookmarks.getTree = getTree;
     assert.equal(marker.profileId, 'p1');
     assert.equal(marker.commitSha, 'abc');
-    await clearApplyInProgress();
     assert.equal(await getApplyInProgress(), null);
   });
 });

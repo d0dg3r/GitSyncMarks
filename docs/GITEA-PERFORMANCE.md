@@ -127,6 +127,8 @@ Implemented in [`lib/remote-fetch.js`](../lib/remote-fetch.js) `buildRemoteMaps(
 2. On failure, truncated tree, or empty `basePath` listing → `fetchFileMapViaContents` fallback.
 3. Truncated-tree guard (`api_treeTruncated`) unchanged.
 
+The recursive listing is paged (`page` / `per_page`, server maximum 1000 entries by default); it counts as truncated only when paging does not yield the whole tree. For an explicit commit that is not the branch head, neither the tree read nor the Contents fallback substitutes the branch: a failed read is an error.
+
 ### Phase 2 — Writes (shipped)
 
 **Benchmark result (Codeberg 2026-06-06):** inherited `GitHubAPI.atomicCommit()` (inline `content` on `POST /git/trees`) returns **HTTP 404**. Production path uses blob SHAs instead.

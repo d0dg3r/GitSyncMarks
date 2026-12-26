@@ -17,7 +17,7 @@ async function skipWizardIfVisible(page) {
 
 /**
  * Click a control without waiting for CSS transition "stability".
- * Headed Chromium under Xvfb often keeps tab/sub-tab buttons in a
+ * Headed Chromium under Xvfb often keeps buttons in a
  * transitioning state long enough for Playwright's default actionability
  * check to burn the whole test timeout (then surfaces as "browser closed").
  */
@@ -28,23 +28,17 @@ async function clickReady(locator, options = {}) {
 }
 
 /**
- * Activate a main settings tab and wait for its panel.
+ * Open a settings area in the drawer (area ids: AREA_TITLES in options/drawer.js).
+ * Goes through the tile on the start page; the help area has a header button instead.
  */
-async function activateMainTab(page, tabId) {
-  await expect(async () => {
-    await clickReady(page.locator(`.tab-btn[data-tab="${tabId}"]`));
-    await expect(page.locator(`#tab-${tabId}`)).toHaveClass(/active/, { timeout: 2000 });
-  }).toPass({ timeout: 20000 });
-}
-
-/**
- * Activate a sub-tab within the current main tab panel.
- */
-async function activateSubTab(page, subTabId) {
-  await expect(async () => {
-    await clickReady(page.locator(`.sub-tab-btn[data-subtab="${subTabId}"]`));
-    await expect(page.locator(`#subtab-${subTabId}`)).toHaveClass(/active/, { timeout: 2000 });
-  }).toPass({ timeout: 20000 });
+async function openArea(page, area) {
+  const drawer = page.locator('#drawer');
+  if (await drawer.isVisible()) {
+    await page.locator('#drawer-close').click();
+    await expect(drawer).toBeHidden();
+  }
+  await page.locator(area === 'help' ? 'header [data-area="help"]' : `.tile[data-area="${area}"]`).click();
+  await expect(page.locator(`#area-${area}`)).toBeVisible();
 }
 
 /**
@@ -54,7 +48,7 @@ async function activateSubTab(page, subTabId) {
 async function openOptionsPage(page, extensionId) {
   await page.goto(`chrome-extension://${extensionId}/options.html`);
   await page.waitForLoadState('domcontentloaded');
-  // Match smoke.spec: networkidle settles i18n/storage init so tab labels stop shifting.
+  // Match smoke.spec: networkidle settles i18n/storage init so labels stop shifting.
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
 
   const wizard = page.locator('#onboarding-wizard-screen');
@@ -85,7 +79,7 @@ async function openOptionsPage(page, extensionId) {
 
   // Finally ensure the settings shell is visible and the page is initialized.
   await expect(settingsShell).toBeVisible({ timeout: 10000 });
-  await expect(page.locator('.tab-btn[data-tab="github"]')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('.tile').first()).toBeVisible({ timeout: 10000 });
 
   await page.locator('#language-select option[value="auto"]').waitFor({
     state: 'attached',
@@ -97,6 +91,5 @@ module.exports = {
   skipWizardIfVisible,
   openOptionsPage,
   clickReady,
-  activateMainTab,
-  activateSubTab,
+  openArea,
 };

@@ -86,4 +86,12 @@ describe('LinkwardenAPI', () => {
     const found = await api.getLinkByUrl('https://example.com/page');
     assert.equal(found.id, 7);
   });
+
+  it('getLinkByUrl treats another query as another page, but ignores a trailing slash', async () => {
+    mockFetch(() => ({ body: { response: [{ id: 1, url: 'https://a.test/item?id=1' }, { id: 2, url: 'https://a.test/docs/' }] } }));
+    const api = new LinkwardenAPI('https://lw.example.com', 'tok');
+    assert.equal((await api.getLinkByUrl('https://a.test/item?id=1')).id, 1);
+    assert.equal(await api.getLinkByUrl('https://a.test/item?id=2'), null);
+    assert.equal((await api.getLinkByUrl('https://a.test/docs')).id, 2);
+  });
 });

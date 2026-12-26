@@ -377,7 +377,9 @@ describe('sync() paths', () => {
     gh.replaceFiles(remoteFiles);
     const result = await sync();
     assert.equal(result.success, true);
-    assert.equal(result.message, 'sync_pushSuccess');
+    assert.equal(gh.calls.some((c) => c.method === 'POST' && c.url.endsWith('/git/commits')), true);
+    const tree = await chrome.bookmarks.getTree();
+    assert.deepEqual(tree[0].children[0].children.map((n) => n.title), ['GitHub']);
     assert.deepEqual(await getPendingLocalDeletes('default'), []);
   });
 

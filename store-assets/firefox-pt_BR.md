@@ -16,7 +16,7 @@ Destaques
 - Transferência de perfis e espelhos push: Copie favoritos entre perfis (substituir ou mesclar); remotes de backup push-only opcionais após cada sync.
 - Progresso de sync ao vivo: Texto de etapa durante push, pull e troca de perfil (ex. `3 / 12 arquivos` ou `1 de 3` etapas).
 - Backup compatível com Bitwarden para Git: Armazene exportações de cofre protegidas por senha no seu repo, criptografia extra opcional; listar, baixar ou excluir backups remotos.
-- UI nested-card: Seções agrupadas mais claras em Opções, assistente, popup e busca.
+- Nova página inicial: status, fluxo e todas as configurações em blocos, e um popup com troca de perfil.
 - Histórico de sync e restauração: Navegue commits anteriores, visualize mudanças com diff e restaure qualquer estado anterior com um clique.
 - Limpar órfãos remotos: Visualize e exclua arquivos de favoritos remotos que não existem mais localmente.
 - Sinergia Linkwarden: Salve páginas ou links na sua instância Linkwarden — capturas viewport, sync de coleções e tags predefinidas.

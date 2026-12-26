@@ -6,6 +6,7 @@
  */
 
 const { test } = require('./fixtures/extension.js');
+const { openArea } = require('./helpers/options-page.js');
 const { resetTestRepo } = require('./helpers/repo-reset.js');
 const {
   addBookmarkToRepo,
@@ -32,14 +33,13 @@ async function configureExtension(page, extensionId) {
   await page.waitForLoadState('networkidle');
   page.on('dialog', (d) => d.dismiss());
   await skipWizardIfVisible(page);
-  await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
-  await test.expect(page.locator('#subtab-github-connection')).toHaveClass(/active/);
+  await openArea(page, 'conn');
 
   await page.locator('#token').fill(process.env.GITSYNCMARKS_GITHUB_PAT);
   await page.locator('#owner').fill(process.env.GITSYNCMARKS_GITHUB_OWNER);
   await page.locator('#repo').fill(process.env.GITSYNCMARKS_GITHUB_REPO);
   await page.locator('#repo').dispatchEvent('change');
-  await test.expect(page.locator('#save-github-result')).toHaveClass(/success/, { timeout: 5000 });
+  await test.expect(page.locator('.toast.visible')).toHaveClass(/success/, { timeout: 5000 });
 }
 
 test.describe('Sync', () => {
@@ -67,7 +67,8 @@ test.describe('Sync', () => {
     await popup.waitForLoadState('networkidle');
 
     await popup.locator('#push-btn').click();
-    await test.expect(popup.locator('#status-message')).toContainText(/success|ready|synced|loaded from github/i, { timeout: 15000 });
+    await popup.locator('#app-dialog-confirm').click();
+    await test.expect(popup.locator('#status-area')).toHaveAttribute('data-state', 'ok', { timeout: 15000 });
     await popup.close();
 
     // Either bookmark files or at least minimal structure (if Ctrl+D didn't add one)
@@ -85,7 +86,8 @@ test.describe('Sync', () => {
     await popup.waitForLoadState('networkidle');
 
     await popup.locator('#pull-btn').click();
-    await test.expect(popup.locator('#status-message')).toContainText(/success|ready|synced|loaded from github/i, { timeout: 15000 });
+    await popup.locator('#app-dialog-confirm').click();
+    await test.expect(popup.locator('#status-area')).toHaveAttribute('data-state', 'ok', { timeout: 15000 });
     await popup.close();
 
     // Verify via getStatus (options page has extension context)
@@ -113,7 +115,8 @@ test.describe('Sync', () => {
     await popup.goto(`chrome-extension://${extensionId}/popup.html`);
     await popup.waitForLoadState('networkidle');
     await popup.locator('#push-btn').click();
-    await test.expect(popup.locator('#status-message')).toContainText(/success|ready|synced|loaded from github/i, { timeout: 15000 });
+    await popup.locator('#app-dialog-confirm').click();
+    await test.expect(popup.locator('#status-area')).toHaveAttribute('data-state', 'ok', { timeout: 15000 });
     const countAfterPush = await countBookmarkFilesInToolbar();
 
     // 2. Add bookmark via GitHub API (remote-only change)
@@ -130,7 +133,7 @@ test.describe('Sync', () => {
     await popup.goto(`chrome-extension://${extensionId}/popup.html`);
     await popup.waitForLoadState('networkidle');
     await popup.locator('#sync-btn').click();
-    await test.expect(popup.locator('#status-message')).toContainText(/success|ready|synced|loaded from github/i, { timeout: 15000 });
+    await test.expect(popup.locator('#status-area')).toHaveAttribute('data-state', 'ok', { timeout: 15000 });
     await popup.close();
 
     // 5. Verify both local and remote bookmarks merged into repo (count increased)

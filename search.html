@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitSyncMarks - Bookmark Search</title>
+  <title>GitSyncMarks</title>
   <link rel="stylesheet" href="ui-density.css">
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="search.css">
@@ -12,35 +12,26 @@
 
 <body>
   <main class="search-shell">
-    <header class="search-header">
-      <div class="search-title-wrap">
-        <img src="icons/icon48-plain.png" alt="" class="search-logo">
-        <div>
-          <h1 data-i18n="search_title">Bookmark Search</h1>
-          <p class="subtitle" data-i18n="search_subtitle">Search local bookmarks and open matches in a new tab.</p>
-        </div>
-      </div>
-      <div class="search-header-actions">
-        <button type="button" id="search-sync-btn" class="search-sync-btn" aria-label="Sync now" title="Sync now">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" class="search-sync-icon">
-            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.92-10.26l5.58 5.58" />
-          </svg>
+    <header class="hero search-header">
+      <div class="search-title-row">
+        <img src="icons/icon48-plain.png" alt="" class="search-logo" width="24" height="24">
+        <h1 data-i18n="search_title">Bookmark Search</h1>
+        <button type="button" id="search-sync-btn" class="btn btn-ghost" data-i18n="search_syncBtn">Sync now</button>
+        <button type="button" id="search-close-btn" class="btn btn-ghost search-close" data-i18n-aria-label="search_closeBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
         </button>
-        <button type="button" id="search-close-btn" class="search-close-btn" aria-label="Close search popup">x</button>
+      </div>
+      <div class="search-input-wrap">
+        <input type="text" id="search-input" role="combobox" aria-expanded="false" aria-controls="search-results"
+          aria-autocomplete="list" data-i18n-aria-label="search_title" data-i18n-placeholder="search_inputPlaceholder"
+          placeholder="Type title or URL..." autocomplete="off" spellcheck="false" autofocus>
+        <button type="button" id="search-clear-btn" class="btn btn-quiet btn-sm hidden" data-i18n="search_clearBtn">Clear</button>
       </div>
     </header>
 
-    <div class="search-row">
-      <div class="search-input-wrap">
-        <input type="text" id="search-input" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" data-i18n-placeholder="search_inputPlaceholder"
-          placeholder="Type title or URL..." autocomplete="off">
-        <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search">X</button>
-      </div>
-    </div>
-
-    <div id="search-status" class="search-status" aria-live="polite"></div>
-    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" data-i18n-aria-label="search_resultsLabel"></ul>
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results" role="listbox" data-i18n-aria-label="search_resultsLabel" aria-label="Search results"></ul>
+    <p class="search-keys" data-i18n="search_keysHint">↑ ↓ to choose, Enter to open, Esc to close</p>
   </main>
 
   <script type="module" src="search.js"></script>

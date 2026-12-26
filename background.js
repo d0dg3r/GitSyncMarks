@@ -35,6 +35,7 @@ import {
   listSyncHistory,
   restoreFromCommit,
   restoreLocalBackup,
+  importBookmarks,
   previewSync,
   resolveConflictFile,
   getPreviousCommitSha,
@@ -48,6 +49,7 @@ import {
   deleteBitwardenBackup,
   STORAGE_KEYS,
 } from './lib/sync-engine.js';
+import { importSettingsJson } from './lib/sync-settings.js';
 import { startKeepAlive, stopKeepAlive } from './lib/keep-alive.js';
 import { log as debugLog, getLogAsString, getDebugLogExportContent } from './lib/debug-log.js';
 import { createApi } from './lib/sync-settings.js';
@@ -55,8 +57,8 @@ import { bitwardenBackupPasswordKey } from './lib/storage-keys.js';
 import { previewTransfer, transferBookmarks } from './lib/profile-transfer.js';
 import { testMirrorConnection } from './lib/mirror-push.js';
 import { migrateTokenIfNeeded, encryptToken } from './lib/crypto.js';
-import { migrateToProfiles, getActiveProfileId, getActiveProfile, getProfiles, getSyncState, addPendingLocalDeletes } from './lib/profile-manager.js';
-import { collectBookmarkFilenames, generateFilename, SYNC_ROLES } from './lib/bookmark-serializer.js';
+import { migrateToProfiles, getActiveProfileId, getActiveProfile, getProfiles, sortedProfileEntries, getSyncState, addPendingLocalDeletes } from './lib/profile-manager.js';
+import { collectBookmarkFilenames, generateFilename, isSeparatorNode, SYNC_ROLES } from './lib/bookmark-serializer.js';
 import { getRootRoleForBookmarkId } from './lib/bookmark-helpers.js';
 import { getLatestLocalBackupInfo } from './lib/local-backup.js';
 import { buildDiagnosticsText } from './lib/diagnostics.js';
@@ -197,7 +199,7 @@ async function showNotificationIfEnabled(result) {
   if (!result || result.alreadyInProgress) return;
   try {
     const settings = await getSettings();
-    const mode = settings[STORAGE_KEYS.NOTIFICATIONS_MODE] ?? 'all';
+    const mode = settings?.[STORAGE_KEYS.NOTIFICATIONS_MODE] ?? 'all';
     if (mode === 'off') return;
     if (mode === 'errorsOnly' && result.success) return;
     const title = result.success ? getMessage('notification_titleSuccess') : getMessage('notification_titleFailure');
@@ -314,6 +316,7 @@ chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
     if (SYNC_ROLES.includes(oldRole) && !SYNC_ROLES.includes(newRole)) {
       try {
         const [node] = await chrome.bookmarks.getSubTree(id);
+        if (isSeparatorNode(node)) return;
         const names = node?.url
           ? [generateFilename(node.title || '', node.url)]
           : collectBookmarkFilenames(node);
@@ -338,10 +341,13 @@ async function triggerAutoSync() {
   if (bookmarkImportRunning) return;
 
   const settings = await getSettings();
-  if (settings[STORAGE_KEYS.AUTO_SYNC] && isConfigured(settings)) {
+  if (isConfigured(settings) && settings[STORAGE_KEYS.AUTO_SYNC]) {
     await debugLog('background: auto-sync triggered (bookmark event)');
     const delayMs = settings[STORAGE_KEYS.DEBOUNCE_DELAY] ?? 5000;
-    debouncedSync(delayMs, showNotificationIfEnabled);
+    debouncedSync(delayMs, async (result) => {
+      await updateSyncStatusBadge(result);
+      await showNotificationIfEnabled(result);
+    });
   }
 }
 
@@ -370,7 +376,7 @@ chrome.windows?.onFocusChanged?.addListener(async (windowId) => {
   if (windowId === chrome.windows.WINDOW_ID_NONE || windowId < 0) return;
 
   const settings = await getSettings();
-  if (!settings[STORAGE_KEYS.SYNC_ON_FOCUS] || !isConfigured(settings)) return;
+  if (!isConfigured(settings) || !settings[STORAGE_KEYS.SYNC_ON_FOCUS]) return;
 
   const profileId = settings.profileId || await getActiveProfileId();
   const syncState = await getSyncState(profileId);
@@ -391,8 +397,8 @@ chrome.windows?.onFocusChanged?.addListener(async (windowId) => {
 
 async function setupAlarm() {
   const settings = await getSettings();
-  const interval = settings[STORAGE_KEYS.SYNC_INTERVAL] || 15;
-  const enabled = !!(settings[STORAGE_KEYS.AUTO_SYNC] && isConfigured(settings));
+  const interval = settings?.[STORAGE_KEYS.SYNC_INTERVAL] || 15;
+  const enabled = isConfigured(settings) && !!settings[STORAGE_KEYS.AUTO_SYNC];
 
   // Re-creating the alarm restarts its period. This runs on every service-worker start,
   // so keep an existing alarm with the same period instead of resetting it.
@@ -495,13 +501,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === 'getStatus') {
     Promise.all([getSyncStatus(), getActiveProfile(), getProfiles(), getActiveProfileId(), getSettings(), getLatestLocalBackupInfo()])
       .then(([status, profile, profiles, activeProfileId, settings, localBackup]) => {
-        const profileList = Object.entries(profiles || {}).map(([id, p]) => ({ id, name: p.name || id }));
+        const profileList = sortedProfileEntries(profiles).map(([id, p]) => ({ id, name: p.name || id }));
         sendResponse({
           ...status,
           profileName: profile?.name || null,
           profiles: profileList,
           activeProfileId: activeProfileId || null,
-          profileSwitchWithoutConfirm: !!settings.profileSwitchWithoutConfirm,
+          profileSwitchWithoutConfirm: !!settings?.profileSwitchWithoutConfirm,
           localBackup,
         });
       })
@@ -544,6 +550,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .catch((err) => sendResponse({ success: false, message: err?.message || String(err) }));
     return true;
   }
+  if (message.action === 'importSettings') {
+    importSettingsJson(message.json)
+      .then(setupAlarm)
+      .then(() => sendResponse({ success: true }))
+      .catch((err) => sendResponse({ success: false, message: err.message }));
+    return true;
+  }
+  if (message.action === 'importBookmarks') {
+    startKeepAlive();
+    importBookmarks(message.roles || {})
+      .then(sendResponse)
+      .finally(() => stopKeepAlive());
+    return true;
+  }
   if (message.action === 'previewTransfer') {
     previewTransfer(message.params)
       .then((result) => sendResponse(result))
@@ -582,12 +602,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
     switchProfile(targetId)
       .then(async (result) => {
-        if (result?.alreadyInProgress) {
-          sendResponse({ success: false, message: result.message });
+        if (!result.success) {
+          sendResponse(result);
           return;
         }
         await refreshProfileMenuItems();
-        sendResponse({ success: true, message: getMessage('sync_loadedFromRemote') });
+        sendResponse({ ...result, message: result.warning || getMessage('sync_loadedFromRemote') });
       })
       .catch((err) => {
         console.error('[GitSyncMarks] switchProfile failed:', err);
@@ -775,10 +795,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true; // keep channel open for async response
   }
   if (message.action === 'captureScreenshot') {
-    const { windowId } = message;
+    const { tabId, windowId } = message;
     const targetWindowId = windowId ? parseInt(windowId, 10) : null;
     (async () => {
       try {
+        // The capture shows the visible tab: bring the saved page back if another tab is in front.
+        if (tabId) await chrome.tabs.update(parseInt(tabId, 10), { active: true });
         // Focus the source window so captureVisibleTab captures the right content
         if (targetWindowId) {
           await chrome.windows.update(targetWindowId, { focused: true });
@@ -804,10 +826,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 // ---- Refresh context menu when profiles change ----
 
 chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.activeProfileId) {
+    setupContextMenus();
+  }
   if (
     area === 'sync' &&
     (changes.profiles ||
-      changes.activeProfileId ||
       changes.contextMenuItems ||
       changes.contextMenuSubmenus ||
       changes.linkwardenEnabled)
@@ -865,7 +889,7 @@ chrome.runtime.onStartup.addListener(async () => {
   }
 
   const settings = await getSettings();
-  if (settings[STORAGE_KEYS.SYNC_ON_STARTUP] && isConfigured(settings)) {
+  if (isConfigured(settings) && settings[STORAGE_KEYS.SYNC_ON_STARTUP]) {
     setTimeout(() => {
       sync().then(async (result) => {
         await updateSyncStatusBadge(result);

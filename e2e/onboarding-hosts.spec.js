@@ -11,6 +11,7 @@
  */
 
 const { test } = require('./fixtures/extension.js');
+const { openArea } = require('./helpers/options-page.js');
 const { ephemeralRepoName } = require('./helpers/e2e-repo-names.js');
 const {
   getConfiguredHosts,
@@ -29,40 +30,6 @@ async function openOptions(page, extensionId) {
     await page.goto(url);
   }
   await page.waitForLoadState('networkidle');
-}
-
-async function grantHostPermission(page, serverUrl) {
-  if (!serverUrl) return true;
-  let origin;
-  try {
-    origin = `${new URL(serverUrl).origin}/*`;
-  } catch {
-    return false;
-  }
-  // Tie request to a user gesture (required by chrome.permissions.request).
-  return page.evaluate(async (originPattern) => {
-    const btn = document.createElement('button');
-    btn.id = 'e2e-grant-host-perm';
-    btn.textContent = 'grant';
-    document.body.appendChild(btn);
-    return new Promise((resolve) => {
-      btn.addEventListener(
-        'click',
-        async () => {
-          try {
-            const granted = await chrome.permissions.request({ origins: [originPattern] });
-            resolve(!!granted);
-          } catch {
-            resolve(false);
-          } finally {
-            btn.remove();
-          }
-        },
-        { once: true }
-      );
-      btn.click();
-    });
-  }, origin);
 }
 
 async function disableAutoSync(page) {
@@ -136,7 +103,7 @@ async function advanceWizardUntilFinish(page, { timeoutMs = 90000 } = {}) {
         throw new Error(`Wizard failed before finish: ${text || '(no status text)'}`);
       }
     }
-    const confirmYes = page.locator('#onboarding-confirm-yes-btn');
+    const confirmYes = page.locator('#app-dialog-confirm');
     if (await confirmYes.isVisible().catch(() => false)) {
       await confirmYes.click();
       continue;
@@ -158,7 +125,7 @@ async function advanceWizardUntilFinish(page, { timeoutMs = 90000 } = {}) {
 async function advanceWizardToRepoDecision(page, host) {
   const wizard = page.locator('#onboarding-wizard-screen');
   if (!(await wizard.isVisible())) {
-    await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+    await openArea(page, 'app');
     await page.locator('#onboarding-wizard-start-btn').click();
   }
   await test.expect(wizard).toBeVisible();
@@ -168,8 +135,6 @@ async function advanceWizardToRepoDecision(page, host) {
   await page.locator('#onboarding-wizard-git-provider').selectOption(host.provider);
   if (host.serverUrl) {
     await page.locator('#onboarding-wizard-server-url').fill(host.serverUrl);
-    const granted = await grantHostPermission(page, host.serverUrl);
-    test.expect(granted).toBeTruthy();
   }
   await page.locator('#onboarding-wizard-next-btn').click(); // provider -> tokenHelp
 
@@ -189,21 +154,7 @@ async function runAutoCreateFlow(page, host, { repoName, path }) {
   await page.locator('#onboarding-wizard-path').fill(path);
   await page.locator('#onboarding-wizard-next-btn').click(); // -> environment
   await page.locator('#onboarding-wizard-next-btn').click(); // check / seed
-  // Empty local + autoCreate may auto-seed and jump toward finish; click Finish if needed.
-  for (let i = 0; i < 3; i += 1) {
-    const title = await page.locator('#onboarding-wizard-step-title').textContent();
-    if (/all set|fertig|ready|finish/i.test(String(title || ''))) break;
-    const next = page.locator('#onboarding-wizard-next-btn');
-    if (await next.isEnabled()) {
-      await next.click();
-    } else {
-      break;
-    }
-  }
-  await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(
-    /all set|fertig|ready|finish/i,
-    { timeout: 90000 }
-  );
+  await advanceWizardUntilFinish(page);
 }
 
 async function runManualFixtureFlow(page, host, { path }) {
@@ -215,20 +166,12 @@ async function runManualFixtureFlow(page, host, { path }) {
   await page.locator('#onboarding-wizard-path').fill(path);
   await page.locator('#onboarding-wizard-next-btn').click();
   await page.locator('#onboarding-wizard-next-btn').click();
-  for (let i = 0; i < 4; i += 1) {
-    const title = await page.locator('#onboarding-wizard-step-title').textContent();
-    if (/all set|fertig|ready|finish/i.test(String(title || ''))) break;
-    const next = page.locator('#onboarding-wizard-next-btn');
-    if (await next.isEnabled()) await next.click();
-    else break;
-  }
-  await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(
-    /all set|fertig|ready|finish/i,
-    { timeout: 90000 }
-  );
+  await advanceWizardUntilFinish(page);
 }
 
 const hosts = getConfiguredHosts();
+// Nobody can answer the browser's permission prompt in a test, so these servers are allowed from the start.
+test.use({ allowedServers: hosts.map((host) => host.serverUrl).filter(Boolean) });
 
 test.describe('Onboarding dual-host matrix', () => {
   test.skip(hosts.length === 0, 'No GITSYNCMARKS_GITHUB_* or GITSYNCMARKS_FORGEJO_* credentials configured');
@@ -365,7 +308,7 @@ test.describe('Onboarding dual-host matrix', () => {
       await page.locator('#onboarding-wizard-skip-btn').click();
       await test.expect(wizard).toBeHidden({ timeout: 3000 });
     }
-    await page.locator('.sub-tab-btn[data-subtab="github-connection"]').click();
+    await openArea(page, 'conn');
     await page.locator('#token').fill(github.token);
     await page.locator('#owner').fill(github.owner);
     await page.locator('#repo').fill('');

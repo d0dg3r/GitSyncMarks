@@ -1,41 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitSyncMarks – Settings</title>
-  <link rel="stylesheet" href="ui-density.css">
-  <link rel="stylesheet" href="shared.css">
-  <link rel="stylesheet" href="options.css">
-  <link rel="stylesheet" href="whats-new.css">
-</head>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitSyncMarks</title>
+    <link rel="stylesheet" href="ui-density.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="options.css">
+    <link rel="stylesheet" href="whats-new.css">
+  </head>
 
-<body>
-  <div class="container">
-    <header class="page-header">
-      <h1>
-        <img src="icons/icon48-plain.png" alt="Icon" class="header-icon">
-        GitSyncMarks
-      </h1>
-      <div class="header-actions">
-        <select id="language-select">
-          <!-- Populated dynamically -->
-        </select>
-        <div id="density-selector" class="header-segmented" role="radiogroup" aria-label="UI density" data-i18n-aria-label="options_densityGroupLabel">
-          <button type="button" role="radio" aria-checked="false" class="seg-btn" data-density="compact" aria-label="Compact" data-i18n-aria-label="options_densityCompact" title="Compact" data-i18n-title="options_densityCompact">S</button>
-          <button type="button" role="radio" aria-checked="true" class="seg-btn active" data-density="medium" aria-label="Medium" data-i18n-aria-label="options_densityMedium" title="Medium" data-i18n-title="options_densityMedium">M</button>
-          <button type="button" role="radio" aria-checked="false" class="seg-btn" data-density="large" aria-label="Large" data-i18n-aria-label="options_densityLarge" title="Large" data-i18n-title="options_densityLarge">L</button>
-        </div>
-        <div id="theme-selector" class="header-segmented" role="radiogroup" aria-label="Theme" data-i18n-aria-label="options_theme">
-          <button type="button" role="radio" aria-checked="false" class="seg-btn" data-theme="auto" aria-label="Auto" data-i18n-aria-label="options_themeAutoLabel" title="Auto" data-i18n-title="options_themeAutoLabel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/><path d="M16 12a4 4 0 01-4 4" fill="currentColor" opacity=".4"/></svg></button>
-          <button type="button" role="radio" aria-checked="false" class="seg-btn" data-theme="dark" aria-label="Dark" data-i18n-aria-label="options_themeDarkLabel" title="Dark" data-i18n-title="options_themeDarkLabel"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg></button>
-          <button type="button" role="radio" aria-checked="false" class="seg-btn" data-theme="light" aria-label="Light" data-i18n-aria-label="options_themeLightLabel" title="Light" data-i18n-title="options_themeLightLabel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72l1.42-1.42"/></svg></button>
-        </div>
-      </div>
-    </header>
-
-    <section id="onboarding-wizard-screen" class="card onboarding-screen" style="display: none;">
+  <body>
+    <!-- ==================== Setup wizard ==================== -->
+    <section id="onboarding-wizard-screen" class="onboarding-screen" style="display: none;">
       <h2 data-i18n="options_onboardingWizardTitle">Setup wizard</h2>
       <p id="onboarding-wizard-step-title" class="onboarding-wizard-step-title"></p>
       <p id="onboarding-wizard-step-text" class="onboarding-wizard-step-text"></p>
@@ -43,11 +21,11 @@
         <span id="onboarding-wizard-progress" class="onboarding-wizard-progress"></span>
       </div>
 
-      <div id="onboarding-wizard-provider-group" class="onboarding-wizard-section panel-compact" style="display: none;">
+      <div id="onboarding-wizard-provider-group" class="onboarding-wizard-section" style="display: none;">
         <label for="onboarding-wizard-git-provider" data-i18n="options_gitProvider">Git provider</label>
         <select id="onboarding-wizard-git-provider"></select>
         <div id="onboarding-wizard-ghe-disclosure" class="hidden">
-          <label class="mirror-option-toggle">
+          <label class="check">
             <input type="checkbox" id="onboarding-wizard-ghe-enabled">
             <span data-i18n="options_gheServerUrlEnabled">Use custom server URL (GitHub Enterprise)</span>
           </label>
@@ -59,33 +37,32 @@
         </div>
       </div>
 
-      <div id="onboarding-wizard-token-help" class="onboarding-wizard-section panel-compact" style="display: none;">
+      <div id="onboarding-wizard-token-help" class="onboarding-wizard-section" style="display: none;">
         <div id="onboarding-wizard-token-help-github">
-        <p data-i18n="options_onboardingWizardTokenHelpIntro">A Personal Access Token (PAT) lets GitSyncMarks access
-          your GitHub repository to sync bookmarks. You create it in your GitHub account settings.</p>
-        <p data-i18n-html="options_onboardingWizardTokenHelpScopes">The token needs the <code>repo</code> scope. This
-          gives read/write access to your repositories (including private ones) and lets the extension create a repo if
-          you choose auto-create. Treat the token like a password and keep it private.</p>
-        <ol class="onboarding-wizard-token-steps">
-          <li data-i18n="options_onboardingWizardTokenStep1">Click the link below to open GitHub's token creation page.
-          </li>
-          <li data-i18n="options_onboardingWizardTokenStep2">Give the token a name (e.g. "GitSyncMarks") and set an
-            expiration if you prefer.</li>
-          <li data-i18n-html="options_onboardingWizardTokenStep3">Under "Scopes", check <code>repo</code> (full control
-            of private repositories).</li>
-          <li data-i18n="options_onboardingWizardTokenStep4">Click "Generate token", copy it, and paste it in the field
-            below.</li>
-        </ol>
-        <a href="https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks+Sync" target="_blank"
-          rel="noopener" class="onboarding-wizard-token-link" data-i18n="options_onboardingWizardTokenHelpLink">Open
-          GitHub token page</a>
+          <p data-i18n="options_onboardingWizardTokenHelpIntro">A Personal Access Token (PAT) lets GitSyncMarks access your GitHub repository to sync bookmarks. You create it in your GitHub account settings.</p>
+          <p data-i18n-html="options_onboardingWizardTokenHelpScopes">The token needs the <code>repo</code> scope (classic) or <code>Contents: Read/Write</code> and <code>Metadata: Read</code> (fine-grained). This gives access to your repositories and lets the extension create a repo if you choose auto-create. Keep it private.</p>
+          <ol class="onboarding-wizard-token-steps">
+            <li data-i18n="options_onboardingWizardTokenStep1">Click the link below to open GitHub's token creation page.
+            </li>
+            <li data-i18n="options_onboardingWizardTokenStep2">Give the token a name (e.g. "GitSyncMarks") and set an
+              expiration if you prefer.</li>
+            <li data-i18n-html="options_onboardingWizardTokenStep3">Under "Scopes", check <code>repo</code> (full control
+              of private repositories).</li>
+            <li data-i18n="options_onboardingWizardTokenStep4">Click "Generate token", copy it, and paste it in the field
+              below.</li>
+          </ol>
+          <a href="https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks+Sync" target="_blank" rel="noopener" class="onboarding-wizard-token-link" data-i18n="options_onboardingWizardTokenHelpLink">Open
+            GitHub token page</a>
+        </div>
+        <div id="onboarding-wizard-token-help-gitlab" class="hidden">
+          <p data-i18n-html="options_gitlabTokenWizardHelpHtml">In GitLab, open <strong>Edit profile → Access tokens → Add new token</strong>. Select the <code>api</code> scope and copy the token. It is shown only once.</p>
         </div>
         <div id="onboarding-wizard-token-help-gitea" class="hidden">
-          <p data-i18n-html="options_giteaTokenWizardHelpHtml">In Gitea, open User Settings → Applications.</p>
+          <p data-i18n-html="options_giteaTokenWizardHelpHtml">In Gitea, open <strong>User Settings → Applications → Generate New Token</strong>. Enable repository read and write. Copy the token — it is shown only once. Gitea tokens do not use GitHub prefixes like <code>ghp_</code>.</p>
         </div>
       </div>
 
-      <div id="onboarding-wizard-has-token-group" class="onboarding-wizard-section panel-compact" style="display: none;">
+      <div id="onboarding-wizard-has-token-group" class="onboarding-wizard-section" style="display: none;">
         <label for="onboarding-wizard-has-token" data-i18n="options_onboardingWizardHasTokenLabel">Do you already have a
           token?</label>
         <select id="onboarding-wizard-has-token">
@@ -94,12 +71,12 @@
         </select>
       </div>
 
-      <div id="onboarding-wizard-token-group" class="onboarding-wizard-section panel-compact" style="display: none;">
+      <div id="onboarding-wizard-token-group" class="onboarding-wizard-section" style="display: none;">
         <label for="onboarding-wizard-token" data-i18n="options_patLabel">Personal Access Token (PAT)</label>
         <input type="password" id="onboarding-wizard-token" data-i18n-placeholder="options_tokenPlaceholderGithub" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
       </div>
 
-      <div id="onboarding-wizard-repo-flow-group" class="onboarding-wizard-section panel-compact" style="display: none;">
+      <div id="onboarding-wizard-repo-flow-group" class="onboarding-wizard-section" style="display: none;">
         <label for="onboarding-wizard-repo-flow" data-i18n="options_onboardingWizardRepoFlowLabel">Repository setup
           mode</label>
         <select id="onboarding-wizard-repo-flow">
@@ -108,10 +85,9 @@
         </select>
       </div>
 
-      <div id="onboarding-wizard-repo-group" class="onboarding-wizard-section panel-compact" style="display: none;">
+      <div id="onboarding-wizard-repo-group" class="onboarding-wizard-section" style="display: none;">
         <label for="onboarding-wizard-owner" data-i18n="options_repoOwner">Repository Owner</label>
-        <input type="text" id="onboarding-wizard-owner" data-i18n-placeholder="options_ownerPlaceholder"
-          placeholder="your-github-username">
+        <input type="text" id="onboarding-wizard-owner" data-i18n-placeholder="options_ownerPlaceholder" placeholder="your-github-username">
         <label for="onboarding-wizard-repo" data-i18n="options_repoName">Repository Name</label>
         <input type="text" id="onboarding-wizard-repo" placeholder="e.g. my-bookmarks" value="my-bookmarks">
         <label for="onboarding-wizard-branch" data-i18n="options_branch">Branch</label>
@@ -120,21 +96,17 @@
         <input type="text" id="onboarding-wizard-path" placeholder="bookmarks" value="bookmarks">
       </div>
 
-      <div id="onboarding-wizard-sync-choice-group" class="onboarding-wizard-section panel-compact onboarding-wizard-sync-choice" style="display: none;">
+      <div id="onboarding-wizard-sync-choice-group" class="onboarding-wizard-section onboarding-wizard-sync-choice" style="display: none;">
         <label for="onboarding-wizard-sync-mode" data-i18n="options_onboardingWizardSyncModeLabel">First sync action</label>
         <select id="onboarding-wizard-sync-mode"></select>
         <p id="onboarding-wizard-sync-warning" class="onboarding-wizard-sync-warning" role="status"></p>
       </div>
 
       <div class="onboarding-wizard-actions">
-        <button type="button" id="onboarding-wizard-action-btn" class="btn btn-secondary btn-sm"
-          style="display: none;"></button>
-        <button type="button" id="onboarding-wizard-back-btn" class="btn btn-secondary btn-sm"
-          data-i18n="options_onboardingWizardBack">Back</button>
-        <button type="button" id="onboarding-wizard-next-btn" class="btn btn-primary btn-sm"
-          data-i18n="options_onboardingWizardNext">Next</button>
-        <button type="button" id="onboarding-wizard-skip-btn" class="btn btn-secondary btn-sm"
-          data-i18n="options_onboardingWizardSkip">Exit</button>
+        <button type="button" id="onboarding-wizard-action-btn" class="btn btn-secondary" style="display: none;"></button>
+        <button type="button" id="onboarding-wizard-back-btn" class="btn btn-secondary" data-i18n="options_onboardingWizardBack">Back</button>
+        <button type="button" id="onboarding-wizard-next-btn" class="btn btn-primary" data-i18n="options_onboardingWizardNext">Next</button>
+        <button type="button" id="onboarding-wizard-skip-btn" class="btn btn-secondary" data-i18n="options_onboardingWizardSkip">Exit</button>
       </div>
 
       <!-- Single unified feedback area for all states -->
@@ -145,772 +117,251 @@
           <span id="onboarding-wizard-elapsed" class="wizard-status-elapsed"></span>
         </div>
       </div>
-      <!-- Keep result id alive for non-loading messages (success/error reuse wizard-status) -->
-      <span id="onboarding-wizard-result" style="display:none;"></span>
     </section>
 
-    <div id="settings-shell">
-      <nav class="tab-bar">
-        <button class="tab-btn active" data-tab="github" data-i18n="options_tabGit">Git</button>
-        <button class="tab-btn" data-tab="files" data-i18n="options_tabFiles">Files</button>
-        <button class="tab-btn" data-tab="menu" data-i18n="options_tabMenu">Menu</button>
-        <button class="tab-btn" data-tab="linkwarden" data-i18n="options_tabLinkwarden">Linkwarden</button>
-        <button class="tab-btn" data-tab="help" data-i18n="options_tabHelp">Help</button>
-        <button class="tab-btn" data-tab="about" data-i18n="options_tabAbout">About</button>
+    <!-- ==================== Start page ==================== -->
+    <main id="settings-shell" class="cockpit">
+      <header class="page-header">
+        <img src="icons/icon48-plain.png" alt="" width="28" height="28">
+        <span class="brand-name">GitSyncMarks</span>
+        <select id="profile-select" class="profile-select" aria-label="Profile" data-i18n-aria-label="options_profile" hidden></select>
+        <button type="button" class="btn btn-secondary" data-area="help" data-i18n="options_moreHelp">Help</button>
+      </header>
+
+      <section class="hero">
+        <div id="status-area" role="status" aria-live="polite" data-state="ok">
+          <h1 id="status-title"></h1>
+          <p id="status-message"></p>
+        </div>
+        <div class="flow" data-when="configured" hidden>
+          <button type="button" class="node" data-area="prof"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18"/></svg><b data-i18n="options_flowBrowser">This browser</b><small id="flow-profile"></small></button>
+          <div class="wire" id="wire-remote"><span id="flow-interval"></span></div>
+          <button type="button" class="node" data-area="conn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg><b id="flow-provider"></b><small id="flow-repo"></small></button>
+          <div class="wire" id="wire-mirror"><span id="flow-copy"></span></div>
+          <button type="button" class="node" data-area="conn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8zM16 8V4H4v12h4"/></svg><b id="flow-mirror-title"></b><small id="flow-mirror"></small></button>
+        </div>
+        <div class="actions" data-when="configured" hidden>
+          <button type="button" id="sync-btn" class="btn btn-hero"><span id="sync-spinner" class="spinner" hidden></span> <span id="sync-text" data-i18n="popup_syncNow">Sync Now</span></button>
+          <button type="button" id="push-btn" class="btn btn-ghost" data-i18n="popup_pushOnly">Upload only</button>
+          <button type="button" id="pull-btn" class="btn btn-ghost" data-i18n="popup_pullOnly">Download only</button>
+          <button type="button" id="hero-history-btn" class="btn btn-ghost" data-i18n="popup_history" data-area="safe">History</button>
+        </div>
+        <div class="actions" data-when="unconfigured" hidden>
+          <button type="button" id="hero-setup-btn" class="btn btn-hero" data-i18n="options_startSetup">Start setup</button>
+          <button type="button" id="hero-connect-btn" class="btn btn-ghost" data-i18n="options_areaConn" data-area="conn">Connection</button>
+        </div>
+      </section>
+
+      <section id="conflict-box" class="conflict-box" hidden>
+        <p id="conflict-description"></p>
+        <ul id="conflict-files"></ul>
+        <div class="actions">
+          <button type="button" id="force-push-btn" class="btn btn-secondary" data-i18n="popup_localToRemote">Local → Remote</button>
+          <button type="button" id="force-pull-btn" class="btn btn-secondary" data-i18n="popup_remoteToLocal">Remote → Local</button>
+        </div>
+      </section>
+
+      <ul class="facts" data-when="configured" hidden>
+        <li id="offline-status" class="fact-warning" hidden data-i18n="popup_offline">Offline — sync resumes when you are back online.</li>
+        <li id="token-expiry" class="fact-warning" hidden></li>
+        <li id="next-sync" hidden></li>
+        <li id="last-commit-wrap" hidden></li>
+        <li id="mirror-status" hidden></li>
+        <li id="trouble-links" hidden><a id="diagnostics-link" href="#" data-i18n="popup_diagnostics">Copy diagnostics</a> · <a href="https://github.com/d0dg3r/GitSyncMarks/issues" target="_blank" rel="noopener" data-i18n="popup_reportIssue">Report Issue</a></li>
+      </ul>
+
+      <nav class="tiles" aria-label="Settings" data-i18n-aria-label="options_subtitle">
+        <button type="button" class="tile" data-area="conn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg><b data-i18n="options_areaConn">Connection</b><span id="tile-conn"></span><small data-i18n="options_areaConnDesc">Where your bookmarks are stored</small></button>
+        <button type="button" class="tile" data-area="auto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><b data-i18n="options_areaAuto">Automatic sync</b><span id="tile-auto"></span><small data-i18n="options_areaAutoDesc">When to sync and when to notify you</small></button>
+        <button type="button" class="tile" data-area="safe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b data-i18n="options_areaSafe">Safety and history</b><span id="tile-safe"></span><small data-i18n="options_areaSafeDesc">Undo, restore, deletion guard, clean-up</small></button>
+        <button type="button" class="tile" data-area="prof"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M19 15a7 7 0 0 1 3 6"/></svg><b data-i18n="options_areaProf">Profiles</b><span id="tile-prof"></span><small data-i18n="options_areaProfDesc">Separate collections, for example work and private</small></button>
+        <button type="button" class="tile" data-area="files"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg><b data-i18n="options_areaFiles">Files in the repo</b><span id="tile-files"></span><small data-i18n="options_areaFilesDesc">README, HTML, RSS and Dashy</small></button>
+        <button type="button" class="tile" data-area="int"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><b data-i18n="options_areaInt">Integrations</b><span id="tile-int"></span><small data-i18n="options_areaIntDesc">Linkwarden, Bitwarden, GitHub repos</small></button>
+        <button type="button" class="tile" data-area="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b data-i18n="options_areaMenu">Menu and shortcuts</b><span id="tile-menu"></span><small data-i18n="options_areaMenuDesc">Right-click menu, folders, keyboard</small></button>
+        <button type="button" class="tile" data-area="dev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><b data-i18n="options_areaDev">Devices and backup</b><span id="tile-dev"></span><small data-i18n="options_areaDevDesc">Take your settings with you, export, import</small></button>
+        <button type="button" class="tile" data-area="app"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><b data-i18n="options_areaApp">Appearance and app</b><span id="tile-app"></span><small data-i18n="options_areaAppDesc">Language, colors, size, reset</small></button>
       </nav>
+    </main>
 
-
-      <!-- ==================== GitHub Tab ==================== -->
-      <div class="tab-content active" id="tab-github">
-
-        <div class="sub-tab-bar">
-          <button class="sub-tab-btn active" data-subtab="github-profile"
-            data-i18n="options_subTabProfile">Profile</button>
-          <button class="sub-tab-btn" data-subtab="github-connection"
-            data-i18n="options_subTabConnection">Connection</button>
-          <button class="sub-tab-btn" data-subtab="github-sync" data-i18n="options_subTabSync">Synchronization</button>
-          <button class="sub-tab-btn" data-subtab="github-repos" data-i18n="options_subTabRepos">GitHub Folder</button>
-        </div>
-
-
-        <div class="sub-tab-content active" id="subtab-github-profile">
-          <section class="card profile-selector-card">
-            <h2 data-i18n="options_profile">Profile</h2>
-            <div class="profile-main-row">
-              <div class="profile-select-wrap">
-                <label for="profile-select" class="form-label-inline" data-i18n="options_profile">Profile</label>
-                <select id="profile-select" class="profile-select"></select>
+    <!-- ==================== Settings drawer ==================== -->
+    <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+      <header class="drawer-header">
+        <h2 id="drawer-title" tabindex="-1"></h2>
+        <button type="button" id="drawer-close" class="btn-icon" aria-label="Close" title="Close" data-i18n-aria-label="options_close" data-i18n-title="options_close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div id="drawer-body" class="drawer-body">
+        <div class="area" id="area-conn" hidden>
+          <section class="block">
+            <h3 data-i18n="options_sectionRepository">Repository</h3>
+            <div class="row"><label for="git-provider"><b data-i18n="options_gitProvider">Git provider</b></label><select id="git-provider"></select></div>
+            <div class="row hidden" id="ghe-server-url-disclosure"><label for="ghe-server-url-enabled"><b data-i18n="options_gheServerUrlEnabled">Use custom server URL (GitHub Enterprise)</b></label><input type="checkbox" class="switch" role="switch" id="ghe-server-url-enabled"></div>
+            <div class="row stack hidden" id="server-url-group"><label for="server-url"><b data-i18n="options_serverUrl">Server URL</b><small data-i18n="options_serverUrlHint">Base URL of your Git server (no /api/v1 or /api/v4 suffix).</small></label><input type="url" id="server-url" placeholder="https://git.example.com"></div>
+            <div class="row stack"><label for="token"><b data-i18n="options_patLabel">Personal Access Token (PAT)</b><small id="token-hint" data-i18n-html="options_tokenHint">Requires the <code>repo</code> scope (classic) or <code>Contents: Read/Write</code> and <code>Metadata: Read</code> (fine-grained). <a href="https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks" target="_blank" rel="noopener">Create token</a></small></label><span class="input-row"><input type="password" id="token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" data-i18n-placeholder="options_tokenPlaceholderGithub" autocomplete="off"><button type="button" id="toggle-token" class="btn-icon" title="Show or hide" aria-label="Show or hide" data-i18n-title="options_showToken" data-i18n-aria-label="options_showToken"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button></span></div>
+            <p id="connection-hint" class="validation-result" role="status"></p>
+            <div class="row"><label for="owner"><b data-i18n="options_repoOwner">Repository Owner</b><small id="owner-hint" class="hidden"></small></label><input type="text" id="owner" placeholder="your-github-username" data-i18n-placeholder="options_ownerPlaceholder"></div>
+            <div class="row"><label for="repo"><b data-i18n="options_repoName">Repository Name</b></label><input type="text" id="repo" placeholder="my-bookmarks" value="my-bookmarks"></div>
+            <div class="row"><label for="branch"><b data-i18n="options_branch">Branch</b></label><input type="text" id="branch" placeholder="main" value="main"></div>
+            <div class="row stack"><label for="filepath"><b data-i18n="options_filePath">Folder Path in Repository</b><small data-i18n="options_filePathHint">Folder where bookmark files are stored (for example: bookmarks). Do not use a .json filename.</small></label><span class="input-row"><input type="text" id="filepath" placeholder="bookmarks" value="bookmarks"><button type="button" id="btn-browse-folder" class="btn-icon" title="Browse" aria-label="Browse" data-i18n-title="options_browseFolder" data-i18n-aria-label="options_browseFolder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-7l-2-3H5a2 2 0 0 0-2 2z"/></svg></button></span></div>
+            <div id="folder-browser" class="folder-browser hidden">
+              <div class="folder-browser-header">
+                <button type="button" id="btn-folder-up" class="btn-icon" disabled aria-label="Up one folder" data-i18n-aria-label="options_folderUp">↑</button>
+                <span id="folder-browser-path" class="folder-browser-path">/</span>
               </div>
-              <div class="profile-actions">
-                <span id="profile-limit" class="profile-limit"></span>
-                <span id="profile-spinner" class="spinner" style="display: none;"></span>
-                <span id="profile-switching-msg" class="profile-switching-msg" style="display: none;"></span>
-                <button type="button" id="profile-add-btn" class="btn btn-secondary btn-sm"
-                  data-i18n="options_profileAdd">+ Add</button>
-                <button type="button" id="profile-rename-btn" class="btn btn-secondary btn-sm"
-                  data-i18n="options_profileRename" style="display: none;">Rename</button>
-                <button type="button" id="profile-delete-btn" class="btn btn-secondary btn-sm btn-danger"
-                  data-i18n="options_profileDelete" title="" style="display: none;">Delete</button>
-              </div>
-            </div>
-            <div class="profile-options">
-              <label for="profile-switch-without-confirm" class="profile-option-toggle">
-                <input type="checkbox" id="profile-switch-without-confirm">
-                <span class="toggle-slider toggle-slider-sm"></span>
-                <span data-i18n="options_profileSwitchWithoutConfirm">Switch without confirmation</span>
-              </label>
-            </div>
-            <div id="profile-switch-confirm" class="profile-switch-confirm" style="display: none;">
-              <span id="profile-switch-confirm-text" class="profile-switch-confirm-text"></span>
-              <div class="profile-switch-confirm-actions">
-                <button type="button" id="profile-switch-confirm-btn" class="btn btn-primary btn-sm"
-                  data-i18n="options_profileSwitchConfirmBtn">Switch</button>
-                <button type="button" id="profile-switch-cancel-btn" class="btn btn-secondary btn-sm"
-                  data-i18n="options_profileSwitchCancelBtn">Cancel</button>
-              </div>
-            </div>
-            <div id="profile-delete-confirm" class="profile-inline-dialog" style="display: none;" role="alertdialog" aria-modal="true" aria-labelledby="profile-delete-confirm-text">
-              <span id="profile-delete-confirm-text" class="profile-inline-dialog-text"></span>
-              <div class="profile-inline-dialog-actions">
-                <button type="button" id="profile-delete-confirm-btn" class="btn btn-danger btn-sm"
-                  data-i18n="options_profileDelete">Delete</button>
-                <button type="button" id="profile-delete-cancel-btn" class="btn btn-secondary btn-sm"
-                  data-i18n="options_profileSwitchCancelBtn">Cancel</button>
-              </div>
-            </div>
-            <div id="profile-add-dialog" class="profile-inline-dialog" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="profile-add-name-label">
-              <div class="profile-inline-dialog-body">
-                <label for="profile-add-name-input" id="profile-add-name-label" class="profile-inline-dialog-label"
-                  data-i18n="options_profileAddNameLabel">Profile name</label>
-                <input type="text" id="profile-add-name-input" class="profile-inline-dialog-input"
-                  data-i18n-placeholder="options_profileAddPlaceholder" placeholder="New Profile">
-              </div>
-              <div class="profile-inline-dialog-actions">
-                <button type="button" id="profile-add-confirm-btn" class="btn btn-primary btn-sm"
-                  data-i18n="options_profileAddConfirmBtn">Add</button>
-                <button type="button" id="profile-add-cancel-btn" class="btn btn-secondary btn-sm"
-                  data-i18n="options_profileSwitchCancelBtn">Cancel</button>
-              </div>
-            </div>
-            <div id="profile-rename-dialog" class="profile-inline-dialog" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="profile-rename-label">
-              <div class="profile-inline-dialog-body">
-                <label for="profile-rename-input" id="profile-rename-label" class="profile-inline-dialog-label"
-                  data-i18n="options_profileRenameLabel">New name</label>
-                <input type="text" id="profile-rename-input" class="profile-inline-dialog-input">
-              </div>
-              <div class="profile-inline-dialog-actions">
-                <button type="button" id="profile-rename-confirm-btn" class="btn btn-primary btn-sm"
-                  data-i18n="options_profileRename">Rename</button>
-                <button type="button" id="profile-rename-cancel-btn" class="btn btn-secondary btn-sm"
-                  data-i18n="options_profileSwitchCancelBtn">Cancel</button>
-              </div>
-            </div>
-            <div id="profile-message" class="profile-message" style="display: none;"></div>
-            <div class="profile-transfer-actions" style="margin-top: 0.75rem;">
-              <button type="button" id="profile-transfer-open-btn" class="btn btn-secondary btn-sm"
-                data-i18n="options_transferOpen">Transfer…</button>
-            </div>
-            <div id="profile-transfer-dialog" class="profile-inline-dialog profile-transfer-dialog" style="display: none;" role="dialog" aria-modal="true">
-              <h3 data-i18n="options_transferTitle">Transfer bookmarks</h3>
-              <p class="card-desc" data-i18n="options_transferDesc">Copy bookmarks between profiles.</p>
-              <div class="form-group">
-                <label for="profile-transfer-source" data-i18n="options_transferSource">Source profile</label>
-                <select id="profile-transfer-source"></select>
-              </div>
-              <div class="form-group">
-                <label for="profile-transfer-target" data-i18n="options_transferTarget">Target profile</label>
-                <select id="profile-transfer-target"></select>
-              </div>
-              <div class="form-group">
-                <label for="profile-transfer-mode" data-i18n="options_transferMode">Mode</label>
-                <select id="profile-transfer-mode">
-                  <option value="replace" data-i18n="options_transferModeReplace">Replace target</option>
-                  <option value="merge" data-i18n="options_transferModeMerge">Merge into target</option>
-                </select>
-                <small id="profile-transfer-merge-hint" class="profile-transfer-merge-hint" style="display: none;" data-i18n="options_transferMergeHint">Merge hint</small>
-              </div>
-              <div class="form-group">
-                <label for="profile-transfer-folder" data-i18n="options_transferFolder">Folder (optional)</label>
-                <input type="text" id="profile-transfer-folder" placeholder="toolbar/work">
-                <small data-i18n="options_transferFolderHint">Relative path under repo folder.</small>
-              </div>
-              <label class="profile-option-toggle"><input type="checkbox" id="profile-transfer-push" checked> <span data-i18n="options_transferPush">Push to target repository</span></label>
-              <label class="profile-option-toggle"><input type="checkbox" id="profile-transfer-apply"> <span data-i18n="options_transferApplyLocal">Apply to browser (only when target is active)</span></label>
-              <div id="profile-transfer-warning" class="profile-message error" style="display: none;"></div>
-              <p id="profile-transfer-result" class="profile-transfer-result"></p>
-              <div id="profile-transfer-status" class="profile-transfer-status" style="display: none;" aria-live="polite" aria-atomic="true">
-                <span id="profile-transfer-spinner" class="spinner" aria-hidden="true"></span>
-                <span id="profile-transfer-progress" class="profile-transfer-progress">…</span>
-              </div>
-              <div class="profile-inline-dialog-actions">
-                <button type="button" id="profile-transfer-preview-btn" class="btn btn-secondary btn-sm" data-i18n="options_transferPreview">Preview</button>
-                <button type="button" id="profile-transfer-run-btn" class="btn btn-primary btn-sm" data-i18n="options_transferRun">Transfer</button>
-                <button type="button" id="profile-transfer-cancel-btn" class="btn btn-secondary btn-sm" data-i18n="options_transferCancel">Cancel</button>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <div class="sub-tab-content" id="subtab-github-connection">
-          <section class="card">
-            <h2 data-i18n="options_gitConnection">Git Connection</h2>
-
-            <div class="form-group">
-              <label for="git-provider" data-i18n="options_gitProvider">Git provider</label>
-              <select id="git-provider"></select>
-            </div>
-
-            <div class="form-group hidden" id="ghe-server-url-disclosure">
-              <label class="mirror-option-toggle">
-                <input type="checkbox" id="ghe-server-url-enabled">
-                <span data-i18n="options_gheServerUrlEnabled">Use custom server URL (GitHub Enterprise)</span>
-              </label>
-            </div>
-
-            <div class="form-group hidden" id="server-url-group">
-              <label for="server-url" data-i18n="options_serverUrl">Server URL</label>
-              <input type="url" id="server-url" placeholder="https://gitea.example.com">
-              <small data-i18n="options_serverUrlHint">Base URL of your Git server (no /api/v1 or /api/v4 suffix).</small>
-            </div>
-
-            <div class="form-group">
-              <label for="token" data-i18n="options_patLabel">Personal Access Token (PAT)</label>
-              <div class="input-row">
-                <input type="password" id="token" data-i18n-placeholder="options_tokenPlaceholderGithub" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
-                <button id="toggle-token" class="btn-icon" data-i18n-title="options_toggleToken"
-                  title="Show/hide token">
-                  <span class="icon-eye">👁</span>
-                </button>
-              </div>
-              <small id="token-hint" data-i18n-html="options_tokenHint">Requires the <code>repo</code> scope. <a
-                  href="https://github.com/settings/tokens/new?scopes=repo&description=GitSyncMarks" target="_blank"
-                  rel="noopener">Create token</a></small>
-            </div>
-
-            <div class="form-group">
-              <label for="owner" data-i18n="options_repoOwner">Repository Owner</label>
-              <small id="owner-hint" class="hidden"></small>
-              <input type="text" id="owner" data-i18n-placeholder="options_ownerPlaceholder"
-                placeholder="your-github-username">
-            </div>
-
-            <div class="form-group">
-              <label for="repo" data-i18n="options_repoName">Repository Name</label>
-              <input type="text" id="repo" placeholder="e.g. my-bookmarks" value="my-bookmarks">
-            </div>
-
-            <div class="form-group">
-              <label for="branch" data-i18n="options_branch">Branch</label>
-              <input type="text" id="branch" placeholder="main" value="main">
-            </div>
-
-            <div class="form-group">
-              <label for="filepath" data-i18n="options_filePath">Folder Path in Repository</label>
-              <div class="filepath-browse-wrapper">
-                <input type="text" id="filepath" placeholder="bookmarks" value="bookmarks">
-                <button type="button" id="btn-browse-folder" class="btn-icon" data-i18n-title="options_browseFolder"
-                  title="Browse">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                      d="M2 4.5V12a1.5 1.5 0 001.5 1.5h9A1.5 1.5 0 0014 12V6.5A1.5 1.5 0 0012.5 5H8L6.5 3H3.5A1.5 1.5 0 002 4.5z" />
-                  </svg>
-                </button>
-              </div>
-              <div id="folder-browser" class="folder-browser hidden">
-                <div class="folder-browser-header">
-                  <button type="button" id="btn-folder-up" class="btn-icon btn-icon-sm" disabled
-                    title="Up">&#8593;</button>
-                  <span id="folder-browser-path" class="folder-browser-path">/</span>
-                </div>
-                <ul id="folder-browser-list" class="folder-browser-list"></ul>
-                <div id="folder-browser-empty" class="folder-browser-msg hidden" data-i18n="options_browseFolderEmpty">
-                  No folders found</div>
-                <div id="folder-browser-loading" class="folder-browser-msg" data-i18n="options_browseFolderLoading">
-                  Loading…</div>
-              </div>
-              <small data-i18n="options_filePathHint">Folder where bookmark files are stored (for example: bookmarks). Do not use a .json filename.</small>
-            </div>
-
-            <section class="card card-nested" id="mirrors-card">
-              <h3 data-i18n="options_mirrorsTitle">Mirror destinations</h3>
-              <p class="card-desc" data-i18n="options_mirrorsDesc">Push-only copies to additional Git remotes.</p>
-              <div id="mirrors-list"></div>
-              <div class="card-nested-actions">
-                <button type="button" id="mirrors-add-btn" class="btn btn-secondary btn-sm" data-i18n="options_mirrorsAdd">+ Add mirror</button>
-              </div>
-            </section>
-
-            <div class="form-group">
-              <button id="validate-btn" class="btn btn-secondary" data-i18n="options_testConnection">Test
-                Connection</button>
+              <ul id="folder-browser-list" class="folder-browser-list"></ul>
+              <div id="folder-browser-empty" class="folder-browser-msg hidden" data-i18n="options_browseFolderEmpty">No folders found</div><div id="folder-browser-loading" class="folder-browser-msg" data-i18n="options_browseFolderLoading">Loading…</div></div>
+            <div class="actions">
+              <button type="button" id="validate-btn" class="btn btn-primary" data-i18n="options_testConnection">Test Connection</button>
               <span id="validation-spinner" class="spinner" style="display: none;"></span>
-              <span id="validation-result" class="validation-result"></span>
-              <div id="connection-path-init-group" style="display: none; margin-top: 0.75rem;">
-                <button type="button" id="connection-path-init-btn" class="btn btn-secondary btn-sm"
-                  data-i18n="options_onboardingInitPathBtn">Create path and run first sync</button>
-                <small id="connection-path-init-hint" style="display: block; margin-top: 0.35rem;"></small>
-              </div>
-              <div id="onboarding-confirm" class="onboarding-confirm" style="display: none; margin-top: 0.75rem;" role="alertdialog" aria-modal="true" aria-labelledby="onboarding-confirm-text">
-                <span id="onboarding-confirm-text" class="onboarding-confirm-text"></span>
-                <div class="onboarding-confirm-actions">
-                  <button type="button" id="onboarding-confirm-yes-btn" class="btn btn-primary btn-sm"></button>
-                  <button type="button" id="onboarding-confirm-no-btn" class="btn btn-secondary btn-sm"
-                    data-i18n="options_profileSwitchCancelBtn">Cancel</button>
-                </div>
-              </div>
             </div>
-
-            <div class="actions actions-in-card actions-github-feedback">
-              <button type="button" id="onboarding-wizard-start-btn" class="btn btn-secondary btn-sm"
-                data-i18n="options_onboardingWizardStart">Start setup wizard</button>
-              <span id="save-github-result" class="save-result"></span>
+            <p id="validation-result" class="validation-result" role="status"></p>
+            <div id="connection-path-init-group" style="display: none;"><button type="button" id="connection-path-init-btn" class="btn btn-secondary" data-i18n="options_onboardingInitPathBtn">Create path and run first sync</button><small id="connection-path-init-hint"></small></div>
+          </section>
+          <section class="block">
+            <h3 data-i18n="options_mirrorsTitle">Mirror destinations</h3>
+            <p class="hint" data-i18n="options_mirrorsDesc">Push-only copies of bookmark files to additional Git remotes after each successful primary sync. Direct edits on a mirror are overwritten on the next sync.</p>
+            <div id="mirrors-list"></div>
+            <div class="actions">
+              <button type="button" id="mirrors-add-btn" class="btn btn-secondary" data-i18n="options_mirrorsAdd">+ Add mirror</button>
             </div>
           </section>
         </div>
 
-        <div class="sub-tab-content" id="subtab-github-repos">
-          <section class="card" id="github-repos-card" style="display: none;">
-            <h2 data-i18n="options_githubReposTitle">GitHub Repos Folder</h2>
-            <p class="card-desc" data-i18n="options_githubReposDesc">Create a folder with bookmarks to all your GitHub
-              repositories (public and private).</p>
-
-            <div class="form-group toggle-group">
-              <label for="github-repos-enabled" class="toggle-label">
-                <span data-i18n="options_githubReposEnabled">GitHub Repos folder</span>
-                <input type="checkbox" id="github-repos-enabled">
-                <span class="toggle-slider"></span>
-              </label>
+        <div class="area" id="area-auto" hidden>
+          <section class="block">
+            <h3 data-i18n="options_sectionSchedule">Schedule</h3>
+            <div class="row"><label for="auto-sync"><b data-i18n="options_autoSync">Automatic Synchronization</b></label><input type="checkbox" class="switch" role="switch" id="auto-sync" checked></div>
+            <div class="row"><label for="sync-profile"><b data-i18n="options_syncProfile">Sync profile</b></label><select id="sync-profile">
+                <option value="realtime" data-i18n="options_syncProfileRealtime">Real-time (1 min, 2s debounce)</option>
+                <option value="frequent" data-i18n="options_syncProfileFrequent">Frequent (5 min, 3s debounce)</option>
+                <option value="normal" selected data-i18n="options_syncProfileNormal">Normal (15 min, 5s debounce)</option>
+                <option value="powersave" data-i18n="options_syncProfilePowersave">Power save (60 min, 10s debounce)</option>
+                <option value="custom" data-i18n="options_syncProfileCustom">Custom</option></select></div>
+            <div id="sync-custom-fields" class="nested" style="display: none;">
+              <div class="row"><label for="sync-interval"><b data-i18n="options_syncInterval">Sync Interval (minutes)</b><small data-i18n="options_syncIntervalHint">How often to check for remote changes.</small></label><input type="number" id="sync-interval" min="1" max="120" value="15"></div>
+              <div class="row"><label for="debounce-delay"><b data-i18n="options_debounceDelay">Debounce delay (seconds)</b><small data-i18n="options_debounceDelayHint">Wait time before syncing after bookmark changes.</small></label><input type="number" id="debounce-delay" min="1" max="60" value="5"></div>
             </div>
-
-            <div id="github-repos-options" style="display: none;">
-              <div class="form-group">
-                <label for="github-repos-parent" data-i18n="options_githubReposParentLabel">Position</label>
-                <select id="github-repos-parent">
-                  <option value="toolbar" data-i18n="options_githubReposParentToolbar">Bookmarks Bar</option>
-                  <option value="other" data-i18n="options_githubReposParentOther">Other Bookmarks</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <button id="github-repos-refresh-btn" class="btn btn-secondary"
-                  data-i18n="options_githubReposRefresh">Update GitHub Repos</button>
-                <span id="github-repos-spinner" class="spinner" style="display: none;"></span>
-                <span id="github-repos-result" class="validation-result"></span>
-              </div>
-            </div>
+            <div class="row"><label for="sync-on-startup"><b data-i18n="options_syncOnStartup">Sync on browser start</b></label><input type="checkbox" class="switch" role="switch" id="sync-on-startup"></div>
+            <div class="row"><label for="sync-on-focus"><b data-i18n="options_syncOnFocus">Sync when browser gains focus</b></label><input type="checkbox" class="switch" role="switch" id="sync-on-focus"></div>
           </section>
-        </div>
-
-        <div class="sub-tab-content" id="subtab-github-sync">
-          <section class="card">
-            <h2 data-i18n="options_synchronization">Synchronization</h2>
-
-            <div class="form-group toggle-group">
-              <label for="auto-sync" class="toggle-label">
-                <span data-i18n="options_autoSync">Automatic Synchronization</span>
-                <input type="checkbox" id="auto-sync" checked>
-                <span class="toggle-slider"></span>
-              </label>
-            </div>
-
-            <div class="form-group">
-              <label for="sync-profile" data-i18n="options_syncProfile">Sync profile</label>
-              <select id="sync-profile">
-                <option value="realtime" data-i18n="options_syncProfileRealtime">Real-time</option>
-                <option value="frequent" data-i18n="options_syncProfileFrequent">Frequent</option>
-                <option value="normal" data-i18n="options_syncProfileNormal">Normal</option>
-                <option value="powersave" data-i18n="options_syncProfilePowersave">Power save</option>
-                <option value="custom" data-i18n="options_syncProfileCustom">Custom</option>
-              </select>
-            </div>
-
-            <div id="sync-custom-fields" style="display: none;">
-              <div class="form-group">
-                <label for="sync-interval" data-i18n="options_syncInterval">Sync Interval (minutes)</label>
-                <input type="number" id="sync-interval" min="1" max="120" value="15">
-                <small data-i18n="options_syncIntervalHint">How often to check for remote changes.</small>
-              </div>
-              <div class="form-group">
-                <label for="debounce-delay" data-i18n="options_debounceDelay">Debounce delay (seconds)</label>
-                <input type="number" id="debounce-delay" min="1" max="60" value="5">
-                <small data-i18n="options_debounceDelayHint">Wait time before syncing after bookmark changes.</small>
-              </div>
-            </div>
-
-            <div class="form-group toggle-group">
-              <label for="sync-on-startup" class="toggle-label">
-                <span data-i18n="options_syncOnStartup">Sync on browser start</span>
-                <input type="checkbox" id="sync-on-startup">
-                <span class="toggle-slider"></span>
-              </label>
-            </div>
-
-            <div class="form-group toggle-group">
-              <label for="sync-on-focus" class="toggle-label">
-                <span data-i18n="options_syncOnFocus">Sync when browser gains focus</span>
-                <input type="checkbox" id="sync-on-focus">
-                <span class="toggle-slider"></span>
-              </label>
-            </div>
-
-            <div class="form-group toggle-group">
-              <label for="delete-guard-enabled" class="toggle-label">
-                <span data-i18n="options_deleteGuardEnabled">Block risky bulk deletions during sync</span>
-                <input type="checkbox" id="delete-guard-enabled" checked>
-                <span class="toggle-slider"></span>
-              </label>
-              <small data-i18n="options_deleteGuardEnabledHint">Raises a conflict instead of pushing many bookmark deletions when your local tree looks incomplete.</small>
-            </div>
-
-            <div class="form-group">
-              <label for="delete-guard-max-percent" data-i18n="options_deleteGuardMaxPercent">Bulk deletion threshold (%)</label>
-              <input type="number" id="delete-guard-max-percent" min="5" max="90" step="1" value="15">
-              <small data-i18n="options_deleteGuardMaxPercentHint">Minimum share of bookmark files that would be deleted before sync is blocked (also requires at least 10 files).</small>
-            </div>
-
-            <div class="form-group">
-              <label for="notifications-mode" data-i18n="options_notifications">Sync notifications</label>
-              <select id="notifications-mode">
-                <option value="off" data-i18n="options_notificationsOff">Off</option>
-                <option value="all" data-i18n="options_notificationsAll">All (success and failure)</option>
+          <section class="block">
+            <h3 data-i18n="options_sectionNotifications">Notifications</h3>
+            <div class="row"><label for="notifications-mode"><b data-i18n="options_notifications">Sync notifications</b><small data-i18n="options_notificationsHint">Choose when to show notifications.</small></label><select id="notifications-mode">
+                <option value="all" selected data-i18n="options_notificationsAll">All (success and failure)</option>
                 <option value="errorsOnly" data-i18n="options_notificationsErrorsOnly">Errors only</option>
-              </select>
-              <small data-i18n="options_notificationsHint">Choose when to show notifications.</small>
-            </div>
-
-            <section class="card card-nested" id="clean-orphans-card">
-              <h3 data-i18n="options_cleanOrphansTitle">Clean remote orphans</h3>
-              <p class="card-desc" data-i18n="options_cleanOrphansDesc">Remove bookmark files on the remote that are not in your local bookmarks (active profile). Use after a messy transfer or duplicate folders on the server.</p>
-              <div class="card-nested-actions">
-                <button type="button" id="clean-orphans-preview-btn" class="btn btn-secondary btn-sm" data-i18n="options_cleanOrphansPreview">Preview orphans</button>
-                <button type="button" id="clean-orphans-run-btn" class="btn btn-warning btn-sm" disabled data-i18n="options_cleanOrphansRun">Clean remote</button>
-                <span id="clean-orphans-spinner" class="spinner" style="display: none;"></span>
-              </div>
-              <span id="clean-orphans-result" class="validation-result ie-result"></span>
-            </section>
-
-            <div class="actions actions-in-card actions-sync-feedback">
-              <span id="save-sync-result" class="save-result"></span>
-            </div>
+                <option value="off" data-i18n="options_notificationsOff">Off</option></select></div>
           </section>
         </div>
 
-      </div>
-    </div>
-
-    <!-- ==================== Linkwarden Tab ==================== -->
-    <div class="tab-content" id="tab-linkwarden">
-      <div class="sub-tab-bar" id="linkwarden-subtab-bar" style="display: none;">
-        <button class="sub-tab-btn active" data-subtab="linkwarden-general"
-          data-i18n="options_subTabGeneral">General</button>
-        <button class="sub-tab-btn" data-subtab="linkwarden-sync"
-          data-i18n="options_subTabSync">Synchronization</button>
-      </div>
-
-      <div class="sub-tab-content active" id="subtab-linkwarden-general">
-        <section class="card">
-          <h2 data-i18n="options_linkwardenTitle">Linkwarden Integration</h2>
-          <p class="card-desc" data-i18n="options_linkwardenIntro">Configure your Linkwarden instance to save bookmarks
-            directly from the context menu.</p>
-
-          <div class="form-group toggle-group">
-            <label for="linkwarden-enabled" class="toggle-label">
-              <span data-i18n="options_linkwardenEnabled">Enable Linkwarden</span>
-              <input type="checkbox" id="linkwarden-enabled">
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-
-          <div id="linkwarden-settings" style="display: none;">
-            <div class="form-group">
-              <label for="linkwarden-url" data-i18n="options_linkwardenInstanceUrl">Instance URL</label>
-              <input type="text" id="linkwarden-url" placeholder="https://cloud.linkwarden.app">
-            </div>
-
-            <div class="form-group">
-              <label for="linkwarden-token" data-i18n="options_linkwardenApiKey">API Key</label>
-              <div class="input-row">
-                <input type="password" id="linkwarden-token" placeholder="your-api-key" autocomplete="off">
-                <button id="toggle-linkwarden-token" class="btn-icon" title="Show/hide token">
-                  <span class="icon-eye">👁</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="linkwarden-default-collection" data-i18n="options_linkwardenDefaultCollection">Default
-                Collection</label>
-              <select id="linkwarden-default-collection">
-                <option value="" data-i18n="options_none">None</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label data-i18n="options_linkwardenDefaultTags">Default Tags</label>
-              <div class="lw-options-tags-wrap" id="lw-options-tags-wrap">
-                <div id="lw-options-tag-chips" class="lw-options-tag-chips"></div>
-                <input type="text" id="lw-options-tag-input" placeholder="Add tags..." autocomplete="off"
-                  class="lw-options-tag-input">
-              </div>
-              <div id="lw-options-tag-cloud" class="lw-options-tag-cloud"></div>
-              <small data-i18n="options_linkwardenDefaultTagsHint">Click to add existing tags or type to create new
-                ones.
-                Applied to every save.</small>
-            </div>
-
-            <div class="form-group toggle-group">
-              <label for="linkwarden-default-screenshot" class="toggle-label">
-                <span data-i18n="options_linkwardenDefaultScreenshot">Default Screenshots</span>
-                <input type="checkbox" id="linkwarden-default-screenshot">
-                <span class="toggle-slider"></span>
-              </label>
-              <small data-i18n="options_linkwardenDefaultScreenshotHint">Whether screenshots should be enabled by
-                default
-                in the save popup.</small>
-            </div>
-
-            <div class="form-group">
-              <button id="linkwarden-test-btn" class="btn btn-secondary"
-                data-i18n="options_linkwardenTestConnection">Test
-                Connection</button>
-              <span id="linkwarden-test-spinner" class="spinner" style="display: none;"></span>
-              <span id="linkwarden-test-result" class="validation-result"></span>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div class="sub-tab-content" id="subtab-linkwarden-sync">
-        <section class="card">
-          <h2 data-i18n="options_subTabSync">Synchronization</h2>
-          <p class="card-desc" data-i18n="options_linkwardenSyncDesc">Sync your Linkwarden collections directly to your
-            browser's bookmark folders.</p>
-
-          <div id="linkwarden-sync-enabled-group">
-            <div class="form-group toggle-group">
-              <label for="linkwarden-sync-enabled" class="toggle-label">
-                <span data-i18n="options_linkwardenSyncEnabled">Sync Collections to Bookmarks</span>
-                <input type="checkbox" id="linkwarden-sync-enabled">
-                <span class="toggle-slider"></span>
-              </label>
-            </div>
-
-            <div id="linkwarden-sync-options" style="display: none;">
-              <div class="form-group">
-                <label for="linkwarden-sync-parent" data-i18n="options_linkwardenSyncParent">Parent Folder</label>
-                <select id="linkwarden-sync-parent">
-                  <option value="toolbar" data-i18n="options_parentToolbar">Bookmarks Bar</option>
-                  <option value="other" data-i18n="options_parentOther">Other Bookmarks</option>
-                </select>
-              </div>
-
-              <div class="form-group toggle-group">
-                <label for="linkwarden-sync-push-to-git" class="toggle-label">
-                  <span data-i18n="options_linkwardenSyncPushToGit">Push Linkwarden Bookmarks to Git</span>
-                  <input type="checkbox" id="linkwarden-sync-push-to-git">
-                  <span class="toggle-slider"></span>
-                </label>
-              </div>
-
-              <div class="form-group">
-                <button id="linkwarden-sync-refresh-btn" class="btn btn-secondary"
-                  data-i18n="options_linkwardenSyncRefresh">Sync Now</button>
-                <span id="linkwarden-sync-spinner" class="spinner" style="display: none;"></span>
-                <span id="linkwarden-sync-result" class="validation-result"></span>
-              </div>
-            </div>
-          </div>
-          <div id="linkwarden-sync-disabled-msg" class="validation-result info"
-            style="display: none; margin-top: 1rem;">
-            <span data-i18n="options_linkwardenStatusDisabled">Linkwarden integration is disabled. Enable it in the
-              General tab to use sync.</span>
-          </div>
-        </section>
-      </div>
-    </div>
-
-
-    <!-- ==================== Files Tab ==================== -->
-    <div class="tab-content" id="tab-files">
-
-      <div class="sub-tab-bar">
-        <button class="sub-tab-btn active" data-subtab="files-generated"
-          data-i18n="options_subTabGenerated">Generated</button>
-        <button class="sub-tab-btn" data-subtab="files-settings" data-i18n="options_subTabSettings">Settings
-          Sync</button>
-        <button class="sub-tab-btn" data-subtab="files-export-import" data-i18n="options_subTabExportImport">Export /
-          Import</button>
-        <button class="sub-tab-btn" data-subtab="files-git-add" data-i18n="options_subTabGitAdd">Git Add</button>
-        <button class="sub-tab-btn" data-subtab="files-bitwarden" data-i18n="options_subTabBitwardenBackup">Bitwarden
-          Backup</button>
-        <button class="sub-tab-btn" data-subtab="files-history" data-i18n="options_subTabHistory">History</button>
-      </div>
-
-      <div class="sub-tab-content active" id="subtab-files-generated">
-        <section class="card">
-          <h2 data-i18n="options_generatedFilesTitle">Generated files</h2>
-          <p class="card-desc" data-i18n="options_generatedFilesDesc">Files created in the repo during sync. Choose Off,
-            Manual, or Auto per file.</p>
-
-          <div class="form-group">
-            <label for="generate-readme-md" data-i18n="options_generateReadmeMd">README.md</label>
-            <select id="generate-readme-md">
-              <option value="off" data-i18n="options_generateModeOff">Off</option>
-              <option value="manual" data-i18n="options_generateModeManual">Manual</option>
-              <option value="auto" selected data-i18n="options_generateModeAuto">Auto</option>
-            </select>
-            <small data-i18n="options_generateReadmeMdDesc" style="display:block;margin-top:0.25rem;">Markdown overview
-              in the repo.</small>
-          </div>
-          <div class="form-group">
-            <label for="generate-bookmarks-html" data-i18n="options_generateBookmarksHtml">bookmarks.html</label>
-            <select id="generate-bookmarks-html">
-              <option value="off" data-i18n="options_generateModeOff">Off</option>
-              <option value="manual" data-i18n="options_generateModeManual">Manual</option>
-              <option value="auto" selected data-i18n="options_generateModeAuto">Auto</option>
-            </select>
-            <small data-i18n="options_generateBookmarksHtmlDesc" style="display:block;margin-top:0.25rem;">Netscape
-              format for browser import (Chrome, Firefox).</small>
-          </div>
-          <div class="form-group">
-            <label for="generate-feed-xml" data-i18n="options_generateFeedXml">feed.xml</label>
-            <select id="generate-feed-xml">
-              <option value="off" data-i18n="options_generateModeOff">Off</option>
-              <option value="manual" data-i18n="options_generateModeManual">Manual</option>
-              <option value="auto" selected data-i18n="options_generateModeAuto">Auto</option>
-            </select>
-            <small data-i18n="options_generateFeedXmlDesc" style="display:block;margin-top:0.25rem;">RSS 2.0 feed —
-              subscribe in any RSS reader or use for automations.</small>
-          </div>
-          <div class="form-group">
-            <label for="generate-dashy-yml" data-i18n="options_generateDashyYml">dashy-conf.yml</label>
-            <select id="generate-dashy-yml">
-              <option value="off" selected data-i18n="options_generateModeOff">Off</option>
-              <option value="manual" data-i18n="options_generateModeManual">Manual</option>
-              <option value="auto" data-i18n="options_generateModeAuto">Auto</option>
-            </select>
-            <small data-i18n="options_generateDashyYmlDesc" style="display:block;margin-top:0.25rem;">Dashy dashboard
-              config — import as sections into your conf.yml.</small>
-          </div>
-          <button id="generate-files-btn" class="btn btn-secondary" data-i18n="options_generateNowBtn"
-            style="margin-top:0.5rem;">Generate now</button>
-        </section>
-      </div>
-
-      <div class="sub-tab-content" id="subtab-files-settings">
-        <section class="card" id="settings-sync-card">
-          <h2 data-i18n="options_settingsSyncTitle">Settings File</h2>
-          <p class="card-desc" data-i18n="options_settingsSyncDesc">Encrypted backup of extension settings in the repo.
-            Same password on every device.</p>
-
-          <div class="form-group toggle-group">
-            <label for="sync-settings-to-git" class="toggle-label">
-              <span data-i18n="options_syncSettingsToGit">Sync settings to Git (encrypted)</span>
-              <input type="checkbox" id="sync-settings-to-git">
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-
-          <div id="settings-sync-options-group" style="display: none;">
-            <div class="form-group">
-              <label for="settings-sync-mode" data-i18n="options_settingsSyncModeLabel">Sync mode</label>
-              <select id="settings-sync-mode">
-                <option value="global" data-i18n="options_settingsSyncModeGlobal" disabled>Global — shared across all
-                  devices</option>
-                <option value="individual" data-i18n="options_settingsSyncModeIndividual" selected>Individual — this
-                  device only</option>
-              </select>
-              <small data-i18n="options_settingsSyncModeGlobalTemporarilyDisabled">Global mode is temporarily
-                unavailable. Use profile-based client settings.</small>
-            </div>
-
-            <div id="settings-sync-global-write-group" class="form-group toggle-group" style="display: none;">
-              <label for="settings-sync-global-write-enabled" class="toggle-label">
-                <span data-i18n="options_settingsSyncGlobalWriteEnabled">Allow writing to global settings
-                  (settings.enc)</span>
-                <input type="checkbox" id="settings-sync-global-write-enabled">
-                <span class="toggle-slider"></span>
-              </label>
-              <small data-i18n="options_settingsSyncGlobalWriteHint">Recommended OFF. If enabled, this client can
-                overwrite global settings for all devices.</small>
-            </div>
-
-            <div class="form-group">
-              <label for="settings-sync-password" data-i18n="options_settingsSyncPasswordLabel">Encryption
-                password</label>
-              <input type="password" id="settings-sync-password" autocomplete="off">
-              <small data-i18n="options_settingsSyncPasswordHint">Set once per device. Must be the same on all
-                devices.</small>
-            </div>
-            <button id="settings-sync-save-pw-btn" class="btn btn-secondary"
-              data-i18n="options_settingsSyncSaveBtn">Save password</button>
-            <span id="settings-sync-result" class="validation-result"></span>
-
-            <div id="settings-sync-import-group" style="display: none; margin-top: 1rem;">
-              <div class="form-group">
-                <label for="settings-sync-client-name" data-i18n="options_settingsSyncClientNameLabel">Client
-                  name</label>
-                <div style="display: flex; gap: 0.5rem; align-items: center;">
-                  <input type="text" id="settings-sync-client-name"
-                    data-i18n-placeholder="options_settingsSyncClientNamePlaceholder" placeholder="my-laptop"
-                    style="flex: 1;">
-                  <button id="settings-sync-create-btn" class="btn btn-secondary"
-                    data-i18n="options_settingsSyncCreateOwnBtn" disabled>Create my client setting</button>
-                </div>
-                <small data-i18n="options_settingsSyncClientNameHint">Required. This name identifies your client
-                  settings profile in the repository.</small>
-              </div>
-              <label data-i18n="options_settingsRegistryTitle">Available settings in repository</label>
-              <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.4rem; flex-wrap: wrap;">
-                <button id="settings-sync-load-btn" class="btn btn-secondary"
-                  data-i18n="options_settingsRegistryRefreshBtn">Refresh</button>
-                <select id="settings-sync-device-list" style="flex: 1; min-width: 8rem;" disabled></select>
-                <button id="settings-sync-import-btn" class="btn btn-secondary"
-                  data-i18n="options_settingsRegistryImportApplyBtn" disabled>Import &amp; Apply</button>
-                <button id="settings-sync-push-selected-btn" class="btn btn-secondary"
-                  data-i18n="options_settingsRegistrySyncSelectedBtn" disabled>Sync current to selected</button>
-              </div>
-              <span id="settings-sync-import-result" class="validation-result"></span>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div class="sub-tab-content" id="subtab-files-export-import">
-        <section class="card export-import-card">
-          <h2 data-i18n="options_exportImportTitle">Export / Import</h2>
-          <p class="card-desc" data-i18n="options_exportImportDesc">Export or import bookmarks and extension settings.
-          </p>
-
-          <section class="card card-nested">
-            <h3 data-i18n="options_exportLabel">Export</h3>
-            <div class="export-import-row">
-              <select id="export-type-select">
-                <option value="bookmarks" data-i18n="options_exportTypeBookmarks">Bookmarks (JSON)</option>
-                <option value="dashy" data-i18n="options_exportTypeDashy">Dashy Config (YAML)</option>
-                <option value="settings-plain" data-i18n="options_exportTypeSettingsPlain">Settings (plain JSON)
-                </option>
-                <option value="settings-encrypted" data-i18n="options_exportTypeSettingsEncrypted">Settings (encrypted)
-                </option>
-              </select>
-              <button id="export-btn" class="btn btn-secondary" data-i18n="options_exportBtn">Export</button>
-            </div>
-            <span id="export-result" class="ie-result"></span>
+        <div class="area" id="area-safe" hidden>
+          <section class="block">
+            <h3 data-i18n="options_sectionRestore">Restore</h3>
+            <div class="row"><div><b data-i18n="popup_restoreBackup">Restore local backup</b><small id="local-backup-info" data-i18n="options_restoreLocalBackupHint">State of this browser before the last sync, download or profile switch.</small></div><button type="button" id="restore-backup-btn" class="btn btn-secondary" data-i18n="popup_restoreBtn">Restore</button></div>
+            <div class="row"><div><b data-i18n="options_historyUndoBtn">Undo last sync</b><small data-i18n="help_historyUndoDesc">One-click rollback to the commit before the most recent sync applied remote changes. Available after any pull or merge that modified local bookmarks.</small></div><button type="button" id="history-undo-btn" class="btn btn-secondary" data-i18n="options_historyUndoBtn" disabled>Undo last sync</button></div>
           </section>
-
-          <section class="card card-nested">
-            <h3 data-i18n="options_importLabel">Import</h3>
-            <p id="import-warning" class="backup-warning" data-i18n="options_importBookmarksWarning">Replaces all
-              current bookmarks. Cannot be undone.</p>
-            <div class="export-import-row">
-              <select id="import-type-select">
-                <option value="bookmarks" data-i18n="options_importTypeBookmarks">Bookmarks (JSON)</option>
-                <option value="settings" data-i18n="options_importTypeSettings">Settings (JSON / ENC)</option>
-              </select>
+          <section class="block">
+            <h3 data-i18n="options_historyTitle">Sync History</h3>
+            <p class="hint" data-i18n="options_historyDesc">Browse recent sync commits and restore bookmarks from a previous version. Restoring only changes local bookmarks — it does not rewrite the remote branch.</p>
+            <div id="history-list" style="display: none;"></div>
+            <p id="history-status" class="validation-result" role="status"></p>
+            <div class="actions">
+              <button type="button" id="history-load-btn" class="btn btn-secondary" data-i18n="options_historyLoadBtn">Load history</button>
             </div>
-            <div class="backup-file-picker">
-              <input type="file" id="import-file" accept=".json" class="backup-file-input">
-              <button type="button" class="btn btn-secondary backup-file-trigger" id="import-file-trigger"
-                data-i18n="options_chooseFile">Choose file</button>
-              <span class="backup-file-name" id="import-filename"></span>
-            </div>
-            <div class="card-nested-actions">
-              <button id="import-btn" class="btn btn-primary" data-i18n="options_importBtn" disabled>Import</button>
-            </div>
-            <span id="import-result" class="ie-result"></span>
           </section>
-        </section>
-      </div>
-
-      <div class="sub-tab-content" id="subtab-files-git-add">
-        <section class="card automation-card">
-          <h2 data-i18n="options_automationTitle">Add Bookmarks via Git</h2>
-          <p class="card-desc" data-i18n="options_automationIntro">Add bookmark JSON to your repository — commit it with
-            git or use the GitHub Action template. Run Sync (or wait for auto-sync) and the extension imports the
-            bookmarks, normalizing filenames on the next push.</p>
-          <p class="card-desc" data-i18n="options_automationPrereq">Works on any Git host: commit JSON with git from
-            anywhere. The GitHub Action template is GitHub-only.</p>
-
-          <section class="card card-nested">
-            <h3 data-i18n="options_automationCreateFileTitle">Create file in repo</h3>
-            <p class="card-nested-desc" data-i18n-html="options_automationCreateFileDesc"></p>
-            <div class="automation-copy-wrap">
-              <pre id="automation-json-block"
-                class="code-block code-block-sm">{ "title": "Example", "url": "https://example.com" }</pre>
-              <button type="button" class="btn btn-secondary btn-sm automation-copy-btn" id="automation-copy-json-btn"
-                data-i18n="options_automationCopy">Copy</button>
-            </div>
-            <p class="automation-folders">
-              <span data-i18n="options_automationFoldersLabel">Folders:</span>
-              <code>toolbar</code> <code>other</code>
-            </p>
+          <section class="block">
+            <h3 data-i18n="options_sectionGuard">Deletion guard</h3>
+            <div class="row"><label for="delete-guard-enabled"><b data-i18n="options_deleteGuardEnabled">Block risky bulk deletions during sync</b><small data-i18n="options_deleteGuardEnabledHint">Raises a conflict instead of pushing or pulling many bookmark deletions when one side looks incomplete.</small></label><input type="checkbox" class="switch" role="switch" id="delete-guard-enabled" checked></div>
+            <div class="row"><label for="delete-guard-max-percent"><b data-i18n="options_deleteGuardMaxPercent">Bulk deletion threshold (%)</b><small data-i18n="options_deleteGuardMaxPercentHint">Minimum share of bookmark files that would be deleted before sync is blocked (also requires at least 10 files).</small></label><input type="number" id="delete-guard-max-percent" min="5" max="90" step="1" value="15"></div>
           </section>
+          <section class="block">
+            <h3 data-i18n="options_cleanOrphansTitle">Clean remote orphans</h3>
+            <p class="hint" data-i18n="options_cleanOrphansDesc">Remove bookmark files on the remote that are not in your local bookmarks (active profile). Use after a messy transfer or duplicate folders on the server.</p>
+            <div class="actions">
+              <button type="button" id="clean-orphans-preview-btn" class="btn btn-secondary" data-i18n="options_cleanOrphansPreview">Preview orphans</button>
+              <button type="button" id="clean-orphans-run-btn" class="btn btn-secondary btn-danger" data-i18n="options_cleanOrphansRun" disabled>Clean remote</button>
+              <span id="clean-orphans-spinner" class="spinner" style="display: none;"></span>
+            </div>
+            <p id="clean-orphans-result" class="validation-result" role="status"></p>
+          </section>
+        </div>
 
-          <section class="card card-nested">
-            <h3 data-i18n="options_automationGithubActionTitle">GitHub Action</h3>
+        <div class="area" id="area-prof" hidden>
+          <section class="block">
+            <h3 data-i18n="options_sectionProfiles">Your profiles</h3>
+            <ul id="profile-list" class="profile-list"></ul>
+            <div class="actions">
+              <button type="button" id="profile-add-btn" class="btn btn-secondary" data-i18n="options_profileAdd">+ Add</button>
+              <span id="profile-limit" class="hint"></span>
+            </div>
+            <div class="row"><label for="profile-switch-without-confirm"><b data-i18n="options_profileSwitchWithoutConfirm">Switch without confirmation</b></label><input type="checkbox" class="switch" role="switch" id="profile-switch-without-confirm"></div>
+          </section>
+          <section class="block" id="profile-transfer">
+            <h3 data-i18n="options_transferTitle">Transfer bookmarks</h3>
+            <p class="hint" data-i18n="options_transferDesc">Copy bookmarks from one profile to another (e.g. GitHub → Gitea migration). Does not change the browser unless the target profile is active and you choose to apply locally.</p>
+            <div class="row"><label for="profile-transfer-source"><b data-i18n="options_transferSource">Source profile</b></label><select id="profile-transfer-source"></select></div>
+            <div class="row"><label for="profile-transfer-target"><b data-i18n="options_transferTarget">Target profile</b></label><select id="profile-transfer-target"></select></div>
+            <div class="row"><label for="profile-transfer-mode"><b data-i18n="options_transferMode">Mode</b></label><select id="profile-transfer-mode">
+                <option value="replace" data-i18n="options_transferModeReplace">Replace target</option>
+                <option value="merge" data-i18n="options_transferModeMerge">Merge into target</option></select></div>
+            <p id="profile-transfer-merge-hint" class="hint" hidden data-i18n="options_transferMergeHint">Merge keeps all existing target files and adds source bookmarks. This can create duplicate folders (e.g. bucher and bucher-2). For a clean migration, use Replace target.</p>
+            <div class="row"><label for="profile-transfer-folder"><b data-i18n="options_transferFolder">Folder (optional)</b><small data-i18n="options_transferFolderHint">Relative path under the repo folder, e.g. toolbar/work. Leave empty for all bookmarks.</small></label><input type="text" id="profile-transfer-folder" placeholder="toolbar/work"></div>
+            <div class="row"><label for="profile-transfer-push"><b data-i18n="options_transferPush">Push to target repository</b></label><input type="checkbox" class="switch" role="switch" id="profile-transfer-push" checked></div>
+            <div class="row"><label for="profile-transfer-apply"><b data-i18n="options_transferApplyLocal">Apply to browser (only when target is active)</b></label><input type="checkbox" class="switch" role="switch" id="profile-transfer-apply"></div>
+            <p id="profile-transfer-warning" class="notice" hidden></p>
+            <div class="actions">
+              <button type="button" id="profile-transfer-preview-btn" class="btn btn-secondary" data-i18n="options_transferPreview">Preview</button>
+              <button type="button" id="profile-transfer-run-btn" class="btn btn-primary" data-i18n="options_transferRun">Transfer</button>
+              <span id="profile-transfer-status" class="busy-line" hidden role="status"><span class="spinner"></span><span id="profile-transfer-progress"></span></span>
+            </div>
+            <p id="profile-transfer-result" class="validation-result" role="status"></p>
+          </section>
+        </div>
+
+        <div class="area" id="area-files" hidden>
+          <section class="block">
+            <h3 data-i18n="options_generatedFilesTitle">Generated files</h3>
+            <p class="hint" data-i18n="options_generatedFilesDesc">Files created in the repo during sync. Choose Off, Manual, or Auto per file.</p>
+            <div class="row"><label for="generate-readme-md"><b data-i18n="options_generateReadmeMd">README.md</b><small data-i18n="options_generateReadmeMdDesc">Markdown overview in the repo.</small></label><select id="generate-readme-md">
+                <option value="off" data-i18n="options_generateModeOff">Off</option>
+                <option value="manual" data-i18n="options_generateModeManual">Manual</option>
+                <option value="auto" selected data-i18n="options_generateModeAuto">Auto</option></select></div>
+            <div class="row"><label for="generate-bookmarks-html"><b data-i18n="options_generateBookmarksHtml">Generate bookmarks.html</b><small data-i18n="options_generateBookmarksHtmlDesc">Netscape format for browser import (Chrome, Firefox).</small></label><select id="generate-bookmarks-html">
+                <option value="off" data-i18n="options_generateModeOff">Off</option>
+                <option value="manual" data-i18n="options_generateModeManual">Manual</option>
+                <option value="auto" selected data-i18n="options_generateModeAuto">Auto</option></select></div>
+            <div class="row"><label for="generate-feed-xml"><b data-i18n="options_generateFeedXml">Generate feed.xml</b><small data-i18n="options_generateFeedXmlDesc">RSS 2.0 feed — subscribe in any RSS reader or use for automations.</small></label><select id="generate-feed-xml">
+                <option value="off" data-i18n="options_generateModeOff">Off</option>
+                <option value="manual" data-i18n="options_generateModeManual">Manual</option>
+                <option value="auto" selected data-i18n="options_generateModeAuto">Auto</option></select></div>
+            <div class="row"><label for="generate-dashy-yml"><b data-i18n="options_generateDashyYml">Generate dashy-conf.yml</b><small data-i18n="options_generateDashyYmlDesc">Dashy dashboard config — import as sections into your conf.yml.</small></label><select id="generate-dashy-yml">
+                <option value="off" selected data-i18n="options_generateModeOff">Off</option>
+                <option value="manual" data-i18n="options_generateModeManual">Manual</option>
+                <option value="auto" data-i18n="options_generateModeAuto">Auto</option></select></div>
+            <div class="actions">
+              <button type="button" id="generate-files-btn" class="btn btn-secondary" data-i18n="options_generateNowBtn">Generate now</button>
+            </div>
+          </section>
+          <section class="block">
+            <h3 data-i18n="options_automationTitle">Add Bookmarks via Git</h3>
+            <p class="hint" data-i18n="options_automationIntro">Add bookmark JSON to your repository — commit it with git or use the GitHub Action template. Run Sync (or wait for auto-sync) and the extension imports the bookmarks, normalizing filenames on the next push.</p>
+            <p class="hint" data-i18n="options_automationPrereq">Works on any Git host: commit JSON with git from anywhere. The GitHub Action template is GitHub-only.</p>
+            <h4 data-i18n="options_automationCreateFileTitle">Create file in repo</h4>
+            <p class="hint" data-i18n-html="options_automationCreateFileDesc">Add a new JSON file in <code>bookmarks/toolbar/</code> or <code>bookmarks/other/</code> (or a subfolder). Use your extension's File Path if different. Each section needs an <code>_order.json</code> file — it is created automatically by extension setup or the GitHub Action, and once it exists your added files import on the next sync.</p>
+            <div class="code-wrap"><pre id="automation-json-block" class="code-block code-block-sm">{ "title": "Example", "url": "https://example.com" }</pre><button type="button" id="automation-copy-json-btn" class="btn btn-secondary btn-sm" data-i18n="options_automationCopy">Copy</button></div>
+            <h4 data-i18n="options_automationGithubActionTitle">GitHub Action</h4>
             <p class="automation-workflow-link">
-              <a href="https://github.com/d0dg3r/GitSyncMarks/blob/main/.github/workflows/add-bookmark.yml"
-                target="_blank" rel="noopener" data-i18n="options_automationWorkflowLink">
+              <a href="https://github.com/d0dg3r/GitSyncMarks/blob/main/.github/workflows/add-bookmark.yml" target="_blank" rel="noopener" data-i18n="options_automationWorkflowLink">
                 Copy add-bookmark.yml to your repo
               </a>
               ·
-              <a href="https://raw.githubusercontent.com/d0dg3r/GitSyncMarks/main/.github/workflows/add-bookmark.yml"
-                target="_blank" rel="noopener" data-i18n="options_automationWorkflowRaw">Raw</a>
+              <a href="https://raw.githubusercontent.com/d0dg3r/GitSyncMarks/main/.github/workflows/add-bookmark.yml" target="_blank" rel="noopener" data-i18n="options_automationWorkflowRaw">Raw</a>
             </p>
-            <div class="automation-copy-wrap">
-              <pre id="automation-gh-block" class="code-block code-block-sm">gh workflow run add-bookmark.yml \
+            <div class="code-wrap"><pre id="automation-gh-block" class="code-block">gh workflow run add-bookmark.yml \
   -f url="https://example.com" \
   -f title="Example" \
   -f folder="toolbar" \
   -f path="dev-tools" \
-  -f base-path="bookmarks"</pre>
-              <button type="button" class="btn btn-secondary btn-sm automation-copy-btn" id="automation-copy-gh-btn"
-                data-i18n="options_automationCopy">Copy</button>
-            </div>
-            <p class="automation-subfolder-example" data-i18n="options_automationSubfolderExample">Example:
-              <code>path="dev-tools"</code> → <code>bookmarks/toolbar/dev-tools/</code>
-            </p>
+  -f base-path="bookmarks"</pre><button type="button" id="automation-copy-gh-btn" class="btn btn-secondary btn-sm" data-i18n="options_automationCopy">Copy</button></div>
+            <p class="hint" data-i18n-html="options_automationSubfolderExample">Example: path="dev-tools" → bookmarks/toolbar/dev-tools/</p>
             <table class="help-table automation-params-table">
               <tbody>
                 <tr>
@@ -937,373 +388,323 @@
               </tbody>
             </table>
           </section>
-        </section>
-      </div>
+        </div>
 
-      <div class="sub-tab-content" id="subtab-files-bitwarden">
-        <section class="card backup-card">
-          <h2 data-i18n="options_bitwardenBackupTitle">Bitwarden backup</h2>
-          <p class="card-desc" data-i18n="options_bitwardenBackupDesc">Store a password-protected Bitwarden or
-            Vaultwarden export in your Git repo as a versioned backup.</p>
-          <p class="backup-warning" data-i18n="options_bitwardenBackupWarning">Export as <strong>password-protected
-              encrypted JSON</strong> in Bitwarden (not plaintext JSON/CSV or account-restricted). GitSyncMarks never
-            decrypts your vault.</p>
-
-          <div class="form-group">
-            <label for="bitwarden-backup-path" data-i18n="options_bitwardenBackupPathLabel">Backup folder in
-              repo</label>
-            <input type="text" id="bitwarden-backup-path" value="backups/bitwarden" autocomplete="off">
-            <small data-i18n="options_bitwardenBackupPathHint">Repo-root path (default: backups/bitwarden).</small>
-          </div>
-
-          <div class="form-group toggle-group">
-            <label for="bitwarden-backup-reencrypt" class="toggle-label">
-              <span data-i18n="options_bitwardenBackupReEncrypt">Additional Git encryption</span>
-              <input type="checkbox" id="bitwarden-backup-reencrypt">
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-
-          <section id="bitwarden-backup-reencrypt-group" class="card card-nested" style="display: none;">
-            <div class="form-group">
-              <label for="bitwarden-backup-password" data-i18n="options_bitwardenBackupPasswordLabel">Git backup
-                password</label>
-              <input type="password" id="bitwarden-backup-password" autocomplete="off">
-              <small data-i18n="options_bitwardenBackupPasswordHint">Stored locally on this device only. Used to wrap the
-                export before push and unwrap on download.</small>
-            </div>
-            <div class="card-nested-actions">
-              <button type="button" id="bitwarden-backup-save-pw-btn" class="btn btn-secondary"
-                data-i18n="options_bitwardenBackupSavePasswordBtn">Save password</button>
+        <div class="area" id="area-int" hidden>
+          <section class="block">
+            <h3 data-i18n="options_linkwardenTitle">Linkwarden Integration</h3>
+            <p class="hint" data-i18n="options_linkwardenIntro">Configure your Linkwarden instance to save bookmarks directly from the context menu.</p>
+            <div class="row"><label for="linkwarden-enabled"><b data-i18n="options_linkwardenEnabled">Enable Linkwarden</b></label><input type="checkbox" class="switch" role="switch" id="linkwarden-enabled"></div>
+            <div id="linkwarden-settings" class="nested" style="display: none;">
+              <div class="row"><label for="linkwarden-url"><b data-i18n="options_linkwardenInstanceUrl">Instance URL</b></label><input type="url" id="linkwarden-url" placeholder="https://cloud.linkwarden.app"></div>
+              <div class="row"><label for="linkwarden-token"><b data-i18n="options_linkwardenApiKey">API Key</b></label><span class="input-row"><input type="password" id="linkwarden-token" autocomplete="off"><button type="button" id="toggle-linkwarden-token" class="btn-icon" title="Show or hide" aria-label="Show or hide" data-i18n-title="options_showToken" data-i18n-aria-label="options_showToken"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button></span></div>
+              <div class="actions">
+                <button type="button" id="linkwarden-test-btn" class="btn btn-secondary" data-i18n="options_linkwardenTestConnection">Test Connection</button>
+                <span id="linkwarden-test-spinner" class="spinner" style="display: none;"></span>
+              </div>
+              <p id="linkwarden-test-result" class="validation-result" role="status"></p>
+              <div class="row"><label for="linkwarden-default-collection"><b data-i18n="options_linkwardenDefaultCollection">Default Collection</b></label><select id="linkwarden-default-collection"><option value="" data-i18n="options_none">None</option></select></div>
+              <div class="row stack"><label for="lw-options-tag-input"><b data-i18n="options_linkwardenDefaultTags">Default Tags</b><small data-i18n="options_linkwardenDefaultTagsHint">Click to add existing tags or type to create new ones. Applied to every save.</small></label><div class="tags-field"><div class="tags-wrap" id="lw-options-tags-wrap"><div id="lw-options-tag-chips" class="tag-chips"></div><input type="text" id="lw-options-tag-input" data-i18n-placeholder="linkwardenSave_tagsPlaceholder" placeholder="Add tags..." autocomplete="off"></div><div id="lw-options-tag-cloud" class="tag-cloud"></div></div></div>
+              <div class="row"><label for="linkwarden-default-screenshot"><b data-i18n="options_linkwardenDefaultScreenshot">Default Screenshots</b><small data-i18n="options_linkwardenDefaultScreenshotHint">Whether screenshots should be enabled by default in the save popup.</small></label><input type="checkbox" class="switch" role="switch" id="linkwarden-default-screenshot"></div>
+              <div class="row"><label for="linkwarden-sync-enabled"><b data-i18n="options_linkwardenSyncEnabled">Sync Collections to Bookmarks</b><small data-i18n="options_linkwardenSyncDesc">Sync your Linkwarden collections directly to your browser's bookmark folders.</small></label><input type="checkbox" class="switch" role="switch" id="linkwarden-sync-enabled"></div>
+              <div id="linkwarden-sync-options" class="nested" style="display: none;">
+                <div class="row"><label for="linkwarden-sync-parent"><b data-i18n="options_linkwardenSyncParent">Parent Folder</b></label><select id="linkwarden-sync-parent">
+                    <option value="toolbar" data-i18n="options_parentToolbar">Bookmarks Bar</option>
+                    <option value="other" data-i18n="options_parentOther">Other Bookmarks</option></select></div>
+                <div class="row"><label for="linkwarden-sync-push-to-git"><b data-i18n="options_linkwardenSyncPushToGit">Push Linkwarden Bookmarks to Git</b></label><input type="checkbox" class="switch" role="switch" id="linkwarden-sync-push-to-git"></div>
+                <div class="actions">
+                  <button type="button" id="linkwarden-sync-refresh-btn" class="btn btn-secondary" data-i18n="options_linkwardenSyncRefresh">Sync Now</button>
+                  <span id="linkwarden-sync-spinner" class="spinner" style="display: none;"></span>
+                </div>
+                <p id="linkwarden-sync-result" class="validation-result" role="status"></p>
+              </div>
             </div>
           </section>
-
-          <section class="card card-nested">
-            <h3 data-i18n="options_bitwardenBackupUploadTitle">Upload export</h3>
-            <div class="backup-file-picker">
-              <input type="file" id="bitwarden-backup-file" class="backup-file-input" accept=".json,.enc,application/json">
-              <button type="button" id="bitwarden-backup-file-trigger" class="btn btn-secondary backup-file-trigger"
-                data-i18n="options_bitwardenBackupChooseFile">Choose file</button>
-              <span id="bitwarden-backup-filename" class="backup-file-name"></span>
+          <section class="block">
+            <h3 data-i18n="options_githubReposTitle">GitHub Repos Folder</h3>
+            <p class="hint" data-i18n="options_githubReposDesc">Create a folder with bookmarks to all your GitHub repositories (public and private).</p>
+            <p id="github-repos-unavailable" class="notice" hidden data-i18n="options_connectFirst">Set up the connection of this profile first.</p>
+            <div class="row"><label for="github-repos-enabled"><b data-i18n="options_githubReposEnabled">GitHub Repos folder</b></label><input type="checkbox" class="switch" role="switch" id="github-repos-enabled"></div>
+            <div id="github-repos-options" class="nested" style="display: none;">
+              <div class="row"><label for="github-repos-parent"><b data-i18n="options_githubReposParentLabel">Position</b></label><select id="github-repos-parent">
+                  <option value="toolbar" data-i18n="options_githubReposParentToolbar">Bookmarks Bar</option>
+                  <option value="other" data-i18n="options_githubReposParentOther">Other Bookmarks</option></select></div>
+              <div class="actions">
+                <button type="button" id="github-repos-refresh-btn" class="btn btn-secondary" data-i18n="options_githubReposRefresh">Update GitHub Repos</button>
+                <span id="github-repos-spinner" class="spinner" style="display: none;"></span>
+              </div>
+              <p id="github-repos-result" class="validation-result" role="status"></p>
             </div>
-            <div class="card-nested-actions">
-              <button type="button" id="bitwarden-backup-push-btn" class="btn btn-primary" disabled
-                data-i18n="options_bitwardenBackupPushBtn">Upload &amp; push</button>
-              <button type="button" id="bitwarden-backup-refresh-btn" class="btn btn-secondary"
-                data-i18n="options_bitwardenBackupRefreshBtn">Refresh list</button>
-            </div>
-            <span id="bitwarden-backup-result" class="validation-result ie-result"></span>
           </section>
-
-          <div id="bitwarden-backup-list" style="display: none;"></div>
-
-          <div id="bitwarden-backup-delete-confirm" class="profile-inline-dialog" style="display: none;" role="alertdialog"
-            aria-modal="true" aria-labelledby="bitwarden-backup-delete-confirm-text">
-            <span id="bitwarden-backup-delete-confirm-text" class="profile-inline-dialog-text"></span>
-            <div class="profile-inline-dialog-actions">
-              <button type="button" id="bitwarden-backup-delete-confirm-btn" class="btn btn-danger"
-                data-i18n="options_bitwardenBackupDeleteBtn">Delete</button>
-              <button type="button" id="bitwarden-backup-delete-cancel-btn" class="btn btn-secondary"
-                data-i18n="options_cancel">Cancel</button>
+          <section class="block">
+            <h3 data-i18n="options_bitwardenBackupTitle">Bitwarden backup</h3>
+            <p class="hint" data-i18n="options_bitwardenBackupDesc">Store a password-protected Bitwarden or Vaultwarden export in your Git repo as a versioned backup.</p>
+            <p class="notice" data-i18n="options_bitwardenBackupWarning">Export as password-protected encrypted JSON in Bitwarden (not plaintext JSON/CSV or account-restricted). GitSyncMarks never decrypts your vault.</p>
+            <div class="row"><label for="bitwarden-backup-path"><b data-i18n="options_bitwardenBackupPathLabel">Backup folder in repo</b><small data-i18n="options_bitwardenBackupPathHint">Repo-root path (default: backups/bitwarden).</small></label><input type="text" id="bitwarden-backup-path" value="backups/bitwarden" autocomplete="off"></div>
+            <div class="row"><label for="bitwarden-backup-reencrypt"><b data-i18n="options_bitwardenBackupReEncrypt">Additional Git encryption</b></label><input type="checkbox" class="switch" role="switch" id="bitwarden-backup-reencrypt"></div>
+            <div id="bitwarden-backup-reencrypt-group" class="nested" style="display: none;">
+              <div class="row"><label for="bitwarden-backup-password"><b data-i18n="options_bitwardenBackupPasswordLabel">Git backup password</b><small data-i18n="options_bitwardenBackupPasswordHint">Stored locally per profile on this device. Used to wrap the export before push and unwrap on download.</small></label><input type="password" id="bitwarden-backup-password" autocomplete="off"></div>
+              <div class="actions">
+                <button type="button" id="bitwarden-backup-save-pw-btn" class="btn btn-secondary" data-i18n="options_bitwardenBackupSavePasswordBtn">Save password</button>
+              </div>
             </div>
-          </div>
-
-          <section class="card card-nested">
-            <h3 data-i18n="options_bitwardenBackupCliTitle">CLI / Git workflow</h3>
-            <p class="card-nested-desc" data-i18n="options_bitwardenBackupCliDesc">Export with the Bitwarden CLI
-              (Vaultwarden-compatible), then commit to the same folder or upload here.</p>
-            <div class="automation-copy-wrap">
-              <pre id="bitwarden-backup-cli-block" class="code-block code-block-sm">bw login
+            <h4 data-i18n="options_bitwardenBackupUploadTitle">Upload export</h4>
+            <div class="actions"><input type="file" id="bitwarden-backup-file" accept=".json,.enc,application/json" hidden><button type="button" id="bitwarden-backup-file-trigger" class="btn btn-secondary" data-i18n="options_bitwardenBackupChooseFile">Choose file</button><span id="bitwarden-backup-filename" class="hint"></span></div>
+            <div class="actions">
+              <button type="button" id="bitwarden-backup-push-btn" class="btn btn-primary" data-i18n="options_bitwardenBackupPushBtn" disabled>Upload &amp; push</button>
+              <button type="button" id="bitwarden-backup-refresh-btn" class="btn btn-secondary" data-i18n="options_bitwardenBackupRefreshBtn">Refresh list</button>
+            </div>
+            <p id="bitwarden-backup-result" class="validation-result" role="status"></p>
+            <div id="bitwarden-backup-list" style="display: none;"></div>
+            <h4 data-i18n="options_bitwardenBackupCliTitle">CLI / Git workflow</h4>
+            <p class="hint" data-i18n="options_bitwardenBackupCliDesc">Export with the Bitwarden CLI (Vaultwarden-compatible), then commit to the same folder or upload here.</p>
+            <div class="code-wrap"><pre id="bitwarden-backup-cli-block" class="code-block code-block-sm">bw login
 bw export --format encrypted_json --password 'YOUR_EXPORT_PASSWORD' --output vault.enc.json
 git add backups/bitwarden/vault.enc.json
-git commit -m "Bitwarden backup"</pre>
-              <button type="button" class="btn btn-secondary btn-sm automation-copy-btn" id="bitwarden-backup-copy-cli-btn"
-                data-i18n="options_automationCopy">Copy</button>
+git commit -m "Bitwarden backup"</pre><button type="button" id="bitwarden-backup-copy-cli-btn" class="btn btn-secondary btn-sm" data-i18n="options_automationCopy">Copy</button></div>
+          </section>
+        </div>
+
+        <div class="area" id="area-menu" hidden>
+          <section class="block">
+            <h3 data-i18n="options_contextMenuConfigTitle">Menu Item Visibility &amp; Order</h3>
+            <p class="hint" data-i18n="options_contextMenuConfigHint">Turn entries on or off and change their order with the arrows.</p>
+            <div id="context-menu-items-list" class="context-menu-items-list"></div>
+            <div class="actions">
+              <button type="button" id="context-menu-reset-btn" class="btn btn-secondary" data-i18n="options_contextMenuResetBtn">Reset to Default</button>
             </div>
           </section>
-        </section>
-      </div>
-
-      <div class="sub-tab-content" id="subtab-files-history">
-        <section class="card">
-          <h2 data-i18n="options_historyTitle">Sync History</h2>
-          <p class="card-desc" data-i18n="options_historyDesc">Browse recent sync commits and restore bookmarks from a previous version. Restoring only changes local bookmarks — it does not rewrite the remote branch.</p>
-
-          <div class="history-actions">
-            <button id="history-load-btn" class="btn btn-secondary" data-i18n="options_historyLoadBtn">Load history</button>
-            <button id="history-undo-btn" class="btn btn-secondary" disabled data-i18n="options_historyUndoBtn">Undo last sync</button>
-            <span id="history-status" class="validation-result"></span>
-          </div>
-
-          <div id="history-list" style="display: none;"></div>
-        </section>
-      </div>
-
-      <div id="password-dialog" class="profile-inline-dialog" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="password-dialog-prompt">
-        <div class="profile-inline-dialog-body">
-          <p id="password-dialog-prompt" class="profile-inline-dialog-text"></p>
-          <label for="password-dialog-input" class="profile-inline-dialog-label"
-            data-i18n="options_passwordPlaceholder">Password</label>
-          <input type="password" id="password-dialog-input" class="profile-inline-dialog-input" autocomplete="off">
+          <section class="block">
+            <h3 data-i18n="options_contextMenuQuickFoldersLabel">Pinned Quick Folders</h3>
+            <p class="hint" data-i18n="options_contextMenuQuickFoldersHint">Choose up to three folders shown as one-click "Add to ..." entries in the context menu.</p>
+            <div class="row"><label for="quick-folder-1"><b data-i18n="options_contextMenuQuickFolder1">Quick folder 1</b></label><select id="quick-folder-1"></select></div>
+            <div class="row"><label for="quick-folder-2"><b data-i18n="options_contextMenuQuickFolder2">Quick folder 2</b></label><select id="quick-folder-2"></select></div>
+            <div class="row"><label for="quick-folder-3"><b data-i18n="options_contextMenuQuickFolder3">Quick folder 3</b></label><select id="quick-folder-3"></select></div>
+            <div class="actions">
+              <button type="button" id="quick-folders-refresh-btn" class="btn btn-secondary" data-i18n="options_contextMenuRefreshFolders">Refresh folder list</button>
+            </div>
+          </section>
+          <section class="block">
+            <h3 data-i18n="options_sectionBehavior">Behavior</h3>
+            <div class="row"><label for="open-all-threshold"><b data-i18n="options_contextMenuOpenAllThresholdLabel">Confirmation safety for "Open all" (tabs)</b><small data-i18n="options_contextMenuOpenAllThresholdHint">If a folder has more bookmarks than this limit, you will be asked to confirm (double-click) before opening to prevent accidentally opening too many tabs.</small></label><input type="number" id="open-all-threshold" min="1" max="200" value="15"></div>
+          </section>
+          <section class="block">
+            <h3 data-i18n="help_shortcuts">Keyboard Shortcuts</h3>
+            <div class="row"><b data-i18n="help_quickSync">Quick sync bookmarks</b><kbd id="shortcut-quick-sync">Ctrl+Shift+.</kbd></div>
+            <div class="row"><b data-i18n="help_openOptions">Open extension settings</b><kbd id="shortcut-open-options">Ctrl+Shift+,</kbd></div>
+            <div class="actions">
+              <button type="button" id="btn-customize-shortcuts" class="btn btn-secondary" data-i18n="help_customizeShortcuts">Customize shortcuts</button>
+            </div>
+          </section>
         </div>
-        <div class="profile-inline-dialog-actions">
-          <button type="button" id="password-dialog-confirm-btn" class="btn btn-primary btn-sm"
-            data-i18n="options_exportBtn">Export</button>
-          <button type="button" id="password-dialog-cancel-btn" class="btn btn-secondary btn-sm"
-            data-i18n="options_profileSwitchCancelBtn">Cancel</button>
+
+        <div class="area" id="area-dev" hidden>
+          <section class="block">
+            <h3 data-i18n="options_settingsSyncTitle">Settings File</h3>
+            <p class="hint" data-i18n="options_settingsSyncDesc">Encrypted backup of extension settings in the repo. Same password on every device.</p>
+            <div class="row"><label for="sync-settings-to-git"><b data-i18n="options_syncSettingsToGit">Sync settings to Git (encrypted)</b></label><input type="checkbox" class="switch" role="switch" id="sync-settings-to-git"></div>
+            <div id="settings-sync-options-group" class="nested" style="display: none;">
+              <div class="row"><label for="settings-sync-password"><b data-i18n="options_settingsSyncPasswordLabel">Encryption password</b><small data-i18n="options_settingsSyncPasswordHint">Set once per device. Must be the same on all devices.</small></label><input type="password" id="settings-sync-password" autocomplete="off"></div>
+              <div class="actions">
+                <button type="button" id="settings-sync-save-pw-btn" class="btn btn-secondary" data-i18n="options_settingsSyncSaveBtn">Save password</button>
+              </div>
+              <p id="settings-sync-result" class="validation-result" role="status"></p>
+              <div class="row"><label for="settings-sync-client-name"><b data-i18n="options_settingsSyncClientNameLabel">Client name</b><small data-i18n="options_settingsSyncClientNameHint">Required. This name identifies your client settings profile in the repository.</small></label><input type="text" id="settings-sync-client-name" placeholder="my-laptop" data-i18n-placeholder="options_settingsSyncClientNamePlaceholder"></div>
+              <div class="actions">
+                <button type="button" id="settings-sync-create-btn" class="btn btn-secondary" data-i18n="options_settingsSyncCreateOwnBtn" disabled>Create my client setting</button>
+              </div>
+              <div class="row"><label for="settings-sync-device-list"><b data-i18n="options_settingsRegistryTitle">Available settings in repository</b></label><select id="settings-sync-device-list" disabled></select></div>
+              <div class="actions">
+                <button type="button" id="settings-sync-import-btn" class="btn btn-secondary" data-i18n="options_settingsRegistryImportApplyBtn" disabled>Import &amp; Apply</button>
+                <button type="button" id="settings-sync-push-selected-btn" class="btn btn-secondary" data-i18n="options_settingsRegistrySyncSelectedBtn" disabled>Sync current to selected</button>
+                <button type="button" id="settings-sync-load-btn" class="btn btn-secondary" data-i18n="options_settingsRegistryRefreshBtn">Refresh</button>
+              </div>
+              <p id="settings-sync-import-result" class="validation-result" role="status"></p>
+            </div>
+          </section>
+          <section class="block">
+            <h3 data-i18n="options_exportLabel">Export</h3>
+            <div class="row"><label for="export-type-select"><b data-i18n="options_exportLabel">Export</b></label><select id="export-type-select">
+                <option value="bookmarks" data-i18n="options_exportTypeBookmarks">Bookmarks (JSON)</option>
+                <option value="dashy" data-i18n="options_exportTypeDashy">Dashy Config (YAML)</option>
+                <option value="settings-plain" data-i18n="options_exportTypeSettingsPlain">Settings (plain JSON)</option>
+                <option value="settings-encrypted" data-i18n="options_exportTypeSettingsEncrypted">Settings (encrypted)</option></select></div>
+            <div class="actions">
+              <button type="button" id="export-btn" class="btn btn-secondary" data-i18n="options_exportBtn">Export</button>
+            </div>
+            <p id="export-result" class="validation-result" role="status"></p>
+          </section>
+          <section class="block">
+            <h3 data-i18n="options_importLabel">Import</h3>
+            <div class="row"><label for="import-type-select"><b data-i18n="options_importLabel">Import</b></label><select id="import-type-select">
+                <option value="bookmarks" data-i18n="options_importTypeBookmarks">Bookmarks (JSON)</option>
+                <option value="settings" data-i18n="options_importTypeSettings">Settings (JSON / ENC)</option></select></div>
+            <p id="import-warning" class="notice" data-i18n="options_importBookmarksWarning">Replaces all bookmarks in this browser. The current state is kept as a local backup.</p>
+            <div class="actions"><input type="file" id="import-file" accept=".json" hidden><button type="button" id="import-file-trigger" class="btn btn-secondary" data-i18n="options_chooseFile">Choose file</button><span id="import-filename" class="hint"></span></div>
+            <div class="actions">
+              <button type="button" id="import-btn" class="btn btn-primary" data-i18n="options_importBtn" disabled>Import</button>
+            </div>
+            <p id="import-result" class="validation-result" role="status"></p>
+          </section>
         </div>
-      </div>
 
-    </div>
-
-    <!-- ==================== Menu Tab ==================== -->
-    <div class="tab-content" id="tab-menu">
-      <div class="sub-tab-bar">
-        <button class="sub-tab-btn active" data-subtab="menu-items" data-i18n="options_subTabMenuItems">Visibility &
-          Order</button>
-        <button class="sub-tab-btn" data-subtab="menu-folders" data-i18n="options_subTabMenuFolders">Pinned
-          Folders</button>
-        <button class="sub-tab-btn" data-subtab="menu-advanced" data-i18n="options_subTabMenuAdvanced">Advanced &
-          Safety</button>
-      </div>
-
-      <div class="sub-tab-content active" id="subtab-menu-items">
-        <section class="card">
-          <h2 data-i18n="options_contextMenuConfigTitle">Menu Item Visibility & Order</h2>
-          <p class="card-desc" data-i18n="options_contextMenuConfigDesc">Toggle items to show them in the context menu.
-            Drag or use
-            arrows to change their order.</p>
-
-          <div id="context-menu-items-list" class="context-menu-items-list">
-            <!-- Populated dynamically -->
-          </div>
-
-          <button type="button" id="context-menu-reset-btn" class="btn btn-secondary btn-sm context-menu-reset-btn"
-            data-i18n="options_contextMenuResetBtn">Reset to Default</button>
-        </section>
-      </div>
-
-      <div class="sub-tab-content" id="subtab-menu-folders">
-        <section class="card">
-          <h2 data-i18n="options_contextMenuQuickFoldersLabel">Pinned Quick Folders</h2>
-          <p class="card-desc" data-i18n="options_contextMenuQuickFoldersHint">Choose up to three folders shown as
-            one-click "Add
-            to ..." entries in the context menu.</p>
-
-          <div class="form-group">
-            <label for="quick-folder-1" data-i18n="options_contextMenuQuickFolder1">Quick folder 1</label>
-            <select id="quick-folder-1"></select>
-          </div>
-          <div class="form-group">
-            <label for="quick-folder-2" data-i18n="options_contextMenuQuickFolder2">Quick folder 2</label>
-            <select id="quick-folder-2"></select>
-          </div>
-          <div class="form-group">
-            <label for="quick-folder-3" data-i18n="options_contextMenuQuickFolder3">Quick folder 3</label>
-            <select id="quick-folder-3"></select>
-          </div>
-          <div class="form-group">
-            <button type="button" id="quick-folders-refresh-btn" class="btn btn-secondary btn-sm"
-              data-i18n="options_contextMenuRefreshFolders">Refresh folder list</button>
-            <span id="quick-folders-result" class="validation-result"></span>
-          </div>
-        </section>
-      </div>
-
-      <div class="sub-tab-content" id="subtab-menu-advanced">
-        <section class="card">
-          <h2 data-i18n="options_subTabMenuAdvanced">Advanced & Safety</h2>
-          <p class="card-desc" data-i18n="options_contextMenuToolsDesc">Configure open-all safety and other advanced
-            menu tools.</p>
-
-          <div class="form-group">
-            <label for="open-all-threshold" data-i18n="options_contextMenuOpenAllThresholdLabel">Confirmation safety for
-              "Open all" (tabs)</label>
-            <input type="number" id="open-all-threshold" min="1" max="200" value="15">
-            <small data-i18n="options_contextMenuOpenAllThresholdHint">If a folder has more bookmarks than this limit,
-              you will be asked to confirm (double-click) before opening to prevent accidentally opening too many
-              tabs.</small>
-          </div>
-        </section>
-      </div>
-    </div>
-
-
-    <!-- ==================== Help Tab ==================== -->
-    <div class="tab-content" id="tab-help">
-
-      <div class="sub-tab-bar help-quick-links">
-        <a href="https://gitsyncmarks.com" target="_blank" rel="noopener" class="sub-tab-btn help-link-btn"
-          data-i18n="help_website">Website</a>
-        <a href="https://github.com/d0dg3r/GitSyncMarks/discussions/37" target="_blank" rel="noopener"
-          class="sub-tab-btn help-link-btn" data-i18n="help_voteBacklogBtn">Vote on backlog</a>
-        <a href="https://github.com/d0dg3r/GitSyncMarks/tree/main/docs" target="_blank" rel="noopener"
-          class="sub-tab-btn help-link-btn" data-i18n="options_documentation">Documentation</a>
-        <a href="https://github.com/d0dg3r/GitSyncMarks/discussions" target="_blank" rel="noopener"
-          class="sub-tab-btn help-link-btn" data-i18n="help_discussions">Discussions</a>
-        <a href="https://github.com/d0dg3r/GitSyncMarks/issues" target="_blank" rel="noopener"
-          class="sub-tab-btn help-link-btn" data-i18n="help_reportIssue">Report Issue</a>
-      </div>
-
-      <!-- Prominent setup wizard card -->
-      <div class="card wizard-restart-card">
-        <div class="wizard-restart-card-body">
-          <span class="wizard-restart-icon">🧙</span>
-          <div class="wizard-restart-text">
-            <strong data-i18n="help_wizardRestartTitle">Setup Wizard</strong>
-            <span data-i18n="help_wizardRestartDesc">Step-by-step guide to connect your GitHub repository and run the
-              first sync.</span>
-          </div>
-          <button type="button" id="help-wizard-btn" class="btn btn-primary btn-sm"
-            data-i18n="options_onboardingWizardStart">Start setup wizard</button>
+        <div class="area" id="area-app" hidden>
+          <section class="block">
+            <h3 data-i18n="options_sectionAppearance">Appearance</h3>
+            <div class="row"><label for="language-select"><b data-i18n="options_language">Language</b></label><select id="language-select"></select></div>
+            <div class="row"><b id="theme-selector-label" data-i18n="options_theme">Theme</b><div id="theme-selector" class="segmented" role="radiogroup" aria-labelledby="theme-selector-label"><button type="button" role="radio" class="seg-btn" aria-checked="false" data-theme="auto" data-i18n="options_themeAutoLabel">Auto</button><button type="button" role="radio" class="seg-btn" aria-checked="false" data-theme="light" data-i18n="options_themeLightLabel">Light</button><button type="button" role="radio" class="seg-btn" aria-checked="false" data-theme="dark" data-i18n="options_themeDarkLabel">Dark</button></div></div>
+            <div class="row"><b id="density-selector-label" data-i18n="options_densityGroupLabel">UI density</b><div id="density-selector" class="segmented" role="radiogroup" aria-labelledby="density-selector-label"><button type="button" role="radio" class="seg-btn" aria-checked="false" data-density="compact" data-i18n="options_densityCompact">Compact</button><button type="button" role="radio" class="seg-btn" aria-checked="false" data-density="medium" data-i18n="options_densityMedium">Medium</button><button type="button" role="radio" class="seg-btn" aria-checked="false" data-density="large" data-i18n="options_densityLarge">Large</button></div></div>
+          </section>
+          <section class="block">
+            <h3 data-i18n="help_wizardRestartTitle">Setup Wizard</h3>
+            <p class="hint" data-i18n="help_wizardRestartDesc">Step-by-step guide to connect your Git repository and run the first sync.</p>
+            <div class="actions">
+              <button type="button" id="onboarding-wizard-start-btn" class="btn btn-secondary" data-i18n="options_onboardingWizardStart">Start setup wizard</button>
+            </div>
+          </section>
+          <section class="block">
+            <h3 data-i18n="options_debugLogTitle">Debug Log</h3>
+            <p class="hint" data-i18n="options_debugLogDesc">Enable to record sync diagnostics (diffs, merge decisions, conflicts, commit hashes at key points). Use when troubleshooting sync issues. Export and share the log for support.</p>
+            <div class="row"><label for="debug-log-enabled"><b data-i18n="options_debugLogEnabled">Enable debug log</b></label><input type="checkbox" class="switch" role="switch" id="debug-log-enabled"></div>
+            <div class="actions">
+              <button type="button" id="debug-log-export-btn" class="btn btn-secondary" data-i18n="options_debugLogExport">Export log</button>
+            </div>
+            <p id="debug-log-result" class="validation-result" role="status"></p>
+          </section>
+          <section class="block" id="reset-card">
+            <h3 data-i18n="options_resetTitle">Reset Extension</h3>
+            <p class="hint" data-i18n="options_resetDescription">Delete all profiles, tokens, and settings. Your browser bookmarks will not be affected.</p>
+            <div class="actions">
+              <button type="button" id="btn-reset-extension" class="btn btn-secondary btn-danger" data-i18n="options_resetBtn">Reset all data</button>
+            </div>
+          </section>
         </div>
-      </div>
-      <details class="help-details card" open>
-        <summary>
-          <h2 data-i18n="help_gettingStartedTitle">Getting Started</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n-html="help_gettingStartedIntro">Create a GitHub repository for your bookmarks, then create a
-            Personal Access Token (PAT) with the <code>repo</code> scope. In the GitHub tab, enter token, repository
-            owner, name, branch (usually <code>main</code>), and the folder path (default: <code>bookmarks</code>).
-            Click <strong>Test Connection</strong> to verify.</p>
-          <p data-i18n-html="help_transferDesc">Transfer and mirror help.</p>
-          <h3 data-i18n="help_cleanOrphansTitle">Clean remote orphans</h3>
-          <p data-i18n="help_cleanOrphansDesc">On the Sync sub-tab, preview and remove remote bookmark files that are not in your local bookmarks (active profile). Useful after duplicate folders from a merge transfer.</p>
-          <p data-i18n="help_onboarding">If the folder is empty, you can create the base structure (toolbar, other). If
-            bookmarks already exist in the repo, you can pull them into this browser.</p>
-          <p data-i18n="help_wizardSyncChoice">In the setup wizard, Check connection only validates access — it does not sync. You then choose pull, merge/sync, push, create folder structure, or skip, with a confirmation before anything is written to the repository.</p>
-          <h3 data-i18n="options_gitProvider">Git providers</h3>
-          <p data-i18n-html="help_provider_forgejo">Forgejo help.</p>
-          <p data-i18n-html="help_provider_codeberg">Codeberg help.</p>
-          <p data-i18n-html="help_provider_gogs">Gogs help.</p>
-          <p data-i18n-html="help_provider_gitlab">GitLab help.</p>
-        </div>
-      </details>
 
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_whySlowTitle">Why does sync sometimes take long?</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n="help_whySlowIntro">GitSyncMarks uses GitHub's Git Data API for atomic commits. Each changed or
-            new bookmark file requires an API call. With many changes, this adds up.</p>
-          <p data-i18n="help_whyAtomic">All changes are written in a single atomic commit: either everything succeeds or
-            nothing does. This prevents partial or corrupted state if the sync is interrupted. One commit instead of
-            many also avoids hitting API rate limits and keeps the Git history clean.</p>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_profilesTitle">Profiles</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n="help_profilesIntro">Each profile has its own bookmark set and GitHub repo config. Use profiles
-            for work/personal or different devices.</p>
-          <dl class="help-dl">
-            <dt data-i18n="help_profilesAdd">Add, Rename, Delete</dt>
-            <dd data-i18n="help_profilesAddDesc">Select a profile in the dropdown, then Add (new profile), Rename, or
-              Delete. Up to 10 profiles. Deleting removes the selected profile.</dd>
-            <dt data-i18n="help_profilesSwitch">Profile switch</dt>
-            <dd data-i18n="help_profilesSwitchDesc">Select another profile to switch. Your current bookmarks are saved
-              and pushed to the current profile's repo before switching. The target profile's bookmarks replace the
-              local ones. Use "Switch without confirmation" to skip the confirm dialog.</dd>
-          </dl>
-          <p class="help-note" data-i18n="help_profilesNote">Profiles work reliably. With multiple profiles, sync
-            conflicts can occasionally occur — trying Push or Pull 2–3 times usually resolves them. This feature is
-            still evolving. If you encounter reproducible bugs, please open an issue on GitHub.</p>
+        <div class="area" id="area-help" hidden>
+          <nav class="actions help-quick-links"><a href="https://gitsyncmarks.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm help-link-btn" data-i18n="help_website">Website</a>
+            <a href="https://github.com/d0dg3r/GitSyncMarks/discussions/37" target="_blank" rel="noopener" class="btn btn-secondary btn-sm help-link-btn" data-i18n="help_voteBacklogBtn">Vote on backlog</a>
+            <a href="https://github.com/d0dg3r/GitSyncMarks/tree/main/docs" target="_blank" rel="noopener" class="btn btn-secondary btn-sm help-link-btn" data-i18n="options_documentation">Documentation</a>
+            <a href="https://github.com/d0dg3r/GitSyncMarks/discussions" target="_blank" rel="noopener" class="btn btn-secondary btn-sm help-link-btn" data-i18n="help_discussions">Discussions</a>
+            <a href="https://github.com/d0dg3r/GitSyncMarks/issues" target="_blank" rel="noopener" class="btn btn-secondary btn-sm help-link-btn" data-i18n="help_reportIssue">Report Issue</a></nav>
+          <div class="actions">
+            <button type="button" id="help-wizard-btn" class="btn btn-primary" data-i18n="options_onboardingWizardStart">Start setup wizard</button>
+          </div>
+          <details class="help-details" open>
+            <summary>
+              <h3 data-i18n="help_gettingStartedTitle">Getting Started</h3>
+            </summary>
+            <div class="help-details-body">
+              <p data-i18n-html="help_gettingStartedIntro">Create a Git repository for your bookmarks on <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Codeberg</strong>, <strong>Gitea</strong>, <strong>Forgejo</strong>, or <strong>Gogs</strong>. The setup wizard guides you through the rest. To do it by hand, open <strong>Connection</strong> and enter provider, access token, owner, repository name (default: <code>my-bookmarks</code>), branch (usually <code>main</code>), and folder (default: <code>bookmarks</code>, not a <code>.json</code> file). Self-hosted servers also need their address. <strong>Test Connection</strong> checks everything.</p>
+            <p data-i18n-html="help_transferDesc">Under <strong>Profiles</strong> you can copy bookmarks from one profile to another without switching, for example to move from GitHub to Gitea. <strong>Replace target</strong> makes an exact copy. <strong>Merge into target</strong> keeps what is already there and can create duplicate folders; <strong>Clean remote orphans</strong> removes leftovers. Mirrors under <strong>Connection</strong> send a copy to further servers after every sync.</p>
+            <h3 data-i18n="help_cleanOrphansTitle">Clean remote orphans</h3>
+            <p data-i18n="help_cleanOrphansDesc">Under "Safety and history" you can preview and remove bookmark files in the repository that no longer exist in this browser. Useful after a merge transfer that left duplicate folders.</p>
+            <p data-i18n="help_onboarding">If the folder is empty, you can create the base structure (toolbar, other). If bookmarks already exist in the repo, you can pull them into this browser.</p>
+            <p data-i18n-html="help_wizardSyncChoice">In the setup wizard, <strong>Check connection</strong> only validates access — it does not sync. You then choose pull, merge/sync, push, create folder structure, or skip, with a confirmation before anything is written to the repository.</p>
+            <h3 data-i18n="options_gitProvider">Git provider</h3>
+            <p data-i18n-html="help_provider_forgejo"><strong>Forgejo</strong> uses the same API as Gitea. Enter your Forgejo server URL and a personal access token from User Settings → Applications.</p>
+            <p data-i18n-html="help_provider_codeberg"><strong>Codeberg</strong> is a Forgejo host at <code>codeberg.org</code>. Select Codeberg as provider; the server URL is preset. Create a token under User Settings → Applications.</p>
+            <p data-i18n-html="help_provider_gogs"><strong>Gogs</strong> shares a similar API with Gitea. Enter your Gogs server URL and an access token from User Settings → Applications.</p>
+            <p data-i18n-html="help_provider_gitlab"><strong>GitLab</strong> supports gitlab.com and self-managed instances. For subgroup projects, use <code>group/subgroup</code> as owner and the project name as repository. Leave server URL empty for GitLab.com.</p>
+          </div>
+        </details>
+        <details class="help-details">
+          <summary>
+            <h3 data-i18n="help_whySlowTitle">Why does sync sometimes take long?</h3>
+          </summary>
+          <div class="help-details-body">
+            <p data-i18n="help_whySlowIntro">GitSyncMarks uses your Git provider's API for commits. Each changed or new bookmark file may require an API call. With many changes, this adds up.</p>
+            <p data-i18n="help_whyAtomic">All changes are written in a single atomic commit: either everything succeeds or nothing does. This prevents partial or corrupted state if the sync is interrupted. One commit instead of many also avoids hitting API rate limits and keeps the Git history clean.</p>
+          </div>
+        </details>
+        <details class="help-details">
+          <summary>
+            <h3 data-i18n="help_profilesTitle">Profiles</h3>
+          </summary>
+          <div class="help-details-body">
+            <p data-i18n="help_profilesIntro">Each profile has its own bookmark set and Git repo config. Use profiles for work/personal or different devices.</p>
+            <dl class="help-dl">
+              <dt data-i18n="help_profilesAdd">Add, Rename, Delete</dt>
+              <dd data-i18n="help_profilesAddDesc">Under "Profiles" you add, rename, switch, and delete profiles. Up to 10 are possible. Deleting a profile does not touch its repository.</dd>
+              <dt data-i18n="help_profilesSwitch">Profile switch</dt>
+              <dd data-i18n="help_profilesSwitchDesc">Choose another profile at the top of this page or in the popup. Your current bookmarks are uploaded to the current profile's repository first; then the bookmarks of the other profile replace them. Without a connection the changes are kept on this device and uploaded later. "Switch without confirmation" skips the question.</dd>
+            </dl>
+            <p class="help-note" data-i18n="help_profilesNote">Each browser remembers its own active profile, so switching on one device does not affect the others.</p>
+          </div>
+        </details>
+        <details class="help-details">
+          <summary>
+            <h3 data-i18n="help_historyTitle">Sync History &amp; Undo</h3>
+          </summary>
+          <div class="help-details-body">
+            <p data-i18n="help_historyIntro">Every sync creates a Git commit. Under "Safety and history" you see the latest commits and can restore your bookmarks from any of them.</p>
+            <dl class="help-dl">
+              <dt data-i18n="help_historyLoadLabel">Load history</dt>
+              <dd data-i18n="help_historyLoadDesc">The last 20 commits that changed your bookmarks, with date, commit, and device. The magnifying glass shows what a restore would change, the arrow restores that version.</dd>
+              <dt data-i18n="help_historyRestoreLabel">Restore</dt>
+              <dd data-i18n="help_historyRestoreDesc">Replaces the bookmarks in this browser with the chosen version, after a confirmation. The current state is kept as a local backup. The repository stays as it is until the next sync uploads the restored state.</dd>
+              <dt data-i18n="help_historyUndoLabel">Undo last sync</dt>
+              <dd data-i18n="help_historyUndoDesc">One-click rollback to the commit before the most recent sync applied remote changes. Available after any pull or merge that modified local bookmarks.</dd>
+            </dl>
+          </div>
+        </details>
+        <details class="help-details">
+          <summary>
+            <h3 data-i18n="help_githubReposTitle">GitHub Repos Folder</h3>
+          </summary>
+          <div class="help-details-body">
+            <p data-i18n-html="help_githubReposDesc">Optional: Create a folder with bookmarks to all your GitHub repositories (public and private). Choose the position (toolbar, other). The folder is synced like normal bookmarks; use <strong>Update GitHub Repos</strong> to refresh the list.</p>
         </div>
       </details>
-
-      <details class="help-details card">
+      <details class="help-details">
         <summary>
-          <h2 data-i18n="help_historyTitle">Sync History & Undo</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n="help_historyIntro">Every sync creates a Git commit. You can browse recent commits in the History sub-tab (under Files) and restore bookmarks from any previous version.</p>
-          <dl class="help-dl">
-            <dt data-i18n="help_historyLoadLabel">Load history</dt>
-            <dd data-i18n="help_historyLoadDesc">Fetches the last 20 commits that touched your bookmark path. Each row shows the date, commit message, and a short SHA.</dd>
-            <dt data-i18n="help_historyRestoreLabel">Restore</dt>
-            <dd data-i18n="help_historyRestoreDesc">Replaces all local bookmarks with the state from that commit. This does not rewrite the remote branch — your current remote data remains untouched. The next sync will push local state back.</dd>
-            <dt data-i18n="help_historyUndoLabel">Undo last sync</dt>
-            <dd data-i18n="help_historyUndoDesc">One-click rollback to the commit before the most recent sync applied remote changes. Available after any pull or merge that modified local bookmarks.</dd>
-          </dl>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_githubReposTitle">GitHub Repos Folder</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n-html="help_githubReposDesc">Optional: Create a folder with bookmarks to all your GitHub
-            repositories (public and private). Choose the position (toolbar, other). The folder is synced like normal
-            bookmarks; use <strong>Update GitHub Repos</strong> to refresh the list.</p>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_popupTitle">Popup (extension icon)</h2>
+          <h3 data-i18n="help_popupTitle">Popup (extension icon)</h3>
         </summary>
         <div class="help-details-body">
           <dl class="help-dl">
             <dt data-i18n="help_popupProfile">Profile selector</dt>
-            <dd data-i18n="help_popupProfileDesc">Switch profiles directly from the popup header.</dd>
+            <dd data-i18n="help_popupProfileDesc">Switch profiles at the top of the popup. It appears as soon as there is more than one profile.</dd>
             <dt data-i18n="help_popupSyncNow">Sync Now</dt>
-            <dd data-i18n="help_popupSyncNowDesc">Full three-way merge sync: local and remote changes are merged
-              automatically when possible.</dd>
-            <dt data-i18n="help_popupPush">Push ↑</dt>
-            <dd data-i18n="help_popupPushDesc">Upload local bookmarks to GitHub (overwrites remote changes).</dd>
-            <dt data-i18n="help_popupPull">Pull ↓</dt>
-            <dd data-i18n="help_popupPullDesc">Download from GitHub (overwrites local changes).</dd>
+            <dd data-i18n="help_popupSyncNowDesc">Full three-way merge sync: local and remote changes are merged automatically when possible.</dd>
+            <dt data-i18n="help_popupPush">Upload only</dt>
+            <dd data-i18n="help_popupPushDesc">Replaces the bookmarks in the repository with the ones in this browser. Asks first and shows what would change.</dd>
+            <dt data-i18n="help_popupPull">Download only</dt>
+            <dd data-i18n="help_popupPullDesc">Replaces the bookmarks in this browser with the ones in the repository. Asks first and keeps a local backup.</dd>
           </dl>
         </div>
       </details>
-
-      <details class="help-details card">
+      <details class="help-details">
         <summary>
-          <h2 data-i18n="help_syncTitle">Sync</h2>
+          <h3 data-i18n="help_syncTitle">Sync</h3>
         </summary>
         <div class="help-details-body">
           <dl class="help-dl">
             <dt data-i18n="help_autoSyncTitle">Auto-sync</dt>
-            <dd data-i18n="help_autoSyncDesc">When enabled, syncs automatically when you add, edit, or remove bookmarks.
-              A debounce delay waits for rapid changes to finish before syncing.</dd>
+            <dd data-i18n="help_autoSyncDesc">When enabled, syncs automatically when you add, edit, or remove bookmarks. A debounce delay waits for rapid changes to finish before syncing.</dd>
             <dt data-i18n="help_syncProfiles">Sync profiles</dt>
-            <dd data-i18n="help_syncProfilesDesc">Real-time (1 min), Frequent (5 min), Normal (15 min), or Power save
-              (60 min). Custom lets you set interval and debounce manually.</dd>
+            <dd data-i18n="help_syncProfilesDesc">Real-time (1 min), Frequent (5 min), Normal (15 min), or Power save (60 min). Custom lets you set interval and debounce manually.</dd>
             <dt data-i18n="help_syncStartup">Sync on startup / focus</dt>
-            <dd data-i18n="help_syncStartupDesc">Optional: sync when the browser starts or when you return to the
-              browser window (with cooldown).</dd>
+            <dd data-i18n="help_syncStartupDesc">Optional: sync when the browser starts or when you return to the browser window (with cooldown).</dd>
             <dt data-i18n="help_deleteGuardTitle">Bulk-deletion guard</dt>
-            <dd data-i18n="help_deleteGuardDesc">When enabled, bidirectional sync blocks both pushes and pulls that would delete a large share of bookmark files (default 15%, minimum 10 files). Use the popup conflict buttons to force Local → Remote or Remote → Local. Explicit Push and Pull are not blocked.</dd>
+            <dd data-i18n="help_deleteGuardDesc">Stops a sync that would delete a large share of your bookmarks on either side (default: 15 %, at least 10 files). You then decide on the start page or in the popup which side is right.</dd>
             <dt data-i18n="help_debugLogTitle">Debug Log</dt>
-            <dd data-i18n="help_debugLogDesc">Enable in the Sync tab to record detailed sync diagnostics — diffs, merge
-              decisions, and commit hashes. Export the log to share for troubleshooting.</dd>
+            <dd data-i18n="help_debugLogDesc">Under "Appearance and app". Records details of every sync: differences, merge decisions, and commits. Export the log when you report a problem.</dd>
           </dl>
         </div>
       </details>
-
-      <details class="help-details card">
+      <details class="help-details">
         <summary>
-          <h2 data-i18n="help_menuTitle">Menu</h2>
+          <h3 data-i18n="help_menuTitle">Menu</h3>
         </summary>
         <div class="help-details-body">
           <dl class="help-dl">
             <dt data-i18n="help_contextMenuToolsTitle">Context menu tools</dt>
-            <dd data-i18n="help_contextMenuToolsDesc">In Files → Settings, you can pin up to 3 quick target folders for
-              one-click Add actions and configure the Open All confirmation threshold. The context menu also includes
-              Search Bookmarks, which opens a dedicated search popup.</dd>
+            <dd data-i18n="help_contextMenuToolsDesc">Under "Menu and shortcuts" you choose which entries the right-click menu shows and in which order, pin up to three folders for one-click adding, and set from how many tabs "Open all" asks first.</dd>
           </dl>
         </div>
       </details>
-
-      <details class="help-details card">
+      <details class="help-details">
         <summary>
-          <h2 data-i18n="help_linkwardenTitle">Linkwarden</h2>
+          <h3 data-i18n="help_linkwardenTitle">Linkwarden</h3>
         </summary>
         <div class="help-details-body">
           <dl class="help-dl">
@@ -1314,216 +715,114 @@ git commit -m "Bitwarden backup"</pre>
           </dl>
         </div>
       </details>
-
-      <details class="help-details card">
+      <details class="help-details">
         <summary>
-          <h2 data-i18n="help_filesTitle">Files</h2>
+          <h3 data-i18n="help_filesTitle">Files</h3>
         </summary>
         <div class="help-details-body">
           <dl class="help-dl">
             <dt data-i18n="help_gitAddTitle">Add bookmarks via Git</dt>
-            <dd data-i18n="help_gitAddDesc">In Files -&gt; Git Add you can add bookmarks straight to the repository —
-              commit a JSON file with git on any host, or use the GitHub Action template. The section's _order.json
-              (created by extension setup or the Action) lists which files belong to it; run Sync afterwards and the new
-              bookmarks appear in your browser.</dd>
+            <dd data-i18n="help_gitAddDesc">You can add bookmarks straight in the repository: commit a JSON file with git, or use the GitHub Action template. "Files in the repo" shows how. The folder's _order.json lists which files belong to it. After the next sync the bookmarks appear in your browser.</dd>
             <dt data-i18n="help_generatedFilesTitle">Generated files</dt>
-            <dd data-i18n="help_generatedFilesDesc">README.md, bookmarks.html, feed.xml, and dashy-conf.yml can be
-              created during sync. Choose Off, Manual, or Auto per file in the Files tab.</dd>
-            <dt data-i18n="help_settingsSyncTitle">Settings sync to Git</dt>
-            <dd data-i18n="help_settingsSyncDesc">When enabled, extension settings are encrypted and stored in the repo
-              as profile folders (profiles/&lt;alias&gt;/settings.enc). Import and sync explicit client profiles from
-              the repository list.</dd>
-            <dt data-i18n="help_backupBookmarks">Export / Import</dt>
-            <dd data-i18n="help_backupBookmarksDesc2">Export bookmarks (JSON), Dashy config (YAML), or settings (plain
-              JSON / encrypted .enc). Import bookmarks or settings — encrypted files are decrypted with your password.
-              Bookmark import replaces all local bookmarks; settings import replaces all profiles and reloads the page.
-            </dd>
-            <dt data-i18n="help_bitwardenBackupTitle">Bitwarden backup to Git</dt>
-            <dd data-i18n="help_bitwardenBackupDesc">Export your vault from Bitwarden or Vaultwarden as password-protected
-              encrypted JSON, then upload it in Files → Bitwarden Backup or commit under backups/bitwarden/. List remote
-              backups and download or delete them from the table. Optional additional Git encryption uses a local password.
-              GitSyncMarks does not connect to Bitwarden or decrypt vault contents.</dd>
-            <dt data-i18n="help_bitwardenBackupCliTitle">CLI example</dt>
-            <dd data-i18n="help_bitwardenBackupCliDesc">Use the Bitwarden CLI: bw export --format encrypted_json
-              --password '…' — then git add backups/bitwarden/ and commit.</dd>
-          </dl>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_notificationsTitle">Notifications</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n="help_notificationsDesc">Choose when to show sync notifications: All (success and failure),
-            Errors only, or Off.</p>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_conflictTitle">Conflicts</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n-html="help_conflictDesc">When the same bookmark changed on both sides, the popup lists it. For
-            each one choose <strong>Keep this browser's version</strong> or <strong>Keep repository version</strong>; the
-            next sync applies your choice. <strong>Push</strong> and <strong>Pull</strong> still overwrite everything on
-            the other side. There is no automatic merge.</p>
-          <p data-i18n="help_previewDesc">Before Push or Pull, the confirmation shows how many bookmarks would be added
-            and removed.</p>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_localBackupTitle">Local backup</h2>
-        </summary>
-        <div class="help-details-body">
-          <p data-i18n-html="help_localBackupDesc">Before a pull or merge replaces your bookmarks, the previous state is
-            kept on this browser (the last three). <strong>Restore local backup</strong> in the popup brings back the
-            newest one. The current state is saved first, so the restore can be undone too. Backups stay on this device
-            only.</p>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_shortcuts">Keyboard Shortcuts</h2>
-        </summary>
-        <div class="help-details-body">
-          <table class="help-table">
-            <tr>
-              <td><kbd id="shortcut-quick-sync">Ctrl+Shift+.</kbd></td>
-              <td data-i18n="help_quickSync">Quick sync bookmarks</td>
-            </tr>
-            <tr>
-              <td><kbd id="shortcut-open-options">Ctrl+Shift+,</kbd></td>
-              <td data-i18n="help_openOptions">Open extension settings</td>
-            </tr>
-          </table>
-          <button type="button" class="sub-tab-btn" id="btn-customize-shortcuts"
-            data-i18n="help_customizeShortcuts">Customize shortcuts</button>
-        </div>
-      </details>
-
-      <details class="help-details card">
-        <summary>
-          <h2 data-i18n="help_themeAutoSaveTitle">Theme & Auto-save</h2>
-        </summary>
-        <div class="help-details-body">
-          <dl class="help-dl">
-            <dt data-i18n="help_headerLangTitle">Language</dt>
-            <dd data-i18n="help_headerLangDesc">The menu shows short codes (e.g. EN, DE). Hover an option for the full
-              language name.</dd>
-            <dt data-i18n="help_themeCycleTitle">Theme</dt>
-            <dd data-i18n="help_themeCycleDesc">Use the three icons in the header: Auto (system), Dark, or Light. The
-              active choice is highlighted like the density buttons.</dd>
-            <dt data-i18n="help_densityTitle">UI Density</dt>
-            <dd data-i18n="help_densityDesc">Use the S / M / L buttons in the header to switch between Compact, Medium,
-              and Large density. The setting applies to all extension surfaces and syncs across devices.</dd>
-            <dt data-i18n="help_autoSaveTitle">Auto-save</dt>
-            <dd data-i18n="help_autoSaveDesc">All settings save automatically when you change them — there are no Save
-              buttons. Changes take effect immediately.</dd>
-          </dl>
-        </div>
-      </details>
-
-    </div>
-
-    <!-- ==================== About Tab ==================== -->
-    <div class="tab-content" id="tab-about">
-
-      <section class="card about-card">
-        <div class="about-header">
-          <img src="icons/icon48-plain.png" alt="" class="about-logo">
-          <div class="about-brand">
-            <h2>GitSyncMarks</h2>
-            <p class="about-version"><span data-i18n="options_version">Version</span> <span id="app-version"></span></p>
+            <dd data-i18n="help_generatedFilesDesc">README.md, bookmarks.html, feed.xml, and dashy-conf.yml can be created during sync. Under "Files in the repo" you choose Off, Manual, or Auto for each file.</dd>
+            <dt data-i18n="help_settingsSyncTitle">Settings File</dt>
+            <dd data-i18n="help_settingsSyncDesc">When enabled, extension settings (profiles, tokens, preferences) are encrypted and stored in the repo as profiles/<alias>/settings.enc. Enter a client name first; Import, Sync, and Create buttons are disabled until set. After a successful Import, Sync, or Create, the password is saved automatically. Password must be the same on all devices sharing the repo.</dd>
+              <dt data-i18n="help_backupBookmarks">Export / Import Bookmarks</dt>
+              <dd data-i18n="help_backupBookmarksDesc2">Under "Devices and backup". Export bookmarks (JSON), a Dashy config (YAML), or settings (plain or password-protected). Importing bookmarks replaces the ones in this browser and keeps a local backup. Importing settings replaces all profiles.</dd>
+              <dt data-i18n="help_bitwardenBackupTitle">Bitwarden backup to Git</dt>
+              <dd data-i18n="help_bitwardenBackupDesc">Export your vault from Bitwarden or Vaultwarden as password-protected JSON and upload it under "Integrations", or commit it to backups/bitwarden/ yourself. Uploaded backups can be downloaded and deleted there. An additional password can encrypt the file once more. GitSyncMarks never connects to Bitwarden and never decrypts your vault.</dd>
+              <dt data-i18n="help_bitwardenBackupCliTitle">CLI example</dt>
+              <dd data-i18n="help_bitwardenBackupCliDesc">bw login &amp;&amp; bw export --format encrypted_json --password '…' --output vault.enc.json — then git add backups/bitwarden/ and commit. "Integrations" has a snippet to copy.</dd>
+            </dl>
           </div>
+        </details>
+        <details class="help-details">
+          <summary>
+            <h3 data-i18n="help_notificationsTitle">Notifications</h3>
+          </summary>
+          <div class="help-details-body">
+            <p data-i18n="help_notificationsDesc">Choose when to show sync notifications: All (success and failure), Errors only, or Off.</p>
+          </div>
+        </details>
+        <details class="help-details">
+          <summary>
+            <h3 data-i18n="help_conflictTitle">Conflicts</h3>
+          </summary>
+          <div class="help-details-body">
+            <p data-i18n-html="help_conflictDesc">When the same bookmark changed on both sides, the popup and the start page list it. For each one choose <strong>Keep this browser's version</strong> or <strong>Keep repository version</strong>; the choice is applied at once. Everything that does not collide is merged automatically.</p>
+          <p data-i18n="help_previewDesc">"Upload only" and "Download only" overwrite the other side completely. The question before shows how many bookmarks would be added and removed.</p>
         </div>
-        <div class="about-meta">
-          <p class="about-author"><span data-i18n="options_by">By</span> <a href="https://github.com/d0dg3r"
-              target="_blank" rel="noopener">Joe Mild (d0dg3r)</a></p>
-          <div class="about-contributors-block">
-            <h3 data-i18n="options_specialThanks">Special Thanks</h3>
-            <ul class="about-contributors">
-              <li><a href="https://github.com/G3Rn0t" target="_blank" rel="noopener" class="contributor-name">Gernot B.
-                  (G3Rn0t)</a></li>
-              <li><a href="https://github.com/Mr-Whitening" target="_blank" rel="noopener"
-                  class="contributor-name">Patrick W. (Mr-Whitening)</a></li>
+      </details>
+      <details class="help-details">
+        <summary>
+          <h3 data-i18n="help_localBackupTitle">Local backup</h3>
+        </summary>
+        <div class="help-details-body">
+          <p data-i18n-html="help_localBackupDesc">Before a sync, download, profile switch, import, or restore replaces your bookmarks, the previous state is kept in this browser (the last three per profile). <strong>Restore local backup</strong> in the popup or under "Safety and history" brings back the newest one. That can be undone too. Backups stay on this device.</p>
+      </div>
+    </details>
+    <details class="help-details">
+      <summary>
+        <h3 data-i18n="help_themeAutoSaveTitle">Appearance and saving</h3>
+      </summary>
+      <div class="help-details-body">
+        <dl class="help-dl">
+          <dt data-i18n="help_headerLangTitle">Language</dt>
+          <dd data-i18n="help_headerLangDesc">"Auto" follows the language of the browser.</dd>
+          <dt data-i18n="help_themeCycleTitle">Theme</dt>
+          <dd data-i18n="help_themeCycleDesc">Auto follows the light or dark setting of your system. The choice applies to all GitSyncMarks windows.</dd>
+          <dt data-i18n="help_densityTitle">UI Density</dt>
+          <dd data-i18n="help_densityDesc">Compact, Medium, or Large. The choice applies to all GitSyncMarks windows and to all your devices.</dd>
+          <dt data-i18n="help_autoSaveTitle">Auto-save</dt>
+          <dd data-i18n="help_autoSaveDesc">All settings save automatically when you change them — there are no Save buttons. Changes take effect immediately.</dd>
+        </dl>
+      </div>
+    </details>
+    <section class="block about">
+      <div class="about-header">
+        <img src="icons/icon48-plain.png" alt="" class="about-logo">
+        <div class="about-brand">
+          <h3>GitSyncMarks</h3>
+          <p class="about-version"><span data-i18n="options_version">Version</span> <span id="app-version"></span></p>
+        </div>
+      </div>
+      <div class="about-meta">
+        <p class="about-author"><span data-i18n="options_by">By</span> <a href="https://github.com/d0dg3r" target="_blank" rel="noopener">Joe Mild (d0dg3r)</a></p>
+        <div class="about-contributors-block">
+          <h3 data-i18n="options_specialThanks">Special Thanks</h3>
+          <ul class="about-contributors">
+            <li><a href="https://github.com/G3Rn0t" target="_blank" rel="noopener" class="contributor-name">Gernot B.
+                (G3Rn0t)</a></li>
+            <li><a href="https://github.com/Mr-Whitening" target="_blank" rel="noopener" class="contributor-name">Patrick W. (Mr-Whitening)</a></li>
 
-            </ul>
-          </div>
-        </div>
-        <div class="about-mobile-block">
-          <h3 data-i18n="options_mobileAppTitle">Mobile App</h3>
-          <div class="about-mobile-alert">
-            <p data-i18n="options_mobileAppAlert"><strong>Note for Android users:</strong> Firefox for Android does not
-              support direct bookmark syncing via extensions. You must use the companion app to view your synced
-              bookmarks.</p>
-          </div>
-          <p class="about-mobile-desc" data-i18n="options_mobileAppDesc">View your bookmarks on the go. GitSyncMarks-App
-            (iOS + Android) syncs from your GitHub repo — read-only companion.</p>
-          <ul class="about-mobile-links">
-            <li><a href="https://github.com/d0dg3r/GitSyncMarks-App" target="_blank" rel="noopener"
-                data-i18n="options_mobileAppLink">GitSyncMarks-App on GitHub</a></li>
-          </ul>
-          <p class="about-mobile-note" data-i18n="options_mobileAppStores">F-Droid and Google Play coming soon.</p>
-        </div>
-        <div class="about-links-block">
-          <h3 data-i18n="options_links">Links</h3>
-          <ul class="about-links">
-            <li><a href="https://github.com/d0dg3r/GitSyncMarks" target="_blank" rel="noopener"
-                data-i18n="options_githubRepo">GitHub Repository</a></li>
-            <li><a href="https://github.com/d0dg3r/GitSyncMarks/blob/main/PRIVACY.md" target="_blank" rel="noopener"
-                data-i18n="options_privacyPolicy">Privacy Policy</a></li>
-            <li><a href="https://github.com/d0dg3r/GitSyncMarks/blob/main/LICENSE" target="_blank" rel="noopener"
-                data-i18n="options_license">License (MIT)</a></li>
           </ul>
         </div>
-      </section>
-
-      <section class="card danger-zone" id="reset-card">
-        <h2 data-i18n="options_resetTitle">Reset Extension</h2>
-        <p class="card-desc" data-i18n="options_resetDescription">Delete all profiles, tokens, and settings. Your
-          browser bookmarks will not be affected.</p>
-        <button type="button" class="btn btn-danger" id="btn-reset-extension" data-i18n="options_resetBtn">Reset all
-          data</button>
-        <div id="reset-confirm-dialog" class="reset-confirm-dialog" style="display: none;" role="alertdialog" aria-modal="true" aria-labelledby="reset-confirm-text">
-          <p id="reset-confirm-text" data-i18n="options_resetConfirm">Are you sure? This cannot be undone. All profiles and settings will be
-            permanently deleted.</p>
-          <div class="reset-confirm-actions">
-            <button type="button" class="btn btn-danger" id="btn-reset-confirm" data-i18n="options_resetConfirmBtn">Yes,
-              delete all data</button>
-            <button type="button" class="btn btn-secondary" id="btn-reset-cancel"
-              data-i18n="options_profileSwitchCancelBtn">Cancel</button>
-          </div>
+      </div>
+      <div class="about-mobile-block">
+        <h3 data-i18n="options_mobileAppTitle">Mobile App</h3>
+        <div class="about-mobile-alert">
+          <p data-i18n-html="options_mobileAppAlert"><strong>Note for Android users:</strong> Firefox for Android does not support direct bookmark syncing via extensions. You must use the companion app.</p>
         </div>
-      </section>
-
-      <section class="card">
-        <h2 data-i18n="options_debugLogTitle">Debug Log</h2>
-        <p class="card-desc" data-i18n="options_debugLogDesc">Enable to record sync diagnostics (diffs, merge decisions,
-          conflicts). Use when troubleshooting sync issues. Export and share the log for support.</p>
-        <div class="form-group toggle-group" style="margin-top: 0.5rem;">
-          <label for="debug-log-enabled" class="toggle-label">
-            <span data-i18n="options_debugLogEnabled">Enable debug log</span>
-            <input type="checkbox" id="debug-log-enabled">
-            <span class="toggle-slider"></span>
-          </label>
-        </div>
-        <div class="debug-log-actions" style="margin-top: 0.5rem; display: flex; gap: 0.5rem; align-items: center;">
-          <button type="button" id="debug-log-export-btn" class="btn btn-secondary btn-sm"
-            data-i18n="options_debugLogExport">Export log</button>
-          <span id="debug-log-result" class="validation-result" style="margin-left: 0;"></span>
-        </div>
-      </section>
-
-    </div>
-
+        <p class="about-mobile-desc" data-i18n="options_mobileAppDesc">View your bookmarks on the go. GitSyncMarks-App (iOS + Android) syncs from your GitHub repo — read-only companion.</p>
+        <ul class="about-mobile-links">
+          <li><a href="https://github.com/d0dg3r/GitSyncMarks-App" target="_blank" rel="noopener" data-i18n="options_mobileAppLink">GitSyncMarks-App on GitHub</a></li>
+        </ul>
+        <p class="about-mobile-note" data-i18n="options_mobileAppStores">F-Droid and Google Play coming soon.</p>
+      </div>
+      <div class="about-links-block">
+        <h3 data-i18n="options_links">Links</h3>
+        <ul class="about-links">
+          <li><a href="https://github.com/d0dg3r/GitSyncMarks" target="_blank" rel="noopener" data-i18n="options_githubRepo">GitHub Repository</a></li>
+          <li><a href="https://github.com/d0dg3r/GitSyncMarks/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="options_privacyPolicy">Privacy Policy</a></li>
+          <li><a href="https://github.com/d0dg3r/GitSyncMarks/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="options_license">License (MIT)</a></li>
+        </ul>
+      </div>
+    </section>
   </div>
+</div>
+</dialog>
 
-  <script src="options.js" type="module"></script>
+<script src="options.js" type="module"></script>
 </body>
 
 </html>

@@ -16,7 +16,7 @@ Points forts
 - Transfert de profil & miroirs push : Copiez les favoris entre profils (remplacer ou fusionner) ; remotes de sauvegarde push-only optionnels après chaque sync.
 - Progression sync en direct : Texte d'étape pendant push, pull et changement de profil (ex. `3 / 12 fichiers` ou `1 sur 3` étapes).
 - Sauvegarde compatible Bitwarden vers Git : Stockez des exports de coffre protégés par mot de passe dans votre dépôt, chiffrement supplémentaire optionnel ; lister, télécharger ou supprimer les sauvegardes distantes.
-- Interface nested-card : Sections groupées plus claires dans Options, assistant, popup et recherche.
+- Nouvelle page d'accueil : état, flux et tous les réglages en tuiles, et un popup avec changement de profil.
 - Historique sync & restauration : Parcourez les commits passés, prévisualisez les changements via diff et restaurez tout état antérieur en un clic.
 - Nettoyage orphelins distants : Prévisualisez et supprimez les fichiers de favoris distants qui n'existent plus localement.
 - Synergie Linkwarden : Sauvegardez pages ou liens vers votre instance Linkwarden — captures viewport, sync collections et tags prédéfinis.

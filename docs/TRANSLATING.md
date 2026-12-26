@@ -114,7 +114,7 @@ A maintainer will register the new language in the codebase (one small code chan
   - `popup_` — the small popup when clicking the extension icon
   - `options_` — the settings page
   - `sync_` — sync status messages and notifications
-  - `help_` — the Help tab
+  - `help_` — the "Help and about" area
   - `contextMenu_` — right-click menu items
   - `api_` / `serializer_` — error messages (shown in notifications)
 

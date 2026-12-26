@@ -16,7 +16,7 @@ Najważniejsze
 - Transfer profili i mirrory push: Kopiowanie zakładek między profilami (zamiana lub scalenie); opcjonalne push-only backup remotes po każdym sync.
 - Postęp sync na żywo: Tekst kroku podczas push, pull i zmiany profilu (np. `3 / 12 plików` lub `1 z 3` kroków).
 - Backup zgodny z Bitwarden do Git: Przechowywanie eksportów vault chronionych hasłem w repo, opcjonalne dodatkowe szyfrowanie; listowanie, pobieranie lub usuwanie zdalnych backupów.
-- UI nested-card: Jaśniejsze grupowane sekcje w Opcjach, kreatorze, popup i wyszukiwaniu.
+- Nowa strona startowa: stan, przepływ i wszystkie ustawienia jako kafelki oraz popup z przełączaniem profili.
 - Historia sync i przywracanie: Przeglądanie przeszłych commitów, podgląd zmian przez diff i przywracanie poprzedniego stanu jednym kliknięciem.
 - Czyszczenie osieroconych zdalnych: Podgląd i usuwanie zdalnych plików zakładek, których nie ma już lokalnie.
 - Synergia Linkwarden: Zapisywanie stron lub linków bezpośrednio do instancji Linkwarden — zrzuty viewport, sync kolekcji i predefiniowane tagi.

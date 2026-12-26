@@ -1,298 +1,203 @@
 /**
- * Options Page – Linkwarden Tab
- * Manages Linkwarden integration settings, tag picker, connection test,
- * and debug log export.
+ * Options Page – Linkwarden: connection, defaults for saved links, collection sync.
+ * Loads and saves its own settings.
  */
 
-import { getMessage, applyI18n } from '../lib/i18n.js';
+import { getMessage } from '../lib/i18n.js';
 import { clearElement } from '../lib/dom-utils.js';
 import { updateLinkwardenCollectionsFolder } from '../lib/linkwarden-sync.js';
 import { LinkwardenAPI } from '../lib/linkwarden-api.js';
-import { decryptToken } from '../lib/crypto.js';
-import { setDebugLogEnabled } from '../lib/debug-log.js';
+import { decryptToken, encryptToken } from '../lib/crypto.js';
+import { STORAGE_KEYS } from '../lib/storage-keys.js';
+import { showToast } from '../lib/dialogs.js';
+import { createTagField } from '../lib/tag-field.js';
 
-// ---- Module-level state ----
-let lwOptionsSelectedTags = [];
-let lwOptionsAllTags = [];
+const input = (id) => /** @type {HTMLInputElement} */ (document.getElementById(id));
+const enabledInput = input('linkwarden-enabled');
+const urlInput = input('linkwarden-url');
+const tokenInput = input('linkwarden-token');
+const collectionSelect = input('linkwarden-default-collection');
+const screenshotInput = input('linkwarden-default-screenshot');
+const syncEnabledInput = input('linkwarden-sync-enabled');
+const syncParentSelect = input('linkwarden-sync-parent');
+const syncPushInput = input('linkwarden-sync-push-to-git');
+const syncBtn = input('linkwarden-sync-refresh-btn');
+const syncResult = document.getElementById('linkwarden-sync-result');
+const testBtn = input('linkwarden-test-btn');
+const testResult = document.getElementById('linkwarden-test-result');
+const tagField = createTagField({
+  input: input('lw-options-tag-input'),
+  chips: document.getElementById('lw-options-tag-chips'),
+  cloud: document.getElementById('lw-options-tag-cloud'),
+  onChange: () => void save(),
+});
 
-export function getLwOptionsSelectedTags() { return lwOptionsSelectedTags; }
-export function setLwOptionsSelectedTags(tags) { lwOptionsSelectedTags = tags; }
-export function setLwOptionsAllTags(tags) { lwOptionsAllTags = tags; }
-
-// ---- Callbacks injected by initLinkwarden ----
-let _saveSettings = null;
-let _downloadFile = null;
-
-// ---- DOM element lookups ----
-const linkwardenEnabledInput = document.getElementById('linkwarden-enabled');
-const linkwardenSubtabBar = document.getElementById('linkwarden-subtab-bar');
-const linkwardenSettingsGroup = document.getElementById('linkwarden-settings');
-const linkwardenUrlInput = document.getElementById('linkwarden-url');
-const linkwardenTokenInput = document.getElementById('linkwarden-token');
-const toggleLinkwardenTokenBtn = document.getElementById('toggle-linkwarden-token');
-const linkwardenDefaultCollectionSelect = document.getElementById('linkwarden-default-collection');
-const lwOptionsTagChips = document.getElementById('lw-options-tag-chips');
-const lwOptionsTagInput = document.getElementById('lw-options-tag-input');
-const lwOptionsTagCloud = document.getElementById('lw-options-tag-cloud');
-const linkwardenDefaultScreenshotInput = document.getElementById('linkwarden-default-screenshot');
-const linkwardenSyncEnabledInput = document.getElementById('linkwarden-sync-enabled');
-const linkwardenSyncOptions = document.getElementById('linkwarden-sync-options');
-const linkwardenSyncParentSelect = document.getElementById('linkwarden-sync-parent');
-const linkwardenSyncPushToGitInput = document.getElementById('linkwarden-sync-push-to-git');
-const linkwardenSyncEnabledGroup = document.getElementById('linkwarden-sync-enabled-group');
-const linkwardenSyncDisabledMsg = document.getElementById('linkwarden-sync-disabled-msg');
-const linkwardenSyncRefreshBtn = document.getElementById('linkwarden-sync-refresh-btn');
-const linkwardenSyncSpinner = document.getElementById('linkwarden-sync-spinner');
-const linkwardenSyncResult = document.getElementById('linkwarden-sync-result');
-const linkwardenTestBtn = document.getElementById('linkwarden-test-btn');
-const linkwardenTestSpinner = document.getElementById('linkwarden-test-spinner');
-const linkwardenTestResult = document.getElementById('linkwarden-test-result');
-const debugLogEnabledInput = document.getElementById('debug-log-enabled');
-const debugLogExportBtn = document.getElementById('debug-log-export-btn');
-const debugLogResult = document.getElementById('debug-log-result');
-
-// ---- Tag picker functions ----
-
-function lwOptionsAddTag(name) {
-  const n = name.trim();
-  if (!n || lwOptionsSelectedTags.includes(n)) return;
-  lwOptionsSelectedTags.push(n);
-  renderLwOptionsTagChips();
-  renderLwOptionsTagCloud();
-  lwOptionsTagInput.value = '';
-  _saveSettings();
+function showResult(el, message, type) {
+  el.textContent = message;
+  el.className = `validation-result ${type}`;
 }
 
-function lwOptionsRemoveTag(name) {
-  lwOptionsSelectedTags = lwOptionsSelectedTags.filter(t => t !== name);
-  renderLwOptionsTagChips();
-  renderLwOptionsTagCloud();
-  _saveSettings();
+function setBusy(button, spinnerId, busy) {
+  button.disabled = busy;
+  document.getElementById(spinnerId).style.display = busy ? 'inline-block' : 'none';
 }
 
-export function renderLwOptionsTagChips() {
-  clearElement(lwOptionsTagChips);
-  for (const tag of lwOptionsSelectedTags) {
-    const chip = document.createElement('span');
-    chip.className = 'lw-options-tag-chip';
-    chip.textContent = tag;
-    const removeBtn = document.createElement('button');
-    removeBtn.type = 'button';
-    removeBtn.className = 'lw-options-tag-chip-remove';
-    removeBtn.textContent = '×';
-    removeBtn.addEventListener('click', () => lwOptionsRemoveTag(tag));
-    chip.appendChild(removeBtn);
-    lwOptionsTagChips.appendChild(chip);
-  }
+function updateVisibility() {
+  document.getElementById('linkwarden-settings').style.display = enabledInput.checked ? '' : 'none';
+  document.getElementById('linkwarden-sync-options').style.display = syncEnabledInput.checked ? '' : 'none';
 }
 
-export function renderLwOptionsTagCloud(filter = '') {
-  clearElement(lwOptionsTagCloud);
-  const q = filter.toLowerCase().trim();
-  const available = lwOptionsAllTags
-    .filter(t => !lwOptionsSelectedTags.includes(t.name))
-    .filter(t => !q || t.name.toLowerCase().includes(q));
-  for (const tag of available) {
-    const pill = document.createElement('span');
-    pill.className = 'lw-options-tag-cloud-item';
-    pill.textContent = tag.name;
-    pill.addEventListener('click', () => lwOptionsAddTag(tag.name));
-    lwOptionsTagCloud.appendChild(pill);
-  }
-  if (q && !lwOptionsAllTags.some(t => t.name.toLowerCase() === q) && !lwOptionsSelectedTags.some(t => t.toLowerCase() === q)) {
-    const createPill = document.createElement('span');
-    createPill.className = 'lw-options-tag-cloud-item lw-options-tag-cloud-new';
-    createPill.textContent = `+ "${filter.trim()}"`;
-    createPill.addEventListener('click', () => lwOptionsAddTag(filter.trim()));
-    lwOptionsTagCloud.appendChild(createPill);
-  }
-}
-
-// ---- Connection test ----
-
-async function performLinkwardenTest(url, token) {
-  linkwardenTestBtn.disabled = true;
-  linkwardenTestSpinner.style.display = 'inline-block';
-  linkwardenTestResult.textContent = '';
-
+/**
+ * @param {{ withToken?: boolean }} [options] - withToken: only when the key itself was edited. It is
+ *   encrypted per device, so this device may not be able to read it and would store an empty one.
+ */
+async function save({ withToken = false } = {}) {
+  const token = tokenInput.value.trim();
   try {
-    const api = new LinkwardenAPI(url, token);
-    const collections = await api.getCollections();
-
-    if (collections && collections.response && Array.isArray(collections.response)) {
-      const currentSelection = linkwardenDefaultCollectionSelect.value;
-      clearElement(linkwardenDefaultCollectionSelect);
-      const noneOpt = document.createElement('option');
-      noneOpt.value = '';
-      noneOpt.dataset.i18n = 'options_none';
-      linkwardenDefaultCollectionSelect.appendChild(noneOpt);
-      applyI18n();
-      collections.response.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c.id;
-        opt.textContent = c.name;
-        if (c.id.toString() === currentSelection) opt.selected = true;
-        linkwardenDefaultCollectionSelect.appendChild(opt);
-      });
-    }
-
-    linkwardenTestResult.textContent = getMessage('options_linkwardenConnectionOk');
-    linkwardenTestResult.className = 'validation-result success';
-
-    try {
-      const tagsRes = await api.getTags();
-      if (tagsRes?.response) {
-        lwOptionsAllTags = tagsRes.response.map(t => ({ id: t.id, name: t.name }));
-        renderLwOptionsTagCloud();
-      }
-    } catch { /* tags optional */ }
+    await chrome.storage.sync.set({
+      [STORAGE_KEYS.LINKWARDEN_ENABLED]: enabledInput.checked,
+      [STORAGE_KEYS.LINKWARDEN_URL]: urlInput.value.trim(),
+      ...(withToken && { [STORAGE_KEYS.LINKWARDEN_TOKEN]: token ? await encryptToken(token) : '' }),
+      [STORAGE_KEYS.LINKWARDEN_DEFAULT_COLLECTION]: collectionSelect.value,
+      [STORAGE_KEYS.LINKWARDEN_DEFAULT_TAGS]: tagField.getTags().join(', '),
+      [STORAGE_KEYS.LINKWARDEN_DEFAULT_SCREENSHOT]: screenshotInput.checked,
+      [STORAGE_KEYS.LINKWARDEN_SYNC_ENABLED]: syncEnabledInput.checked,
+      [STORAGE_KEYS.LINKWARDEN_SYNC_PARENT]: syncParentSelect.value,
+      [STORAGE_KEYS.LINKWARDEN_SYNC_PUSH_TO_GIT]: syncPushInput.checked,
+    });
+    showToast(getMessage('options_settingsSaved'));
   } catch (err) {
-    linkwardenTestResult.textContent = getMessage('options_linkwardenConnectionFailed', [err.message]);
-    linkwardenTestResult.className = 'validation-result error';
-  } finally {
-    linkwardenTestBtn.disabled = false;
-    linkwardenTestSpinner.style.display = 'none';
+    showToast(getMessage('options_error', [err.message]), 'error');
   }
 }
 
-// ---- Initialization ----
+/**
+ * The stored collection always stays selectable, even before the server was asked,
+ * so saving another field cannot lose it.
+ */
+function fillCollections(collections, selectedId) {
+  const entries = [{ id: '', name: getMessage('options_none') }, ...collections];
+  if (selectedId && !collections.some((c) => String(c.id) === selectedId)) {
+    entries.push({ id: selectedId, name: `#${selectedId}` });
+  }
+  clearElement(collectionSelect);
+  for (const { id, name } of entries) {
+    const option = document.createElement('option');
+    option.value = String(id);
+    option.textContent = name;
+    collectionSelect.append(option);
+  }
+  collectionSelect.value = selectedId;
+}
 
-export function initLinkwarden({ saveSettings, downloadFile }) {
-  _saveSettings = saveSettings;
-  _downloadFile = downloadFile;
+async function fetchCollectionsAndTags() {
+  const api = new LinkwardenAPI(urlInput.value.trim(), tokenInput.value.trim());
+  const collections = await api.getCollections();
+  if (Array.isArray(collections?.response)) fillCollections(collections.response, collectionSelect.value);
+  const tags = await api.getTags().catch(() => null);
+  if (Array.isArray(tags?.response)) tagField.setKnownTags(tags.response.map((tag) => tag.name));
+}
 
-  linkwardenEnabledInput.addEventListener('change', () => {
-    linkwardenSettingsGroup.style.display = linkwardenEnabledInput.checked ? 'block' : 'none';
-    linkwardenSubtabBar.style.display = linkwardenEnabledInput.checked ? 'flex' : 'none';
-    linkwardenSyncEnabledGroup.style.display = linkwardenEnabledInput.checked ? 'block' : 'none';
-    linkwardenSyncDisabledMsg.style.display = linkwardenEnabledInput.checked ? 'none' : 'block';
-    _saveSettings();
+function originPattern() {
+  try {
+    return `${new URL(urlInput.value.trim()).origin}/*`;
+  } catch {
+    return null;
+  }
+}
+
+/** Check the form and ask for access to the server. Has to be the first await of a click handler. */
+async function requestAccess(resultEl) {
+  if (!urlInput.value.trim() || !tokenInput.value.trim()) {
+    showResult(resultEl, getMessage('options_linkwardenUrlTokenRequired'), 'error');
+    return false;
+  }
+  const origin = originPattern();
+  if (!origin) {
+    showResult(resultEl, getMessage('options_linkwardenInvalidUrlFormat'), 'error');
+    return false;
+  }
+  const granted = await chrome.permissions.request({ origins: [origin] }).catch(() => false);
+  if (!granted) showResult(resultEl, getMessage('options_linkwardenHostPermissionDenied'), 'error');
+  return granted;
+}
+
+// ---- Load and wire up ----
+
+export async function loadLinkwarden() {
+  const stored = await chrome.storage.sync.get({
+    linkwardenEnabled: false,
+    linkwardenUrl: '',
+    linkwardenToken: '',
+    linkwardenDefaultCollection: '',
+    linkwardenDefaultTags: '',
+    linkwardenDefaultScreenshot: false,
+    linkwardenSyncEnabled: false,
+    linkwardenSyncParent: 'other',
+    linkwardenSyncPushToGit: false,
   });
+  enabledInput.checked = stored.linkwardenEnabled === true;
+  urlInput.value = stored.linkwardenUrl;
+  tokenInput.value = stored.linkwardenToken ? await decryptToken(stored.linkwardenToken) : '';
+  screenshotInput.checked = stored.linkwardenDefaultScreenshot === true;
+  syncEnabledInput.checked = stored.linkwardenSyncEnabled === true;
+  syncParentSelect.value = stored.linkwardenSyncParent;
+  syncPushInput.checked = stored.linkwardenSyncPushToGit === true;
+  fillCollections([], String(stored.linkwardenDefaultCollection || ''));
+  tagField.setTags(stored.linkwardenDefaultTags.split(','));
+  updateVisibility();
+}
 
-  linkwardenUrlInput.addEventListener('change', _saveSettings);
-  linkwardenTokenInput.addEventListener('change', _saveSettings);
-  linkwardenDefaultCollectionSelect.addEventListener('change', _saveSettings);
+/** Load names of collections and tags when the area opens; without access it stays as stored. */
+export async function refreshLinkwardenLists() {
+  const origin = originPattern();
+  if (!enabledInput.checked || !origin || !tokenInput.value) return;
+  try {
+    if (await chrome.permissions.contains({ origins: [origin] })) await fetchCollectionsAndTags();
+  } catch (err) {
+    console.warn('[GitSyncMarks] Could not load Linkwarden collections:', err);
+  }
+}
 
-  lwOptionsTagInput.addEventListener('input', () => renderLwOptionsTagCloud(lwOptionsTagInput.value));
-  lwOptionsTagInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ',' || e.key === 'Tab') {
-      if (lwOptionsTagInput.value.trim()) {
-        e.preventDefault();
-        lwOptionsAddTag(lwOptionsTagInput.value);
-      }
-    } else if (e.key === 'Backspace' && !lwOptionsTagInput.value && lwOptionsSelectedTags.length > 0) {
-      lwOptionsRemoveTag(lwOptionsSelectedTags[lwOptionsSelectedTags.length - 1]);
-    }
-  });
-
-  document.getElementById('lw-options-tags-wrap').addEventListener('click', (e) => {
-    if (e.target === e.currentTarget || e.target === lwOptionsTagChips) {
-      lwOptionsTagInput.focus();
-    }
-  });
-
-  linkwardenDefaultScreenshotInput.addEventListener('change', _saveSettings);
-
-  linkwardenSyncEnabledInput.addEventListener('change', () => {
-    linkwardenSyncOptions.style.display = linkwardenSyncEnabledInput.checked ? 'block' : 'none';
-    _saveSettings();
-  });
-  linkwardenSyncParentSelect.addEventListener('change', _saveSettings);
-  linkwardenSyncPushToGitInput.addEventListener('change', _saveSettings);
-
-  linkwardenSyncRefreshBtn.addEventListener('click', async () => {
-    await _saveSettings();
-    const url = linkwardenUrlInput.value.trim();
-    const tokenEnc = linkwardenTokenInput.value.trim();
-
-    if (!url || !tokenEnc) {
-      linkwardenSyncResult.textContent = getMessage('options_pleaseEnterLinkwardenConfig');
-      linkwardenSyncResult.className = 'validation-result error';
-      return;
-    }
-
-    try {
-      linkwardenSyncRefreshBtn.disabled = true;
-      linkwardenSyncSpinner.style.display = 'inline-block';
-      linkwardenSyncResult.textContent = '';
-
-      const token = await decryptToken(tokenEnc);
-      const parent = linkwardenSyncParentSelect.value || 'other';
-
-      const result = await updateLinkwardenCollectionsFolder(url, token, parent);
-
-      linkwardenSyncResult.textContent = getMessage('options_linkwardenSyncSuccess', [result.collections.toString(), result.links.toString()]);
-      linkwardenSyncResult.className = 'validation-result success';
-    } catch (err) {
-      linkwardenSyncResult.textContent = getMessage('options_error', [err.message]);
-      linkwardenSyncResult.className = 'validation-result error';
-    } finally {
-      linkwardenSyncRefreshBtn.disabled = false;
-      linkwardenSyncSpinner.style.display = 'none';
-    }
-  });
-
-  toggleLinkwardenTokenBtn.addEventListener('click', () => {
-    const isPassword = linkwardenTokenInput.type === 'password';
-    linkwardenTokenInput.type = isPassword ? 'text' : 'password';
-    toggleLinkwardenTokenBtn.querySelector('.icon-eye').textContent = isPassword ? '👁️‍🗨️' : '👁';
-  });
-
-  linkwardenTestBtn.addEventListener('click', () => {
-    const url = linkwardenUrlInput.value.trim();
-    const token = linkwardenTokenInput.value.trim();
-
-    if (!url || !token) {
-      linkwardenTestResult.textContent = getMessage('options_linkwardenUrlTokenRequired');
-      linkwardenTestResult.className = 'validation-result error';
-      return;
-    }
-
-    let origin;
-    try {
-      origin = new URL(url).origin + '/*';
-    } catch (e) {
-      linkwardenTestResult.textContent = getMessage('options_linkwardenInvalidUrlFormat');
-      linkwardenTestResult.className = 'validation-result error';
-      return;
-    }
-
-    chrome.permissions.request({ origins: [origin] }, (granted) => {
-      if (granted) {
-        performLinkwardenTest(url, token);
-      } else {
-        const lastErr = chrome.runtime.lastError || (typeof browser !== 'undefined' ? browser.runtime.lastError : null);
-        const errorMsg = lastErr ? lastErr.message : getMessage('options_linkwardenHostPermissionDenied');
-        linkwardenTestBtn.disabled = false;
-        linkwardenTestSpinner.style.display = 'none';
-        linkwardenTestResult.textContent = errorMsg;
-        linkwardenTestResult.className = 'validation-result error';
-      }
+export function initLinkwarden() {
+  for (const el of [enabledInput, urlInput, tokenInput, collectionSelect, screenshotInput, syncEnabledInput, syncParentSelect, syncPushInput]) {
+    el.addEventListener('change', () => {
+      updateVisibility();
+      void save({ withToken: el === tokenInput });
     });
+  }
+
+  document.getElementById('toggle-linkwarden-token').addEventListener('click', () => {
+    tokenInput.type = tokenInput.type === 'password' ? 'text' : 'password';
   });
 
-  debugLogEnabledInput.addEventListener('change', async () => {
-    await setDebugLogEnabled(debugLogEnabledInput.checked);
-  });
-
-  debugLogExportBtn.addEventListener('click', async () => {
-    let content = '';
+  testBtn.addEventListener('click', async () => {
+    if (!(await requestAccess(testResult))) return;
+    showResult(testResult, '', '');
+    setBusy(testBtn, 'linkwarden-test-spinner', true);
     try {
-      const res = await chrome.runtime.sendMessage({ action: 'getDebugLogExport' });
-      content = res?.content ?? '';
-    } catch {
-      content = '';
+      await fetchCollectionsAndTags();
+      showResult(testResult, getMessage('options_linkwardenConnectionOk'), 'success');
+    } catch (err) {
+      showResult(testResult, getMessage('options_linkwardenConnectionFailed', [err.message]), 'error');
+    } finally {
+      setBusy(testBtn, 'linkwarden-test-spinner', false);
     }
-    if (!content) {
-      debugLogResult.textContent = getMessage('options_debugLogExportEmpty');
-      debugLogResult.className = 'validation-result';
-      setTimeout(() => { debugLogResult.textContent = ''; }, 3000);
-      return;
+  });
+
+  syncBtn.addEventListener('click', async () => {
+    if (!(await requestAccess(syncResult))) return;
+    showResult(syncResult, '', '');
+    setBusy(syncBtn, 'linkwarden-sync-spinner', true);
+    try {
+      const { collections, links } = await updateLinkwardenCollectionsFolder(
+        urlInput.value.trim(), tokenInput.value.trim(), syncParentSelect.value
+      );
+      showResult(syncResult, getMessage('options_linkwardenSyncSuccess', [String(collections), String(links)]), 'success');
+    } catch (err) {
+      showResult(syncResult, getMessage('options_error', [err.message]), 'error');
+    } finally {
+      setBusy(syncBtn, 'linkwarden-sync-spinner', false);
     }
-    const date = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-    _downloadFile(`gitsyncmarks-debug-${date}.txt`, content, 'text/plain;charset=utf-8');
-    debugLogResult.textContent = getMessage('options_exportSuccess');
-    debugLogResult.className = 'validation-result success';
-    setTimeout(() => { debugLogResult.textContent = ''; }, 3000);
   });
 }

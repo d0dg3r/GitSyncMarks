@@ -41,6 +41,7 @@ The version is declared in `manifest.json` → `"version"`. It must match `manif
 
 | Version | Codename | Description |
 |---|---|---|
+| `3.2.0` | — | **New interface and safer sync.** Start page with nine settings areas, new popup with profile switch, new search and Linkwarden windows; no bookmark loss after failed or interrupted syncs; changes survive a profile switch without connection; mirrors receive deletions; see [CHANGELOG](../CHANGELOG.md). |
 | `3.1.1` | — | **AMO packaging patch (2026-11-03).** Fixed: Firefox addons-linter UNSUPPORTED_API warnings for Chrome-only `bookmarks.onImport*` / `onChildrenReordered` (optional computed registration). No sync behavior change. |
 | `3.1.0` | — | **GA release (2026-11-02).** Sync integrity and safety: per-bookmark conflict choice (incl. renames on both sides); push/pull preview; local backup with restore; incremental apply with stable bookmark IDs; passwords encrypted at rest; export format v2 (600k PBKDF2 iterations, v1 readable); plain export without tokens; `http://` upgraded to `https://` for public hosts; offline and token-expiry state; diagnostics copy. Empty existing-repo wizard/push fixes; Forgejo Actions SoT (CI/E2E/release). **Upgrade note:** devices on 3.0.10 or older cannot read the v2 `settings.enc` or Bitwarden backups. Pre-releases: `v3.1.0-beta.1`, `v3.1.0-beta.2`. |
 | `3.0.10` | — | **Release-CI patch (2026-09-18).** Fixed: undefined `username` when preserving the GitHubRepos folder; options folder browser and GitHub Repos refresh now call the existing host-permission helper. Unblocks the GitHub `release.yml` lint gate (v3.0.9 tag had no GitHub Release artifacts). |
@@ -148,7 +149,7 @@ Use this sequence when preparing `3.0.0` (first beta: `v3.0.0-beta.1`):
    - Help tab text (`options.html` + `_locales/en/messages.json`)
    - Provider-neutral copy in `_locales/en/messages.json`
 3. **Screenshots**
-   - `npm run screenshots` (Connection tab shows provider dropdown)
+   - `npm run screenshots` (all 12 languages, about two minutes)
 4. **Local preflight**
    - `npm run test:unit`
    - `npm run build`
@@ -357,7 +358,7 @@ All Chrome Web Store assets are in `store-assets/`:
 | File | Purpose | Dimensions |
 |---|---|---|
 | `icon128-store.png` | Store listing icon | 128 x 128 |
-| `{lang}/chrome-*.png` | 9 screenshots per language (12 languages) | 1280 x 800 |
+| `{lang}/chrome-*.png` | 11 screenshots per language (12 languages) | 1280 x 800 |
 | `{lang}/firefox-*.png` | Firefox (copied from Chrome) | 1280 x 800 |
 | `promo-small.png` | Small promo tile | 440 x 280 |
 | `promo-marquee.png` | Marquee promo tile | 1400 x 560 |
