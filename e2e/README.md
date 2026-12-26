@@ -2,7 +2,9 @@
 
 Automated end-to-end tests for the GitSyncMarks browser extension. Runs on **Chrome only** (Playwright does not support Firefox extension loading).
 
-**Note:** The extension fixture uses headed Chromium (no headless) because the service worker does not start reliably in headless mode. On machines without a display (e.g. SSH), use `xvfb-run -a npm run test:e2e:smoke`.
+**Note:** The tests run headless, without opening windows. Set `E2E_HEADED=1` to watch them.
+
+**Firefox:** `npm run test:firefox` runs whole flows in a real, headless Firefox against an in-memory Git host. It needs `firefox` and `geckodriver` in the PATH, but no account.
 
 ```bash
 npm run test:e2e:smoke    # Smoke tests (no credentials)

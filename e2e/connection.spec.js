@@ -123,8 +123,8 @@ async function runWizardBootstrapFlow({ page, owner, repo, path, repoFlow }) {
   await page.locator('#onboarding-wizard-branch').fill('main');
   await page.locator('#onboarding-wizard-path').fill(path);
   await page.locator('#onboarding-wizard-next-btn').click(); // repoDetails -> environment
-  await page.locator('#onboarding-wizard-next-btn').click(); // environment -> check + bootstrap + finish
-  await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/all set|fertig|ready|finish/i, { timeout: 60000 });
+  await page.locator('#onboarding-wizard-next-btn').click(); // environment -> check + bootstrap
+  await advanceWizardUntilFinish(page);
 }
 
 /** Advance past sync choice / confirm Push until the wizard finish step. */
@@ -260,7 +260,7 @@ test.describe('Connection', () => {
 
     await page.locator('#onboarding-wizard-next-btn').click();
 
-    await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/Repository details|Repository setup/i);
+    await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/Repository settings/i);
     await test.expect(page.locator('#onboarding-wizard-hint')).toContainText(/folder path must be a folder/i);
   });
 
@@ -347,20 +347,8 @@ test.describe('Connection', () => {
         await page.locator('#onboarding-wizard-path').fill(basePath);
         await page.locator('#onboarding-wizard-next-btn').click(); // repoDetails -> environment
         await page.locator('#onboarding-wizard-next-btn').click(); // environment -> auto-seed structure
-        // Local bookmarks remain: wizard still offers Push after seed. Confirm + advance to finish.
-        for (let i = 0; i < 4; i += 1) {
-          const title = await page.locator('#onboarding-wizard-step-title').textContent();
-          if (/all set|fertig|ready|finish/i.test(String(title || ''))) break;
-          const confirmYes = page.locator('#app-dialog-confirm');
-          if (await confirmYes.isVisible().catch(() => false)) {
-            await confirmYes.click();
-            continue;
-          }
-          const next = page.locator('#onboarding-wizard-next-btn');
-          if (await next.isEnabled()) await next.click();
-          else break;
-        }
-        await test.expect(page.locator('#onboarding-wizard-step-title')).toContainText(/all set|fertig|ready|finish/i, { timeout: 60000 });
+        // Local bookmarks remain: wizard still offers Push after seed.
+        await advanceWizardUntilFinish(page);
         const repoTarget = { owner, repo: createdRepo };
         const toolbarCount = await countBookmarkFilesInFolder(basePath, 'toolbar', repoTarget);
         const otherCount = await countBookmarkFilesInFolder(basePath, 'other', repoTarget);
@@ -556,15 +544,15 @@ test.describe('Connection', () => {
 
       const token = process.env.GITSYNCMARKS_GITHUB_PAT;
       const mismatchedOwner = `${process.env.GITSYNCMARKS_GITHUB_OWNER}-mismatch`;
-      const response = await page.evaluate(async ({ token: tokenArg, ownerArg }) => {
+      const response = await page.evaluate(async ({ token: tokenArg, ownerArg, repoArg }) => {
         return chrome.runtime.sendMessage({
           action: 'createRepository',
           token: tokenArg,
           owner: ownerArg,
-          repo: ephemeralRepoName('mismatch'),
+          repo: repoArg,
           branch: 'main',
         });
-      }, { token, ownerArg: mismatchedOwner });
+      }, { token, ownerArg: mismatchedOwner, repoArg: ephemeralRepoName('mismatch') });
 
       test.expect(response?.success).toBeFalsy();
       test.expect(response?.code).toBe('OWNER_MISMATCH');

@@ -77,11 +77,10 @@ const test = base.extend({
           '--disable-software-rasterizer'
         );
       }
-      // Headed by default: the service worker does not start in headless mode on every system.
-      // E2E_HEADLESS=1 runs without windows where it does.
+      // No windows by default. E2E_HEADED=1 shows the browser, for debugging.
       const context = await chromium.launchPersistentContext(userDataDir, {
         channel: 'chromium',
-        headless: process.env.E2E_HEADLESS === '1',
+        headless: process.env.E2E_HEADED !== '1',
         args,
       });
       await use(context);

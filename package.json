@@ -23,6 +23,7 @@
     "test:e2e:smoke": "npm run build:chrome && npx playwright test e2e/smoke.spec.js",
     "test:e2e:options": "npm run build:chrome && npx playwright test e2e/options-ui.spec.js",
     "test:e2e:flows": "npm run build:chrome && npx playwright test e2e/flows.spec.js",
+    "test:firefox": "npm run build:firefox && node --test --test-timeout=180000 e2e/firefox/firefox.test.js",
     "test:e2e:sync": "npm run build:chrome && npx playwright test e2e/connection.spec.js e2e/sync.spec.js",
     "test:e2e:onboarding": "npm run build:chrome && npx playwright test e2e/onboarding-hosts.spec.js",
     "test:e2e:report": "npx playwright show-report",

@@ -6,7 +6,7 @@ This document describes how to test the extension on Chrome and Firefox (desktop
 
 ## Automated E2E Tests (Chrome)
 
-GitSyncMarks uses Playwright for automated end-to-end tests. **Chrome only** — Firefox extension loading is not supported by Playwright.
+GitSyncMarks uses Playwright for automated end-to-end tests. They run headless; `E2E_HEADED=1` shows the browser. Playwright covers **Chrome only**, because it cannot load extensions in Firefox. `npm run test:firefox` runs the main flows in a real, headless Firefox through geckodriver.
 
 ```bash
 npm run test:e2e              # All tests (smoke + connection + sync)
@@ -68,7 +68,7 @@ See the Firefox subsection below for `firefox-devtools` behavior.
 
 ### Firefox DevTools MCP (optional, Cursor)
 
-This is **not** a substitute for Playwright. **`npm run test:e2e*`** is **Chrome only**; use [Firefox DevTools MCP](https://github.com/mozilla/firefox-devtools-mcp) when you want an AI agent in **Cursor** to drive or inspect a local **Mozilla Firefox** session (snapshots, network, console, screenshots, navigation, optional script evaluation) via WebDriver BiDi.
+This is **not** a substitute for the automated tests (`npm run test:e2e*` for Chrome, `npm run test:firefox` for Firefox); use [Firefox DevTools MCP](https://github.com/mozilla/firefox-devtools-mcp) when you want an AI agent in **Cursor** to drive or inspect a local **Mozilla Firefox** session (snapshots, network, console, screenshots, navigation, optional script evaluation) via WebDriver BiDi.
 
 - **Config (Cursor):** `firefox-devtools` is part of the same `mcpServers` **reference** as Chrome (see the JSON block [above](#chrome-devtools-mcp-optional-cursor) or your `~/.cursor/mcp.json`). Restart Cursor after changes. A local **Firefox 100+** must be installed (or pass a custom path via upstream flags).
 - **Checklist:** Node.js 20.19+ (as required by upstream), `npm` for `npx`. The server is **not** for remote/cloud-only environments without a local Firefox; see the [project README](https://github.com/mozilla/firefox-devtools-mcp/blob/main/README.md).

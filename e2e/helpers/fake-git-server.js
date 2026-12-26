@@ -6,11 +6,10 @@
 const http = require('http');
 
 /**
- * @param {import('@playwright/test').BrowserContext} context
  * @param {string[]} repoNames - repositories of the user "alice"
- * @returns {Promise<{ repos: Record<string, any>, commit: Function, titles: Function, close: Function }>}
+ * @returns {Promise<{ url: string, repos: Record<string, any>, commit: Function, titles: Function, close: Function }>}
  */
-async function startFakeGit(context, repoNames) {
+async function startFakeServer(repoNames) {
   const { createFakeGitHub } = await import('../../test/helpers/fake-github.js');
   const { commitTo, remoteTitles } = await import('../../test/helpers/fake-network.js');
   const repos = Object.fromEntries(repoNames.map((name) => [name, createFakeGitHub({ repo: name })]));
@@ -33,17 +32,8 @@ async function startFakeGit(context, repoNames) {
     res.end(await answer.text());
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const local = `http://127.0.0.1:${server.address().port}`;
-
-  const redirect = (target) => {
-    const realFetch = globalThis.fetch.bind(globalThis);
-    globalThis.fetch = (url, init) => realFetch(String(url).replace('https://api.github.com', target), init);
-  };
-  await context.addInitScript(redirect, local);
-  const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
-  await worker.evaluate(redirect, local);
-
   return {
+    url: `http://127.0.0.1:${server.address().port}`,
     repos,
     /** Commit as another device: path → content, or null to delete. */
     commit: (name, files) => commitTo(repos[name], `alice/${name}`, files),
@@ -52,4 +42,20 @@ async function startFakeGit(context, repoNames) {
   };
 }
 
-module.exports = { startFakeGit };
+/**
+ * @param {import('@playwright/test').BrowserContext} context
+ * @param {string[]} repoNames
+ */
+async function startFakeGit(context, repoNames) {
+  const git = await startFakeServer(repoNames);
+  const redirect = (target) => {
+    const realFetch = globalThis.fetch.bind(globalThis);
+    globalThis.fetch = (url, init) => realFetch(String(url).replace('https://api.github.com', target), init);
+  };
+  await context.addInitScript(redirect, git.url);
+  const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
+  await worker.evaluate(redirect, git.url);
+  return git;
+}
+
+module.exports = { startFakeGit, startFakeServer };

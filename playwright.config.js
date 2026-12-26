@@ -11,6 +11,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './e2e',
+  testMatch: '**/*.spec.js', // e2e/firefox runs with node --test
   globalTeardown: './e2e/global-teardown.js',
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
