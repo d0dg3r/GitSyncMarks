@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [3.2.0] - Unreleased
+## [3.2.0] - 2026-12-27
 
 ### Upgrade note
 - **Chrome with two bookmark bars** (one in the account, one on the device): only the bar that Chrome itself syncs takes part. If both were synced before, the first sync asks once which side to keep.
@@ -666,7 +666,8 @@ Reliability, performance and quality release (code-analysis Tiers 1–3). First 
 
 - Initial release: bookmark sync with GitHub
 
-[Unreleased]: https://github.com/d0dg3r/GitSyncMarks/compare/v3.1.1...HEAD
+[Unreleased]: https://github.com/d0dg3r/GitSyncMarks/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/d0dg3r/GitSyncMarks/compare/v3.1.1...v3.2.0
 [3.1.1]: https://github.com/d0dg3r/GitSyncMarks/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/d0dg3r/GitSyncMarks/compare/v3.0.10...v3.1.0
 [2.7.0]: https://github.com/d0dg3r/GitSyncMarks/compare/v2.6.2...v2.7.0
