@@ -159,7 +159,7 @@ Use this sequence when preparing `3.0.0` (first beta: `v3.0.0-beta.1`):
    - Tag and push: `git tag v3.0.0-beta.1 && git push origin v3.0.0-beta.1`
 6. **Post-tag verification**
    - Check GitHub Pre-release assets + notes
-   - Upload updated packages/listings to Chrome Web Store and AMO
+   - Upload packages and listings using [Store deployment](#store-deployment)
 
 ### 2.6.0 Preparation Checklist
 
@@ -184,7 +184,7 @@ Use this sequence when preparing `2.6.0`:
    - Tag and push: `git tag v2.6.0 && git push origin v2.6.0`
 5. **Post-tag verification**
    - Check GitHub Release assets + notes
-   - Upload updated packages/listings to Chrome Web Store and AMO
+   - Upload packages and listings using [Store deployment](#store-deployment)
 
 ### 2.5.3 Preparation Checklist
 
@@ -209,7 +209,7 @@ Use this sequence when preparing `2.5.3`:
    - Tag and push: `git tag v2.5.3 && git push origin v2.5.3`
 5. **Post-tag verification**
    - Check GitHub Release assets + notes
-   - Upload updated packages/listings to Chrome Web Store and AMO
+   - Upload packages and listings using [Store deployment](#store-deployment)
 
 ## How to Create a New Release
 
@@ -329,44 +329,97 @@ README.md
 
 The workflow needs `contents: write` permission to create releases (already configured).
 
-## Chrome Web Store Update Process
+## Store deployment
 
-When publishing or updating the extension on the Chrome Web Store:
+Store uploads are manual dashboard work. There is no store-publish workflow. The release workflow only builds the ZIPs.
 
-### First-time setup
+### Identifiers
 
-1. Register as a Chrome Web Store developer ($5 one-time fee)
-2. Go to [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)
-3. Create a new item and upload the ZIP
-4. Fill in listing details (see `store-assets/chrome-{lang}.md` and `store-assets/chrome-meta.md` for prepared texts)
-5. Upload screenshots and promo images from `store-assets/`
-6. Submit for review
+| Store | ID | Dashboard | Public listing |
+|---|---|---|---|
+| Chrome Web Store | `kogijidhfkoibgihpiaiippajhgdgmif` | [Developer Dashboard](https://chrome.google.com/webstore/devconsole) | [Listing](https://chromewebstore.google.com/detail/kogijidhfkoibgihpiaiippajhgdgmif) |
+| Firefox AMO | add-on id `gitsyncmarks@d0dg3r`, slug `gitsyncmarks` | [Developer Hub](https://addons.mozilla.org/en-US/developers/addon/gitsyncmarks/) | [Listing](https://addons.mozilla.org/en-US/firefox/addon/gitsyncmarks/) |
 
-### Updating an existing listing
+### Gates
 
-1. Create a new release (follow the steps above)
-2. Download the ZIP from the GitHub release
-3. Go to the Developer Dashboard → GitSyncMarks → Package
-4. Upload the new ZIP
-5. Update the version description if needed
-6. Submit for review
+1. The human signs in to the store dashboard. The agent does not type passwords or complete 2FA.
+2. Use the official GA packages from the [GitHub release](https://github.com/d0dg3r/GitSyncMarks/releases) for the tagged version: `GitSyncMarks-vX.Y.Z-chrome.zip` and `GitSyncMarks-vX.Y.Z-firefox.zip`. A local `npm run build` ZIP is acceptable only when its manifest version matches the tag. Do not upload a `*-beta*` package for a GA listing.
+3. Confirm the ZIP before upload:
 
-### Store assets location
+```bash
+unzip -p GitSyncMarks-vX.Y.Z-firefox.zip manifest.json | python3 -c "import json,sys; m=json.load(sys.stdin); print(m['version'], m['browser_specific_settings']['gecko']['id'])"
+unzip -p GitSyncMarks-vX.Y.Z-chrome.zip manifest.json | python3 -c "import json,sys; m=json.load(sys.stdin); print(m['version'])"
+```
 
-All Chrome Web Store assets are in `store-assets/`:
+4. Prepare the package, listing text, icon, and screenshots first. Click **Submit for review** (Chrome) or **Submit Version** (AMO) only after the user explicitly confirms that submit in the current conversation.
+5. Chrome listing drafts stay unpublished until Google approves the submitted draft. AMO product-page edits (summary, description, icon, screenshots) go live on the current public listing as soon as they are saved. The new AMO package becomes public only after **Submit Version** and approval.
+
+### Listing sources
+
+| Field | Source |
+|---|---|
+| Chrome summary, max 132 characters, and description | `store-assets/chrome-{lang}.md` |
+| Chrome privacy, permission justifications, test instructions | `store-assets/chrome-meta.md` |
+| AMO summary, max 250 characters, and description | `store-assets/firefox-{lang}.md` |
+| AMO privacy and reviewer notes | `store-assets/firefox-meta.md` |
+| Store icon | `store-assets/icon128-store.png` (128x128). This is separate from the packaged `icons/icon128.png`. |
+| Screenshots | `store-assets/{lang}/chrome-*.png` and `firefox-*.png`, 11 images, 1280x800, order `1-start` through `11-wizard-repo` |
+| Chrome promo tiles | `store-assets/promo-small.png` (440x280), `store-assets/promo-marquee.png` (1400x560). AMO has no promo tiles. |
+
+Locales: `en`, `de`, `fr`, `es`, `pt_BR`, `it`, `ja`, `zh_CN`, `ko`, `ru`, `tr`, `pl`.
+
+AMO locale codes differ for three languages: `es` → `es-es`, `pt_BR` → `pt-br`, `zh_CN` → `zh-cn`. English is `en-us`.
+
+Chrome Web Store copy must follow the keyword rules in `.cursor/skills/gitsyncmarks-release-and-store/SKILL.md`: at most five platform names per field, no Git-host enumeration, no browser or OS names. Dashboard permission justifications count as listing fields.
+
+AMO tags are a fixed checkbox list, maximum 10. Keep the current listing tags unless the user asks to change them. Categories stay **Bookmarks** and **Tabs** unless asked otherwise.
+
+### Chrome Web Store
+
+First listing only: register as a Chrome Web Store developer, create the item, then follow the update steps.
+
+Update an existing listing:
+
+1. Open the dashboard item for `kogijidhfkoibgihpiaiippajhgdgmif`.
+2. **Package**: upload `GitSyncMarks-vX.Y.Z-chrome.zip`. Wait until the uploaded package version matches `X.Y.Z`.
+3. **Store listing**: set the store icon, screenshots for each language, small promo tile, and marquee tile. Paste summary and description from `store-assets/chrome-{lang}.md`.
+4. **Privacy**: paste single purpose, privacy policy URL, permission justifications, and data-use answers from `store-assets/chrome-meta.md`. Leave the reviewer username and password empty. Paste the test instructions.
+5. Distribution stays public, all regions, unless the user asks otherwise.
+6. Stop before **Submit for review**. After confirmation, submit and record the dashboard status. The public listing can remain on the previous published version while the new draft is **Pending review**.
+
+Done when the dashboard shows the new package version and either a prepared draft or, after confirmation, **Pending review**.
+
+### Firefox AMO
+
+1. Open [Developer Hub](https://addons.mozilla.org/en-US/developers/addon/gitsyncmarks/) → **Upload New Version**.
+2. Upload `GitSyncMarks-vX.Y.Z-firefox.zip`. Continue only when validation reports no errors. Select Firefox and Firefox for Android when those targets are offered.
+3. If AMO asks for the distribution agreement on an already listed add-on, accept the existing agreement so the upload can continue.
+4. On **Describe Version**, paste release notes from the matching `CHANGELOG.md` section, shortened to user-facing bullets. Paste reviewer notes from `store-assets/firefox-meta.md`, updated for this version. Do not click **Submit Version** yet.
+5. **Edit Product Page**:
+   - Summary and description for every existing locale, from `store-assets/firefox-{lang}.md`.
+   - Listing icon: `store-assets/icon128-store.png`.
+   - Screenshots: delete the previous set, then upload the 11 English `firefox-*.png` files in order. AMO listing screenshots are not maintained per locale.
+6. Save the product page and reload it. Confirm the public listing shows the new summary. The listed package version stays on the previous release until submit and approval.
+7. After the user confirms submit, return to the version form, refill release notes and reviewer notes if the page was reloaded, then click **Submit Version**.
+8. If AMO asks whether source code is required, answer **No** when the uploaded package is readable JavaScript with no minifier, bundler, or template build. Answer **Yes** and attach source plus build steps only when the package is generated.
+9. Record the result. A listed update can be approved immediately. Otherwise the versions page shows the review state. Confirm with the public listing or `https://addons.mozilla.org/api/v5/addons/addon/gitsyncmarks/`.
+
+Done when the version is submitted and the versions page shows the new version as approved, awaiting review, or rejected. If it is approved, the public listing version and download file match `X.Y.Z`.
+
+### Store assets
 
 | File | Purpose | Dimensions |
 |---|---|---|
 | `icon128-store.png` | Store listing icon | 128 x 128 |
-| `{lang}/chrome-*.png` | 11 screenshots per language (12 languages) | 1280 x 800 |
-| `{lang}/firefox-*.png` | Firefox (copied from Chrome) | 1280 x 800 |
-| `promo-small.png` | Small promo tile | 440 x 280 |
-| `promo-marquee.png` | Marquee promo tile | 1400 x 560 |
-| `chrome-{lang}.md` | Chrome listing texts (12 languages) | — |
-| `chrome-meta.md` | Chrome shared metadata (Privacy, Test, Distribution, Checklist) | — |
-| `firefox-{lang}.md` | Firefox listing texts (12 languages) | — |
-| `firefox-meta.md` | Firefox shared metadata (Privacy, Test, Distribution, Checklist) | — |
-| `listing.md` | Index with links to all store files | — |
+| `{lang}/chrome-*.png` | 11 Chrome screenshots per language | 1280 x 800 |
+| `{lang}/firefox-*.png` | 11 Firefox screenshots per language, copied from Chrome | 1280 x 800 |
+| `promo-small.png` | Chrome small promo tile | 440 x 280 |
+| `promo-marquee.png` | Chrome marquee promo tile | 1400 x 560 |
+| `chrome-{lang}.md` | Chrome listing texts | — |
+| `chrome-meta.md` | Chrome privacy, justifications, screenshot list | — |
+| `firefox-{lang}.md` | AMO listing texts | — |
+| `firefox-meta.md` | AMO privacy, reviewer notes, screenshot list | — |
+| `listing.md` | Index of store files | — |
 
 ## Troubleshooting
 

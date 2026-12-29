@@ -33,3 +33,4 @@ npm run build
 2. Tag on Forgejo SoT: `git tag vX.Y.Z && git push origin vX.Y.Z` (`origin` = forgejo.lan)
 3. Forgejo Actions (`.forgejo/workflows/release.yml`) builds ZIPs, creates the Forgejo release, and copies ZIPs to GitHub
 4. Verify Forgejo release and `https://github.com/d0dg3r/GitSyncMarks/releases`
+5. Store upload, when requested: follow `docs/RELEASE.md` § Store deployment. Do not submit a store version until the user confirms.
