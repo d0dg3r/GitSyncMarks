@@ -26,6 +26,7 @@ alwaysApply: true
 | **Bug fix / behavior change** | `CHANGELOG.md`, relevant docs (DATA-FLOW, README, etc.) |
 | **New permission** | `store-assets/chrome-meta.md`, `store-assets/firefox-meta.md` (Permission Justifications) |
 | **Release** | `CHANGELOG.md`, `docs/RELEASE.md` version history; run `npm run screenshots` if UI changed |
+| **Store upload** | Follow `docs/RELEASE.md` § Store deployment |
 
 ## In-App Help
 

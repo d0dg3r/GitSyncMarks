@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Store deployment runbook**: `docs/RELEASE.md` now describes the Chrome Web Store and Firefox AMO upload, listing, and submit steps for agents. Screenshot checklists in `store-assets/chrome-meta.md` and `firefox-meta.md` match the current `1-start` … `11-wizard-repo` files.
+
 ## [3.2.0] - 2026-12-27
 
 ### Upgrade note

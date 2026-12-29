@@ -1,6 +1,6 @@
 ---
 name: gitsyncmarks-release-and-store
-description: GitSyncMarks release, Chrome Web Store / Firefox AMO compliance, store listing copy, What's New overlay, and bookmark automation (_order.json). Use when preparing releases, fixing store rejections, updating store-assets or manifest descriptions, add-bookmark workflow, or aligning automation docs/copy.
+description: GitSyncMarks release, Chrome Web Store / Firefox AMO upload, store listing copy, What's New overlay, and bookmark automation (_order.json). Use when preparing releases, uploading or submitting a store version, fixing store rejections, updating store-assets or manifest descriptions, add-bookmark workflow, or aligning automation docs/copy.
 ---
 
 # GitSyncMarks — Release, Store & Automation
@@ -12,6 +12,7 @@ Project-specific knowledge from store submissions (3.0.x), AMO validation, and a
 | User asks about… | Start here |
 |------------------|------------|
 | Release / tag / version bump | [Release checklist](#release-checklist) |
+| Upload or submit Chrome Web Store / AMO | [Store deployment](#store-deployment) |
 | CWS rejection (keyword stuffing, platform names) | [Chrome Web Store](#chrome-web-store-cws) |
 | AMO innerHTML / addons-linter | [Firefox AMO](#firefox-amo) |
 | add-bookmark.yml / external JSON / greenfield repo | [Bookmark automation](#bookmark-automation) |
@@ -36,6 +37,20 @@ Run **before** tagging (see also `.cursor/rules/release-pre-check.mdc`):
 **Version assignment:** Released tags are fixed. Work on `develop/X.Y.Z` or `release/vX.Y.Z` belongs to the next patch/minor, not an already-tagged version.
 
 **CI SoT:** forgejo.lan (`.forgejo/workflows/`). GitHub does not build releases.
+
+---
+
+## Store deployment
+
+Follow [docs/RELEASE.md](../../docs/RELEASE.md#store-deployment). That section is the source of truth for IDs, ZIP choice, listing files, locale codes, and the dashboard steps.
+
+Agent gates for that runbook:
+
+1. The human signs in. Do not type store passwords.
+2. Upload the official GA ZIP for the tagged version, not a beta package.
+3. Finish package, listing, icon, and screenshots, then stop. Click **Submit for review** or **Submit Version** only after the user explicitly confirms submit in this conversation.
+4. AMO listing text, icon, and screenshots go live when saved. The AMO package stays unpublished until submit and approval. Chrome keeps the previous public version until Google approves the submitted draft.
+5. Done when the dashboard status is recorded: Chrome draft or Pending review; AMO approved, awaiting review, or rejected.
 
 ---
 

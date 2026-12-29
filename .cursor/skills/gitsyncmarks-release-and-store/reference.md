@@ -30,8 +30,14 @@ store-assets/
   firefox-en.md … firefox-pl.md
   chrome-meta.md                  # Shared CWS metadata, permissions, checklist
   firefox-meta.md                 # AMO reviewer notes
-  screenshots/                    # Regenerated via npm run screenshots
+  icon128-store.png               # Listing icon, separate from packaged icons/
+  promo-small.png                 # Chrome 440x280
+  promo-marquee.png               # Chrome 1400x560
+  {lang}/chrome-*.png             # 11 screenshots, 1-start … 11-wizard-repo
+  {lang}/firefox-*.png            # copies of the Chrome screenshots
 ```
+
+Dashboard upload steps: [docs/RELEASE.md](../../../docs/RELEASE.md#store-deployment).
 
 Manifest descriptions: `_locales/{lang}/messages.json` → `extDescription`, `extDescriptionFirefox`.
 
